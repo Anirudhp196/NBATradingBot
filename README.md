@@ -3,14 +3,19 @@
 Prices every NBA player-prop "N or more" market on Kalshi against a sportsbook's
 ladder with the bookmaker margin removed, flags the legs Kalshi sells for less than
 that fair value, builds 2–3 leg parlays from them, and paper-trades the picks.
-No orders are placed and no account is needed yet.
+Order execution for Kalshi and Polymarket US is built and tested offline but switched
+off: it runs in paper mode until you connect an account (see "Placing real orders").
 
     python3 run.py                # UI at http://127.0.0.1:8787
     python3 run.py build nba      # print tonight's parlays in the terminal
     python3 run.py log nba        # record tonight's paper picks (also a button in the UI)
     python3 run.py settle         # settle paper picks from Kalshi results
 
-Python 3.11, standard library plus `certifi`. No API keys.
+    python3 run.py trade plan     # orders a cycle would send right now (sends nothing)
+    python3 run.py trade paper    # one paper-trading cycle; `trade status` shows the book
+
+Python 3.11, standard library plus `certifi`; real venues also need `cryptography`.
+Tests: `python3 -m unittest discover -s tests`.
 
 ## The idea, and the evidence behind it
 
@@ -49,6 +54,8 @@ legs that each pass, and prove it on paper before using money.**
 | `bot/edge.py` | Fee, expected value, resting-bid price, Kelly stake, parlay construction |
 | `bot/pipeline.py` | Joins the above into one slate JSON (`data/slates/`) |
 | `bot/ledger.py` | Paper picks, settlement, per-strategy results, price snapshots (`data/snapshots/`) |
+| `bot/polymarket_us.py` | Polymarket US public prices, matched to each Kalshi leg |
+| `bot/trade/` | Order execution: plan, risk limits, journal, paper / Kalshi / Polymarket US brokers |
 | `run.py`, `web/index.html` | Local server and single-page UI |
 | `research/` | Scripts and results for the calibration backtest |
 
@@ -102,6 +109,32 @@ pass, best-value parlays, and most-likely-to-hit parlays (the original habit, as
   verified account, same "N+" ladders, no sandbox. The international site blocks new US positions.
 - The Kalshi developer agreement limits API use to your own trading and prohibits
   redistributing its data.
+
+## Placing real orders (built, switched off)
+
+`bot/trade/` turns the slate into orders and runs the same cycle in every mode:
+reconcile open orders → cancel stale bids → plan → check limits → send → write the journal.
+
+- **take** legs (bet rule passed): limit order at the ask, immediate-or-cancel.
+- **rest** legs: post-only bid at fair − 2¢ that expires 5 minutes before tip (prop
+  markets keep trading in-game, where a forgotten bid gets picked off).
+- Each order goes to whichever enabled venue is cheaper after fees
+  (`TRADING["venues"]`, Kalshi only by default).
+- Limits in `config.TRADING`: $5 per order, $50 per day, $20 per game, one leg per
+  player, 25 orders per day, no orders inside 15 minutes of tip, no orders from prices
+  older than 3 minutes. A lost network reply is never resent; the next cycle looks the
+  order up instead. `trade kill` stops everything.
+
+Going live, in order (each step is yours to take):
+
+1. Kalshi demo account at demo.kalshi.co → API key → save as `~/.prop-edge/kalshi-demo.json`
+   (format in `bot/trade/auth.py`; keys are refused if stored inside this folder).
+2. `trade check demo`, then a few nights of `trade loop demo --every 10` next to paper.
+3. Fund exchange shard 3 on Kalshi (NBA markets; API orders do not move money between
+   shards), create a real key with location attestation, set small limits.
+4. `LIVE_ENABLED = True` in `config.py`, then `trade live --live`.
+5. Polymarket US: verified account and API key, **and written approval for API trading**
+   (participant agreement s. I.19), then `POLYMARKET_US_APPROVED = True`. It has no demo.
 
 ## Other markets worth a look later
 

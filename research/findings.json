@@ -1,0 +1,277 @@
+{
+ "calibration": {
+  "title": "Kalshi NBA player-points markets, last quote before tip-off",
+  "markets": 12267,
+  "days": 57,
+  "period": "2026-10-27 to 2026-12-21",
+  "method": "Every settled KXNBAPTS market listed at least an hour before tip, with a two-sided quote no wider than 6 cents in the last hourly candle before the game. Tip-off is taken as expected expiration minus three hours. Confidence intervals resample whole game days. Maker rows assume every resting order fills, so they are an upper bound.",
+  "rows": [
+   {
+    "side": "YES taker",
+    "lo": 0.5,
+    "hi": 0.65,
+    "n": 1721,
+    "avg_price": 0.57,
+    "win_rate": 0.5549,
+    "roi": -0.0547,
+    "ci_lo": -0.0981,
+    "ci_hi": -0.0204
+   },
+   {
+    "side": "YES taker",
+    "lo": 0.65,
+    "hi": 0.75,
+    "n": 1070,
+    "avg_price": 0.6957,
+    "win_rate": 0.7037,
+    "roi": -0.0095,
+    "ci_lo": -0.047,
+    "ci_hi": 0.0297
+   },
+   {
+    "side": "YES taker",
+    "lo": 0.75,
+    "hi": 0.85,
+    "n": 1160,
+    "avg_price": 0.795,
+    "win_rate": 0.8034,
+    "roi": -0.0036,
+    "ci_lo": -0.0308,
+    "ci_hi": 0.0217
+   },
+   {
+    "side": "YES taker",
+    "lo": 0.85,
+    "hi": 0.92,
+    "n": 693,
+    "avg_price": 0.8758,
+    "win_rate": 0.8788,
+    "roi": -0.0052,
+    "ci_lo": -0.0327,
+    "ci_hi": 0.0226
+   },
+   {
+    "side": "YES taker",
+    "lo": 0.92,
+    "hi": 0.99,
+    "n": 155,
+    "avg_price": 0.9319,
+    "win_rate": 0.929,
+    "roi": -0.0078,
+    "ci_lo": -0.0531,
+    "ci_hi": 0.0309
+   },
+   {
+    "side": "NO taker",
+    "lo": 0.5,
+    "hi": 0.65,
+    "n": 1673,
+    "avg_price": 0.5715,
+    "win_rate": 0.5678,
+    "roi": -0.0351,
+    "ci_lo": -0.0767,
+    "ci_hi": 0.0146
+   },
+   {
+    "side": "NO taker",
+    "lo": 0.65,
+    "hi": 0.75,
+    "n": 1351,
+    "avg_price": 0.6955,
+    "win_rate": 0.6721,
+    "roi": -0.0538,
+    "ci_lo": -0.0904,
+    "ci_hi": -0.024
+   },
+   {
+    "side": "NO taker",
+    "lo": 0.75,
+    "hi": 0.85,
+    "n": 1575,
+    "avg_price": 0.7984,
+    "win_rate": 0.7924,
+    "roi": -0.0213,
+    "ci_lo": -0.0424,
+    "ci_hi": 0.0021
+   },
+   {
+    "side": "NO taker",
+    "lo": 0.85,
+    "hi": 0.92,
+    "n": 1571,
+    "avg_price": 0.8806,
+    "win_rate": 0.8631,
+    "roi": -0.028,
+    "ci_lo": -0.0427,
+    "ci_hi": -0.0126
+   },
+   {
+    "side": "NO taker",
+    "lo": 0.92,
+    "hi": 0.99,
+    "n": 1402,
+    "avg_price": 0.9479,
+    "win_rate": 0.928,
+    "roi": -0.0246,
+    "ci_lo": -0.0387,
+    "ci_hi": -0.0102
+   },
+   {
+    "side": "YES maker@bid",
+    "lo": 0.5,
+    "hi": 0.65,
+    "n": 1771,
+    "avg_price": 0.5684,
+    "win_rate": 0.5771,
+    "roi": 0.0153,
+    "ci_lo": -0.0271,
+    "ci_hi": 0.0573
+   },
+   {
+    "side": "YES maker@bid",
+    "lo": 0.65,
+    "hi": 0.75,
+    "n": 1094,
+    "avg_price": 0.6943,
+    "win_rate": 0.7139,
+    "roi": 0.0282,
+    "ci_lo": -0.0152,
+    "ci_hi": 0.0718
+   },
+   {
+    "side": "YES maker@bid",
+    "lo": 0.75,
+    "hi": 0.85,
+    "n": 1177,
+    "avg_price": 0.7942,
+    "win_rate": 0.8224,
+    "roi": 0.0356,
+    "ci_lo": 0.0052,
+    "ci_hi": 0.0639
+   },
+   {
+    "side": "YES maker@bid",
+    "lo": 0.85,
+    "hi": 0.92,
+    "n": 558,
+    "avg_price": 0.8742,
+    "win_rate": 0.9014,
+    "roi": 0.0312,
+    "ci_lo": 0.0046,
+    "ci_hi": 0.0574
+   },
+   {
+    "side": "YES maker@bid",
+    "lo": 0.92,
+    "hi": 0.99,
+    "n": 62,
+    "avg_price": 0.9294,
+    "win_rate": 0.9516,
+    "roi": 0.024,
+    "ci_lo": -0.0465,
+    "ci_hi": 0.0751
+   },
+   {
+    "side": "NO maker@1-ask",
+    "lo": 0.5,
+    "hi": 0.65,
+    "n": 1800,
+    "avg_price": 0.5725,
+    "win_rate": 0.5672,
+    "roi": -0.0092,
+    "ci_lo": -0.0491,
+    "ci_hi": 0.0344
+   },
+   {
+    "side": "NO maker@1-ask",
+    "lo": 0.65,
+    "hi": 0.75,
+    "n": 1357,
+    "avg_price": 0.695,
+    "win_rate": 0.706,
+    "roi": 0.0158,
+    "ci_lo": -0.0147,
+    "ci_hi": 0.0526
+   },
+   {
+    "side": "NO maker@1-ask",
+    "lo": 0.75,
+    "hi": 0.85,
+    "n": 1769,
+    "avg_price": 0.7982,
+    "win_rate": 0.8027,
+    "roi": 0.0057,
+    "ci_lo": -0.0195,
+    "ci_hi": 0.0297
+   },
+   {
+    "side": "NO maker@1-ask",
+    "lo": 0.85,
+    "hi": 0.92,
+    "n": 1682,
+    "avg_price": 0.8813,
+    "win_rate": 0.896,
+    "roi": 0.0167,
+    "ci_lo": 0.0034,
+    "ci_hi": 0.0308
+   },
+   {
+    "side": "NO maker@1-ask",
+    "lo": 0.92,
+    "hi": 0.99,
+    "n": 974,
+    "avg_price": 0.9391,
+    "win_rate": 0.9415,
+    "roi": 0.0026,
+    "ci_lo": -0.0118,
+    "ci_hi": 0.0177
+   }
+  ]
+ },
+ "combos": {
+  "title": "Kalshi parlay price vs the product of its legs",
+  "sample": "45 cross-game combos traded in a 30-minute window on 2026-12-22, all legs pre-game with spreads of 4 cents or less",
+  "median_vs_mids": 1.021,
+  "median_vs_asks": 0.983,
+  "two_leg": 1.013,
+  "three_leg": 1.016
+ },
+ "vig": {
+  "title": "DraftKings milestone vig vs Kalshi mid price",
+  "sample": "589 NBA prop rungs on the 2026-12-22 slate",
+  "rows": [
+   [
+    "2-8%",
+    2.3
+   ],
+   [
+    "8-15%",
+    3.2
+   ],
+   [
+    "15-30%",
+    3.2
+   ],
+   [
+    "30-45%",
+    3.4
+   ],
+   [
+    "45-60%",
+    3.3
+   ],
+   [
+    "60-75%",
+    3.6
+   ],
+   [
+    "75-88%",
+    4.2
+   ],
+   [
+    "88-97%",
+    3.9
+   ]
+  ]
+ }
+}
