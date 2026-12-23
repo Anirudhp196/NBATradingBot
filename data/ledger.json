@@ -20,8 +20,8 @@
   "cost": 0.2735,
   "exp_roi": 0.1157,
   "stake": 5.44,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -5.44
  },
  {
   "id": "nba-2026-12-22-edge-singles-KXNBAREB-26DEC22DALGSW-DALCMARTIN16-4:yes",
@@ -44,8 +44,8 @@
   "cost": 0.5971,
   "exp_roi": 0.0652,
   "stake": 12.07,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -12.07
  },
  {
   "id": "nba-2026-12-22-edge-singles-KXNBAPRA-26DEC22DALGSW-DALDGAFFORD21-20:yes",
@@ -68,8 +68,8 @@
   "cost": 0.5375,
   "exp_roi": 0.0481,
   "stake": 6.97,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 6.0
  },
  {
   "id": "nba-2026-12-22-edge-singles-KXNBAPRA-26DEC22TORWAS-TORCMURRAYBOYLES30-20:yes",
@@ -92,8 +92,8 @@
   "cost": 0.6659,
   "exp_roi": 0.048,
   "stake": 11.97,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 6.01
  },
  {
   "id": "nba-2026-12-22-edge-singles-KXNBAPTS-26DEC22DALGSW-GSWYLENDEBORG1-25:no",
@@ -116,8 +116,8 @@
   "cost": 0.7244,
   "exp_roi": 0.041,
   "stake": 13.47,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 5.12
  },
  {
   "id": "nba-2026-12-22-edge-singles-KXNBAPRA-26DEC22DALGSW-DALDGAFFORD21-15:yes",
@@ -140,8 +140,8 @@
   "cost": 0.7824,
   "exp_roi": 0.0359,
   "stake": 15.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 4.17
  },
  {
   "id": "nba-2026-12-22-edge-singles-KXNBA3PT-26DEC22TORWAS-WASADYBANTSA4-1:yes",
@@ -164,8 +164,8 @@
   "cost": 0.705,
   "exp_roi": 0.0338,
   "stake": 10.08,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 4.22
  },
  {
   "id": "nba-2026-12-22-edge-singles-KXNBAPTS-26DEC22DALGSW-GSWBPODZIEMSKI2-25:no",
@@ -188,8 +188,8 @@
   "cost": 0.8399,
   "exp_roi": 0.0316,
   "stake": 15.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -15.0
  },
  {
   "id": "nba-2026-12-22-edge-parlay-KXNBAREB-26DEC22DALGSW-DALCMARTIN16-4:yes+KXNBAPRA-26DEC22TORWAS-TORCMURRAYBOYLES30-20:yes+KXNBAREB-26DEC22DETOKC-DETATHOMPSON9-8:yes",
@@ -228,8 +228,8 @@
   "cost": 0.2267,
   "exp_roi": 0.179,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -5.0
  },
  {
   "id": "nba-2026-12-22-edge-parlay-KXNBAPTS-26DEC22DALGSW-GSWYLENDEBORG1-25:no+KXNBA3PT-26DEC22TORWAS-WASADYBANTSA4-1:yes+KXNBAPTS-26DEC22DETOKC-DETDJENKINS24-20:no",
@@ -268,8 +268,8 @@
   "cost": 0.3637,
   "exp_roi": 0.1087,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -5.0
  },
  {
   "id": "nba-2026-12-22-edge-parlay-KXNBAPRA-26DEC22DALGSW-DALDGAFFORD21-15:yes+KXNBAPRA-26DEC22TORWAS-WASTYOUNG3-35:no+KXNBAAST-26DEC22DETOKC-OKCSGILGEOUSALEXANDER2-8:no",
@@ -308,8 +308,8 @@
   "cost": 0.5226,
   "exp_roi": 0.0794,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 4.57
  },
  {
   "id": "nba-2026-12-22-hit-rate-parlay-KXNBAAST-26DEC22TORWAS-TORIQUICKLEY5-12:no+KXNBA3PT-26DEC22DALGSW-DALSALDAMA34-4:no",
@@ -340,8 +340,8 @@
   "cost": 0.8731,
   "exp_roi": 0.0056,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 0.73
  },
  {
   "id": "nba-2026-12-22-hit-rate-parlay-KXNBAPTS-26DEC22DETOKC-OKCNTOPIC44-15:no+KXNBA3PT-26DEC22DALGSW-DALZRISACHER10-4:no",
@@ -372,8 +372,8 @@
   "cost": 0.8731,
   "exp_roi": -0.0158,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 0.73
  },
  {
   "id": "nba-2026-12-22-hit-rate-parlay-KXNBAAST-26DEC22DETOKC-DETIJOESF-6:no+KXNBAAST-26DEC22TORWAS-WASASARR20-4:no",
@@ -404,7 +404,7 @@
   "cost": 0.8467,
   "exp_roi": 0.0057,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -5.0
  }
 ]

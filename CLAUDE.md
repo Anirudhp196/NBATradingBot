@@ -42,8 +42,15 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
 - The pipeline priced about 1,227 legs (887 tradable); 8 passed the bet rule and 33
   qualified for a resting bid. The average tradable leg was worth 6.5% less than its
   cost after fees.
-- 14 paper picks were logged for 2026-12-22 in `data/ledger.json` (8 singles, 3
-  best-value parlays, 3 baseline parlays). They are **unsettled** — run `settle`.
+- **2026-12-22 results** (settled 2026-12-23; `settle` verified on real results): the 14
+  practice picks lost $15.96 on $120. Singles won 5 of 8 (expected 5.4), −$6.99; best-value
+  parlays 1 of 3, −$5.43; baseline parlays 2 of 3, −$3.54. Two rungs on Caleb Martin lost
+  together (−$17.51), and the largest stake (83¢ leg, $15) lost. The 8 practice orders
+  placed an hour later by the same rule made +$12.82; the 3 resting bids never filled.
+  One night: noise. What it changed is in §3 and §4.
+- The 15 picks logged at 2:24 AM on 2026-12-23 (17 h before tip) were removed at the
+  owner's request; backup in `data/ledger.backup-2026-12-23.json`. Picks are now logged
+  by `trade loop paper` 45 minutes before the first tip.
 
 Not working or not verified:
 
@@ -52,15 +59,15 @@ Not working or not verified:
 - The UI was checked only by headless screenshots (Top bets, All markets, Paper, and a
   520px-wide mobile view). Clicking, sorting and expanding rows were not exercised in a
   real browser.
-- Settlement code has not run against real settled picks yet.
-- Tests: `tests/` (unittest, 34 tests, no network) cover order planning, risk limits,
-  the journal, paper cycles, both venue clients' request format and signing, credential
+- Tests: `tests/` (unittest, 39 tests, no network) cover order planning, risk limits,
+  the journal, paper cycles, practice-pick limits, order settlement, both venue clients' request format and signing, credential
   checks, Polymarket matching and venue routing. Nothing else is tested.
 - **Execution layer** (`bot/trade/`, `python3 run.py trade …`): plan → risk check → send →
   journal, identical for paper, Kalshi demo and live. Verified only in paper mode and
   against fake transports. No request has been sent to an authenticated endpoint, so the
   venue clients' field names come from the docs alone (read 2026-12-22, see §7). One paper
-  cycle ran on 2026-12-22 (8 takes filled, 3 resting bids) in `data/trade/paper.jsonl`.
+  cycle ran on 2026-12-22 (8 takes filled, 3 resting bids) in `data/trade/paper.jsonl`;
+  `run.py settle` now scores practice orders too (`bot/trade/settle.py`).
 - **Polymarket US prices** are attached to every leg (`alt.polymarket_us`); 1,247 of 1,255
   legs matched on 2026-12-22. Median ask difference vs Kalshi 0¢. Shown in the UI's leg
   detail and as a tag when cheaper. Routing orders there is off by default.
@@ -78,6 +85,13 @@ Own measurements (scripts and numbers in `research/`, also shown in the Research
 | Cross-game parlay price vs product of leg mids / asks | median +2.1% / −1.7% | 45 live combos, one 30-minute window |
 | DraftKings milestone vig vs Kalshi mid | ~3.3 probability points, 2.3 on longshots, ~4 on heavy favourites | 589 rungs, one slate |
 | Kalshi vs DraftKings no-vig on liquid rungs | within about 1¢ | spot check, one game |
+| DraftKings fair vs Kalshi mid as a predictor | Brier 0.1686 vs 0.1681: no better | 633 YES rungs, 184 player-stats, 2026-12-22, last snapshot ~5 PM ET |
+| Where they disagreed by ≥ 3 points | results sat closer to Kalshi both ways (fair above: hit 48% vs Kalshi 49%, fair 53%; fair below: hit 40% vs Kalshi 32%, fair 28%) | 31 + 25 rungs, one night, correlated within players |
+| Gap closing on flagged legs, ~70 min | Kalshi ask +0.3¢, DraftKings fair −0.6¢ | 13 legs, 2026-12-22 |
+
+The 2026-12-22 rows are one night and do not settle anything, but they lean against the
+premise that Kalshi lags DraftKings. Snapshots then covered only 3:49–5 PM ET, so there
+was no closing price; scheduled snapshots (`trade loop`) fix that.
 
 Backtest method and caveats: last hourly candle ending at or before tip; tip-off
 assumed to be `expected_expiration_time` − 3h; quotes with spread > 6¢ dropped;
@@ -128,6 +142,10 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
 - **Stake:** quarter Kelly capped at 3% of a $500 paper bankroll; parlays flat 1%.
 - **Paper strategies logged per slate:** `edge-singles`, `edge-parlay`, `hit-rate-parlay`.
   The test that matters is edge vs baseline over a few hundred picks.
+  - Since 2026-12-23 each strategy holds a player at most once, and singles are capped at
+    3 per game and 12 per day (`PAPER_MAX_SINGLES*`). 2026-12-22 picks predate this.
+  - Logged once per ET day, 45 minutes before the first tip (`PAPER_LOG_BEFORE_MIN`), by
+    `trade loop paper`. The UI's manual log button asks for confirmation if earlier.
 
 ## 5. Code map
 
@@ -141,9 +159,9 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
 | `bot/fair.py` | `build_ladders(items, stats_cfg)`, `fair_at(ladder, k)`. |
 | `bot/edge.py` | `fee`, `price_leg`, `maker_bid`, `kelly_stake`, `build_parlays`. |
 | `bot/pipeline.py` | `build(sport)` → slate dict, also written to `data/slates/{sport}_latest.json`. |
-| `bot/ledger.py` | `snapshot`, `log_slate`, `settle`, `summary`. Files: `data/ledger.json`, `data/snapshots/{sport}_{YYYYMMDD}.jsonl`. |
+| `bot/ledger.py` | `snapshot`, `log_slate` (per-player and per-game limits), `settle`, `summary`. Files: `data/ledger.json`, `data/snapshots/{sport}_{YYYYMMDD}.jsonl`. |
 | `bot/polymarket_us.py` | Public Polymarket US data: `events`, `find_event` (by start time + team), `ladder`, `quote` (name match with surname+initial fallback). |
-| `bot/trade/` | Execution. `model` (Order, Result, Broker interface, `taker_fee` rounded up per order), `plan` (slate → orders, venue routing), `risk` (limits, kill switch `data/trade/KILL`), `journal` (append-only `data/trade/{mode}.jsonl`), `paper`, `kalshi`, `polymarket_us`, `auth` (keys from `~/.prop-edge/`, signing), `runner` (one cycle), `cli`. |
+| `bot/trade/` | Execution. `model` (Order, Result, Broker interface, `taker_fee` rounded up per order), `plan` (slate → orders, venue routing), `risk` (limits, kill switch `data/trade/KILL`), `journal` (append-only `data/trade/{mode}.jsonl`), `paper`, `kalshi`, `polymarket_us`, `auth` (keys from `~/.prop-edge/`, signing), `runner` (`reconcile`, `cycle`), `settle` (score filled orders), `cli` (incl. `loop`). |
 | `tests/` | `python3 -m unittest discover -s tests`. `test_trade.py` (stdlib only), `test_venues.py` (needs `cryptography`). |
 | `web/index.html` | Single-file UI, vanilla JS, no build step. |
 | `research/` | `kget.py`, `download_settled.py`, `pull_pregame.py`, `calib2.py`, `findings.json`. Run from inside the folder: download → pull → calib2, each with a series ticker. |
@@ -307,10 +325,11 @@ value shows direction in roughly 50–100.
 
 ## 10. Roadmap, in order
 
-1. **Nightly paper loop.** `log nba` before the first tip, `settle` the next morning.
-   Verify `settle` on the 2026-12-22 picks first.
-2. **Scheduled snapshots** every 10–15 minutes until tip (the `snapshot` function
-   exists; nothing calls it on a timer).
+1. **Nightly paper loop.** Done as `trade loop paper --every 10` (sleeps until 3 h before
+   the first tip, then snapshots + practice orders every 10 min, logs picks 45 min before
+   the first tip, stops after the last tip) and `settle` the next morning. The loop only
+   runs while something keeps it running: not yet scheduled with launchd or cron.
+2. **Scheduled snapshots** — covered by the loop above while it runs.
 3. **Closing-line value** in the ledger: entry price vs last pre-tip snapshot, and vs
    closing fair value. Show it in the Paper tab.
 4. **Second free reference** for NBA: Pinnacle guest API main lines; require agreement

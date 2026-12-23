@@ -59,13 +59,15 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/slate" and method == "GET":
                 return self._send(get_slate(sport, "refresh" in q))
             if u.path == "/api/ledger" and method == "GET":
-                warning = None
+                from bot.trade import cli
+                warning, orders = None, {}
                 try:
                     rows = ledger.settle()
+                    orders = cli.settle_all(("paper",)).get("paper", {})
                 except Exception as e:              # Kalshi unreachable: still show what is logged
                     rows, warning = ledger.load(), f"Could not check Kalshi for results ({type(e).__name__}); showing the saved ledger."
                 return self._send({"rows": rows, "summary": ledger.summary(rows), "bankroll": config.PAPER_BANKROLL,
-                                   "warning": warning})
+                                   "orders": orders, "warning": warning})
             if u.path == "/api/research" and method == "GET":
                 with open(os.path.join(ROOT, "research", "findings.json"), "rb") as f:
                     return self._send(f.read())
@@ -104,7 +106,11 @@ def main():
         ledger.snapshot(slate)
         print(f"logged {len(ledger.log_slate(slate))} paper picks")
     elif cmd == "settle":
+        from bot.trade import cli
+        print("Practice picks:")
         print(json.dumps(ledger.summary(ledger.settle()), indent=1))
+        print("Practice orders:")
+        print(json.dumps(cli.settle_all(), indent=1))
     elif cmd == "trade":
         from bot.trade import cli
         cli.main(sys.argv[2:])

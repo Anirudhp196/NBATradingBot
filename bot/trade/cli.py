@@ -6,7 +6,11 @@
   live --live          one cycle with real money (also needs config.LIVE_ENABLED = True)
   loop MODE --every N  repeat cycles every N minutes until the last game tips off;
                        each cycle also writes a price snapshot for closing-line value
+  loop MODE ... --start-before M --log-before N
+                       sleep until M minutes before the first tip (default 180), and log
+                       the day's practice picks N minutes before it (default 45)
   status [MODE]        today's orders and committed money
+  settle [MODE]        score filled orders from Kalshi results (run.py settle does all modes)
   check demo|live      authenticated read-only call: balance and resting orders per venue
   cancel-all MODE      cancel every resting order this bot placed
   kill / unkill        create / remove data/trade/KILL (stops new orders, cancels resting)
@@ -15,6 +19,7 @@
 is cheaper after fees. Polymarket US has no demo exchange, so demo is Kalshi only.
 """
 import datetime as dt
+import json
 import os
 import sys
 import time
@@ -24,6 +29,7 @@ from .. import ledger, pipeline
 from . import auth
 from . import plan as P
 from . import risk, runner
+from . import settle as S
 from .journal import Journal
 from .paper import PaperBroker
 
@@ -72,6 +78,52 @@ def _cycle(mode, argv):
     return slate
 
 
+def settle_all(modes=("paper", "demo", "live")):
+    """Score every journal that exists. Paper resting bids past expiry are closed out first."""
+    out = {}
+    for mode in modes:
+        j = Journal(mode)
+        if not os.path.exists(j.path):
+            continue
+        if mode == "paper":
+            runner.reconcile(PaperBroker({}, j.orders()), j, {"updated": [], "errors": []})
+        n = S.settle(j)
+        out[mode] = {"newly_settled": n, **S.summary(j)}
+    return out
+
+
+def _tips():
+    """Start times of games not yet started, from the scoreboard (cheap; no slate build)."""
+    from .. import espn
+    now = time.time()
+    return sorted(t for t in (dt.datetime.fromisoformat(g["start"]).timestamp()
+                              for g in espn.slate(C.SPORTS["nba"]) if g["state"] == "pre") if t > now)
+
+
+def _loop(mode, argv):
+    every = float(argv[argv.index("--every") + 1]) if "--every" in argv else 10
+    start_before = float(argv[argv.index("--start-before") + 1]) if "--start-before" in argv else 180
+    log_before = float(argv[argv.index("--log-before") + 1]) if "--log-before" in argv else C.PAPER_LOG_BEFORE_MIN
+    while True:
+        tips = _tips()
+        if not tips:
+            print("no games left to start today; loop finished")
+            return
+        wait = tips[0] - start_before * 60 - time.time()
+        if wait > 0:                      # nothing worth recording yet; re-check the schedule every 30 min
+            print(f"{dt.datetime.now():%H:%M} first tip {dt.datetime.fromtimestamp(tips[0]):%H:%M}; "
+                  f"cycles start {start_before:.0f} min before it")
+            time.sleep(min(wait, 1800))
+            continue
+        slate = _cycle(mode, argv)
+        if time.time() >= tips[0] - log_before * 60:
+            added = ledger.log_slate(slate)
+            if added:
+                print(f"logged {len(added)} practice picks for {P.trade_day(time.time())}")
+        sys.stdout.flush()
+        time.sleep(every * 60)
+
+
 def _status(mode):
     j = Journal(mode)
     day = P.trade_day(time.time())
@@ -80,7 +132,8 @@ def _status(mode):
     for s in rows:
         o = s["order"]
         print(f"  {s['status']:<15} {o['intent']:<5} {o['label']:<44} {o['venue']:<13} {o['side'].upper():<3} "
-              f"{s['filled']:>3}/{o['count']:<3} @ {o['price']:.2f}  {o['game']}")
+              f"{s['filled']:>3}/{o['count']:<3} @ {o['price']:.2f}  {o['game']}"
+              + (f"  {s['settle']['outcome']}: {s['settle']['pnl']:+.2f}" if "settle" in s else ""))
     b = j.book(day)
     print(f"  committed ${b.day_cost:.2f} of ${C.TRADING['max_day_cost']:.2f} day limit"
           + "".join(f"; {g} ${v:.2f}" for g, v in b.game_cost.items() if v))
@@ -101,14 +154,9 @@ def _main(argv):
     if cmd in ("plan", "paper", "demo", "live"):
         _cycle(cmd, argv)
     elif cmd == "loop":
-        every = float(argv[argv.index("--every") + 1]) if "--every" in argv else 10
-        while True:
-            slate = _cycle(mode, argv)
-            starts = [P.tip_ts(l) for l in slate["legs"]]
-            if not starts or max(starts) < time.time():
-                print("all games have started; loop finished")
-                break
-            time.sleep(every * 60)
+        _loop(mode, argv)
+    elif cmd == "settle":
+        print(json.dumps(settle_all((mode,) if len(argv) > 1 else ("paper", "demo", "live")), indent=1))
     elif cmd == "status":
         _status(mode)
     elif cmd == "check":

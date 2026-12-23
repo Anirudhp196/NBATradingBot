@@ -9,10 +9,11 @@ off: it runs in paper mode until you connect an account (see "Placing real order
     python3 run.py                # UI at http://127.0.0.1:8787
     python3 run.py build nba      # print tonight's parlays in the terminal
     python3 run.py log nba        # record tonight's paper picks (also a button in the UI)
-    python3 run.py settle         # settle paper picks from Kalshi results
+    python3 run.py settle         # next morning: score practice picks and practice orders
 
+    python3 run.py trade loop paper --every 10   # leave running on game days: records prices,
+                                  # practises orders, logs picks 45 min before the first tip
     python3 run.py trade plan     # orders a cycle would send right now (sends nothing)
-    python3 run.py trade paper    # one paper-trading cycle; `trade status` shows the book
 
 Python 3.11, standard library plus `certifi`; real venues also need `cryptography`.
 Tests: `python3 -m unittest discover -s tests`.
@@ -81,8 +82,9 @@ pass, best-value parlays, and most-likely-to-hit parlays (the original habit, as
 
 ## Next steps, in order
 
-1. **Run the paper test nightly** (`log` before the first tip, `settle` next morning) for
-   a few weeks. Add a scheduled snapshot every 10–15 minutes until tip so closing prices exist.
+1. **Run the paper test nightly** for a few weeks: `trade loop paper --every 10` on game
+   days (snapshots every 10 minutes until tip, picks logged 45 minutes before the first
+   game), `settle` the next morning.
 2. **Add closing-line value** to the ledger: entry price vs the last snapshot before tip,
    and vs the closing fair value. This shows edge in ~50–100 picks; profit needs several hundred.
 3. **Add a second reference** and require agreement: Pinnacle's guest endpoint

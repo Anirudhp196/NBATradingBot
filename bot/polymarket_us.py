@@ -5,8 +5,9 @@ is Kalshi's floor_strike N - 0.5. Prices are YES-dollar strings; buying NO costs
 1 - best bid, the same convention the slate uses for Kalshi.
 
 One request per game returns every market with its best bid and ask (3-4 MB), so the
-response is cached briefly. Sizes are not in it; a take order is immediate-or-cancel,
-so an unknown size can only fill less, never more.
+response is cached for config.POLYMARKET_TTL_S; shorten that before routing orders there.
+Sizes are not in it; a take order is immediate-or-cancel, so an unknown size can only
+fill less, never more.
 """
 import datetime as dt
 
@@ -46,7 +47,7 @@ def _name_keys(name):
 
 def ladder(event_slug, stats_cfg):
     """{(full name key, stat, k) and (surname+initial key, stat, k): quote} for one game's player props."""
-    d = get_json(f"{C.POLYMARKET_US_GATEWAY}/v1/events/slug/{event_slug}", ttl=60)
+    d = get_json(f"{C.POLYMARKET_US_GATEWAY}/v1/events/slug/{event_slug}", ttl=C.POLYMARKET_TTL_S)
     by_type = {s["pm"]: k for k, s in stats_cfg.items() if s.get("pm")}
     full, short, dup = {}, {}, set()
     for m in d.get("event", d).get("markets", []):

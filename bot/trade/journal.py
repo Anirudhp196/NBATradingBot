@@ -36,6 +36,10 @@ class Journal:
     def updated(self, cid, result, reason=""):
         return self._write("update", client_id=cid, status=result.status, result=result.to_dict(), reason=reason)
 
+    def settled(self, cid, outcome, cost, payout):
+        return self._write("settle", client_id=cid, outcome=outcome, cost=round(cost, 2), payout=round(payout, 2),
+                           pnl=round(payout - cost, 2))
+
     def events(self):
         if not os.path.exists(self.path):
             return []
@@ -43,7 +47,7 @@ class Journal:
             return [json.loads(line) for line in f if line.strip()]
 
     def orders(self):
-        """client_id -> {order, day, status, filled, avg_price, venue_order_id, history}."""
+        """client_id -> {order, day, status, filled, avg_price, venue_order_id, history[, settle]}."""
         out = {}
         for e in self.events():
             if e["ev"] == "place":
@@ -51,6 +55,8 @@ class Journal:
                 out[o["client_id"]] = {"order": o, "day": e["day"], "status": e["status"],
                                        "filled": e["result"]["filled"], "avg_price": e["result"]["avg_price"],
                                        "venue_order_id": e["result"]["venue_order_id"], "history": [e]}
+            elif e["ev"] == "settle" and e["client_id"] in out:
+                out[e["client_id"]]["settle"] = {k: e[k] for k in ("outcome", "cost", "payout", "pnl")}
             elif e["ev"] == "update" and e["client_id"] in out:
                 s = out[e["client_id"]]
                 r = e["result"]

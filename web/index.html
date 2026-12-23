@@ -193,7 +193,7 @@ function viewTop(){
       <div class="stat"><b class="${cls(sm.avg_roi_usable)}">${sp(sm.avg_roi_usable)}</b><span>average market, bought blind</span></div>
     </div>
     <p class="small mute" style="margin:12px 0 0">Out of ${sm.usable} tradable markets, these are the few where Kalshi's price sits below DraftKings' fair value. That is a disagreement between two markets, not a proven edge. The paper test is what will show whether it pays.</p>
-    <p class="small" style="margin:8px 0 0">${!S.ledger?'<span class="mute">Checking the paper ledger…</span>':nLogged?`<span class="chip logged">${nLogged} paper picks logged for tonight</span> <a href="#paper" data-tab="paper">See paper results</a>`:`<button id="log" class="primary">Log tonight's paper picks</button> <span class="small mute" id="logmsg"></span>`}</p>
+    <p class="small" style="margin:8px 0 0">${!S.ledger?'<span class="mute">Checking the paper ledger…</span>':nLogged?`<span class="chip logged">${nLogged} paper picks logged for tonight</span> <a href="#paper" data-tab="paper">See paper results</a>`:`<span class="mute">Tonight's paper picks are logged ${s.config.log_before_min??45} minutes before the first tip-off by <code>trade loop paper</code>, so they use near-final prices.</span>`}</p>
   </div>
 
   <h2>Bets to take now</h2>
@@ -289,10 +289,16 @@ function viewPaper(){
   const names={'edge-singles':'Single legs that pass the bet rule','edge-parlay':'Best-value parlays','hit-rate-parlay':'Most-likely-to-hit parlays (baseline)'};
   const sum=Object.entries(L.summary);
   return `${L.warning?`<div class="card warn small">${esc(L.warning)}</div>`:''}<div class="card banner"><p style="margin:0 0 10px">Paper test on a $${L.bankroll} bankroll. Each slate logs three sets of picks at the prices shown at that moment, then settles them from Kalshi's official results. The comparison that matters is best-value against the baseline over a few hundred picks, not any single night.</p>
-    <button id="log" class="primary">Log tonight's picks</button> <span class="small mute" id="logmsg"></span></div>
+    <button id="log">Log tonight's picks now</button> <span class="small mute" id="logmsg"></span></div>
   <div class="card scroll"><table><thead><tr><th>Strategy</th><th class="r">Picks</th><th class="r">Settled</th><th class="r">Hit rate</th><th class="r">Expected</th><th class="r">Staked</th><th class="r">Profit</th><th class="r">Return</th><th class="r">Expected</th></tr></thead><tbody>
   ${sum.length?sum.map(([k,s])=>`<tr><td>${esc(names[k]||k)}</td><td class="r num">${s.n}</td><td class="r num">${s.settled}</td><td class="r num">${pct(s.hit_rate)}</td><td class="r num mute">${pct(s.exp_hit_rate)}</td><td class="r num">$${s.staked.toFixed(2)}</td><td class="r num ${cls(s.pnl)}">${money(s.pnl)}</td><td class="r num ${cls(s.roi)}">${sp(s.roi)}</td><td class="r num mute">${sp(s.exp_roi)}</td></tr>`).join(''):'<tr><td colspan="9" class="mute">No picks logged yet.</td></tr>'}
   </tbody></table></div>
+  ${(()=>{const O=Object.entries(L.orders||{}).filter(([k])=>k==='take'||k==='rest');if(!O.length)return '';
+    const nm={take:'Bought at the ask',rest:'Resting bids (only count if a seller came down to the bid)'};
+    return `<h2>Practice orders</h2><p class="sub">What the order system would have done with real orders: same rules, same limits ($5 per order, $50 per day), simulated fills. Scored from Kalshi's results.</p>
+    <div class="card scroll"><table><thead><tr><th>Order type</th><th class="r">Sent</th><th class="r">Filled</th><th class="r">Still open</th><th class="r">Settled</th><th class="r">Won</th><th class="r">Cost</th><th class="r">Profit</th><th class="r">Return</th></tr></thead><tbody>
+    ${O.map(([k,s])=>`<tr><td>${nm[k]}</td><td class="r num">${s.sent}</td><td class="r num">${s.filled} <span class="mute">(${pct(s.fill_rate)})</span></td><td class="r num">${s.open}</td><td class="r num">${s.settled}</td><td class="r num">${s.won}</td><td class="r num">$${s.cost.toFixed(2)}</td><td class="r num ${cls(s.pnl)}">${money(s.pnl)}</td><td class="r num ${cls(s.roi)}">${sp(s.roi)}</td></tr>`).join('')}
+    </tbody></table></div><h2>Practice picks, one by one</h2>`})()}
   ${L.rows.slice().reverse().slice(0,80).map(r=>`<div class="card small"><div class="stats" style="gap:14px"><b>${esc(r.day)} · ${esc(names[r.strategy]||r.strategy)}</b><span class="chip ${r.status==='won'?'bet':''}">${esc(r.status)}</span><span class="num">stake $${r.stake.toFixed(2)} at ${cents(r.cost)}</span><span class="num mute">fair ${pct(r.fair)}</span>${r.status!=='open'?`<span class="num ${cls(r.pnl)}">${smoney(r.pnl)}</span>`:''}</div>
     ${r.legs.map(l=>`<div>${esc(l.label)} <span class="mute">${esc(l.game)} · ${cents(l.price)} vs fair ${pct(l.fair,1)}</span></div>`).join('')}</div>`).join('')}`;
 }
@@ -353,7 +359,10 @@ document.addEventListener('click',async e=>{
   else if(d.k){S.legDir=S.legSort===d.k?-S.legDir:-1;S.legSort=d.k;render()}
   else if(t.id==='allrest'){S.allRest=!S.allRest;render()}
   else if(t.id==='refresh'){load(true)}
-  else if(t.id==='log'){$('#logmsg').textContent='Logging…';try{const r=await api(`/api/log?sport=${S.sport}`,{method:'POST'});await loadLedger();const m=$('#logmsg');if(m)m.textContent=r.added?`Added ${r.added} picks.`:'Already logged for today.'}catch(err){$('#logmsg').textContent=err.message}}
+  else if(t.id==='log'){
+    const tips=(S.slate?.games||[]).filter(g=>g.state==='pre').map(g=>new Date(g.start)).sort((a,b)=>a-b),mins=tips.length?(tips[0]-Date.now())/60000:0;
+    if(mins>60&&!confirm(`The first game starts in ${Math.round(mins/6)/10} hours. Picks logged now use early prices, and only one set can be logged per day. Log anyway?`))return;
+    $('#logmsg').textContent='Logging…';try{const r=await api(`/api/log?sport=${S.sport}`,{method:'POST'});await loadLedger();const m=$('#logmsg');if(m)m.textContent=r.added?`Added ${r.added} picks.`:'Already logged for today.'}catch(err){$('#logmsg').textContent=err.message}}
   else if(d.open){toggle(d.open)}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.open){e.preventDefault();toggle(e.target.dataset.open)}});

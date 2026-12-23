@@ -15,6 +15,11 @@ PARLAY_POOL = 28      # how many of the best legs are combined into parlays
 PAPER_BANKROLL = 500.0
 KELLY_FRACTION = 0.25
 MAX_STAKE_PCT = 0.03
+# Practice-pick logging (bot/ledger.py). On 2026-12-22 two rungs on one player lost together
+# and 6 of 8 singles sat in one game, so each strategy now holds a player once.
+PAPER_MAX_SINGLES = 12
+PAPER_MAX_SINGLES_PER_GAME = 3
+PAPER_LOG_BEFORE_MIN = 45        # `trade loop` logs the day's picks this long before the first tip
 
 # Order execution (bot/trade). Nothing here can send a real order on its own: live
 # trading also needs LIVE_ENABLED = True *and* the --live flag on the command line.
@@ -46,6 +51,7 @@ KALSHI_DEMO = "https://external-api.demo.kalshi.co/trade-api/v2"
 POLYMARKET_US_API = "https://api.polymarket.us"
 POLYMARKET_US_GATEWAY = "https://gateway.polymarket.us"   # public market data, no key
 POLYMARKET_QUOTES = True             # add Polymarket US prices to each slate for comparison
+POLYMARKET_TTL_S = 1800              # refresh them every 30 min: ~3.5 MB per game per fetch, comparison only
 # Polymarket US's participant agreement (s. I.19) requires conformance tests and written approval
 # before API use in live production. Set True only once the owner has that approval.
 POLYMARKET_US_APPROVED = False

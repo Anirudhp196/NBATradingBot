@@ -62,18 +62,25 @@ def log_slate(slate):
         return []
     by_id = {l["id"]: l for l in slate["legs"]}
     flat = round(C.PAPER_BANKROLL * 0.01, 2)
-    new = []
-    for l in [l for l in slate["legs"] if l["verdict"] == "bet"][:12]:
+    new, players, per_game = [], set(), defaultdict(int)
+    for l in [l for l in slate["legs"] if l["verdict"] == "bet"]:       # legs arrive best return first
+        if l["player"] in players or per_game[l["game"]] >= C.PAPER_MAX_SINGLES_PER_GAME:
+            continue
         stake = edge.kelly_stake(l["fair"], l["cost"])
         if stake > 0:
             new.append(_entry(slate, day, "edge-singles", [l], l["fair"], l["price"], stake))
+            players.add(l["player"])
+            per_game[l["game"]] += 1
+            if len(new) == C.PAPER_MAX_SINGLES:
+                break
     for strategy, key, want_ev in (("edge-parlay", "value", True), ("hit-rate-parlay", "hit", False)):
-        used, n = set(), 0
+        players, n = set(), 0                        # no player twice within one strategy's parlays
         for p in slate["parlays"][key]:
-            if p["same_game"] or (want_ev and p["ev"] <= 0) or used & set(p["legs"]):
+            legs = [by_id[i] for i in p["legs"]]
+            if p["same_game"] or (want_ev and p["ev"] <= 0) or players & {l["player"] for l in legs}:
                 continue
-            new.append(_entry(slate, day, strategy, [by_id[i] for i in p["legs"]], p["p"], p["price"], flat))
-            used |= set(p["legs"])
+            new.append(_entry(slate, day, strategy, legs, p["p"], p["price"], flat))
+            players |= {l["player"] for l in legs}
             n += 1
             if n == 3:
                 break

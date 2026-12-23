@@ -180,7 +180,7 @@ def build(sport="nba", date=None):
              "config": {"taker_fee": C.TAKER_FEE, "min_edge": C.MIN_EDGE, "maker_margin": C.MAKER_MARGIN,
                         "min_size": C.MIN_SIZE, "parlay_min_p": C.PARLAY_MIN_P,
                         "bankroll": C.PAPER_BANKROLL, "kelly_fraction": C.KELLY_FRACTION,
-                        "max_stake_pct": C.MAX_STAKE_PCT}}
+                        "max_stake_pct": C.MAX_STAKE_PCT, "log_before_min": C.PAPER_LOG_BEFORE_MIN}}
     os.makedirs(os.path.join(DATA, "slates"), exist_ok=True)
     with open(os.path.join(DATA, "slates", f"{sport}_latest.json"), "w") as f:
         json.dump(slate, f)

@@ -31,16 +31,8 @@ def _pick(brokers, venue):
     return brokers if not isinstance(brokers, dict) else brokers.get(venue) or brokers.get("*")
 
 
-def cycle(slate, brokers, journal, cfg=None, now=None, dry=False):
-    """brokers: {venue: Broker}, or one broker used for every venue (the paper broker)."""
-    cfg = cfg or C.TRADING
-    venues = tuple(brokers) if isinstance(brokers, dict) else cfg.get("venues", ("kalshi",))
-    now = now if now is not None else _now()
-    day = P.trade_day(now)
-    legs = {l["id"]: l for l in slate["legs"]}
-    rep = {"mode": journal.mode, "day": day, "updated": [], "canceled": [], "placed": [], "blocked": [], "errors": []}
-
-    # 1. reconcile
+def reconcile(brokers, journal, rep):
+    """Ask the venue about every order that could still change; journal what moved."""
     for cid, s in journal.active().items():
         broker = _pick(brokers, s["order"]["venue"])
         if broker is None:
@@ -55,6 +47,20 @@ def cycle(slate, brokers, journal, cfg=None, now=None, dry=False):
         elif r.status != s["status"] or r.filled != s["filled"]:
             journal.updated(cid, r)
             rep["updated"].append((s["order"], r))
+    return rep
+
+
+def cycle(slate, brokers, journal, cfg=None, now=None, dry=False):
+    """brokers: {venue: Broker}, or one broker used for every venue (the paper broker)."""
+    cfg = cfg or C.TRADING
+    venues = tuple(brokers) if isinstance(brokers, dict) else cfg.get("venues", ("kalshi",))
+    now = now if now is not None else _now()
+    day = P.trade_day(now)
+    legs = {l["id"]: l for l in slate["legs"]}
+    rep = {"mode": journal.mode, "day": day, "updated": [], "canceled": [], "placed": [], "blocked": [], "errors": []}
+
+    # 1. reconcile
+    reconcile(brokers, journal, rep)
 
     # 2. cancel
     for cid, s in journal.active().items():
