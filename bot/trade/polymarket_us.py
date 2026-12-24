@@ -12,8 +12,8 @@ Orders are priced on the YES side only:
 Retries are made safe by the Idempotency-Key header (our client id; kept 24 h).
 Orders carry no client id, so a lost reply is reconciled from open orders and positions.
 
-There is no sandbox, and the participant agreement (s. I.19) requires conformance tests
-and written approval before live API use: config.POLYMARKET_US_APPROVED guards that.
+There is no sandbox. Retail API keys need only a verified account (docs, read 2026-12-24);
+config.POLYMARKET_US_APPROVED keeps live orders off until the owner switches them on.
 Items not yet confirmed against a real account are marked UNVERIFIED.
 """
 import datetime as dt

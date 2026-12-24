@@ -491,7 +491,8 @@
     "season_hit": 0.947,
     "h2h_hit": 1.0,
     "h2h_n": 2,
-    "season_n": 19
+    "season_n": 19,
+    "actual": 16
    },
    {
     "player": "Giannis Antetokounmpo",
@@ -514,15 +515,19 @@
     "season_hit": 0.926,
     "h2h_hit": 1.0,
     "h2h_n": 4,
-    "season_n": 27
+    "season_n": 27,
+    "actual": 40
    }
   ],
   "price": 0.8816,
   "fee_per_contract": 0.0343,
   "stake": 10.0,
   "contracts": 10.9177,
-  "status": "open",
-  "note": "added at 18:25 ET, before tip, when same-game legs were allowed; legs and prices as logged at 18:24 ET"
+  "status": "won",
+  "note": "added at 18:25 ET, before tip, when same-game legs were allowed; legs and prices as logged at 18:24 ET",
+  "payout": 10.92,
+  "pnl": 0.92,
+  "settled_at": "2026-12-24T05:12:52+00:00"
  },
  {
   "id": "2026-12-23:matchup-leg:astatc-nba-chi-mia-2026-12-23-pra-norpow-gte15",
@@ -552,7 +557,8 @@
     "season_hit": 0.947,
     "h2h_hit": 1.0,
     "h2h_n": 2,
-    "season_n": 19
+    "season_n": 19,
+    "actual": 16
    }
   ],
   "price": 0.9795,
@@ -560,7 +566,10 @@
   "stake": 10.0,
   "contracts": 10.1863,
   "in_parlay": true,
-  "status": "open"
+  "status": "won",
+  "payout": 10.19,
+  "pnl": 0.19,
+  "settled_at": "2026-12-24T05:12:52+00:00"
  },
  {
   "id": "2026-12-23:matchup-leg:astatc-nba-chi-mia-2026-12-23-pra-giaant-gte35",
@@ -590,7 +599,8 @@
     "season_hit": 0.926,
     "h2h_hit": 1.0,
     "h2h_n": 4,
-    "season_n": 27
+    "season_n": 27,
+    "actual": 40
    }
   ],
   "price": 0.9,
@@ -598,6 +608,9 @@
   "stake": 10.0,
   "contracts": 10.9902,
   "in_parlay": true,
-  "status": "open"
+  "status": "won",
+  "payout": 10.99,
+  "pnl": 0.99,
+  "settled_at": "2026-12-24T05:12:52+00:00"
  }
 ]

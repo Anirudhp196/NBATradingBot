@@ -1,0 +1,35 @@
+KXRAIN settled markets 2102, events 59, quote rows 2236
+
+24h before close: n=1141
+  mid 0-10: won 2% at 3 (n=381)
+  mid 10-30: won 17% at 19 (n=195)
+  mid 30-50: won 35% at 39 (n=101)
+  mid 50-70: won 50% at 60 (n=114)
+  mid 70-90: won 84% at 80 (n=132)
+  mid 90-100: won 100% at 96 (n=218)
+  YES taker n= 1063 days= 58 ROI   -7.7% [-13.0, -2.4]
+  NO taker  n=  978 days= 58 ROI   -1.1% [-6.0, +3.6]
+  YES bid, assumed filled n=  978 days= 58 ROI   -0.6% [-5.2, +5.0]
+  NO bid, assumed filled  n= 1063 days= 58 ROI   +3.5% [+0.3, +7.2]
+
+12h before close: n=634
+  mid 0-10: won 2% at 3 (n=324)
+  mid 10-30: won 18% at 19 (n=106)
+  mid 30-50: won 28% at 38 (n=57)
+  mid 50-70: won 51% at 61 (n=47)
+  mid 70-90: won 86% at 81 (n=51)
+  mid 90-100: won 98% at 96 (n=49)
+  YES taker n=  619 days= 58 ROI  -13.9% [-24.1, -3.4]
+  NO taker  n=  489 days= 58 ROI   +1.0% [-4.1, +6.2]
+  YES bid, assumed filled n=  489 days= 58 ROI   -4.5% [-14.4, +5.1]
+  NO bid, assumed filled  n=  619 days= 58 ROI   +4.0% [+0.8, +7.7]
+
+6h before close: n=461
+  mid 0-10: won 2% at 3 (n=296)
+  mid 10-30: won 11% at 17 (n=81)
+  mid 30-50: won 36% at 39 (n=28)
+  mid 70-90: won 81% at 79 (n=21)
+  YES taker n=  458 days= 57 ROI  -15.8% [-28.2, -4.7]
+  NO taker  n=  316 days= 57 ROI   -0.0% [-4.4, +3.6]
+  YES bid, assumed filled n=  316 days= 57 ROI   -3.0% [-18.4, +11.1]
+  NO bid, assumed filled  n=  458 days= 57 ROI   +2.7% [+0.1, +5.0]

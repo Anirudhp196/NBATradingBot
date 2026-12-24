@@ -1,0 +1,9 @@
+Running max a free real-time feed allows (hourly METAR tenths + 5-min whole degC), taker at the quote
+  YES holds  14:00 all n=  533 days=106 ROI   +0.7% [-5.3, +5.9] | Sep-Oct n=  288 days= 58 ROI   +3.4% [-6.0, +13.5] | Nov-Dec n=  245 days= 48 ROI   -1.5% [-9.1, +6.0]
+  YES holds  15:00 all n=  455 days=105 ROI   +2.5% [-1.7, +6.9] | Sep-Oct n=  273 days= 58 ROI   +6.0% [+0.4, +11.8] | Nov-Dec n=  182 days= 47 ROI   -1.9% [-6.7, +3.9]
+  YES holds  16:00 all n=  298 days= 95 ROI   -1.2% [-6.3, +3.6] | Sep-Oct n=  220 days= 57 ROI   +2.5% [-2.4, +7.5] | Nov-Dec n=   78 days= 38 ROI  -11.1% [-21.0, -1.6]
+  YES holds  17:00 all n=  118 days= 62 ROI   -1.6% [-8.4, +4.0] | Sep-Oct n=   93 days= 47 ROI   +3.6% [-1.2, +8.4] | Nov-Dec n=   25 days= 15 ROI  -18.9% [-39.1, -1.8]
+  NO next-up 14:00 all n=  563 days=106 ROI   -6.0% [-12.4, +0.5] | Sep-Oct n=  297 days= 58 ROI   -4.8% [-14.7, +4.2] | Nov-Dec n=  266 days= 48 ROI   -7.4% [-16.4, +1.2]
+  NO next-up 15:00 all n=  494 days=106 ROI   -8.3% [-15.9, -1.1] | Sep-Oct n=  283 days= 58 ROI  -15.7% [-26.8, -4.9] | Nov-Dec n=  211 days= 48 ROI   +1.4% [-8.6, +9.3]
+  NO next-up 16:00 all n=  331 days= 95 ROI   -1.4% [-8.5, +7.6] | Sep-Oct n=  240 days= 57 ROI   -1.5% [-10.3, +7.6] | Nov-Dec n=   91 days= 38 ROI   -1.1% [-13.4, +14.9]
+  NO next-up 17:00 all n=  146 days= 64 ROI   +7.8% [+0.3, +15.6] | Sep-Oct n=  116 days= 47 ROI   +4.6% [-1.5, +10.9] | Nov-Dec n=   30 days= 17 ROI  +22.0% [-9.1, +74.5]

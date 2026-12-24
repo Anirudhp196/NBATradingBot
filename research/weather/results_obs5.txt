@@ -1,0 +1,9 @@
+KXHIGHNY days 82 final 5-min max = CLI 67 / 82
+KXHIGHCHI days 85 final 5-min max = CLI 76 / 85
+KXHIGHMIA days 65 final 5-min max = CLI 52 / 65
+KXHIGHAUS days 36 final 5-min max = CLI 24 / 36
+KXHIGHLAX days 61 final 5-min max = CLI 40 / 61
+KXHIGHDEN days 86 final 5-min max = CLI 64 / 86
+KXHIGHPHIL days 69 final 5-min max = CLI 54 / 69
+KXHIGHTHOU days 87 final 5-min max = CLI 66 / 87
+KXHIGHTDAL days 81 final 5-min max = CLI 67 / 81

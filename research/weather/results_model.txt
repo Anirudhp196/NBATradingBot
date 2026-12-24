@@ -1,0 +1,94 @@
+Model test rows 37422, dates 2026-09-15 to 2026-12-22
+
+== NBM daytime max vs settled high (all dates) ==
+  D-1 11:00: n=1026 mean error -0.07F, MAE 1.78F, RMS 2.44F, exact 22%, |e|<=1 54%, median XND 2.0
+     by city MAE/bias: AUS 1.9/-0.4, CHI 1.8/-0.0, DEN 1.8/-0.2, LAX 2.0/+1.0, MIA 1.4/-0.2, NY 1.8/-0.4, PHIL 1.8/-0.1, TDAL 1.8/-0.0, THOU 1.8/-0.1
+  D-1 20:00: n=1026 mean error +0.33F, MAE 1.73F, RMS 2.36F, exact 20%, |e|<=1 55%, median XND 2.0
+     by city MAE/bias: AUS 1.9/+0.2, CHI 1.8/+0.5, DEN 1.8/+0.4, LAX 2.0/+1.0, MIA 1.1/-0.1, NY 1.7/+0.0, PHIL 1.8/+0.3, TDAL 1.7/+0.5, THOU 1.7/+0.3
+  D 08:00: n=1026 mean error +0.08F, MAE 1.62F, RMS 2.26F, exact 23%, |e|<=1 58%, median XND 2.0
+     by city MAE/bias: AUS 1.7/-0.2, CHI 1.6/+0.1, DEN 1.8/-0.4, LAX 1.9/+0.8, MIA 1.2/+0.0, NY 1.6/-0.0, PHIL 1.6/+0.3, TDAL 1.6/+0.2, THOU 1.6/-0.1
+  D 12:00: n=1026 mean error -0.19F, MAE 1.66F, RMS 2.28F, exact 21%, |e|<=1 58%, median XND 2.0
+     by city MAE/bias: AUS 1.8/-0.5, CHI 1.6/-0.1, DEN 1.8/-0.4, LAX 1.9/+0.8, MIA 1.2/-0.3, NY 1.8/-0.5, PHIL 1.7/-0.2, TDAL 1.7/-0.2, THOU 1.6/-0.3
+  fitted sigma (model A) / k (model B) on the last date: D-1 11:00 2.48F/1.18, D-1 20:00 2.36F/1.18, D 08:00 2.28F/1.21, D 12:00 2.31F/1.25
+
+== Which bracket wins: market favourite vs the bracket holding NBM+bias ==
+  D-1 11:00: city-days 891: market favourite won 52% (avg mid 49c); NBM bracket won 38%; same bracket 45%
+  D-1 20:00: city-days 891: market favourite won 56% (avg mid 54c); NBM bracket won 40%; same bracket 50%
+  D 08:00: city-days 891: market favourite won 61% (avg mid 59c); NBM bracket won 42%; same bracket 50%
+  D 12:00: city-days 891: market favourite won 69% (avg mid 68c); NBM bracket won 40%; same bracket 45%
+
+== Brier score on brackets with two-sided quotes (spread <= 6c), lower is better ==
+  D-1 11:00: n=4599 market mid 0.1073  model A 0.1356  model B 0.1356  50/50 blend 0.1156
+  D-1 20:00: n=4311 market mid 0.1158  model A 0.1518  model B 0.1511  50/50 blend 0.1263
+  D 08:00: n=3614 market mid 0.1277  model A 0.1726  model B 0.1709  50/50 blend 0.1400
+  D 12:00: n=2757 market mid 0.1250  model A 0.2037  model B 0.2031  50/50 blend 0.1461
+
+== Buy where model - price - fee >= margin (taker at the ask; maker = resting bid at the best bid, definite fills only) ==
+  model A D-1 11:00 margin 0.03: taker n= 3327 days= 99 ROI  -12.2% [-16.0, -8.4] | maker n= 3219 days= 99 ROI   -7.9% [-11.5, -4.4]
+  model A D-1 11:00 margin 0.05: taker n= 2866 days= 99 ROI  -13.3% [-17.3, -9.1] | maker n= 2854 days= 99 ROI   -8.1% [-11.8, -4.5]
+  model A D-1 11:00 margin 0.10: taker n= 1874 days= 99 ROI  -15.1% [-19.7, -10.8] | maker n= 2062 days= 99 ROI  -10.1% [-15.2, -5.6]
+  model A D-1 20:00 margin 0.03: taker n= 3247 days= 99 ROI  -11.2% [-14.4, -6.9] | maker n= 2903 days= 99 ROI   -8.6% [-11.8, -5.1]
+  model A D-1 20:00 margin 0.05: taker n= 2871 days= 99 ROI  -12.4% [-16.3, -8.1] | maker n= 2605 days= 99 ROI   -9.8% [-13.1, -5.5]
+  model A D-1 20:00 margin 0.10: taker n= 2032 days= 99 ROI  -12.2% [-16.9, -7.3] | maker n= 1973 days= 99 ROI  -11.1% [-16.1, -5.6]
+  model A D 08:00 margin 0.03: taker n= 2838 days= 99 ROI   -9.8% [-13.5, -5.2] | maker n= 2669 days= 99 ROI   -6.2% [-10.8, -0.5]
+  model A D 08:00 margin 0.05: taker n= 2531 days= 99 ROI  -10.6% [-15.3, -5.4] | maker n= 2414 days= 99 ROI   -6.4% [-10.9, -1.4]
+  model A D 08:00 margin 0.10: taker n= 1886 days= 99 ROI  -12.1% [-18.7, -6.2] | maker n= 1855 days= 99 ROI   -7.6% [-12.9, -1.7]
+  model A D 12:00 margin 0.03: taker n= 2401 days= 99 ROI  -10.6% [-15.3, -5.3] | maker n= 2260 days= 99 ROI   -6.1% [-11.2, -1.9]
+  model A D 12:00 margin 0.05: taker n= 2223 days= 99 ROI  -10.9% [-16.1, -6.0] | maker n= 2108 days= 99 ROI   -7.0% [-12.0, -1.6]
+  model A D 12:00 margin 0.10: taker n= 1799 days= 99 ROI  -12.0% [-18.8, -5.4] | maker n= 1762 days= 99 ROI   -7.3% [-13.6, -0.7]
+  model B D-1 11:00 margin 0.03: taker n= 3325 days= 99 ROI  -11.4% [-15.0, -7.7] | maker n= 3212 days= 99 ROI   -7.9% [-11.0, -4.6]
+  model B D-1 11:00 margin 0.05: taker n= 2854 days= 99 ROI  -11.9% [-15.7, -8.0] | maker n= 2844 days= 99 ROI   -8.6% [-12.6, -5.0]
+  model B D-1 11:00 margin 0.10: taker n= 1870 days= 99 ROI  -13.3% [-18.1, -7.4] | maker n= 2049 days= 99 ROI   -8.6% [-13.3, -4.1]
+  model B D-1 20:00 margin 0.03: taker n= 3231 days= 99 ROI   -9.3% [-12.8, -5.2] | maker n= 2884 days= 99 ROI   -7.2% [-10.9, -3.5]
+  model B D-1 20:00 margin 0.05: taker n= 2837 days= 99 ROI   -9.6% [-13.4, -6.1] | maker n= 2592 days= 99 ROI   -7.7% [-11.6, -4.0]
+  model B D-1 20:00 margin 0.10: taker n= 1979 days= 99 ROI  -12.0% [-17.1, -6.6] | maker n= 1926 days= 99 ROI   -9.0% [-13.9, -4.5]
+  model B D 08:00 margin 0.03: taker n= 2800 days= 99 ROI   -8.3% [-13.0, -3.3] | maker n= 2619 days= 99 ROI   -6.4% [-10.8, -1.8]
+  model B D 08:00 margin 0.05: taker n= 2492 days= 99 ROI   -8.5% [-13.4, -3.6] | maker n= 2377 days= 99 ROI   -6.7% [-11.3, -1.1]
+  model B D 08:00 margin 0.10: taker n= 1831 days= 99 ROI   -8.9% [-14.2, -3.6] | maker n= 1797 days= 99 ROI   -6.7% [-11.7, -1.1]
+  model B D 12:00 margin 0.03: taker n= 2354 days= 99 ROI   -9.5% [-14.3, -4.3] | maker n= 2243 days= 99 ROI   -5.6% [-10.3, -0.9]
+  model B D 12:00 margin 0.05: taker n= 2170 days= 99 ROI   -9.5% [-14.2, -3.7] | maker n= 2085 days= 99 ROI   -6.1% [-11.5, -0.9]
+  model B D 12:00 margin 0.10: taker n= 1748 days= 99 ROI  -11.5% [-17.5, -4.7] | maker n= 1722 days= 99 ROI   -7.6% [-14.7, -1.8]
+
+== Late day: brackets vs the running max from METARs (hourly + specials + 6-h max groups) ==
+  D 12:00 (obs through 12:00 local):
+    higher                         n=3847 YES won  17.2%  avg mid  17.4c  YES taker n= 2432 days=114 ROI   -7.5% [-9.8, -5.1]  NO taker n= 2101 days=114 ROI   -3.3% [-4.6, -2.0]
+    dead (top below running max)   n= 964 YES won   0.2%  avg mid   0.7c  with a YES bid > 0: n=5; buying NO at 1-bid n=    5 days=  5 ROI  +10.6% [-43.5, +37.0]
+    next one up                    n= 319 YES won  40.8%  avg mid  44.0c  YES taker n=  296 days=108 ROI  -12.5% [-22.1, -2.4]  NO taker n=  285 days=107 ROI   +1.9% [-5.7, +9.7]
+    holds running max              n=1026 YES won  22.8%  avg mid  22.3c  YES taker n=  710 days=114 ROI   -3.5% [-10.9, +3.7]  NO taker n=  601 days=114 ROI   -5.3% [-9.8, -0.9]
+  D 16:00 (obs through 16:00 local):
+    higher                         n=2566 YES won   2.2%  avg mid   2.8c  YES taker n=  482 days=101 ROI  -27.7% [-45.3, -9.1]  NO taker n=  275 days= 86 ROI   -1.0% [-5.6, +2.7]
+    dead (top below running max)   n=2080 YES won   0.2%  avg mid   0.6c  with a YES bid > 0: n=7; buying NO at 1-bid n=    7 days=  7 ROI  -19.5% [-67.7, +7.0]
+    next one up                    n= 484 YES won  46.1%  avg mid  46.9c  YES taker n=  274 days=107 ROI  -10.0% [-19.3, -2.1]  NO taker n=  282 days=105 ROI   -3.6% [-11.2, +4.6]
+    holds running max              n=1026 YES won  72.3%  avg mid  71.2c  YES taker n=  432 days=113 ROI   -1.1% [-5.3, +3.3]  NO taker n=  537 days=114 ROI  -17.5% [-26.7, -7.2]
+  D 19:00 (obs through 19:00 local):
+    higher                         n=2332 YES won   0.5%  avg mid   1.0c  YES taker n=   41 days= 25 ROI   +7.5% [-46.2, +69.3]  NO taker n=   28 days= 18 ROI   -8.6% [-24.3, +9.9]
+    dead (top below running max)   n=2315 YES won   0.2%  avg mid   0.7c  with a YES bid > 0: n=6; buying NO at 1-bid n=    6 days=  6 ROI   -9.5% [-100.0, +9.6]
+    holds running max              n=1026 YES won  94.3%  avg mid  94.0c  YES taker n=   45 days= 31 ROI   -4.7% [-15.7, +6.5]  NO taker n=   57 days= 39 ROI   -8.2% [-40.4, +24.3]
+    next one up                    n= 483 YES won   8.7%  avg mid   9.3c  YES taker n=   30 days= 27 ROI  -34.3% [-100.0, +4.2]  NO taker n=   20 days= 19 ROI   +1.4% [-14.5, +13.5]
+  D 21:00 (obs through 20:00 local):
+    higher                         n=2294 YES won   0.3%  avg mid   0.8c  YES taker n=   34 days= 18 ROI  -12.1% [-53.1, +43.2]  NO taker n=   19 days= 10 ROI   -4.3% [-30.8, +24.2]
+    dead (top below running max)   n=2351 YES won   0.2%  avg mid   0.7c  with a YES bid > 0: n=6; buying NO at 1-bid n=    6 days=  6 ROI  -11.0% [-100.0, +9.1]
+    holds running max              n=1026 YES won  97.9%  avg mid  97.3c  YES taker n=   26 days= 20 ROI   +1.0% [-16.0, +25.1]  NO taker n=   39 days= 28 ROI  -13.3% [-53.1, +25.6]
+    next one up                    n= 485 YES won   2.1%  avg mid   2.7c  YES taker n=   18 days= 16 ROI  -32.8% [-100.0, -1.2]  NO taker n=   12 days= 10 ROI   +5.9% [-14.4, +29.2]
+
+== Late day: brackets vs the running max from ASOS 1-minute data sampled every 5 min (IEM archive; days with data only) ==
+  D 12:00 (obs through 12:00 local):
+    higher                         n=2309 YES won  16.2%  avg mid  16.4c  YES taker n= 1385 days=107 ROI   -7.5% [-11.7, -3.1]  NO taker n= 1192 days=107 ROI   -3.4% [-5.2, -1.2]
+    dead (top below running max)   n= 713 YES won   1.1%  avg mid   1.7c  with a YES bid > 0: n=51; buying NO at 1-bid n=   51 days= 38 ROI   -0.3% [-10.0, +9.4]
+    holds running max              n= 652 YES won  27.0%  avg mid  27.3c  YES taker n=  504 days=105 ROI   -7.0% [-15.5, +2.3]  NO taker n=  442 days=104 ROI   -3.1% [-8.3, +2.6]
+    next one up                    n= 238 YES won  39.5%  avg mid  39.8c  YES taker n=  223 days= 95 ROI   -6.6% [-18.7, +5.7]  NO taker n=  218 days= 95 ROI   -4.2% [-12.6, +4.3]
+  D 16:00 (obs through 16:00 local):
+    higher                         n=1444 YES won   0.5%  avg mid   0.9c  YES taker n=  157 days= 65 ROI  -20.5% [-72.6, +36.4]  NO taker n=   65 days= 42 ROI   -3.4% [-11.6, +3.1]
+    dead (top below running max)   n=1520 YES won   4.1%  avg mid   5.2c  with a YES bid > 0: n=119; buying NO at 1-bid n=  119 days= 67 ROI  +15.0% [-1.6, +33.1]
+    next one up                    n= 296 YES won   7.1%  avg mid  13.2c  YES taker n=  180 days= 88 ROI  -64.9% [-81.7, -48.0]  NO taker n=  141 days= 77 ROI  +11.5% [+6.1, +17.0]
+    holds running max              n= 652 YES won  86.2%  avg mid  81.6c  YES taker n=  301 days= 94 ROI   +8.6% [+3.7, +14.6]  NO taker n=  370 days= 98 ROI  -41.7% [-53.9, -28.5]
+  D 19:00 (obs through 19:00 local):
+    higher                         n=1427 YES won   0.3%  avg mid   0.6c  YES taker n=   18 days= 13 ROI  +96.1% [-27.0, +268.2]  NO taker n=   12 days=  9 ROI  -24.1% [-45.6, -3.3]
+    dead (top below running max)   n=1542 YES won   4.5%  avg mid   4.9c  with a YES bid > 0: n=73; buying NO at 1-bid n=   73 days= 53 ROI  -30.5% [-75.6, -1.3]
+    next one up                    n= 291 YES won   3.1%  avg mid   3.7c  YES taker n=   18 days= 15 ROI  -47.3% [-100.0, -9.8]  NO taker n=   12 days= 10 ROI   +1.1% [-6.6, +5.5]
+    holds running max              n= 652 YES won  87.4%  avg mid  87.4c  YES taker n=   30 days= 23 ROI  -13.3% [-31.8, -0.1]  NO taker n=   37 days= 25 ROI  +22.7% [-22.7, +76.3]
+  D 21:00 (obs through 20:00 local):
+    higher                         n=1427 YES won   0.3%  avg mid   0.7c  YES taker n=   17 days= 11 ROI  +43.1% [-22.7, +115.2]  NO taker n=    9 days=  7 ROI  -27.4% [-52.8, +5.0]
+    dead (top below running max)   n=1542 YES won   4.5%  avg mid   4.8c  with a YES bid > 0: n=72; buying NO at 1-bid n=   72 days= 53 ROI  -43.2% [-100.0, -9.5]
+    next one up                    n= 291 YES won   3.1%  avg mid   3.7c  YES taker n=    8 days=  6 ROI  -42.9% [-100.0, -19.6]  NO taker n=    5 days=  3 ROI   +9.6% [+4.6, +14.6]
+    holds running max              n= 652 YES won  87.4%  avg mid  87.4c  YES taker n=   17 days= 13 ROI  -22.5% [-47.6, -2.7]  NO taker n=   27 days= 20 ROI  +37.5% [-37.0, +128.4]

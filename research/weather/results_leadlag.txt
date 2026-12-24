@@ -1,0 +1,22 @@
+NBM revision (6-hourly runs) vs move in the market-implied mean high, by window around run init t0
+  window t0-6h..t0-2h: n=1539 slope +0.084 F per F of revision, corr +0.15
+  window t0-2h..t0+0h: n=2427 slope +0.002 F per F of revision, corr +0.01
+  window t0+0h..t0+2h: n=2424 slope +0.015 F per F of revision, corr +0.06
+  window t0+2h..t0+4h: n=2315 slope +0.007 F per F of revision, corr +0.02
+  window t0+4h..t0+8h: n=3261 slope +0.018 F per F of revision, corr +0.05
+  (NBM text is published roughly t0+1..2 h; a move before that means the market had the news from elsewhere)
+
+Market-implied mean high: MAE vs settled high by hours before close (close = 11:59 PM local on day D)
+    3 h before close: MAE 0.58F (n=679)
+    6 h before close: MAE 0.58F (n=791)
+    9 h before close: MAE 0.57F (n=949)
+   12 h before close: MAE 0.64F (n=994)
+   15 h before close: MAE 0.93F (n=999)
+   18 h before close: MAE 1.05F (n=996)
+   21 h before close: MAE 1.08F (n=893)
+   24 h before close: MAE 1.08F (n=992)
+   27 h before close: MAE 1.14F (n=861)
+   30 h before close: MAE 1.14F (n=910)
+   33 h before close: MAE 1.20F (n=879)
+   36 h before close: MAE 1.24F (n=900)
+   39 h before close: MAE 1.26F (n=875)

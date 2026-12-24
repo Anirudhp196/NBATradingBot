@@ -1,0 +1,5 @@
+Error = settled high - forecast, D-1 20:00 local, same city-days
+  market mean    n=1026 MAE 1.15F  bias +0.04F  MAE after per-city de-bias (in-sample, flattering) 1.15F
+  NBM TXN        n=1026 MAE 1.73F  bias +0.33F  MAE after per-city de-bias (in-sample, flattering) 1.71F
+  ecmwf_ifs025   n=1026 MAE 2.84F  bias +1.62F  MAE after per-city de-bias (in-sample, flattering) 2.07F
+  gfs_seamless   n=1026 MAE 2.58F  bias +1.68F  MAE after per-city de-bias (in-sample, flattering) 1.93F

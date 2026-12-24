@@ -1,0 +1,482 @@
+
+--- ATP: 195 matches, 390 market quotes; skipped {'no_prematch_candle': 3}
+  spread at quote (c): median 1, p90 1; share <= 6c 100%
+  quote taken 4.2 h before close (p10 3.4, p90 5.1); inferred-start candle to close median 1.2 h
+  volume per match (both markets, contracts): pre-match median 34,638, total median 2,394,309; pre-match share of all volume 1.8%
+  |mid change| over the hour before the quote: median 0.0c, share > 10c 0.0%
+  ask(A)+ask(B)-1 (taker overround): median 1.0c; quotes with ask sum < $1: 0
+  walkover/void (paid 0.5 or other): 12 market quotes
+
+--- WTA: 170 matches, 340 market quotes; skipped {'no_prematch_candle': 15}
+  spread at quote (c): median 1, p90 2; share <= 6c 98%
+  quote taken 4.2 h before close (p10 3.5, p90 8.4); inferred-start candle to close median 1.2 h
+  volume per match (both markets, contracts): pre-match median 14,885, total median 1,215,837; pre-match share of all volume 1.5%
+  |mid change| over the hour before the quote: median 0.0c, share > 10c 0.6%
+  ask(A)+ask(B)-1 (taker overround): median 1.0c; quotes with ask sum < $1: 2
+  walkover/void (paid 0.5 or other): 26 market quotes
+
+--- ATP Challenger: 2142 matches, 4284 market quotes; skipped {'no_prematch_candle': 49}
+  spread at quote (c): median 1, p90 2; share <= 6c 99%
+  quote taken 3.9 h before close (p10 3.3, p90 4.9); inferred-start candle to close median 0.9 h
+  volume per match (both markets, contracts): pre-match median 1,641, total median 687,237; pre-match share of all volume 0.5%
+  |mid change| over the hour before the quote: median 0.0c, share > 10c 0.1%
+  ask(A)+ask(B)-1 (taker overround): median 1.0c; quotes with ask sum < $1: 24
+  walkover/void (paid 0.5 or other): 86 market quotes
+
+--- WTA 125: 354 matches, 708 market quotes; skipped {'no_prematch_candle': 6}
+  spread at quote (c): median 1, p90 1; share <= 6c 100%
+  quote taken 4.0 h before close (p10 3.3, p90 5.2); inferred-start candle to close median 1.0 h
+  volume per match (both markets, contracts): pre-match median 1,357, total median 591,336; pre-match share of all volume 0.7%
+  |mid change| over the hour before the quote: median 0.0c, share > 10c 0.0%
+  ask(A)+ask(B)-1 (taker overround): median 1.0c; quotes with ask sum < $1: 4
+  walkover/void (paid 0.5 or other): 6 market quotes
+
+--- ITF men: 3974 matches, 7948 market quotes; skipped {'no_prematch_candle': 143, 'no_volume': 3}
+  spread at quote (c): median 2, p90 6; share <= 6c 92%
+  quote taken 3.9 h before close (p10 3.3, p90 5.1); inferred-start candle to close median 0.9 h
+  volume per match (both markets, contracts): pre-match median 408, total median 132,406; pre-match share of all volume 0.4%
+  |mid change| over the hour before the quote: median 0.5c, share > 10c 1.6%
+  ask(A)+ask(B)-1 (taker overround): median 1.0c; quotes with ask sum < $1: 332
+  walkover/void (paid 0.5 or other): 64 market quotes
+
+--- ITF women: 4038 matches, 8075 market quotes; skipped {'no_prematch_candle': 92, 'no_volume': 4, 'one_sided_quote': 1}
+  spread at quote (c): median 2, p90 4; share <= 6c 95%
+  quote taken 3.9 h before close (p10 3.2, p90 4.9); inferred-start candle to close median 0.9 h
+  volume per match (both markets, contracts): pre-match median 374, total median 152,857; pre-match share of all volume 0.3%
+  |mid change| over the hour before the quote: median 0.0c, share > 10c 1.2%
+  ask(A)+ask(B)-1 (taker overround): median 1.0c; quotes with ask sum < $1: 358
+  walkover/void (paid 0.5 or other): 74 market quotes
+
+=== ATP+WTA main tour: returns after fees, quote spread <= 6c, lag 3 h ===
+  YES taker @ask
+    0.02-0.15   n=   32 days= 15 avg px 0.089 won   4.1%  ROI  -57.2%  95% [-100.0%, +27.1%]
+    0.15-0.30   n=  108 days= 29 avg px 0.236 won  23.2%  ROI   -6.7%  95% [-36.0%, +21.6%]
+    0.30-0.45   n=  157 days= 29 avg px 0.372 won  38.4%  ROI   -0.9%  95% [-24.0%, +15.7%]
+    0.45-0.55   n=  100 days= 21 avg px 0.492 won  48.3%  ROI   -5.1%  95% [-14.5%, +6.9%]
+    0.55-0.70   n=  168 days= 28 avg px 0.619 won  59.5%  ROI   -6.4%  95% [-19.7%, +8.3%]
+    0.70-0.85   n=  123 days= 31 avg px 0.764 won  75.6%  ROI   -2.7%  95% [-11.0%, +5.6%]
+    0.85-0.98   n=   32 days= 16 avg px 0.907 won  96.0%  ROI   +5.1%  95% [-4.9%, +10.0%]
+    all < 0.50  n=  352 days= 33 avg px 0.320 won  32.1%  ROI   -3.8%  95% [-22.8%, +13.4%]
+    all >= 0.50 n=  372 days= 33 avg px 0.684 won  67.1%  ROI   -3.9%  95% [-10.8%, +4.7%]
+  NO taker @1-bid
+    0.02-0.15   n=   32 days= 15 avg px 0.088 won   4.1%  ROI  -56.8%  95% [-100.0%, +30.5%]
+    0.15-0.30   n=  108 days= 29 avg px 0.234 won  22.6%  ROI   -8.5%  95% [-34.9%, +17.9%]
+    0.30-0.45   n=  175 days= 29 avg px 0.378 won  39.9%  ROI   +1.2%  95% [-20.8%, +19.9%]
+    0.45-0.55   n=   81 days= 19 avg px 0.497 won  46.8%  ROI   -9.1%  95% [-19.0%, -0.3%]
+    0.55-0.70   n=  173 days= 29 avg px 0.618 won  59.5%  ROI   -6.2%  95% [-18.1%, +7.4%]
+    0.70-0.85   n=  120 days= 30 avg px 0.765 won  76.1%  ROI   -2.1%  95% [-10.7%, +6.2%]
+    0.85-0.98   n=   32 days= 16 avg px 0.910 won  96.0%  ROI   +4.9%  95% [-4.1%, +9.7%]
+    all < 0.50  n=  355 days= 33 avg px 0.319 won  32.1%  ROI   -3.7%  95% [-20.8%, +13.1%]
+    all >= 0.50 n=  369 days= 33 avg px 0.683 won  67.0%  ROI   -3.8%  95% [-11.0%, +3.7%]
+  best route taker
+    0.02-0.15   n=   32 days= 15 avg px 0.088 won   4.1%  ROI  -56.5%  95% [-100.0%, +31.0%]
+    0.15-0.30   n=  109 days= 29 avg px 0.235 won  23.3%  ROI   -5.8%  95% [-35.0%, +22.0%]
+    0.30-0.45   n=  172 days= 29 avg px 0.378 won  39.8%  ROI   +1.0%  95% [-21.0%, +19.5%]
+    0.45-0.55   n=   84 days= 19 avg px 0.497 won  47.5%  ROI   -7.7%  95% [-15.9%, -0.3%]
+    0.55-0.70   n=  171 days= 29 avg px 0.619 won  59.6%  ROI   -6.2%  95% [-18.2%, +9.6%]
+    0.70-0.85   n=  120 days= 30 avg px 0.763 won  75.8%  ROI   -2.3%  95% [-10.4%, +7.0%]
+    0.85-0.98   n=   33 days= 16 avg px 0.908 won  96.2%  ROI   +5.2%  95% [-3.3%, +10.2%]
+    all < 0.50  n=  355 days= 33 avg px 0.319 won  32.4%  ROI   -2.8%  95% [-22.2%, +13.6%]
+    all >= 0.50 n=  369 days= 33 avg px 0.683 won  67.1%  ROI   -3.8%  95% [-11.0%, +4.2%]
+  YES maker @bid (if filled)
+    0.02-0.15   n=   32 days= 15 avg px 0.078 won   4.1%  ROI  -48.8%  95% [-100.0%, +55.7%]
+    0.15-0.30   n=  118 days= 30 avg px 0.231 won  22.6%  ROI   -3.1%  95% [-34.5%, +24.2%]
+    0.30-0.45   n=  161 days= 29 avg px 0.372 won  40.7%  ROI   +8.4%  95% [-15.3%, +29.9%]
+    0.45-0.55   n=   98 days= 19 avg px 0.494 won  50.6%  ROI   +1.6%  95% [-1.7%, +5.6%]
+    0.55-0.70   n=  165 days= 29 avg px 0.617 won  58.9%  ROI   -5.2%  95% [-16.7%, +8.8%]
+    0.70-0.85   n=  118 days= 30 avg px 0.760 won  77.7%  ROI   +1.7%  95% [-6.5%, +10.7%]
+    0.85-0.98   n=   32 days= 15 avg px 0.912 won  95.9%  ROI   +5.1%  95% [-3.7%, +9.9%]
+    all < 0.50  n=  359 days= 33 avg px 0.312 won  33.2%  ROI   +5.1%  95% [-14.5%, +24.8%]
+    all >= 0.50 n=  365 days= 33 avg px 0.676 won  66.8%  ROI   -1.8%  95% [-9.0%, +7.3%]
+  NO maker @1-ask (if filled)
+    0.02-0.15   n=   33 days= 15 avg px 0.078 won   3.9%  ROI  -50.6%  95% [-100.0%, +45.1%]
+    0.15-0.30   n=  119 days= 30 avg px 0.230 won  22.4%  ROI   -3.8%  95% [-33.7%, +25.3%]
+    0.30-0.45   n=  175 days= 29 avg px 0.378 won  40.8%  ROI   +6.9%  95% [-16.2%, +27.8%]
+    0.45-0.55   n=   88 days= 19 avg px 0.502 won  51.9%  ROI   +2.4%  95% [-8.3%, +9.4%]
+    0.55-0.70   n=  160 days= 29 avg px 0.618 won  59.6%  ROI   -4.3%  95% [-16.1%, +9.8%]
+    0.70-0.85   n=  117 days= 30 avg px 0.759 won  77.2%  ROI   +1.3%  95% [-7.7%, +10.8%]
+    0.85-0.98   n=   32 days= 15 avg px 0.911 won  95.9%  ROI   +5.2%  95% [-2.8%, +10.4%]
+    all < 0.50  n=  365 days= 33 avg px 0.313 won  33.2%  ROI   +5.2%  95% [-15.2%, +22.1%]
+    all >= 0.50 n=  359 days= 33 avg px 0.677 won  66.8%  ROI   -1.8%  95% [-10.5%, +5.8%]
+  calibration of the mid (ATP+WTA main tour)
+    mid 0.1-0.2 n=   41 avg mid 0.158 won 0.134  won-mid  -2.4 pts  95% [-14.0, +12.2]
+    mid 0.2-0.3 n=   90 avg mid 0.253 won 0.249  won-mid  -0.5 pts  95% [-10.3, +7.8]
+    mid 0.3-0.4 n=  107 avg mid 0.352 won 0.390  won-mid  +3.8 pts  95% [-6.1, +12.0]
+    mid 0.4-0.5 n=  103 avg mid 0.447 won 0.479  won-mid  +3.2 pts  95% [-6.8, +13.2]
+    mid 0.5-0.6 n=  107 avg mid 0.551 won 0.511  won-mid  -4.0 pts  95% [-13.4, +5.5]
+    mid 0.6-0.7 n=  107 avg mid 0.648 won 0.613  won-mid  -3.5 pts  95% [-12.6, +7.4]
+    mid 0.7-0.8 n=   87 avg mid 0.744 won 0.747  won-mid  +0.2 pts  95% [-8.5, +9.3]
+    mid 0.8-0.9 n=   45 avg mid 0.839 won 0.878  won-mid  +3.9 pts  95% [-10.9, +14.8]
+
+=== Challenger + WTA 125: returns after fees, quote spread <= 6c, lag 3 h ===
+  YES taker @ask
+    0.02-0.15   n=  406 days= 45 avg px 0.085 won   7.7%  ROI  -14.2%  95% [-36.1%, +8.5%]
+    0.15-0.30   n=  722 days= 56 avg px 0.225 won  20.2%  ROI  -14.8%  95% [-25.2%, -3.2%]
+    0.30-0.45   n=  996 days= 56 avg px 0.373 won  38.3%  ROI   -1.4%  95% [-7.4%, +4.6%]
+    0.45-0.55   n=  598 days= 55 avg px 0.495 won  48.6%  ROI   -5.3%  95% [-8.3%, -2.7%]
+    0.55-0.70   n= 1000 days= 56 avg px 0.619 won  61.3%  ROI   -3.6%  95% [-7.5%, +0.1%]
+    0.70-0.85   n=  762 days= 56 avg px 0.766 won  76.3%  ROI   -2.0%  95% [-5.4%, +1.9%]
+    0.85-0.98   n=  451 days= 51 avg px 0.910 won  90.7%  ROI   -0.9%  95% [-3.5%, +1.5%]
+    all < 0.50  n= 2418 days= 56 avg px 0.292 won  28.6%  ROI   -6.2%  95% [-10.1%, -1.5%]
+    all >= 0.50 n= 2548 days= 56 avg px 0.707 won  70.3%  ROI   -2.4%  95% [-4.4%, -0.7%]
+  NO taker @1-bid
+    0.02-0.15   n=  404 days= 46 avg px 0.086 won   7.8%  ROI  -14.7%  95% [-37.7%, +9.1%]
+    0.15-0.30   n=  711 days= 56 avg px 0.225 won  20.4%  ROI  -14.3%  95% [-25.4%, -2.3%]
+    0.30-0.45   n= 1066 days= 56 avg px 0.377 won  37.9%  ROI   -3.7%  95% [-9.2%, +2.1%]
+    0.45-0.55   n=  534 days= 54 avg px 0.500 won  49.8%  ROI   -3.8%  95% [-7.0%, -1.0%]
+    0.55-0.70   n= 1003 days= 56 avg px 0.620 won  61.1%  ROI   -4.0%  95% [-7.8%, -0.7%]
+    0.70-0.85   n=  763 days= 56 avg px 0.767 won  76.1%  ROI   -2.4%  95% [-5.9%, +1.4%]
+    0.85-0.98   n=  461 days= 51 avg px 0.912 won  91.0%  ROI   -0.9%  95% [-3.7%, +1.5%]
+    all < 0.50  n= 2418 days= 56 avg px 0.293 won  28.5%  ROI   -7.0%  95% [-11.2%, -2.0%]
+    all >= 0.50 n= 2548 days= 56 avg px 0.709 won  70.4%  ROI   -2.5%  95% [-4.1%, -0.7%]
+  best route taker
+    0.02-0.15   n=  409 days= 46 avg px 0.084 won   7.7%  ROI  -14.3%  95% [-35.9%, +10.4%]
+    0.15-0.30   n=  723 days= 56 avg px 0.225 won  20.3%  ROI  -14.4%  95% [-26.5%, -2.6%]
+    0.30-0.45   n= 1050 days= 56 avg px 0.376 won  38.4%  ROI   -2.2%  95% [-7.7%, +4.1%]
+    0.45-0.55   n=  549 days= 54 avg px 0.500 won  49.7%  ROI   -3.9%  95% [-6.4%, -1.3%]
+    0.55-0.70   n=  998 days= 56 avg px 0.620 won  61.3%  ROI   -3.6%  95% [-7.3%, -0.1%]
+    0.70-0.85   n=  758 days= 56 avg px 0.766 won  76.5%  ROI   -1.7%  95% [-5.6%, +1.8%]
+    0.85-0.98   n=  456 days= 51 avg px 0.911 won  90.9%  ROI   -0.8%  95% [-3.6%, +1.4%]
+    all < 0.50  n= 2424 days= 56 avg px 0.292 won  28.6%  ROI   -6.0%  95% [-10.3%, -2.0%]
+    all >= 0.50 n= 2542 days= 56 avg px 0.707 won  70.4%  ROI   -2.3%  95% [-4.0%, -0.4%]
+  YES maker @bid (if filled)
+    0.02-0.15   n=  440 days= 49 avg px 0.081 won   8.8%  ROI   +8.1%  95% [-17.5%, +35.6%]
+    0.15-0.30   n=  746 days= 55 avg px 0.225 won  21.6%  ROI   -4.1%  95% [-16.2%, +8.3%]
+    0.30-0.45   n=  996 days= 56 avg px 0.372 won  38.8%  ROI   +4.4%  95% [-2.6%, +10.4%]
+    0.45-0.55   n=  592 days= 54 avg px 0.495 won  50.1%  ROI   +1.2%  95% [-0.8%, +3.0%]
+    0.55-0.70   n= 1011 days= 56 avg px 0.619 won  61.3%  ROI   -0.8%  95% [-4.7%, +3.1%]
+    0.70-0.85   n=  736 days= 55 avg px 0.766 won  79.3%  ROI   +3.5%  95% [-0.4%, +7.5%]
+    0.85-0.98   n=  422 days= 49 avg px 0.908 won  91.3%  ROI   +0.6%  95% [-2.1%, +3.2%]
+    all < 0.50  n= 2493 days= 56 avg px 0.287 won  29.2%  ROI   +1.8%  95% [-2.7%, +6.8%]
+    all >= 0.50 n= 2473 days= 56 avg px 0.702 won  71.0%  ROI   +1.2%  95% [-0.8%, +3.2%]
+  NO maker @1-ask (if filled)
+    0.02-0.15   n=  429 days= 49 avg px 0.081 won   8.7%  ROI   +7.5%  95% [-20.1%, +34.7%]
+    0.15-0.30   n=  740 days= 55 avg px 0.224 won  21.0%  ROI   -6.3%  95% [-19.7%, +6.3%]
+    0.30-0.45   n= 1062 days= 56 avg px 0.376 won  39.3%  ROI   +4.4%  95% [-1.4%, +10.6%]
+    0.45-0.55   n=  535 days= 54 avg px 0.499 won  50.0%  ROI   +0.2%  95% [-2.9%, +2.9%]
+    0.55-0.70   n= 1001 days= 56 avg px 0.618 won  61.2%  ROI   -1.1%  95% [-5.1%, +2.6%]
+    0.70-0.85   n=  748 days= 55 avg px 0.766 won  79.0%  ROI   +3.2%  95% [-0.5%, +7.0%]
+    0.85-0.98   n=  427 days= 49 avg px 0.909 won  91.4%  ROI   +0.6%  95% [-1.9%, +2.8%]
+    all < 0.50  n= 2489 days= 56 avg px 0.288 won  29.1%  ROI   +1.1%  95% [-3.3%, +6.6%]
+    all >= 0.50 n= 2477 days= 56 avg px 0.703 won  71.0%  ROI   +1.0%  95% [-1.1%, +2.9%]
+  calibration of the mid (Challenger + WTA 125)
+    mid 0.0-0.1 n=  284 avg mid 0.062 won 0.046  won-mid  -1.5 pts  95% [-3.9, +1.0]
+    mid 0.1-0.2 n=  375 avg mid 0.154 won 0.152  won-mid  -0.2 pts  95% [-3.5, +3.3]
+    mid 0.2-0.3 n=  530 avg mid 0.251 won 0.237  won-mid  -1.4 pts  95% [-4.6, +2.3]
+    mid 0.3-0.4 n=  661 avg mid 0.351 won 0.376  won-mid  +2.4 pts  95% [-0.7, +5.2]
+    mid 0.4-0.5 n=  628 avg mid 0.448 won 0.439  won-mid  -0.8 pts  95% [-3.4, +1.9]
+    mid 0.5-0.6 n=  643 avg mid 0.551 won 0.560  won-mid  +0.9 pts  95% [-1.8, +3.3]
+    mid 0.6-0.7 n=  666 avg mid 0.648 won 0.627  won-mid  -2.1 pts  95% [-5.3, +0.9]
+    mid 0.7-0.8 n=  526 avg mid 0.748 won 0.763  won-mid  +1.4 pts  95% [-2.1, +5.2]
+    mid 0.8-0.9 n=  371 avg mid 0.845 won 0.852  won-mid  +0.6 pts  95% [-2.7, +4.0]
+    mid 0.9-1.0 n=  282 avg mid 0.938 won 0.953  won-mid  +1.6 pts  95% [-1.3, +4.0]
+
+=== ITF (men+women): returns after fees, quote spread <= 6c, lag 3 h ===
+  YES taker @ask
+    0.02-0.15   n= 2066 days= 59 avg px 0.088 won   7.1%  ROI  -23.4%  95% [-34.2%, -12.9%]
+    0.15-0.30   n= 2292 days= 59 avg px 0.220 won  20.6%  ROI  -11.3%  95% [-18.2%, -4.3%]
+    0.30-0.45   n= 2264 days= 59 avg px 0.371 won  36.3%  ROI   -6.3%  95% [-11.8%, -0.8%]
+    0.45-0.55   n= 1509 days= 58 avg px 0.494 won  48.4%  ROI   -5.5%  95% [-8.2%, -2.8%]
+    0.55-0.70   n= 2238 days= 59 avg px 0.618 won  61.8%  ROI   -2.6%  95% [-6.0%, +0.6%]
+    0.70-0.85   n= 2232 days= 59 avg px 0.770 won  77.6%  ROI   -0.8%  95% [-3.2%, +1.9%]
+    0.85-0.98   n= 2307 days= 59 avg px 0.915 won  91.1%  ROI   -1.0%  95% [-2.2%, +0.1%]
+    all < 0.50  n= 7367 days= 59 avg px 0.255 won  24.2%  ROI   -9.4%  95% [-12.8%, -5.7%]
+    all >= 0.50 n= 7619 days= 59 avg px 0.746 won  74.6%  ROI   -1.6%  95% [-2.7%, -0.4%]
+  NO taker @1-bid
+    0.02-0.15   n= 1911 days= 59 avg px 0.089 won   7.0%  ROI  -25.6%  95% [-35.4%, -16.4%]
+    0.15-0.30   n= 2232 days= 59 avg px 0.220 won  19.8%  ROI  -14.9%  95% [-22.1%, -7.6%]
+    0.30-0.45   n= 2381 days= 59 avg px 0.376 won  36.2%  ROI   -7.9%  95% [-12.6%, -3.1%]
+    0.45-0.55   n= 1363 days= 58 avg px 0.500 won  46.7%  ROI   -9.7%  95% [-12.1%, -7.1%]
+    0.55-0.70   n= 2310 days= 59 avg px 0.620 won  60.8%  ROI   -4.5%  95% [-7.8%, -1.4%]
+    0.70-0.85   n= 2258 days= 59 avg px 0.771 won  76.8%  ROI   -1.9%  95% [-4.6%, +0.6%]
+    0.85-0.98   n= 2488 days= 59 avg px 0.917 won  91.1%  ROI   -1.3%  95% [-2.4%, -0.2%]
+    all < 0.50  n= 7106 days= 59 avg px 0.258 won  23.7%  ROI  -12.3%  95% [-15.7%, -8.7%]
+    all >= 0.50 n= 7880 days= 59 avg px 0.749 won  74.1%  ROI   -2.6%  95% [-3.9%, -1.5%]
+  best route taker
+    0.02-0.15   n= 2076 days= 59 avg px 0.087 won   7.2%  ROI  -22.0%  95% [-31.8%, -11.9%]
+    0.15-0.30   n= 2294 days= 59 avg px 0.220 won  20.7%  ROI  -10.8%  95% [-18.5%, -3.2%]
+    0.30-0.45   n= 2336 days= 59 avg px 0.373 won  36.8%  ROI   -5.7%  95% [-11.0%, -0.3%]
+    0.45-0.55   n= 1434 days= 58 avg px 0.496 won  48.5%  ROI   -5.6%  95% [-7.8%, -3.6%]
+    0.55-0.70   n= 2249 days= 59 avg px 0.618 won  61.9%  ROI   -2.4%  95% [-6.3%, +0.8%]
+    0.70-0.85   n= 2231 days= 59 avg px 0.770 won  77.5%  ROI   -1.0%  95% [-3.8%, +1.8%]
+    0.85-0.98   n= 2333 days= 59 avg px 0.915 won  91.5%  ROI   -0.6%  95% [-1.8%, +0.5%]
+    all < 0.50  n= 7379 days= 59 avg px 0.254 won  24.2%  ROI   -9.0%  95% [-12.8%, -5.3%]
+    all >= 0.50 n= 7606 days= 59 avg px 0.745 won  74.7%  ROI   -1.4%  95% [-2.6%, -0.2%]
+  YES maker @bid (if filled)
+    0.02-0.15   n= 2387 days= 59 avg px 0.078 won   8.3%  ROI   +6.7%  95% [-6.2%, +19.3%]
+    0.15-0.30   n= 2252 days= 59 avg px 0.219 won  22.4%  ROI   +2.2%  95% [-6.0%, +10.5%]
+    0.30-0.45   n= 2303 days= 59 avg px 0.370 won  38.6%  ROI   +4.1%  95% [-0.8%, +9.7%]
+    0.45-0.55   n= 1515 days= 58 avg px 0.495 won  51.9%  ROI   +4.9%  95% [+2.2%, +7.1%]
+    0.55-0.70   n= 2226 days= 59 avg px 0.618 won  63.2%  ROI   +2.2%  95% [-1.4%, +5.2%]
+    0.70-0.85   n= 2205 days= 59 avg px 0.768 won  79.0%  ROI   +2.8%  95% [+0.7%, +4.9%]
+    0.85-0.98   n= 2090 days= 59 avg px 0.906 won  92.6%  ROI   +2.3%  95% [+1.3%, +3.1%]
+    all < 0.50  n= 7717 days= 59 avg px 0.246 won  25.3%  ROI   +2.9%  95% [-0.9%, +6.7%]
+    all >= 0.50 n= 7269 days= 59 avg px 0.737 won  75.9%  ROI   +3.0%  95% [+1.8%, +4.3%]
+  NO maker @1-ask (if filled)
+    0.02-0.15   n= 2230 days= 59 avg px 0.079 won   7.9%  ROI   +0.0%  95% [-10.8%, +13.4%]
+    0.15-0.30   n= 2226 days= 59 avg px 0.220 won  21.9%  ROI   -0.4%  95% [-8.7%, +8.3%]
+    0.30-0.45   n= 2390 days= 59 avg px 0.376 won  37.6%  ROI   -0.2%  95% [-5.6%, +5.4%]
+    0.45-0.55   n= 1364 days= 58 avg px 0.501 won  51.3%  ROI   +2.4%  95% [+0.5%, +4.3%]
+    0.55-0.70   n= 2278 days= 59 avg px 0.620 won  62.5%  ROI   +0.8%  95% [-2.8%, +4.3%]
+    0.70-0.85   n= 2271 days= 59 avg px 0.770 won  78.6%  ROI   +2.0%  95% [-0.0%, +4.2%]
+    0.85-0.98   n= 2217 days= 59 avg px 0.908 won  92.5%  ROI   +1.9%  95% [+1.0%, +2.9%]
+    all < 0.50  n= 7448 days= 59 avg px 0.248 won  24.8%  ROI   +0.2%  95% [-3.5%, +4.0%]
+    all >= 0.50 n= 7538 days= 59 avg px 0.740 won  75.2%  ROI   +1.7%  95% [+0.3%, +2.9%]
+  calibration of the mid (ITF (men+women))
+    mid 0.0-0.1 n= 1466 avg mid 0.063 won 0.054  won-mid  -0.9 pts  95% [-1.8, -0.1]
+    mid 0.1-0.2 n= 1584 avg mid 0.148 won 0.152  won-mid  +0.5 pts  95% [-1.3, +2.0]
+    mid 0.2-0.3 n= 1484 avg mid 0.248 won 0.233  won-mid  -1.5 pts  95% [-3.5, +0.6]
+    mid 0.3-0.4 n= 1522 avg mid 0.348 won 0.368  won-mid  +1.9 pts  95% [-0.1, +3.9]
+    mid 0.4-0.5 n= 1535 avg mid 0.448 won 0.433  won-mid  -1.5 pts  95% [-3.5, +0.5]
+    mid 0.5-0.6 n= 1525 avg mid 0.548 won 0.576  won-mid  +2.8 pts  95% [+0.5, +5.1]
+    mid 0.6-0.7 n= 1465 avg mid 0.648 won 0.639  won-mid  -0.8 pts  95% [-2.9, +1.2]
+    mid 0.7-0.8 n= 1511 avg mid 0.749 won 0.768  won-mid  +1.9 pts  95% [-0.2, +4.4]
+    mid 0.8-0.9 n= 1498 avg mid 0.850 won 0.852  won-mid  +0.2 pts  95% [-1.2, +1.5]
+    mid 0.9-1.0 n= 1396 avg mid 0.935 won 0.948  won-mid  +1.3 pts  95% [+0.3, +2.2]
+
+=== ALL tennis: returns after fees, quote spread <= 6c, lag 3 h ===
+  YES taker @ask
+    0.02-0.15   n= 2504 days= 59 avg px 0.087 won   7.2%  ROI  -22.4%  95% [-32.8%, -12.0%]
+    0.15-0.30   n= 3122 days= 59 avg px 0.222 won  20.6%  ROI  -12.0%  95% [-17.1%, -6.1%]
+    0.30-0.45   n= 3417 days= 59 avg px 0.372 won  37.0%  ROI   -4.6%  95% [-8.4%, -0.5%]
+    0.45-0.55   n= 2207 days= 59 avg px 0.494 won  48.4%  ROI   -5.4%  95% [-7.4%, -3.2%]
+    0.55-0.70   n= 3406 days= 59 avg px 0.619 won  61.6%  ROI   -3.1%  95% [-5.7%, -0.6%]
+    0.70-0.85   n= 3117 days= 59 avg px 0.769 won  77.2%  ROI   -1.2%  95% [-3.1%, +0.8%]
+    0.85-0.98   n= 2790 days= 59 avg px 0.914 won  91.1%  ROI   -0.9%  95% [-2.1%, +0.2%]
+    all < 0.50  n=10137 days= 59 avg px 0.266 won  25.5%  ROI   -8.3%  95% [-10.7%, -6.1%]
+    all >= 0.50 n=10539 days= 59 avg px 0.735 won  73.3%  ROI   -1.9%  95% [-2.7%, -1.0%]
+  NO taker @1-bid
+    0.02-0.15   n= 2347 days= 59 avg px 0.088 won   7.1%  ROI  -24.2%  95% [-32.2%, -14.9%]
+    0.15-0.30   n= 3051 days= 59 avg px 0.222 won  20.0%  ROI  -14.5%  95% [-20.2%, -9.3%]
+    0.30-0.45   n= 3622 days= 59 avg px 0.377 won  36.9%  ROI   -6.2%  95% [-9.6%, -2.9%]
+    0.45-0.55   n= 1978 days= 59 avg px 0.500 won  47.6%  ROI   -8.1%  95% [-9.8%, -6.1%]
+    0.55-0.70   n= 3486 days= 59 avg px 0.620 won  60.8%  ROI   -4.4%  95% [-6.9%, -1.9%]
+    0.70-0.85   n= 3141 days= 59 avg px 0.770 won  76.6%  ROI   -2.1%  95% [-3.9%, -0.2%]
+    0.85-0.98   n= 2981 days= 59 avg px 0.916 won  91.1%  ROI   -1.1%  95% [-2.2%, -0.1%]
+    all < 0.50  n= 9879 days= 59 avg px 0.269 won  25.2%  ROI  -10.5%  95% [-12.7%, -8.0%]
+    all >= 0.50 n=10797 days= 59 avg px 0.737 won  73.0%  ROI   -2.7%  95% [-3.5%, -1.7%]
+  best route taker
+    0.02-0.15   n= 2517 days= 59 avg px 0.086 won   7.2%  ROI  -21.2%  95% [-30.4%, -10.7%]
+    0.15-0.30   n= 3126 days= 59 avg px 0.222 won  20.7%  ROI  -11.5%  95% [-17.0%, -6.0%]
+    0.30-0.45   n= 3558 days= 59 avg px 0.374 won  37.4%  ROI   -4.3%  95% [-8.1%, -0.4%]
+    0.45-0.55   n= 2067 days= 59 avg px 0.497 won  48.8%  ROI   -5.2%  95% [-6.8%, -3.5%]
+    0.55-0.70   n= 3418 days= 59 avg px 0.619 won  61.6%  ROI   -3.0%  95% [-5.8%, -0.3%]
+    0.70-0.85   n= 3109 days= 59 avg px 0.769 won  77.2%  ROI   -1.2%  95% [-3.1%, +0.9%]
+    0.85-0.98   n= 2822 days= 59 avg px 0.914 won  91.4%  ROI   -0.6%  95% [-1.6%, +0.5%]
+    all < 0.50  n=10158 days= 59 avg px 0.265 won  25.5%  ROI   -8.0%  95% [-10.4%, -5.3%]
+    all >= 0.50 n=10517 days= 59 avg px 0.734 won  73.4%  ROI   -1.7%  95% [-2.5%, -0.8%]
+  YES maker @bid (if filled)
+    0.02-0.15   n= 2859 days= 59 avg px 0.078 won   8.3%  ROI   +6.3%  95% [-5.2%, +17.8%]
+    0.15-0.30   n= 3116 days= 59 avg px 0.221 won  22.2%  ROI   +0.5%  95% [-5.7%, +6.4%]
+    0.30-0.45   n= 3460 days= 59 avg px 0.371 won  38.7%  ROI   +4.4%  95% [+0.5%, +8.7%]
+    0.45-0.55   n= 2205 days= 59 avg px 0.495 won  51.4%  ROI   +3.8%  95% [+2.2%, +5.4%]
+    0.55-0.70   n= 3402 days= 59 avg px 0.618 won  62.4%  ROI   +0.9%  95% [-1.6%, +3.5%]
+    0.70-0.85   n= 3059 days= 59 avg px 0.768 won  79.0%  ROI   +3.0%  95% [+1.3%, +4.7%]
+    0.85-0.98   n= 2544 days= 59 avg px 0.906 won  92.4%  ROI   +2.0%  95% [+1.1%, +3.0%]
+    all < 0.50  n=10569 days= 59 avg px 0.258 won  26.5%  ROI   +2.7%  95% [+0.2%, +5.1%]
+    all >= 0.50 n=10107 days= 59 avg px 0.726 won  74.3%  ROI   +2.4%  95% [+1.5%, +3.2%]
+  NO maker @1-ask (if filled)
+    0.02-0.15   n= 2692 days= 59 avg px 0.079 won   8.0%  ROI   +0.6%  95% [-11.5%, +12.7%]
+    0.15-0.30   n= 3085 days= 59 avg px 0.221 won  21.7%  ROI   -2.0%  95% [-8.2%, +4.8%]
+    0.30-0.45   n= 3627 days= 59 avg px 0.376 won  38.2%  ROI   +1.5%  95% [-2.8%, +6.0%]
+    0.45-0.55   n= 1987 days= 59 avg px 0.501 won  51.0%  ROI   +1.8%  95% [-0.0%, +3.4%]
+    0.55-0.70   n= 3439 days= 59 avg px 0.619 won  62.0%  ROI   +0.0%  95% [-2.3%, +2.5%]
+    0.70-0.85   n= 3136 days= 59 avg px 0.769 won  78.6%  ROI   +2.3%  95% [+0.6%, +3.8%]
+    0.85-0.98   n= 2676 days= 59 avg px 0.908 won  92.4%  ROI   +1.7%  95% [+0.8%, +2.7%]
+    all < 0.50  n=10302 days= 59 avg px 0.260 won  26.2%  ROI   +0.6%  95% [-1.9%, +3.2%]
+    all >= 0.50 n=10374 days= 59 avg px 0.729 won  73.9%  ROI   +1.4%  95% [+0.6%, +2.4%]
+  calibration of the mid (ALL tennis)
+    mid 0.0-0.1 n= 1768 avg mid 0.063 won 0.053  won-mid  -1.0 pts  95% [-1.8, -0.3]
+    mid 0.1-0.2 n= 2000 avg mid 0.149 won 0.152  won-mid  +0.3 pts  95% [-1.2, +1.6]
+    mid 0.2-0.3 n= 2104 avg mid 0.249 won 0.234  won-mid  -1.4 pts  95% [-3.1, +0.2]
+    mid 0.3-0.4 n= 2290 avg mid 0.349 won 0.371  won-mid  +2.2 pts  95% [+0.5, +3.8]
+    mid 0.4-0.5 n= 2266 avg mid 0.448 won 0.437  won-mid  -1.1 pts  95% [-2.7, +0.7]
+    mid 0.5-0.6 n= 2275 avg mid 0.549 won 0.568  won-mid  +2.0 pts  95% [+0.3, +3.6]
+    mid 0.6-0.7 n= 2238 avg mid 0.648 won 0.634  won-mid  -1.3 pts  95% [-3.2, +0.3]
+    mid 0.7-0.8 n= 2124 avg mid 0.749 won 0.766  won-mid  +1.7 pts  95% [-0.0, +3.4]
+    mid 0.8-0.9 n= 1914 avg mid 0.849 won 0.852  won-mid  +0.4 pts  95% [-1.0, +1.6]
+    mid 0.9-1.0 n= 1697 avg mid 0.936 won 0.949  won-mid  +1.4 pts  95% [+0.6, +2.3]
+
+=== ATP: returns after fees, quote spread <= 6c, lag 3 h ===
+  YES taker @ask
+    0.15-0.30   n=   66 days= 28 avg px 0.234 won  21.8%  ROI  -11.3%  95% [-50.0%, +27.4%]
+    0.30-0.45   n=   86 days= 27 avg px 0.371 won  36.4%  ROI   -5.8%  95% [-36.6%, +20.1%]
+    0.45-0.55   n=   51 days= 19 avg px 0.490 won  47.7%  ROI   -6.0%  95% [-19.8%, +12.0%]
+    0.55-0.70   n=   95 days= 27 avg px 0.619 won  62.5%  ROI   -1.8%  95% [-19.0%, +16.3%]
+    0.70-0.85   n=   73 days= 29 avg px 0.769 won  76.1%  ROI   -2.6%  95% [-14.0%, +10.7%]
+    all < 0.50  n=  188 days= 32 avg px 0.324 won  32.0%  ROI   -5.7%  95% [-31.4%, +19.0%]
+    all >= 0.50 n=  202 days= 32 avg px 0.675 won  66.8%  ROI   -3.1%  95% [-15.0%, +7.7%]
+  NO taker @1-bid
+    0.15-0.30   n=   65 days= 28 avg px 0.232 won  22.2%  ROI   -9.2%  95% [-53.6%, +30.5%]
+    0.30-0.45   n=   98 days= 27 avg px 0.379 won  37.5%  ROI   -5.1%  95% [-39.1%, +22.7%]
+    0.45-0.55   n=   39 days= 17 avg px 0.497 won  45.8%  ROI  -10.9%  95% [-22.5%, -0.0%]
+    0.55-0.70   n=   95 days= 27 avg px 0.618 won  62.5%  ROI   -1.5%  95% [-18.3%, +16.9%]
+    0.70-0.85   n=   74 days= 29 avg px 0.768 won  76.5%  ROI   -2.0%  95% [-13.8%, +10.3%]
+    all < 0.50  n=  190 days= 32 avg px 0.326 won  32.5%  ROI   -4.7%  95% [-29.3%, +18.1%]
+    all >= 0.50 n=  200 days= 32 avg px 0.676 won  66.7%  ROI   -3.4%  95% [-14.6%, +8.7%]
+  YES maker @bid (if filled)
+    0.15-0.30   n=   72 days= 29 avg px 0.228 won  21.4%  ROI   -7.5%  95% [-52.5%, +31.0%]
+    0.30-0.45   n=   90 days= 27 avg px 0.373 won  39.1%  ROI   +3.7%  95% [-31.2%, +34.2%]
+    0.45-0.55   n=   47 days= 17 avg px 0.494 won  50.1%  ROI   +0.6%  95% [-5.1%, +6.6%]
+    0.55-0.70   n=   92 days= 27 avg px 0.616 won  61.1%  ROI   -1.4%  95% [-19.6%, +18.9%]
+    0.70-0.85   n=   71 days= 29 avg px 0.762 won  78.3%  ROI   +2.3%  95% [-11.8%, +15.0%]
+    all < 0.50  n=  193 days= 32 avg px 0.318 won  33.2%  ROI   +3.3%  95% [-23.6%, +27.9%]
+    all >= 0.50 n=  197 days= 32 avg px 0.668 won  66.5%  ROI   -1.1%  95% [-12.8%, +10.3%]
+
+=== WTA: returns after fees, quote spread <= 6c, lag 3 h ===
+  YES taker @ask
+    0.15-0.30   n=   42 days= 15 avg px 0.241 won  25.4%  ROI   +0.2%  95% [-48.0%, +45.6%]
+    0.30-0.45   n=   71 days= 22 avg px 0.373 won  40.8%  ROI   +4.9%  95% [-17.9%, +28.7%]
+    0.45-0.55   n=   49 days= 13 avg px 0.494 won  49.0%  ROI   -4.2%  95% [-16.8%, +15.3%]
+    0.55-0.70   n=   73 days= 21 avg px 0.619 won  55.7%  ROI  -12.4%  95% [-29.5%, +4.9%]
+    0.70-0.85   n=   50 days= 18 avg px 0.757 won  74.8%  ROI   -2.8%  95% [-16.3%, +10.6%]
+    all < 0.50  n=  164 days= 24 avg px 0.314 won  32.3%  ROI   -1.6%  95% [-20.7%, +16.2%]
+    all >= 0.50 n=  170 days= 24 avg px 0.695 won  67.5%  ROI   -4.8%  95% [-13.2%, +2.4%]
+  NO taker @1-bid
+    0.15-0.30   n=   43 days= 15 avg px 0.237 won  23.1%  ROI   -7.4%  95% [-51.4%, +28.9%]
+    0.30-0.45   n=   77 days= 22 avg px 0.376 won  42.9%  ROI   +9.4%  95% [-12.4%, +34.1%]
+    0.45-0.55   n=   42 days= 11 avg px 0.498 won  47.6%  ROI   -7.5%  95% [-17.0%, +5.3%]
+    0.55-0.70   n=   78 days= 22 avg px 0.619 won  55.9%  ROI  -12.0%  95% [-26.8%, +3.2%]
+    0.70-0.85   n=   46 days= 17 avg px 0.760 won  75.5%  ROI   -2.3%  95% [-17.1%, +13.3%]
+    all < 0.50  n=  165 days= 24 avg px 0.311 won  31.7%  ROI   -2.6%  95% [-21.5%, +15.2%]
+    all >= 0.50 n=  169 days= 24 avg px 0.692 won  67.5%  ROI   -4.3%  95% [-13.1%, +4.0%]
+  YES maker @bid (if filled)
+    0.15-0.30   n=   46 days= 16 avg px 0.234 won  24.5%  ROI   +3.6%  95% [-48.4%, +54.8%]
+    0.30-0.45   n=   71 days= 22 avg px 0.370 won  42.8%  ROI  +14.4%  95% [-11.5%, +39.2%]
+    0.45-0.55   n=   51 days= 11 avg px 0.493 won  51.0%  ROI   +2.5%  95% [+0.2%, +7.9%]
+    0.55-0.70   n=   73 days= 22 avg px 0.620 won  56.1%  ROI  -10.1%  95% [-25.1%, +5.2%]
+    0.70-0.85   n=   47 days= 16 avg px 0.758 won  76.7%  ROI   +0.8%  95% [-10.7%, +15.9%]
+    all < 0.50  n=  166 days= 24 avg px 0.305 won  33.1%  ROI   +7.3%  95% [-10.9%, +30.3%]
+    all >= 0.50 n=  168 days= 24 avg px 0.685 won  67.1%  ROI   -2.6%  95% [-10.2%, +5.9%]
+
+=== ATP Challenger: returns after fees, quote spread <= 6c, lag 3 h ===
+  YES taker @ask
+    0.02-0.15   n=  319 days= 42 avg px 0.087 won   8.3%  ROI  -10.4%  95% [-36.2%, +17.9%]
+    0.15-0.30   n=  631 days= 55 avg px 0.225 won  20.6%  ROI  -13.2%  95% [-24.1%, -2.2%]
+    0.30-0.45   n=  873 days= 56 avg px 0.372 won  38.3%  ROI   -1.4%  95% [-8.3%, +5.0%]
+    0.45-0.55   n=  502 days= 55 avg px 0.494 won  48.4%  ROI   -5.4%  95% [-8.5%, -2.3%]
+    0.55-0.70   n=  881 days= 56 avg px 0.619 won  61.3%  ROI   -3.6%  95% [-7.5%, +0.2%]
+    0.70-0.85   n=  668 days= 56 avg px 0.765 won  75.8%  ROI   -2.6%  95% [-6.4%, +1.4%]
+    0.85-0.98   n=  367 days= 47 avg px 0.908 won  90.5%  ROI   -1.0%  95% [-4.0%, +1.4%]
+    all < 0.50  n= 2072 days= 56 avg px 0.295 won  29.1%  ROI   -5.5%  95% [-10.1%, -0.5%]
+    all >= 0.50 n= 2187 days= 56 avg px 0.704 won  69.8%  ROI   -2.7%  95% [-4.6%, -0.8%]
+  NO taker @1-bid
+    0.02-0.15   n=  317 days= 43 avg px 0.088 won   8.3%  ROI  -10.9%  95% [-34.9%, +19.4%]
+    0.15-0.30   n=  621 days= 55 avg px 0.226 won  20.6%  ROI  -13.5%  95% [-24.5%, -1.7%]
+    0.30-0.45   n=  938 days= 56 avg px 0.378 won  38.0%  ROI   -3.5%  95% [-10.1%, +3.6%]
+    0.45-0.55   n=  443 days= 54 avg px 0.500 won  49.5%  ROI   -4.2%  95% [-6.9%, -1.4%]
+    0.55-0.70   n=  884 days= 56 avg px 0.620 won  61.1%  ROI   -4.0%  95% [-7.9%, -0.3%]
+    0.70-0.85   n=  666 days= 56 avg px 0.767 won  75.7%  ROI   -2.8%  95% [-6.5%, +0.9%]
+    0.85-0.98   n=  377 days= 47 avg px 0.910 won  90.8%  ROI   -0.8%  95% [-3.4%, +1.6%]
+    all < 0.50  n= 2075 days= 56 avg px 0.297 won  29.1%  ROI   -6.4%  95% [-10.7%, -1.7%]
+    all >= 0.50 n= 2184 days= 56 avg px 0.706 won  69.9%  ROI   -2.8%  95% [-4.9%, -1.1%]
+  YES maker @bid (if filled)
+    0.02-0.15   n=  353 days= 45 avg px 0.083 won   9.3%  ROI  +11.0%  95% [-15.8%, +46.1%]
+    0.15-0.30   n=  654 days= 55 avg px 0.225 won  21.8%  ROI   -2.9%  95% [-14.1%, +9.6%]
+    0.30-0.45   n=  877 days= 56 avg px 0.372 won  39.0%  ROI   +4.8%  95% [-2.4%, +11.9%]
+    0.45-0.55   n=  493 days= 54 avg px 0.495 won  50.0%  ROI   +1.0%  95% [-1.2%, +3.0%]
+    0.55-0.70   n=  891 days= 56 avg px 0.618 won  61.1%  ROI   -1.2%  95% [-5.1%, +2.3%]
+    0.70-0.85   n=  642 days= 55 avg px 0.766 won  79.3%  ROI   +3.6%  95% [-0.1%, +7.7%]
+    0.85-0.98   n=  337 days= 45 avg px 0.906 won  90.6%  ROI   +0.0%  95% [-3.0%, +2.7%]
+    all < 0.50  n= 2139 days= 56 avg px 0.290 won  29.8%  ROI   +2.7%  95% [-1.5%, +7.6%]
+    all >= 0.50 n= 2120 days= 56 avg px 0.699 won  70.4%  ROI   +0.8%  95% [-1.5%, +2.7%]
+
+=== WTA 125: returns after fees, quote spread <= 6c, lag 3 h ===
+  YES taker @ask
+    0.02-0.15   n=   87 days= 30 avg px 0.077 won   5.7%  ROI  -29.9%  95% [-84.5%, +23.6%]
+    0.15-0.30   n=   91 days= 41 avg px 0.226 won  17.6%  ROI  -26.1%  95% [-57.9%, +15.1%]
+    0.30-0.45   n=  123 days= 45 avg px 0.374 won  38.6%  ROI   -1.0%  95% [-20.5%, +19.1%]
+    0.45-0.55   n=   96 days= 30 avg px 0.500 won  49.4%  ROI   -4.6%  95% [-9.7%, +0.9%]
+    0.55-0.70   n=  119 days= 45 avg px 0.623 won  61.4%  ROI   -3.9%  95% [-19.4%, +7.4%]
+    0.70-0.85   n=   94 days= 41 avg px 0.768 won  79.8%  ROI   +2.2%  95% [-9.2%, +12.3%]
+    0.85-0.98   n=   84 days= 31 avg px 0.918 won  91.7%  ROI   -0.7%  95% [-6.9%, +4.9%]
+    all < 0.50  n=  346 days= 50 avg px 0.273 won  25.5%  ROI  -10.6%  95% [-26.6%, +5.1%]
+    all >= 0.50 n=  361 days= 50 avg px 0.728 won  73.6%  ROI   -0.6%  95% [-6.5%, +5.2%]
+  NO taker @1-bid
+    0.02-0.15   n=   87 days= 29 avg px 0.077 won   5.7%  ROI  -30.2%  95% [-85.4%, +22.5%]
+    0.15-0.30   n=   90 days= 40 avg px 0.224 won  18.9%  ROI  -19.9%  95% [-53.6%, +18.3%]
+    0.30-0.45   n=  128 days= 46 avg px 0.376 won  37.1%  ROI   -5.4%  95% [-22.6%, +16.5%]
+    0.45-0.55   n=   91 days= 29 avg px 0.503 won  51.0%  ROI   -2.0%  95% [-6.8%, +3.3%]
+    0.55-0.70   n=  119 days= 45 avg px 0.622 won  61.4%  ROI   -3.7%  95% [-17.8%, +10.1%]
+    0.70-0.85   n=   97 days= 40 avg px 0.768 won  78.4%  ROI   +0.4%  95% [-8.8%, +10.6%]
+    0.85-0.98   n=   84 days= 31 avg px 0.920 won  91.7%  ROI   -1.0%  95% [-7.5%, +5.3%]
+    all < 0.50  n=  343 days= 50 avg px 0.271 won  25.2%  ROI  -11.2%  95% [-25.9%, +5.2%]
+    all >= 0.50 n=  364 days= 50 avg px 0.726 won  73.2%  ROI   -0.8%  95% [-6.9%, +4.9%]
+  YES maker @bid (if filled)
+    0.02-0.15   n=   87 days= 30 avg px 0.073 won   6.9%  ROI   -5.5%  95% [-67.1%, +61.1%]
+    0.15-0.30   n=   92 days= 40 avg px 0.223 won  19.6%  ROI  -12.5%  95% [-48.5%, +24.4%]
+    0.30-0.45   n=  119 days= 46 avg px 0.368 won  37.4%  ROI   +1.5%  95% [-19.1%, +25.2%]
+    0.45-0.55   n=   99 days= 29 avg px 0.493 won  50.5%  ROI   +2.5%  95% [+1.2%, +5.2%]
+    0.55-0.70   n=  120 days= 46 avg px 0.619 won  62.9%  ROI   +1.7%  95% [-11.2%, +14.3%]
+    0.70-0.85   n=   94 days= 41 avg px 0.767 won  78.7%  ROI   +2.7%  95% [-8.4%, +13.7%]
+    0.85-0.98   n=   85 days= 30 avg px 0.915 won  94.1%  ROI   +2.9%  95% [-2.4%, +7.6%]
+    all < 0.50  n=  354 days= 50 avg px 0.267 won  25.5%  ROI   -4.5%  95% [-22.9%, +14.3%]
+    all >= 0.50 n=  353 days= 50 avg px 0.722 won  74.7%  ROI   +3.4%  95% [-3.4%, +9.9%]
+
+=== ITF men: returns after fees, quote spread <= 6c, lag 3 h ===
+  YES taker @ask
+    0.02-0.15   n=  952 days= 56 avg px 0.089 won   7.2%  ROI  -24.2%  95% [-42.0%, -4.6%]
+    0.15-0.30   n= 1163 days= 59 avg px 0.218 won  20.8%  ROI   -9.6%  95% [-19.7%, +0.6%]
+    0.30-0.45   n= 1093 days= 59 avg px 0.371 won  35.9%  ROI   -7.3%  95% [-13.9%, -0.2%]
+    0.45-0.55   n=  759 days= 55 avg px 0.494 won  47.6%  ROI   -6.9%  95% [-10.8%, -3.0%]
+    0.55-0.70   n= 1106 days= 59 avg px 0.620 won  62.3%  ROI   -2.1%  95% [-6.8%, +2.1%]
+    0.70-0.85   n= 1098 days= 59 avg px 0.772 won  77.6%  ROI   -1.1%  95% [-5.2%, +2.8%]
+    0.85-0.98   n= 1103 days= 58 avg px 0.914 won  91.0%  ROI   -1.0%  95% [-3.1%, +0.9%]
+    all < 0.50  n= 3577 days= 59 avg px 0.256 won  24.1%  ROI  -10.4%  95% [-14.8%, -5.4%]
+    all >= 0.50 n= 3719 days= 59 avg px 0.743 won  74.5%  ROI   -1.4%  95% [-3.0%, +0.1%]
+  NO taker @1-bid
+    0.02-0.15   n=  880 days= 57 avg px 0.091 won   7.0%  ROI  -27.2%  95% [-42.6%, -12.0%]
+    0.15-0.30   n= 1114 days= 59 avg px 0.219 won  20.3%  ROI  -11.8%  95% [-21.0%, -1.4%]
+    0.30-0.45   n= 1179 days= 59 avg px 0.377 won  35.8%  ROI   -9.0%  95% [-15.1%, -3.6%]
+    0.45-0.55   n=  674 days= 55 avg px 0.500 won  46.7%  ROI   -9.9%  95% [-13.8%, -6.4%]
+    0.55-0.70   n= 1123 days= 59 avg px 0.620 won  61.0%  ROI   -4.2%  95% [-9.1%, +0.1%]
+    0.70-0.85   n= 1114 days= 59 avg px 0.773 won  77.1%  ROI   -1.8%  95% [-5.5%, +1.8%]
+    0.85-0.98   n= 1197 days= 58 avg px 0.914 won  90.4%  ROI   -1.7%  95% [-3.4%, +0.1%]
+    all < 0.50  n= 3447 days= 59 avg px 0.261 won  23.7%  ROI  -13.3%  95% [-17.3%, -8.9%]
+    all >= 0.50 n= 3849 days= 59 avg px 0.747 won  74.1%  ROI   -2.4%  95% [-4.1%, -0.9%]
+  YES maker @bid (if filled)
+    0.02-0.15   n= 1127 days= 58 avg px 0.080 won   8.7%  ROI   +8.1%  95% [-9.1%, +25.9%]
+    0.15-0.30   n= 1133 days= 59 avg px 0.217 won  22.4%  ROI   +2.9%  95% [-10.3%, +15.0%]
+    0.30-0.45   n= 1119 days= 59 avg px 0.371 won  38.4%  ROI   +3.6%  95% [-3.1%, +10.9%]
+    0.45-0.55   n=  742 days= 55 avg px 0.495 won  52.0%  ROI   +5.1%  95% [+1.7%, +8.0%]
+    0.55-0.70   n= 1106 days= 59 avg px 0.618 won  63.3%  ROI   +2.5%  95% [-1.5%, +6.8%]
+    0.70-0.85   n= 1109 days= 59 avg px 0.771 won  79.1%  ROI   +2.6%  95% [-0.5%, +5.6%]
+    0.85-0.98   n=  958 days= 58 avg px 0.904 won  92.4%  ROI   +2.2%  95% [+0.2%, +3.9%]
+    all < 0.50  n= 3763 days= 59 avg px 0.248 won  25.3%  ROI   +2.0%  95% [-2.1%, +6.9%]
+    all >= 0.50 n= 3533 days= 59 avg px 0.734 won  75.8%  ROI   +3.4%  95% [+1.5%, +4.9%]
+
+=== ITF women: returns after fees, quote spread <= 6c, lag 3 h ===
+  YES taker @ask
+    0.02-0.15   n= 1114 days= 57 avg px 0.086 won   7.1%  ROI  -22.7%  95% [-37.7%, -6.1%]
+    0.15-0.30   n= 1129 days= 59 avg px 0.222 won  20.4%  ROI  -13.0%  95% [-23.1%, -2.8%]
+    0.30-0.45   n= 1171 days= 59 avg px 0.372 won  36.7%  ROI   -5.3%  95% [-12.4%, +1.8%]
+    0.45-0.55   n=  750 days= 57 avg px 0.495 won  49.1%  ROI   -4.0%  95% [-7.1%, -1.4%]
+    0.55-0.70   n= 1132 days= 58 avg px 0.617 won  61.4%  ROI   -3.1%  95% [-6.7%, +1.0%]
+    0.70-0.85   n= 1134 days= 59 avg px 0.768 won  77.6%  ROI   -0.6%  95% [-3.5%, +2.5%]
+    0.85-0.98   n= 1204 days= 57 avg px 0.916 won  91.2%  ROI   -1.0%  95% [-2.9%, +0.8%]
+    all < 0.50  n= 3790 days= 59 avg px 0.253 won  24.3%  ROI   -8.4%  95% [-13.5%, -3.7%]
+    all >= 0.50 n= 3900 days= 59 avg px 0.749 won  74.8%  ROI   -1.8%  95% [-3.2%, -0.2%]
+  NO taker @1-bid
+    0.02-0.15   n= 1031 days= 57 avg px 0.087 won   7.0%  ROI  -24.1%  95% [-38.9%, -9.1%]
+    0.15-0.30   n= 1118 days= 59 avg px 0.222 won  19.2%  ROI  -17.8%  95% [-26.7%, -7.5%]
+    0.30-0.45   n= 1202 days= 59 avg px 0.376 won  36.6%  ROI   -6.8%  95% [-13.5%, +0.5%]
+    0.45-0.55   n=  689 days= 57 avg px 0.500 won  46.8%  ROI   -9.5%  95% [-12.6%, -6.1%]
+    0.55-0.70   n= 1187 days= 59 avg px 0.620 won  60.6%  ROI   -4.7%  95% [-8.9%, -1.0%]
+    0.70-0.85   n= 1144 days= 59 avg px 0.770 won  76.5%  ROI   -2.1%  95% [-5.1%, +1.5%]
+    0.85-0.98   n= 1291 days= 57 avg px 0.920 won  91.6%  ROI   -0.9%  95% [-2.6%, +0.5%]
+    all < 0.50  n= 3659 days= 59 avg px 0.256 won  23.7%  ROI  -11.4%  95% [-16.0%, -6.5%]
+    all >= 0.50 n= 4031 days= 59 avg px 0.751 won  74.1%  ROI   -2.9%  95% [-4.5%, -1.4%]
+  YES maker @bid (if filled)
+    0.02-0.15   n= 1260 days= 57 avg px 0.076 won   8.0%  ROI   +5.4%  95% [-13.7%, +26.8%]
+    0.15-0.30   n= 1119 days= 59 avg px 0.221 won  22.5%  ROI   +1.5%  95% [-11.9%, +12.4%]
+    0.30-0.45   n= 1184 days= 59 avg px 0.370 won  38.7%  ROI   +4.5%  95% [-1.8%, +11.6%]
+    0.45-0.55   n=  773 days= 57 avg px 0.495 won  51.8%  ROI   +4.7%  95% [+1.8%, +7.2%]
+    0.55-0.70   n= 1120 days= 59 avg px 0.618 won  63.0%  ROI   +1.9%  95% [-2.5%, +6.4%]
+    0.70-0.85   n= 1096 days= 59 avg px 0.766 won  78.9%  ROI   +3.1%  95% [+0.1%, +6.5%]
+    0.85-0.98   n= 1132 days= 57 avg px 0.907 won  92.8%  ROI   +2.3%  95% [+0.7%, +3.9%]
+    all < 0.50  n= 3954 days= 59 avg px 0.244 won  25.3%  ROI   +3.8%  95% [-1.6%, +8.6%]
+    all >= 0.50 n= 3736 days= 59 avg px 0.739 won  75.9%  ROI   +2.6%  95% [+0.9%, +4.4%]
+
+OLS won ~ mid (main tour, one market per match, n=346): slope 1.047 (1 = calibrated, >1 = favourite-longshot bias), Brier 0.2018
+
+OLS won ~ mid (lower tiers, one market per match, n=10021): slope 1.026 (1 = calibrated, >1 = favourite-longshot bias), Brier 0.1713

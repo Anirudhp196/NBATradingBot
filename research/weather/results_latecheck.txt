@@ -1,0 +1,46 @@
+
+== running max from 5min ==
+  YES holds  14:00  all n=  538 days=106 ROI   +4.5% [-0.3, +9.4] | Sep-Oct n=  291 days= 58 ROI   +3.6% [-3.8, +10.9] | Nov-Dec n=  247 days= 48 ROI   +5.2% [-0.3, +11.2]
+  YES holds  15:00  all n=  456 days=105 ROI   +9.3% [+4.8, +13.2] | Sep-Oct n=  274 days= 58 ROI  +11.8% [+6.2, +17.6] | Nov-Dec n=  182 days= 47 ROI   +6.0% [+0.2, +10.5]
+  YES holds  16:00  all n=  301 days= 94 ROI   +8.6% [+3.2, +13.5] | Sep-Oct n=  221 days= 57 ROI   +9.6% [+3.3, +16.7] | Nov-Dec n=   80 days= 37 ROI   +5.7% [-5.5, +17.9]
+  YES holds  17:00  all n=  119 days= 61 ROI   -2.2% [-9.3, +4.1] | Sep-Oct n=   95 days= 47 ROI   +2.9% [-3.1, +8.4] | Nov-Dec n=   24 days= 14 ROI  -20.1% [-40.9, -4.5]
+  YES holds  18:00  all n=   46 days= 35 ROI  -11.7% [-26.8, -0.4] | Sep-Oct n=   23 days= 20 ROI  -12.3% [-32.8, +1.9] | Nov-Dec n=   23 days= 15 ROI  -11.3% [-34.8, +5.6]
+  NO next-up 14:00  all n=  564 days=106 ROI   -5.3% [-11.7, +0.5] | Sep-Oct n=  298 days= 58 ROI   -3.1% [-11.9, +6.6] | Nov-Dec n=  266 days= 48 ROI   -7.6% [-16.8, +1.3]
+  NO next-up 15:00  all n=  494 days=106 ROI   -7.3% [-14.8, -0.8] | Sep-Oct n=  285 days= 58 ROI  -12.1% [-22.2, -3.0] | Nov-Dec n=  209 days= 48 ROI   -1.4% [-9.3, +6.6]
+  NO next-up 16:00  all n=  319 days= 94 ROI   -1.2% [-7.6, +4.9] | Sep-Oct n=  233 days= 57 ROI   -0.7% [-9.0, +6.6] | Nov-Dec n=   86 days= 37 ROI   -2.7% [-14.7, +12.6]
+  NO next-up 17:00  all n=  135 days= 62 ROI   +7.5% [+1.0, +14.8] | Sep-Oct n=  105 days= 45 ROI   +6.2% [+0.6, +12.2] | Nov-Dec n=   30 days= 17 ROI  +14.2% [-13.4, +59.6]
+  NO next-up 18:00  all n=   49 days= 34 ROI  +10.1% [-4.4, +32.0] | Sep-Oct n=   24 days= 18 ROI  +12.7% [+1.8, +37.9] | Nov-Dec n=   25 days= 16 ROI   +6.8% [-29.1, +57.2]
+
+== running max from metar ==
+  YES holds  14:00  all n=  755 days=114 ROI   -0.2% [-5.5, +4.5] | Sep-Oct n=  423 days= 62 ROI   -0.4% [-7.7, +6.9] | Nov-Dec n=  332 days= 52 ROI   -0.1% [-6.8, +7.1]
+  YES holds  15:00  all n=  649 days=114 ROI   -0.1% [-3.9, +3.8] | Sep-Oct n=  392 days= 62 ROI   +0.2% [-4.7, +5.3] | Nov-Dec n=  257 days= 52 ROI   -0.4% [-5.9, +5.2]
+  YES holds  16:00  all n=  432 days=113 ROI   -1.1% [-5.7, +3.2] | Sep-Oct n=  316 days= 62 ROI   -0.5% [-5.0, +5.3] | Nov-Dec n=  116 days= 51 ROI   -2.6% [-10.6, +7.7]
+  YES holds  17:00  all n=  176 days= 80 ROI   -0.7% [-6.6, +4.5] | Sep-Oct n=  142 days= 60 ROI   +2.7% [-2.2, +6.4] | Nov-Dec n=   34 days= 20 ROI  -16.3% [-35.3, +3.8]
+  YES holds  18:00  all n=   62 days= 44 ROI   -2.1% [-11.7, +7.7] | Sep-Oct n=   32 days= 26 ROI   +5.1% [-5.5, +13.9] | Nov-Dec n=   30 days= 18 ROI  -12.0% [-31.6, +4.8]
+  NO next-up 14:00  all n=  863 days=114 ROI   -8.5% [-14.0, -3.0] | Sep-Oct n=  476 days= 62 ROI   -5.6% [-14.0, +1.7] | Nov-Dec n=  387 days= 52 ROI  -13.1% [-20.7, -4.5]
+  NO next-up 15:00  all n=  795 days=114 ROI  -12.9% [-19.9, -6.4] | Sep-Oct n=  469 days= 62 ROI  -16.2% [-26.2, -6.2] | Nov-Dec n=  326 days= 52 ROI   -7.2% [-16.7, +2.7]
+  NO next-up 16:00  all n=  577 days=114 ROI   -9.6% [-17.0, -2.1] | Sep-Oct n=  408 days= 62 ROI  -10.9% [-20.2, -0.7] | Nov-Dec n=  169 days= 52 ROI   -6.9% [-19.6, +4.7]
+  NO next-up 17:00  all n=  253 days= 84 ROI   -0.2% [-8.9, +7.3] | Sep-Oct n=  211 days= 61 ROI   -0.9% [-8.4, +8.5] | Nov-Dec n=   42 days= 23 ROI   +3.5% [-22.3, +42.6]
+  NO next-up 18:00  all n=   78 days= 49 ROI   +4.1% [-11.1, +23.0] | Sep-Oct n=   45 days= 30 ROI   +6.1% [-11.9, +28.9] | Nov-Dec n=   33 days= 19 ROI   +2.0% [-26.1, +30.8]
+
+== 16:00, 5-min running max, by city ==
+  KXHIGHNY    YES holds n=   51 days= 51 ROI   +6.8% [-6.0, +21.3] | NO next-up n=   53 days= 53 ROI  +11.2% [-7.7, +31.6]
+  KXHIGHCHI   YES holds n=   37 days= 37 ROI  +14.2% [-0.6, +29.5] | NO next-up n=   41 days= 41 ROI  +15.8% [-1.5, +37.7]
+  KXHIGHMIA   YES holds n=    8 days=  8 ROI  -11.4% [-42.4, +4.5] | NO next-up n=   10 days= 10 ROI  -20.2% [-57.8, +0.4]
+  KXHIGHAUS   YES holds n=   26 days= 26 ROI   -2.3% [-19.2, +14.8] | NO next-up n=   28 days= 28 ROI  +19.6% [-1.8, +42.1]
+  KXHIGHLAX   YES holds n=    5 days=  5 ROI   +9.4% [-1.7, +21.7] | NO next-up n=    5 days=  5 ROI   -5.3% [-34.3, +4.7]
+  KXHIGHDEN   YES holds n=   51 days= 51 ROI   +5.8% [-3.8, +15.4] | NO next-up n=   51 days= 51 ROI   -9.5% [-25.1, +0.7]
+  KXHIGHPHIL  YES holds n=   36 days= 36 ROI   +6.0% [-9.3, +21.1] | NO next-up n=   41 days= 41 ROI   +5.8% [-15.3, +25.9]
+  KXHIGHTHOU  YES holds n=   53 days= 53 ROI  +13.8% [+2.0, +25.5] | NO next-up n=   50 days= 50 ROI   -5.5% [-21.3, +9.4]
+  KXHIGHTDAL  YES holds n=   34 days= 34 ROI  +16.3% [+3.5, +35.5] | NO next-up n=   40 days= 40 ROI  -32.1% [-55.8, -9.8]
+
+== real-time cadence on api.weather.gov (last 30 obs, one call each, 2026-12-24) ==
+  KNYC: median gap 60 min
+  KMDW: median gap 5 min
+  KMIA: median gap 7 min
+  KAUS: median gap 5 min
+  KLAX: median gap 5 min
+  KDEN: median gap 5 min
+  KPHL: median gap 6 min
+  KHOU: median gap 5 min
+  KDFW: median gap 5 min

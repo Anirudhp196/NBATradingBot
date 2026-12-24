@@ -1,0 +1,141 @@
+crypto follow: recording every 5 s; touch /Users/anirudh/Documents/Polymarket + Kalshi Trading Bot/data/crypto/STOP to stop
+00:30:11 skipped a sample: HTTPError: HTTP Error 404: Not Found
+00:31:01 signal KXBTC15M-26DEC240045-45 buy UP on Polymarket: Kalshi 0.745 vs Polymarket 0.555, 839 s left, filled 0.56
+00:45:09 skipped a sample: HTTPError: HTTP Error 404: Not Found
+00:45:16 skipped a sample: HTTPError: HTTP Error 404: Not Found
+00:45:21 skipped a sample: HTTPError: HTTP Error 404: Not Found
+00:46:30 signal KXBTC15M-26DEC240100-00 buy DOWN on Polymarket: Kalshi 0.405 vs Polymarket 0.525, 810 s left, filled 0.48
+01:02:03 signal KXBTC15M-26DEC240115-15 buy DOWN on Polymarket: Kalshi 0.195 vs Polymarket 0.275, 776 s left, filled 0.73
+01:16:00 signal KXBTC15M-26DEC240130-30 buy UP on Polymarket: Kalshi 0.565 vs Polymarket 0.495, 839 s left, filled 0.50
+01:30:16 skipped a sample: HTTPError: HTTP Error 404: Not Found
+01:30:21 skipped a sample: HTTPError: HTTP Error 404: Not Found
+01:30:26 skipped a sample: HTTPError: HTTP Error 404: Not Found
+01:30:41 skipped a sample: HTTPError: HTTP Error 404: Not Found
+01:31:02 skipped a sample: HTTPError: HTTP Error 404: Not Found
+01:31:42 signal KXBTC15M-26DEC240145-45 buy DOWN on Polymarket: Kalshi 0.405 vs Polymarket 0.495, 798 s left, filled 0.51
+01:45:13 skipped a sample: HTTPError: HTTP Error 404: Not Found
+01:45:18 skipped a sample: HTTPError: HTTP Error 404: Not Found
+01:45:23 skipped a sample: HTTPError: HTTP Error 404: Not Found
+01:45:38 skipped a sample: HTTPError: HTTP Error 404: Not Found
+01:46:08 signal KXBTC15M-26DEC240200-00 buy DOWN on Polymarket: Kalshi 0.345 vs Polymarket 0.445, 832 s left, filled 0.56
+02:00:09 skipped a sample: HTTPError: HTTP Error 404: Not Found
+02:00:14 skipped a sample: HTTPError: HTTP Error 404: Not Found
+02:00:19 skipped a sample: HTTPError: HTTP Error 404: Not Found
+02:01:44 signal KXBTC15M-26DEC240215-15 buy UP on Polymarket: Kalshi 0.685 vs Polymarket 0.635, 795 s left, filled 0.64
+02:15:10 skipped a sample: HTTPError: HTTP Error 404: Not Found
+02:15:15 skipped a sample: HTTPError: HTTP Error 404: Not Found
+02:15:20 skipped a sample: HTTPError: HTTP Error 404: Not Found
+02:16:25 signal KXBTC15M-26DEC240230-30 buy UP on Polymarket: Kalshi 0.555 vs Polymarket 0.505, 814 s left, filled 0.51
+crypto follow: stopped
+crypto follow: recording every 5 s; touch /Users/anirudh/Documents/Polymarket + Kalshi Trading Bot/data/crypto/STOP to stop
+02:30:13 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-0730z
+02:31:28 signal KXBTC15M-26DEC240245-45 buy DOWN on Polymarket: Kalshi 0.345 vs Polymarket 0.395, 812 s left, filled 0.61
+02:45:12 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-0745z
+02:46:02 signal KXBTC15M-26DEC240300-00 buy DOWN on Polymarket: Kalshi 0.515 vs Polymarket 0.575, 837 s left, filled 0.43
+03:58:34 skipped a sample: RemoteDisconnected: Remote end closed connection without response
+05:10:10 signal KXBTC15M-26DEC240515-15 buy UP on Polymarket: Kalshi 0.375 vs Polymarket 0.325, 289 s left, filled 0.33
+05:16:11 signal KXBTC15M-26DEC240530-30 buy DOWN on Polymarket: Kalshi 0.295 vs Polymarket 0.345, 829 s left, filled 0.66
+06:01:00 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1100z
+06:19:29 signal KXBTC15M-26DEC240630-30 buy UP on Polymarket: Kalshi 0.705 vs Polymarket 0.645, 631 s left, filled 0.65
+06:31:46 signal KXBTC15M-26DEC240645-45 buy UP on Polymarket: Kalshi 0.745 vs Polymarket 0.645, 794 s left, filled 0.65
+06:49:00 signal KXBTC15M-26DEC240700-00 buy UP on Polymarket: Kalshi 0.245 vs Polymarket 0.175, 660 s left, filled 0.18
+07:21:24 signal KXBTC15M-26DEC240730-30 buy UP on Polymarket: Kalshi 0.495 vs Polymarket 0.335, 516 s left, filled 0.34
+08:05:31 skipped a sample: URLError: <urlopen error [Errno 54] Connection reset by peer>
+08:05:36 signal KXBTC15M-26DEC240815-15 buy DOWN on Polymarket: Kalshi 0.865 vs Polymarket 0.935, 563 s left, filled 0.07
+08:25:27 signal KXBTC15M-26DEC240830-30 buy UP on Polymarket: Kalshi 0.535 vs Polymarket 0.165, 273 s left, filled 0.17
+08:53:17 signal KXBTC15M-26DEC240900-00 buy DOWN on Polymarket: Kalshi 0.405 vs Polymarket 0.455, 402 s left, filled 0.55
+09:21:51 signal KXBTC15M-26DEC240930-30 buy DOWN on Polymarket: Kalshi 0.155 vs Polymarket 0.235, 489 s left, filled 0.77
+09:51:44 signal KXBTC15M-26DEC241000-00 buy UP on Polymarket: Kalshi 0.970 vs Polymarket 0.905, 495 s left, filled 0.91
+10:15:03 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1515z
+10:32:28 signal KXBTC15M-26DEC241045-45 buy DOWN on Polymarket: Kalshi 0.325 vs Polymarket 0.375, 751 s left, filled 0.63
+11:01:37 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1600z
+11:08:30 signal KXBTC15M-26DEC241115-15 buy UP on Polymarket: Kalshi 0.675 vs Polymarket 0.605, 390 s left, filled 0.61
+11:15:24 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1615z
+11:21:10 signal KXBTC15M-26DEC241130-30 buy UP on Polymarket: Kalshi 0.425 vs Polymarket 0.295, 529 s left, filled 0.30
+11:30:04 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1630z
+11:37:54 signal KXBTC15M-26DEC241145-45 buy UP on Polymarket: Kalshi 0.835 vs Polymarket 0.775, 425 s left, filled 0.78
+11:46:03 signal KXBTC15M-26DEC241200-00 buy UP on Polymarket: Kalshi 0.715 vs Polymarket 0.625, 836 s left, filled 0.63
+12:01:34 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1700z
+12:06:07 signal KXBTC15M-26DEC241215-15 buy UP on Polymarket: Kalshi 0.495 vs Polymarket 0.425, 533 s left, filled 0.43
+12:15:11 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1715z
+12:17:54 signal KXBTC15M-26DEC241230-30 buy UP on Polymarket: Kalshi 0.725 vs Polymarket 0.675, 726 s left, filled 0.68
+12:31:24 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1730z
+12:35:10 signal KXBTC15M-26DEC241245-45 buy UP on Polymarket: Kalshi 0.485 vs Polymarket 0.375, 589 s left, filled 0.38
+12:46:42 signal KXBTC15M-26DEC241300-00 buy DOWN on Polymarket: Kalshi 0.335 vs Polymarket 0.385, 797 s left, filled 0.62
+13:00:03 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1800z
+crypto follow: recording every 5 s; touch /Users/anirudh/Documents/Polymarket + Kalshi Trading Bot/data/crypto/STOP to stop
+13:01:31 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1800z
+13:02:36 signal KXBTC15M-26DEC241315-15 buy DOWN on Polymarket: Kalshi 0.205 vs Polymarket 0.325, 744 s left, filled 0.68
+13:02:38 signal KXBTC15M-26DEC241315-15 buy DOWN on Polymarket: Kalshi 0.225 vs Polymarket 0.325, 742 s left, filled 0.68
+13:15:01 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1815z
+13:15:04 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1815z
+13:18:22 signal KXBTC15M-26DEC241330-30 buy DOWN on Polymarket: Kalshi 0.115 vs Polymarket 0.165, 698 s left, filled 0.84
+13:18:29 signal KXBTC15M-26DEC241330-30 buy DOWN on Polymarket: Kalshi 0.105 vs Polymarket 0.165, 691 s left, filled 0.84
+crypto follow: stopped
+crypto follow: stopped
+crypto follow: BTC, ETH, SOL, XRP every 5 s; touch /Users/anirudh/Documents/Polymarket + Kalshi Trading Bot/data/crypto/STOP to stop
+crypto follow: stopped
+crypto follow: BTC, ETH, SOL, XRP every 5 s; touch /Users/anirudh/Documents/Polymarket + Kalshi Trading Bot/data/crypto/STOP to stop
+13:30:03 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1830z
+13:30:09 waiting for Polymarket to list cpceth-eth-updown-15m-2026-12-24-1830z
+13:31:18 signal KXBTC15M-26DEC241345-45 buy UP on Polymarket: Kalshi 0.405 vs Polymarket 0.325, 822 s left, filled 0.33
+13:31:19 signal KXETH15M-26DEC241345-45 buy UP on Polymarket: Kalshi 0.475 vs Polymarket 0.395, 820 s left, filled 0.40
+13:31:20 signal KXSOL15M-26DEC241345-45 buy UP on Polymarket: Kalshi 0.425 vs Polymarket 0.315, 819 s left, filled 0.32
+13:45:03 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1845z
+13:45:05 waiting for Polymarket to list cpceth-eth-updown-15m-2026-12-24-1845z
+13:46:05 signal KXETH15M-26DEC241400-00 buy DOWN on Polymarket: Kalshi 0.465 vs Polymarket 0.515, 835 s left, filled 0.49
+13:46:34 signal KXBTC15M-26DEC241400-00 buy UP on Polymarket: Kalshi 0.535 vs Polymarket 0.480, 806 s left, filled 0.49
+13:46:46 signal KXSOL15M-26DEC241400-00 buy UP on Polymarket: Kalshi 0.465 vs Polymarket 0.415, 794 s left, filled 0.43
+13:47:27 signal KXXRP15M-26DEC241400-00 buy UP on Polymarket: Kalshi 0.205 vs Polymarket 0.155, 752 s left, filled 0.17
+crypto follow: stopped
+live orders off: started without --live; config.LIVE_ENABLED is False; config.POLYMARKET_US_APPROVED is False; config.CROSS_LIVE["enabled"] is False
+crypto follow: BTC, ETH, SOL, XRP every 5 s; touch /Users/anirudh/Documents/Polymarket + Kalshi Trading Bot/data/crypto/STOP to stop
+14:00:01 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1900z
+14:00:07 waiting for Polymarket to list cpceth-eth-updown-15m-2026-12-24-1900z
+14:01:13 signal KXSOL15M-26DEC241415-15 buy DOWN on Polymarket: Kalshi 0.405 vs Polymarket 0.500, 826 s left, filled 0.51
+14:01:44 signal KXXRP15M-26DEC241415-15 buy UP on Polymarket: Kalshi 0.425 vs Polymarket 0.365, 795 s left, filled 0.37
+14:02:09 signal KXBTC15M-26DEC241415-15 buy UP on Polymarket: Kalshi 0.435 vs Polymarket 0.355, 771 s left, filled 0.36
+14:02:35 signal KXETH15M-26DEC241415-15 buy DOWN on Polymarket: Kalshi 0.325 vs Polymarket 0.390, 744 s left, filled 0.62
+14:15:05 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1915z
+14:15:06 waiting for Polymarket to list cpceth-eth-updown-15m-2026-12-24-1915z
+14:16:00 signal KXBTC15M-26DEC241430-30 buy DOWN on Polymarket: Kalshi 0.445 vs Polymarket 0.515, 840 s left, filled 0.49
+14:17:01 signal KXETH15M-26DEC241430-30 buy DOWN on Polymarket: Kalshi 0.525 vs Polymarket 0.635, 779 s left, filled 0.37
+14:17:47 signal KXSOL15M-26DEC241430-30 buy UP on Polymarket: Kalshi 0.645 vs Polymarket 0.595, 732 s left, filled 0.61
+14:18:14 signal KXXRP15M-26DEC241430-30 buy DOWN on Polymarket: Kalshi 0.575 vs Polymarket 0.655, 706 s left, filled 0.36
+14:30:01 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1930z
+14:30:07 waiting for Polymarket to list cpceth-eth-updown-15m-2026-12-24-1930z
+14:31:17 signal KXETH15M-26DEC241445-45 buy DOWN on Polymarket: Kalshi 0.345 vs Polymarket 0.395, 823 s left, filled 0.61
+14:31:26 signal KXBTC15M-26DEC241445-45 buy UP on Polymarket: Kalshi 0.405 vs Polymarket 0.355, 814 s left, filled 0.36
+14:31:28 signal KXSOL15M-26DEC241445-45 buy DOWN on Polymarket: Kalshi 0.275 vs Polymarket 0.330, 811 s left, filled 0.68
+14:32:45 signal KXXRP15M-26DEC241445-45 buy UP on Polymarket: Kalshi 0.485 vs Polymarket 0.425, 735 s left, filled 0.44
+14:45:02 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-1945z
+14:45:08 waiting for Polymarket to list cpceth-eth-updown-15m-2026-12-24-1945z
+14:46:32 signal KXBTC15M-26DEC241500-00 buy UP on Polymarket: Kalshi 0.585 vs Polymarket 0.535, 807 s left, filled 0.54
+14:47:03 signal KXETH15M-26DEC241500-00 buy DOWN on Polymarket: Kalshi 0.505 vs Polymarket 0.575, 776 s left, filled 0.43
+14:49:20 signal KXSOL15M-26DEC241500-00 buy DOWN on Polymarket: Kalshi 0.565 vs Polymarket 0.615, 640 s left, filled 0.39
+14:52:11 signal KXXRP15M-26DEC241500-00 buy UP on Polymarket: Kalshi 0.595 vs Polymarket 0.535, 468 s left, filled 0.55
+15:00:10 waiting for Polymarket to list cpceth-eth-updown-15m-2026-12-24-2000z
+15:00:48 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-2000z
+15:01:08 signal KXBTC15M-26DEC241515-15 buy DOWN on Polymarket: Kalshi 0.255 vs Polymarket 0.305, 831 s left, filled 0.70
+15:01:10 signal KXETH15M-26DEC241515-15 buy DOWN on Polymarket: Kalshi 0.275 vs Polymarket 0.325, 830 s left, filled 0.68
+15:01:42 signal KXXRP15M-26DEC241515-15 buy UP on Polymarket: Kalshi 0.265 vs Polymarket 0.215, 797 s left, filled 0.23
+15:01:46 signal KXSOL15M-26DEC241515-15 buy DOWN on Polymarket: Kalshi 0.205 vs Polymarket 0.255, 794 s left, filled 0.75
+15:15:04 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-2015z
+15:15:05 waiting for Polymarket to list cpceth-eth-updown-15m-2026-12-24-2015z
+15:16:08 signal KXXRP15M-26DEC241530-30 buy DOWN on Polymarket: Kalshi 0.385 vs Polymarket 0.465, 832 s left, filled 0.55
+15:16:15 signal KXETH15M-26DEC241530-30 buy DOWN on Polymarket: Kalshi 0.535 vs Polymarket 0.585, 824 s left, filled 0.42
+15:16:44 signal KXBTC15M-26DEC241530-30 buy DOWN on Polymarket: Kalshi 0.375 vs Polymarket 0.425, 795 s left, filled 0.58
+15:18:07 signal KXSOL15M-26DEC241530-30 buy UP on Polymarket: Kalshi 0.435 vs Polymarket 0.365, 713 s left, filled 0.38
+15:30:05 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-2030z
+15:30:06 waiting for Polymarket to list cpceth-eth-updown-15m-2026-12-24-2030z
+15:31:40 signal KXBTC15M-26DEC241545-45 buy UP on Polymarket: Kalshi 0.565 vs Polymarket 0.505, 800 s left, filled 0.51
+15:31:42 signal KXSOL15M-26DEC241545-45 buy UP on Polymarket: Kalshi 0.605 vs Polymarket 0.540, 797 s left, filled 0.55
+15:32:36 signal KXETH15M-26DEC241545-45 buy DOWN on Polymarket: Kalshi 0.355 vs Polymarket 0.405, 743 s left, filled 0.60
+15:32:59 signal KXXRP15M-26DEC241545-45 buy DOWN on Polymarket: Kalshi 0.435 vs Polymarket 0.495, 721 s left, filled 0.52
+15:45:01 waiting for Polymarket to list cpc-btc-updown-15m-2026-12-24-2045z
+15:45:04 waiting for Polymarket to list cpcxrp-xrp-updown-15m-2026-12-24-2045z
+15:45:07 waiting for Polymarket to list cpceth-eth-updown-15m-2026-12-24-2045z
+15:45:08 waiting for Polymarket to list cpcsol-sol-updown-15m-2026-12-24-2045z
+15:46:02 signal KXETH15M-26DEC241600-00 buy DOWN on Polymarket: Kalshi 0.345 vs Polymarket 0.395, 838 s left, filled 0.61
+15:46:06 signal KXBTC15M-26DEC241600-00 buy DOWN on Polymarket: Kalshi 0.335 vs Polymarket 0.405, 834 s left, filled 0.60
+15:50:38 signal KXSOL15M-26DEC241600-00 buy UP on Polymarket: Kalshi 0.395 vs Polymarket 0.320, 561 s left, filled 0.33

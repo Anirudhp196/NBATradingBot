@@ -8,6 +8,9 @@
   python3 run.py trade ...       order execution: plan, paper, demo, live (see bot/trade/cli.py)
   python3 run.py safe [log|settle]     disciplined 2-leg parlays (no argument: tonight's preview)
   python3 run.py matchup [log|settle]  the owner's matchup parlays (no argument: tonight's check)
+  python3 run.py crypto start|stop|status   crypto paper test (Polymarket US following Kalshi), runs detached
+  python3 run.py crypto start --live        the same plus real Polymarket US orders, if every switch is on
+  python3 run.py crypto check|kill|unkill   check keys and balance (no orders) / stop or allow real orders
 """
 import json
 import os
@@ -96,6 +99,16 @@ class Handler(BaseHTTPRequestHandler):
                 except Exception as e:
                     rows, warning = matchup.safe.load(matchup.PATH), f"Could not check ESPN for results ({type(e).__name__})."
                 return self._send({"rows": rows, "summary": matchup.summary(rows), "config": config.MATCHUP, "warning": warning})
+            if u.path == "/api/crypto" and method == "GET":
+                from bot import crossfollow as X
+                snap = X.latest_snapshot()
+                running = bool(X.loop_pid())                       # the process, not the last read: see loop_pid
+                rows = X.load(X.PATH) if running else X.settle()   # the loop settles while it runs
+                from bot import crosslive
+                live = {"on": running and os.path.exists(os.path.join(X.DIR, "LIVE")), "off_because": crosslive.problems(True),
+                        "summary": crosslive.summary(), "config": config.CROSS_LIVE}
+                return self._send({"rows": rows[-200:], "summary": X.summary(rows), "config": config.CROSS,
+                                   "latest": snap, "latest_by_coin": X.latest_by_coin(), "running": running, "live": live})
             if u.path == "/api/safe/log" and method == "POST":
                 from bot import safe
                 return self._send({"added": safe.log()})
@@ -162,6 +175,63 @@ def show_matchup(b):
         print(f"\nNo parlay: {len(b['legs'])} leg(s) qualified, 2 needed.")
 
 
+def crypto(sub, live=False):
+    import subprocess
+    from bot import crossfollow as X, crosslive
+    os.makedirs(X.DIR, exist_ok=True)
+    pid = X.loop_pid()
+    if sub in ("run", "start", "settle") and pid:        # one writer of follow.json at a time
+        print(f"already running (process {pid}); stop it first with: python3 run.py crypto stop")
+        return
+    if sub == "run":                                   # foreground; `start` runs this detached
+        if os.path.exists(X.STOP):
+            os.remove(X.STOP)
+        X.run(out=lambda s: print(s, flush=True), live=live)
+    elif sub == "start":
+        snap = X.latest_snapshot()
+        if snap and time.time() - snap["t"] < 30:      # a loop started before the PID file existed
+            print("already running (last read", time.strftime("%H:%M:%S", time.localtime(snap["t"])) + ")")
+            return
+        if live and crosslive.connect(True) is None:   # say why here, before detaching, and start nothing
+            print("Not started. Fix the above, or start the paper test alone with: python3 run.py crypto start")
+            return
+        if os.path.exists(X.STOP):
+            os.remove(X.STOP)
+        log = open(os.path.join(X.DIR, "loop.log"), "a")
+        p = subprocess.Popen([sys.executable, "-u", os.path.abspath(__file__), "crypto", "run"] + (["--live"] if live else []),
+                             cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+        print(f"started (process {p.pid}{', REAL ORDERS ON' if live else ', paper only'}); log data/crypto/loop.log; "
+              "stop with: python3 run.py crypto stop")
+    elif sub == "stop":
+        open(X.STOP, "w").close()
+        print("stop requested; the loop exits within a few seconds")
+    elif sub == "settle":
+        print(json.dumps(X.summary(X.settle()), indent=1))
+    elif sub == "check":                               # reads only: switches, keys, balance, positions; sends nothing
+        why = crosslive.problems(True)
+        print("switches:", "all on" if not why else "; ".join(why))
+        try:
+            b = crosslive.broker()
+            print(f"Polymarket US keys work: balance ${b.balance():.2f}; positions: {json.dumps(b.positions())[:400]}")
+        except Exception as e:
+            print(f"Polymarket US keys: {type(e).__name__}: {str(e)[:200]}")
+    elif sub in ("kill", "unkill"):                    # stops new real orders at once; the paper test carries on
+        if sub == "kill":
+            open(crosslive.kill_path(), "w").close()
+            print(f"kill switch on ({crosslive.kill_path()}): no new real crypto orders")
+        elif os.path.exists(crosslive.kill_path()):
+            os.remove(crosslive.kill_path())
+            print("kill switch off")
+    else:
+        snap = X.latest_snapshot()
+        print(f"running (process {pid})" if pid else "not running",
+              "- last read", time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(snap["t"])) if snap else "never")
+        why = crosslive.problems(True)
+        print("real orders:", "switches all on (still needs start --live)" if not why else "off (" + "; ".join(why) + ")",
+              "| journal:", json.dumps(crosslive.summary()))
+        print(json.dumps(X.summary(X.load(X.PATH)), indent=1))
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "serve"
     sport = sys.argv[2] if len(sys.argv) > 2 else "nba"
@@ -216,6 +286,8 @@ def main():
         else:
             b = matchup.build()
         show_matchup(b)
+    elif cmd == "crypto":
+        crypto(sys.argv[2] if len(sys.argv) > 2 else "status", live="--live" in sys.argv)
     elif cmd == "trade":
         from bot.trade import cli
         cli.main(sys.argv[2:])

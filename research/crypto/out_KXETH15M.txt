@@ -1,0 +1,157 @@
+KXETH15M: 3244 settled markets, 35 days 2026-11-20..2026-12-24, YES share 0.498
+return-noise sd (Coinbase vs BRTI, 15-min return) 2.43 bp
+
+quotes usable (two-sided, spread <= 0.05): 17492 of 19464
+  k=14 min: n=3244 median spread 1.00c, mean 1.04c
+  k=10 min: n=3244 median spread 1.00c, mean 0.98c
+  k= 5 min: n=3244 median spread 1.00c, mean 0.71c
+  k= 3 min: n=3222 median spread 0.10c, mean 0.54c
+  k= 2 min: n=2894 median spread 0.10c, mean 0.53c
+  k= 1 min: n=1644 median spread 0.20c, mean 0.61c
+
+1. Calibration of the mid (all k pooled; by k below)
+  mid 0.00-0.05: n= 2689 mean mid 0.014 won 0.013 diff -0.1 pts
+  mid 0.05-0.15: n= 1307 mean mid 0.096 won 0.091 diff -0.5 pts
+  mid 0.15-0.30: n= 1696 mean mid 0.224 won 0.230 diff +0.6 pts
+  mid 0.30-0.45: n= 2329 mean mid 0.378 won 0.387 diff +0.9 pts
+  mid 0.45-0.55: n= 1768 mean mid 0.501 won 0.490 diff -1.0 pts
+  mid 0.55-0.70: n= 2165 mean mid 0.620 won 0.620 diff -0.0 pts
+  mid 0.70-0.85: n= 1645 mean mid 0.773 won 0.775 diff +0.2 pts
+  mid 0.85-0.95: n= 1263 mean mid 0.904 won 0.920 diff +1.6 pts
+  mid 0.95-1.00: n= 2630 mean mid 0.987 won 0.990 diff +0.4 pts
+  k=14: Brier mid 0.2336 vs spot model 0.2351 (n=3234)
+  k=10: Brier mid 0.1887 vs spot model 0.1911 (n=3235)
+  k= 5: Brier mid 0.1203 vs spot model 0.1244 (n=3234)
+  k= 3: Brier mid 0.0848 vs spot model 0.0880 (n=3212)
+  k= 2: Brier mid 0.0710 vs spot model 0.0762 (n=2884)
+  k= 1: Brier mid 0.0574 vs spot model 0.0689 (n=1639)
+
+2. Taker: buy at the ask after fee, by price of the side bought (YES and NO pooled), ROI on cost
+  k=14 min before close
+    0.01-0.100: n=   11 ROI +142.39% [-100.00, +449.54]  won 0.182
+    0.10-0.250: n=  180 ROI -15.90% [-46.52, +15.96]  won 0.178
+    0.25-0.400: n= 1156 ROI  -2.29% [-10.59,  +6.19]  won 0.344
+    0.40-0.600: n= 3500 ROI  -3.80% [ -4.74,  -2.85]  won 0.495
+    0.60-0.750: n= 1374 ROI  -5.62% [ -9.46,  -1.48]  won 0.632
+    0.75-0.900: n=  248 ROI  -1.91% [ -8.86,  +4.30]  won 0.786
+    0.90-0.970: n=   19 ROI  -3.17% [-18.89,  +8.39]  won 0.895
+    0.97-0.995: n=0  won 0.000
+  k=10 min before close
+    0.01-0.100: n=  286 ROI -14.67% [-47.06, +17.22]  won 0.056
+    0.10-0.250: n=  832 ROI  -6.42% [-19.38,  +7.37]  won 0.177
+    0.25-0.400: n= 1196 ROI  -7.93% [-16.61,  +0.56]  won 0.310
+    0.40-0.600: n= 1672 ROI  -5.56% [ -7.40,  -3.63]  won 0.483
+    0.60-0.750: n= 1251 ROI  -1.52% [ -5.74,  +2.72]  won 0.675
+    0.75-0.900: n=  911 ROI  -1.31% [ -4.34,  +1.50]  won 0.817
+    0.90-0.970: n=  292 ROI  -1.49% [ -4.44,  +1.31]  won 0.918
+    0.97-0.995: n=   46 ROI  +1.87% [ +1.74,  +2.02]  won 1.000
+  k=5 min before close
+    0.01-0.100: n= 1029 ROI -37.00% [-60.59,  -7.01]  won 0.030
+    0.10-0.250: n=  851 ROI  -7.26% [-19.86,  +5.45]  won 0.166
+    0.25-0.400: n=  672 ROI  -4.50% [-15.51,  +6.36]  won 0.314
+    0.40-0.600: n=  758 ROI  -3.41% [ -4.92,  -1.71]  won 0.496
+    0.60-0.750: n=  630 ROI  -5.96% [-11.85,  -0.26]  won 0.651
+    0.75-0.900: n=  878 ROI  -1.78% [ -4.73,  +1.26]  won 0.820
+    0.90-0.970: n=  691 ROI  +1.62% [ -0.23,  +3.24]  won 0.954
+    0.97-0.995: n=  555 ROI  +0.36% [ -0.51,  +1.10]  won 0.989
+  k=3 min before close
+    0.01-0.100: n= 1096 ROI -20.08% [-46.85,  +8.83]  won 0.035
+    0.10-0.250: n=  605 ROI -12.93% [-30.79,  +6.81]  won 0.154
+    0.25-0.400: n=  420 ROI  +1.15% [ -9.91, +14.31]  won 0.333
+    0.40-0.600: n=  470 ROI  -2.74% [ -5.87,  +0.42]  won 0.496
+    0.60-0.750: n=  409 ROI  -7.64% [-14.72,  -1.20]  won 0.636
+    0.75-0.900: n=  618 ROI  -1.70% [ -5.62,  +1.75]  won 0.824
+    0.90-0.970: n=  647 ROI  +0.69% [ -1.51,  +2.73]  won 0.949
+    0.97-0.995: n=  682 ROI  +0.04% [ -0.72,  +0.78]  won 0.987
+  k=2 min before close
+    0.01-0.100: n=  918 ROI -17.43% [-42.64,  +8.44]  won 0.035
+    0.10-0.250: n=  430 ROI  +6.32% [-14.69, +27.45]  won 0.191
+    0.25-0.400: n=  306 ROI -28.61% [-43.05, -12.98]  won 0.239
+    0.40-0.600: n=  358 ROI  -4.46% [ -7.89,  -1.17]  won 0.489
+    0.60-0.750: n=  295 ROI  +6.87% [ -0.89, +14.54]  won 0.732
+    0.75-0.900: n=  430 ROI  -3.68% [ -8.34,  +0.70]  won 0.805
+    0.90-0.970: n=  499 ROI  -0.39% [ -2.51,  +1.76]  won 0.938
+    0.97-0.995: n=  617 ROI  -0.27% [ -1.32,  +0.62]  won 0.984
+  k=1 min before close
+    0.01-0.100: n=  537 ROI -25.24% [-54.95,  +5.95]  won 0.032
+    0.10-0.250: n=  226 ROI -17.19% [-40.27,  +4.89]  won 0.146
+    0.25-0.400: n=  127 ROI  +1.96% [-25.04, +26.29]  won 0.331
+    0.40-0.600: n=  140 ROI  -5.34% [-11.49,  +0.21]  won 0.486
+    0.60-0.750: n=  111 ROI -10.07% [-24.70,  +3.30]  won 0.622
+    0.75-0.900: n=  222 ROI  -0.31% [ -5.99,  +5.03]  won 0.833
+    0.90-0.970: n=  272 ROI  -0.06% [ -2.61,  +2.51]  won 0.941
+    0.97-0.995: n=  363 ROI  +0.59% [ -0.36,  +1.42]  won 0.992
+  YES side only vs NO side only (all prices 0.05-0.95):
+    k=14: YES n= 3241 ROI  -3.45% [ -6.42,  -0.68] | NO n= 3241 ROI  -4.75% [ -7.41,  -1.80]
+    k=10: YES n= 3144 ROI  -3.68% [ -6.73,  -0.77] | NO n= 3143 ROI  -3.55% [ -6.41,  -0.50]
+    k= 5: YES n= 2344 ROI  -2.58% [ -5.73,  +0.24] | NO n= 2344 ROI  -3.65% [ -6.40,  -0.66]
+    k= 3: YES n= 1658 ROI  -2.75% [ -6.02,  +0.67] | NO n= 1656 ROI  -3.40% [ -6.81,  -0.12]
+    k= 2: YES n= 1224 ROI  -2.38% [ -6.48,  +2.14] | NO n= 1215 ROI  -3.83% [ -7.99,  +0.07]
+    k= 1: YES n=  586 ROI  -2.25% [ -7.05,  +2.83] | NO n=  589 ROI  -4.52% [ -9.62,  +0.42]
+
+3. Buy the favourite late (side ask in band), taker after fee
+  ask 0.80-0.900 k=3: n=  452 ROI  -1.02% [ -4.98,  +2.76]
+  ask 0.80-0.900 k=2: n=  303 ROI  -4.14% [ -9.55,  +1.07]
+  ask 0.80-0.900 k=1: n=  165 ROI  -2.92% [ -9.13,  +2.98]
+  ask 0.90-0.950 k=3: n=  399 ROI  +0.56% [ -2.37,  +3.16]
+  ask 0.90-0.950 k=2: n=  318 ROI  -0.17% [ -3.26,  +2.96]
+  ask 0.90-0.950 k=1: n=  172 ROI  +0.74% [ -3.03,  +4.25]
+  ask 0.95-0.980 k=3: n=  402 ROI  +0.45% [ -1.02,  +1.84]
+  ask 0.95-0.980 k=2: n=  320 ROI  -0.65% [ -2.60,  +1.19]
+  ask 0.95-0.980 k=1: n=  198 ROI  -0.01% [ -2.35,  +2.10]
+  ask 0.98-0.995 k=3: n=  528 ROI  +0.12% [ -0.70,  +0.87]
+  ask 0.98-0.995 k=2: n=  478 ROI  -0.21% [ -1.39,  +0.67]
+  ask 0.98-0.995 k=1: n=  265 ROI  +0.29% [ -0.82,  +1.07]
+
+4. Maker: join the best bid at time t; pnl if filled (no fee). Fill proxies from later 1-min trade ranges:
+   "touched" = a later trade at or below our price; "through" = a later trade strictly below it (queue certainly cleared)
+  k=14 all     : n= 6482 ROI  +1.05% [ +1.03,  +1.07]
+  k=14 touched : n= 6394 ROI  -0.26% [ -0.58,  +0.02]
+  k=14 through : n= 6224 ROI  -2.98% [ -3.46,  -2.52]
+  k=10 all     : n= 6287 ROI  +1.02% [ +1.00,  +1.04]
+  k=10 touched : n= 6158 ROI  -0.66% [ -1.00,  -0.32]
+  k=10 through : n= 5957 ROI  -3.60% [ -4.24,  -2.92]
+  k= 5 all     : n= 4688 ROI  +0.92% [ +0.82,  +0.99]
+  k= 5 touched : n= 4577 ROI  -0.42% [ -0.71,  -0.15]
+  k= 5 through : n= 4409 ROI  -2.76% [ -3.26,  -2.28]
+  k= 2 all     : n= 2439 ROI  +1.00% [ +0.75,  +1.20]
+  k= 2 touched : n= 2346 ROI  -1.14% [ -1.82,  -0.52]
+  k= 2 through : n= 2277 ROI  -3.11% [ -4.17,  -2.14]
+
+5. Spot model fair vs Kalshi quote. Buy when fair - ask - fee >= margin (either side).
+   "same-minute" uses the quote at the same minute close as the spot print (optimistic: no reaction time);
+   "next-minute" uses the quote one minute later (pessimistic).
+  margin 0.02 k=14 same: n=  883 ROI  -5.53% [-11.72,  +0.79]
+  margin 0.02 k=14 next: n=  883 ROI  -6.01% [-12.26,  +0.45]
+  margin 0.02 k=10 same: n= 1269 ROI  -5.36% [-12.11,  +0.97]
+  margin 0.02 k=10 next: n= 1269 ROI  -6.25% [-12.52,  +0.02]
+  margin 0.02 k= 5 same: n= 1579 ROI  -8.18% [-15.00,  -1.55]
+  margin 0.02 k= 5 next: n= 1579 ROI  -6.32% [-12.88,  +0.03]
+  margin 0.02 k= 3 same: n= 1557 ROI  +0.42% [ -9.56, +11.05]
+  margin 0.02 k= 3 next: n= 1557 ROI  +1.49% [ -6.96, +10.08]
+  margin 0.02 k= 2 same: n= 1430 ROI  -5.04% [-15.97,  +6.03]
+  margin 0.02 k= 2 next: n= 1426 ROI  -1.35% [-10.55,  +8.72]
+  margin 0.02 k= 1 same: n=  978 ROI  -7.78% [-21.87,  +5.14]
+  margin 0.05 k=14 same: n=  239 ROI -12.23% [-25.59,  +1.75]
+  margin 0.05 k=14 next: n=  239 ROI -11.75% [-24.99,  +1.80]
+  margin 0.05 k=10 same: n=  457 ROI  -5.35% [-18.70,  +8.62]
+  margin 0.05 k=10 next: n=  457 ROI  -7.97% [-20.09,  +4.20]
+  margin 0.05 k= 5 same: n=  820 ROI -10.12% [-20.61,  +0.42]
+  margin 0.05 k= 5 next: n=  820 ROI  -9.52% [-20.42,  +1.75]
+  margin 0.05 k= 3 same: n=  940 ROI  -1.63% [-14.19, +10.67]
+  margin 0.05 k= 3 next: n=  940 ROI  -0.80% [-11.02,  +9.61]
+  margin 0.05 k= 2 same: n=  918 ROI  -4.62% [-15.89,  +7.46]
+  margin 0.05 k= 2 next: n=  917 ROI  +1.03% [ -8.21, +10.62]
+  margin 0.05 k= 1 same: n=  690 ROI  -6.62% [-23.70, +10.47]
+  margin 0.10 k=14 same: n=   23 ROI +19.60% [ -8.81, +49.25]
+  margin 0.10 k=14 next: n=   23 ROI +19.98% [ -7.50, +46.81]
+  margin 0.10 k=10 same: n=   53 ROI  -5.40% [-48.56, +37.77]
+  margin 0.10 k=10 next: n=   53 ROI  -9.00% [-49.05, +28.62]
+  margin 0.10 k= 5 same: n=  230 ROI -32.81% [-54.17,  -9.35]
+  margin 0.10 k= 5 next: n=  230 ROI -30.34% [-51.46,  -6.42]
+  margin 0.10 k= 3 same: n=  344 ROI  +1.26% [-16.36, +19.49]
+  margin 0.10 k= 3 next: n=  344 ROI  -0.19% [-16.70, +16.58]
+  margin 0.10 k= 2 same: n=  425 ROI  -1.44% [-21.21, +19.05]
+  margin 0.10 k= 2 next: n=  425 ROI  +4.72% [ -6.74, +15.57]
+  margin 0.10 k= 1 same: n=  409 ROI  -9.29% [-31.97, +12.17]
+  |fair - mid|: median 2.9 pts, share >= 5 pts 0.319, >= 10 pts 0.112 (n=17438)

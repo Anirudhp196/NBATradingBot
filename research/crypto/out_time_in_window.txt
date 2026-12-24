@@ -1,0 +1,21 @@
+83 windows recorded, 79 settled; 41 close times with a qualifying reading, 12-24 00:30 to 12-24 15:30 ET
+Each stretch: first qualifying reading in it, $10 at the walked Polymarket price, app fee. [90% range, windows resampled]
+
+minutes 1-3    n  44  won  22  Kalshi expected  25.8  Polymarket expected  22.7  avg price 52.3c  return -18.2% [-40%, +7%]  Kalshi-expected  +7.4%
+minutes 3-6    n  45  won  25  Kalshi expected  25.7  Polymarket expected  22.4  avg price 50.6c  return  -2.7% [-27%, +23%]  Kalshi-expected +10.5%
+minutes 6-9    n  44  won  27  Kalshi expected  28.4  Polymarket expected  25.1  avg price 57.7c  return  -0.7% [-24%, +24%]  Kalshi-expected +10.2%
+minutes 9-12   n  30  won  16  Kalshi expected  17.4  Polymarket expected  14.7  avg price 49.7c  return +12.9% [-20%, +53%]  Kalshi-expected +19.2%
+minutes 12-14  n  20  won   9  Kalshi expected  10.6  Polymarket expected   8.1  avg price 41.2c  return -16.2% [-41%, +13%]  Kalshi-expected +38.2%
+
+Same, gap 8+ points only
+minutes 1-3    n  15  won   7  Kalshi expected   9.1  Polymarket expected   7.6  avg price 50.9c  return -23.0% [-58%, +18%]  Kalshi-expected +13.7%
+minutes 3-6    n  13  won   8  Kalshi expected   7.6  Polymarket expected   6.2  avg price 48.6c  return +17.5% [-33%, +76%]  Kalshi-expected +15.2%
+minutes 6-9    n  13  won   7  Kalshi expected   8.4  Polymarket expected   6.9  avg price 54.2c  return -10.0% [-51%, +48%]  Kalshi-expected +16.9%
+minutes 9-12   n  14  won   8  Kalshi expected   8.3  Polymarket expected   6.5  avg price 46.9c  return +48.2% [-16%, +125%]  Kalshi-expected +29.9%
+minutes 12-14  n  14  won   5  Kalshi expected   7.1  Polymarket expected   4.9  avg price 35.6c  return -26.3% [-60%, +13%]  Kalshi-expected +50.6%
+
+By coin, all stretches
+BTC            n 105  won  66  Kalshi expected  65.8  Polymarket expected  57.2  avg price 55.0c  return  +8.7% [-8%, +27%]  Kalshi-expected +15.0%
+ETH            n  29  won  13  Kalshi expected  16.9  Polymarket expected  14.5  avg price 50.5c  return -22.5% [-39%, -2%]  Kalshi-expected +11.5%
+SOL            n  28  won  13  Kalshi expected  15.0  Polymarket expected  13.0  avg price 47.5c  return  -9.6% [-34%, +17%]  Kalshi-expected  +9.9%
+XRP            n  21  won   7  Kalshi expected  10.3  Polymarket expected   8.4  avg price 41.3c  return -41.9% [-69%, -8%]  Kalshi-expected +18.8%

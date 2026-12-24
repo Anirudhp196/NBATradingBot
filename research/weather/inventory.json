@@ -1,0 +1,1913 @@
+[
+ {
+  "series": "HIGHAUS",
+  "title": "Highest temperature in Austin",
+  "open": 0
+ },
+ {
+  "series": "HIGHCHI",
+  "title": "Highest temperature in Chicago",
+  "open": 0
+ },
+ {
+  "series": "HIGHMIA",
+  "title": "Highest temperature in Miami",
+  "open": 0
+ },
+ {
+  "series": "HIGHNY",
+  "title": "Highest temperature in NYC",
+  "open": 0
+ },
+ {
+  "series": "HIGHUS",
+  "title": "High temp in United States",
+  "open": 0
+ },
+ {
+  "series": "KXBIGGESTQUAKE",
+  "title": "Biggest earthquake",
+  "open": 10,
+  "events": [
+   "KXBIGGESTQUAKE-24DEC26"
+  ],
+  "vol24": 849.89,
+  "vol": 849.89,
+  "oi": 742.09,
+  "med_spread": 0.040000000000000036,
+  "med_touch_depth": 6.67,
+  "n_quoted": 10,
+  "sources": [
+   "the United States Geological Survey"
+  ]
+ },
+ {
+  "series": "KXCITIESWEATHER",
+  "title": "Highest temperature in cities",
+  "open": 0
+ },
+ {
+  "series": "KXDENHIGH",
+  "title": "Highest temperature in Denver",
+  "open": 0
+ },
+ {
+  "series": "KXDVHIGH",
+  "title": "Death Valley temperature",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHAUS",
+  "title": "Highest temperature in Austin",
+  "open": 12,
+  "events": [
+   "KXHIGHAUS-26DEC23",
+   "KXHIGHAUS-26DEC24"
+  ],
+  "vol24": 71726.19,
+  "vol": 85340.19000000002,
+  "oi": 65686.74,
+  "med_spread": 0.019999999999999962,
+  "med_touch_depth": 16.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHCEBBR",
+  "title": "Brussels daily high temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXHIGHCEBBR-26DEC24"
+  ],
+  "vol24": 14.0,
+  "vol": 14.0,
+  "oi": 14.0,
+  "med_spread": 0.13,
+  "med_touch_depth": 7.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHCEDDB",
+  "title": "Berlin daily high temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXHIGHCEDDB-26DEC24"
+  ],
+  "vol24": 17.0,
+  "vol": 17.0,
+  "oi": 17.0,
+  "med_spread": 0.19999999999999996,
+  "med_touch_depth": 3.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHCEGLL",
+  "title": "London daily high temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXHIGHCEGLL-26DEC24"
+  ],
+  "vol24": 14.0,
+  "vol": 14.0,
+  "oi": 14.0,
+  "med_spread": 0.17,
+  "med_touch_depth": 7.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHCEHAM",
+  "title": "Amsterdam daily high temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXHIGHCEHAM-26DEC24"
+  ],
+  "vol24": 83.0,
+  "vol": 83.0,
+  "oi": 78.0,
+  "med_spread": 0.8,
+  "med_touch_depth": 11.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHCHI",
+  "title": "Highest temperature in Chicago",
+  "open": 12,
+  "events": [
+   "KXHIGHCHI-26DEC23",
+   "KXHIGHCHI-26DEC24"
+  ],
+  "vol24": 41042.64,
+  "vol": 46278.100000000006,
+  "oi": 36938.57,
+  "med_spread": 0.01,
+  "med_touch_depth": 0.01,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHCLSGG",
+  "title": "Geneva daily high temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXHIGHCLSGG-26DEC24"
+  ],
+  "vol24": 12.0,
+  "vol": 12.0,
+  "oi": 12.0,
+  "med_spread": 0.95,
+  "med_touch_depth": 11.0,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHCLTFM",
+  "title": "Istanbul daily high temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXHIGHCLTFM-26DEC24"
+  ],
+  "vol24": 25.0,
+  "vol": 25.0,
+  "oi": 24.0,
+  "med_spread": 0.95,
+  "med_touch_depth": 11.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHCMMMX",
+  "title": "Mexico City daily high temperature (\u00b0C)",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHCRJTT",
+  "title": "Tokyo daily high temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXHIGHCRJTT-26DEC24"
+  ],
+  "vol24": 109.0,
+  "vol": 109.0,
+  "oi": 94.0,
+  "med_spread": 0.16,
+  "med_touch_depth": 7.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHCRKSI",
+  "title": "Seoul daily high temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXHIGHCRKSI-26DEC24"
+  ],
+  "vol24": 138.0,
+  "vol": 138.0,
+  "oi": 137.0,
+  "med_spread": 0.66,
+  "med_touch_depth": 1.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHCSBGR",
+  "title": "S\u00e3o Paulo daily high temperature (\u00b0C)",
+  "open": 12,
+  "events": [
+   "KXHIGHCSBGR-26DEC23",
+   "KXHIGHCSBGR-26DEC24"
+  ],
+  "vol24": 282.0,
+  "vol": 284.0,
+  "oi": 283.0,
+  "med_spread": 0.96,
+  "med_touch_depth": 11.0,
+  "n_quoted": 6,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHCVHHH",
+  "title": "Hong Kong daily high temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXHIGHCVHHH-26DEC24"
+  ],
+  "vol24": 38.0,
+  "vol": 38.0,
+  "oi": 38.0,
+  "med_spread": 0.94,
+  "med_touch_depth": 12.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHDEN",
+  "title": "Highest temperature in Denver",
+  "open": 12,
+  "events": [
+   "KXHIGHDEN-26DEC23",
+   "KXHIGHDEN-26DEC24"
+  ],
+  "vol24": 27301.62,
+  "vol": 29739.7,
+  "oi": 22588.05,
+  "med_spread": 0.020000000000000018,
+  "med_touch_depth": 25.0,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHHOU",
+  "title": "Highest temperature in Houston",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHLAX",
+  "title": "Highest temperature in Los Angeles",
+  "open": 12,
+  "events": [
+   "KXHIGHLAX-26DEC23",
+   "KXHIGHLAX-26DEC24"
+  ],
+  "vol24": 81408.66,
+  "vol": 90462.15,
+  "oi": 68144.17,
+  "med_spread": 0.010000000000000009,
+  "med_touch_depth": 10.01,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHMIA",
+  "title": "Highest temperature in Miami",
+  "open": 12,
+  "events": [
+   "KXHIGHMIA-26DEC23",
+   "KXHIGHMIA-26DEC24"
+  ],
+  "vol24": 46545.18,
+  "vol": 53300.92,
+  "oi": 39641.36,
+  "med_spread": 0.010000000000000009,
+  "med_touch_depth": 35.7,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHNY",
+  "title": "Highest temperature in NYC",
+  "open": 12,
+  "events": [
+   "KXHIGHNY-26DEC23",
+   "KXHIGHNY-26DEC24"
+  ],
+  "vol24": 138102.39,
+  "vol": 152526.65,
+  "oi": 112515.57,
+  "med_spread": 0.020000000000000004,
+  "med_touch_depth": 8.01,
+  "n_quoted": 6,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHOU",
+  "title": "Highest temperature in Houston",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHPHIL",
+  "title": "Highest temperature in Philadelphia",
+  "open": 12,
+  "events": [
+   "KXHIGHPHIL-26DEC23",
+   "KXHIGHPHIL-26DEC24"
+  ],
+  "vol24": 27594.64,
+  "vol": 31115.420000000006,
+  "oi": 21546.67,
+  "med_spread": 0.03999999999999998,
+  "med_touch_depth": 23.99,
+  "n_quoted": 6,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTATL",
+  "title": "Atlanta Max Temperature",
+  "open": 12,
+  "events": [
+   "KXHIGHTATL-26DEC23",
+   "KXHIGHTATL-26DEC24"
+  ],
+  "vol24": 24699.31,
+  "vol": 26064.109999999997,
+  "oi": 18273.969999999998,
+  "med_spread": 0.030000000000000013,
+  "med_touch_depth": 8.98,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTBOS",
+  "title": "Boston Maximum Daily Temperature",
+  "open": 12,
+  "events": [
+   "KXHIGHTBOS-26DEC23",
+   "KXHIGHTBOS-26DEC24"
+  ],
+  "vol24": 19503.48,
+  "vol": 21785.119999999995,
+  "oi": 13792.949999999999,
+  "med_spread": 0.030000000000000027,
+  "med_touch_depth": 5.0,
+  "n_quoted": 7,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTCYYZ",
+  "title": "Daily high temp Toronto",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTDAL",
+  "title": "Dallas Maximum Temperature",
+  "open": 12,
+  "events": [
+   "KXHIGHTDAL-26DEC23",
+   "KXHIGHTDAL-26DEC24"
+  ],
+  "vol24": 43283.57,
+  "vol": 47800.26,
+  "oi": 43508.880000000005,
+  "med_spread": 0.010000000000000009,
+  "med_touch_depth": 4.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTDC",
+  "title": "Washington DC Daily Max Temp",
+  "open": 12,
+  "events": [
+   "KXHIGHTDC-26DEC23",
+   "KXHIGHTDC-26DEC24"
+  ],
+  "vol24": 18817.67,
+  "vol": 20144.559999999998,
+  "oi": 16409.71,
+  "med_spread": 0.01,
+  "med_touch_depth": 7.0,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTEBBR",
+  "title": "Daily high temp Brussels",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTEDDB",
+  "title": "Daily high temp Berlin",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTEDDF",
+  "title": "Daily high temp Frankfurt",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTEGLL",
+  "title": "Daily high temp London ",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTEHAM",
+  "title": "Amsterdam Daily High Temperature",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTEWR",
+  "title": "Newark, NJ (EWR) Daily Max Temp",
+  "open": 12,
+  "events": [
+   "KXHIGHTEWR-26DEC23",
+   "KXHIGHTEWR-26DEC24"
+  ],
+  "vol24": 2576.89,
+  "vol": 2913.89,
+  "oi": 2507.1,
+  "med_spread": 0.06,
+  "med_touch_depth": 3.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTHOU",
+  "title": "Daily High Temperature Houston",
+  "open": 12,
+  "events": [
+   "KXHIGHTHOU-26DEC23",
+   "KXHIGHTHOU-26DEC24"
+  ],
+  "vol24": 89773.21,
+  "vol": 98432.35000000002,
+  "oi": 91524.98,
+  "med_spread": 0.010000000000000009,
+  "med_touch_depth": 11.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTKSAN",
+  "title": "Daily High Temperature San Diego",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTLFPG",
+  "title": "Daily high temp Paris",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTLSGG",
+  "title": "Daily high temp Geneva",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTLTFM",
+  "title": "Daily high temp Istanbul",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTLV",
+  "title": "Las Vegas Max Daily Temperature",
+  "open": 12,
+  "events": [
+   "KXHIGHTLV-26DEC23",
+   "KXHIGHTLV-26DEC24"
+  ],
+  "vol24": 9910.690000000002,
+  "vol": 11080.66,
+  "oi": 8838.18,
+  "med_spread": 0.020000000000000018,
+  "med_touch_depth": 12.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTMEM",
+  "title": "Highest temperature in Memphis",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTMIN",
+  "title": "Minneapolis Daily High Temperature",
+  "open": 12,
+  "events": [
+   "KXHIGHTMIN-26DEC23",
+   "KXHIGHTMIN-26DEC24"
+  ],
+  "vol24": 12054.210000000001,
+  "vol": 14045.25,
+  "oi": 12147.190000000002,
+  "med_spread": 0.020000000000000004,
+  "med_touch_depth": 3.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTMMMX",
+  "title": "Daily high temp Mexico City",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTNOLA",
+  "title": "New Orleans Max temp Daily",
+  "open": 12,
+  "events": [
+   "KXHIGHTNOLA-26DEC23",
+   "KXHIGHTNOLA-26DEC24"
+  ],
+  "vol24": 13495.92,
+  "vol": 16598.44,
+  "oi": 14658.48,
+  "med_spread": 0.03,
+  "med_touch_depth": 17.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTOKC",
+  "title": "Oklahoma City Maximum High Temperature",
+  "open": 12,
+  "events": [
+   "KXHIGHTOKC-26DEC23",
+   "KXHIGHTOKC-26DEC24"
+  ],
+  "vol24": 8659.119999999999,
+  "vol": 13629.51,
+  "oi": 10972.630000000001,
+  "med_spread": 0.020000000000000004,
+  "med_touch_depth": 18.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTOMDB",
+  "title": "Daily high temp Dubai",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTORL",
+  "title": "Highest temperature in Orlando",
+  "open": 12,
+  "events": [
+   "KXHIGHTORL-26DEC23",
+   "KXHIGHTORL-26DEC24"
+  ],
+  "vol24": 586.3199999999999,
+  "vol": 598.3199999999999,
+  "oi": 552.21,
+  "med_spread": 0.13,
+  "med_touch_depth": 10.0,
+  "n_quoted": 6,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTPHX",
+  "title": "Phoenix High Temperature Daily",
+  "open": 12,
+  "events": [
+   "KXHIGHTPHX-26DEC23",
+   "KXHIGHTPHX-26DEC24"
+  ],
+  "vol24": 14188.400000000001,
+  "vol": 16300.29,
+  "oi": 11322.66,
+  "med_spread": 0.010000000000000009,
+  "med_touch_depth": 51.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTRJTT",
+  "title": "Daily high temp Tokyo",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTRKSI",
+  "title": "Daily high temp Seoul",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTSAN",
+  "title": "High Temperature San Diego",
+  "open": 12,
+  "events": [
+   "KXHIGHTSAN-26DEC23",
+   "KXHIGHTSAN-26DEC24"
+  ],
+  "vol24": 4263.96,
+  "vol": 6571.58,
+  "oi": 4724.89,
+  "med_spread": 0.07999999999999996,
+  "med_touch_depth": 49.64,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTSATX",
+  "title": "San Antonio Daily Maximum Temperature",
+  "open": 12,
+  "events": [
+   "KXHIGHTSATX-26DEC23",
+   "KXHIGHTSATX-26DEC24"
+  ],
+  "vol24": 25043.829999999998,
+  "vol": 29188.97,
+  "oi": 23808.719999999998,
+  "med_spread": 0.010000000000000009,
+  "med_touch_depth": 73.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTSBGR",
+  "title": "Daly high temp Sao Paulo",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTSDF",
+  "title": "HIGHEST Temperature Louisville",
+  "open": 12,
+  "events": [
+   "KXHIGHTSDF-26DEC23",
+   "KXHIGHTSDF-26DEC24"
+  ],
+  "vol24": 2701.87,
+  "vol": 3279.87,
+  "oi": 2678.9300000000003,
+  "med_spread": 0.04000000000000001,
+  "med_touch_depth": 1.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTSEA",
+  "title": "Seattle Maximum Temperature Daily",
+  "open": 12,
+  "events": [
+   "KXHIGHTSEA-26DEC23",
+   "KXHIGHTSEA-26DEC24"
+  ],
+  "vol24": 26551.8,
+  "vol": 28624.72,
+  "oi": 24830.08,
+  "med_spread": 0.010000000000000009,
+  "med_touch_depth": 26.0,
+  "n_quoted": 7,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTSFO",
+  "title": "San Francisco High Temperature Daily",
+  "open": 12,
+  "events": [
+   "KXHIGHTSFO-26DEC23",
+   "KXHIGHTSFO-26DEC24"
+  ],
+  "vol24": 22888.989999999998,
+  "vol": 24171.85,
+  "oi": 16582.89,
+  "med_spread": 0.03999999999999998,
+  "med_touch_depth": 34.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTTTN",
+  "title": "Trenton, NJ Daily Max Temp",
+  "open": 12,
+  "events": [
+   "KXHIGHTTTN-26DEC23",
+   "KXHIGHTTTN-26DEC24"
+  ],
+  "vol24": 2697.08,
+  "vol": 3105.08,
+  "oi": 2710.62,
+  "med_spread": 0.039999999999999994,
+  "med_touch_depth": 19.0,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXHIGHTVABB",
+  "title": "Daily high temp Mumbai",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTVHHH",
+  "title": "Daily high temp Hong Kong",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTWSSS",
+  "title": "Daily high temp Singapore",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTYSSY",
+  "title": "Daily high temp Sydney",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTZBAA",
+  "title": "Beijing Daily High Temperature",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHTZSPD",
+  "title": "Daily high temp Shanghai",
+  "open": 0
+ },
+ {
+  "series": "KXHIGHUS",
+  "title": "High temp in United States",
+  "open": 0
+ },
+ {
+  "series": "KXHOUHIGH",
+  "title": "Highest temperature in Houston",
+  "open": 0
+ },
+ {
+  "series": "KXLOWAUS",
+  "title": "Lowest temperature in Austin",
+  "open": 0
+ },
+ {
+  "series": "KXLOWCEBBR",
+  "title": "Brussels daily low temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXLOWCEBBR-26DEC24"
+  ],
+  "vol24": 2.0,
+  "vol": 2.0,
+  "oi": 2.0,
+  "med_spread": 0.96,
+  "med_touch_depth": 1.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWCEDDB",
+  "title": "Berlin daily low temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXLOWCEDDB-26DEC24"
+  ],
+  "vol24": 12.0,
+  "vol": 12.0,
+  "oi": 12.0,
+  "med_spread": 0.96,
+  "med_touch_depth": 1.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWCEGLL",
+  "title": "London daily low temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXLOWCEGLL-26DEC24"
+  ],
+  "vol24": 3.0,
+  "vol": 3.0,
+  "oi": 3.0,
+  "med_spread": 0.1,
+  "med_touch_depth": 2.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWCEHAM",
+  "title": "Amsterdam daily low temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXLOWCEHAM-26DEC24"
+  ],
+  "vol24": 3.0,
+  "vol": 3.0,
+  "oi": 3.0,
+  "med_spread": 0.96,
+  "med_touch_depth": 2.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWCHI",
+  "title": "Lowest temperature in Chicago",
+  "open": 0
+ },
+ {
+  "series": "KXLOWCLSGG",
+  "title": "Geneva daily low temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXLOWCLSGG-26DEC24"
+  ],
+  "vol24": 9.0,
+  "vol": 9.0,
+  "oi": 9.0,
+  "med_spread": 0.96,
+  "med_touch_depth": 2.0,
+  "n_quoted": 2,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWCLTFM",
+  "title": "Istanbul daily low temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXLOWCLTFM-26DEC24"
+  ],
+  "vol24": 53.0,
+  "vol": 53.0,
+  "oi": 53.0,
+  "med_spread": 0.96,
+  "med_touch_depth": 2.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWCMMMX",
+  "title": "Mexico City daily low temperature (\u00b0C)",
+  "open": 0
+ },
+ {
+  "series": "KXLOWCRJTT",
+  "title": "Tokyo daily low temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXLOWCRJTT-26DEC24"
+  ],
+  "vol24": 4.0,
+  "vol": 4.0,
+  "oi": 4.0,
+  "med_spread": 0.09999999999999998,
+  "med_touch_depth": 1.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWCRKSI",
+  "title": "Seoul daily low temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXLOWCRKSI-26DEC24"
+  ],
+  "vol24": 51.0,
+  "vol": 51.0,
+  "oi": 49.0,
+  "med_spread": 0.030000000000000027,
+  "med_touch_depth": 4.0,
+  "n_quoted": 1,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWCSBGR",
+  "title": "S\u00e3o Paulo daily low temperature (\u00b0C)",
+  "open": 12,
+  "events": [
+   "KXLOWCSBGR-26DEC23",
+   "KXLOWCSBGR-26DEC24"
+  ],
+  "vol24": 26.0,
+  "vol": 36.0,
+  "oi": 36.0,
+  "med_spread": 0.98,
+  "med_touch_depth": 1.0,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWCVHHH",
+  "title": "Hong Kong daily low temperature (\u00b0C)",
+  "open": 6,
+  "events": [
+   "KXLOWCVHHH-26DEC24"
+  ],
+  "vol24": 4.0,
+  "vol": 4.0,
+  "oi": 4.0,
+  "med_spread": 0.96,
+  "med_touch_depth": 1.0,
+  "n_quoted": 3,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWDEN",
+  "title": "Lowest temperature in Denver",
+  "open": 0
+ },
+ {
+  "series": "KXLOWLAX",
+  "title": "Lowest temperature in Los Angeles",
+  "open": 0
+ },
+ {
+  "series": "KXLOWMIA",
+  "title": "Lowest temperature in Miami",
+  "open": 0
+ },
+ {
+  "series": "KXLOWNY",
+  "title": "Lowest Temperature in NYC",
+  "open": 0
+ },
+ {
+  "series": "KXLOWNYC",
+  "title": "Lowest temperature in New York",
+  "open": 0
+ },
+ {
+  "series": "KXLOWPHIL",
+  "title": "Lowest temperature in Philadelphia",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTATL",
+  "title": "Low Temperature Atlanta",
+  "open": 12,
+  "events": [
+   "KXLOWTATL-26DEC23",
+   "KXLOWTATL-26DEC24"
+  ],
+  "vol24": 19500.46,
+  "vol": 33037.93,
+  "oi": 18747.93,
+  "med_spread": 0.020000000000000018,
+  "med_touch_depth": 35.02,
+  "n_quoted": 6,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTAUS",
+  "title": "Lowest temperature in Austin",
+  "open": 12,
+  "events": [
+   "KXLOWTAUS-26DEC23",
+   "KXLOWTAUS-26DEC24"
+  ],
+  "vol24": 3128.8599999999997,
+  "vol": 3710.22,
+  "oi": 2359.6800000000003,
+  "med_spread": 0.04000000000000001,
+  "med_touch_depth": 8.0,
+  "n_quoted": 11,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTBOS",
+  "title": "Low Temperature Boston",
+  "open": 12,
+  "events": [
+   "KXLOWTBOS-26DEC23",
+   "KXLOWTBOS-26DEC24"
+  ],
+  "vol24": 2802.32,
+  "vol": 3006.3700000000003,
+  "oi": 2405.6,
+  "med_spread": 0.05,
+  "med_touch_depth": 1.0,
+  "n_quoted": 2,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTCHI",
+  "title": "Lowest Temperature Chicago",
+  "open": 12,
+  "events": [
+   "KXLOWTCHI-26DEC23",
+   "KXLOWTCHI-26DEC24"
+  ],
+  "vol24": 7904.29,
+  "vol": 9803.97,
+  "oi": 6633.99,
+  "med_spread": 0.05,
+  "med_touch_depth": 5.0,
+  "n_quoted": 6,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTCYYZ",
+  "title": "Daily low temp Toronto",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTDAL",
+  "title": "Lowest temperature Dallas",
+  "open": 12,
+  "events": [
+   "KXLOWTDAL-26DEC23",
+   "KXLOWTDAL-26DEC24"
+  ],
+  "vol24": 2926.75,
+  "vol": 3396.75,
+  "oi": 2282.83,
+  "med_spread": 0.05,
+  "med_touch_depth": 6.0,
+  "n_quoted": 7,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTDC",
+  "title": "Lowest Temperature DC ",
+  "open": 12,
+  "events": [
+   "KXLOWTDC-26DEC23",
+   "KXLOWTDC-26DEC24"
+  ],
+  "vol24": 4552.46,
+  "vol": 5053.8,
+  "oi": 4598.15,
+  "med_spread": 0.06000000000000001,
+  "med_touch_depth": 1.0,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTDEN",
+  "title": "Lowest temperature in Denver",
+  "open": 12,
+  "events": [
+   "KXLOWTDEN-26DEC23",
+   "KXLOWTDEN-26DEC24"
+  ],
+  "vol24": 6929.799999999999,
+  "vol": 7670.799999999999,
+  "oi": 6632.640000000001,
+  "med_spread": 0.05,
+  "med_touch_depth": 4.0,
+  "n_quoted": 9,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTEBBR",
+  "title": "Daily low temp Brussels",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTEDDB",
+  "title": "Daily Low Temp Berlin ",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTEDDF",
+  "title": "Daily low temp Frankfurt",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTEGLL",
+  "title": "Daily low temp London",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTEHAM",
+  "title": "Amsterdam Daily Low Temperature",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTEWR",
+  "title": "Newark, NJ (EWR) Daily Low Temp",
+  "open": 12,
+  "events": [
+   "KXLOWTEWR-26DEC23",
+   "KXLOWTEWR-26DEC24"
+  ],
+  "vol24": 4887.48,
+  "vol": 5293.51,
+  "oi": 2667.1,
+  "med_spread": 0.010000000000000009,
+  "med_touch_depth": 1.0,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTHOU",
+  "title": "Low Temperature Houston",
+  "open": 12,
+  "events": [
+   "KXLOWTHOU-26DEC23",
+   "KXLOWTHOU-26DEC24"
+  ],
+  "vol24": 4877.799999999999,
+  "vol": 6140.34,
+  "oi": 4371.07,
+  "med_spread": 0.030000000000000002,
+  "med_touch_depth": 4.0,
+  "n_quoted": 9,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTKSAN",
+  "title": "Low Temperature San Diego",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTLAX",
+  "title": "Lowest Temperature in LA",
+  "open": 12,
+  "events": [
+   "KXLOWTLAX-26DEC23",
+   "KXLOWTLAX-26DEC24"
+  ],
+  "vol24": 6660.23,
+  "vol": 6951.36,
+  "oi": 6503.63,
+  "med_spread": 0.019999999999999997,
+  "med_touch_depth": 7.0,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTLFPG",
+  "title": "Daily low temp Paris ",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTLSGG",
+  "title": "Daily low temperature Geneva",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTLSSG",
+  "title": "Daily low temp Geneva",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTLTFM",
+  "title": "Daily low temp Istanbul",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTLV",
+  "title": "Las Vegas Daily Low Temperature",
+  "open": 12,
+  "events": [
+   "KXLOWTLV-26DEC23",
+   "KXLOWTLV-26DEC24"
+  ],
+  "vol24": 1905.0500000000002,
+  "vol": 2539.05,
+  "oi": 1889.1200000000001,
+  "med_spread": 0.07000000000000006,
+  "med_touch_depth": 1.0,
+  "n_quoted": 6,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTMEM",
+  "title": "Lowest temperature in Memphis",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTMIA",
+  "title": "Lowest temperature in Miami",
+  "open": 12,
+  "events": [
+   "KXLOWTMIA-26DEC23",
+   "KXLOWTMIA-26DEC24"
+  ],
+  "vol24": 4743.09,
+  "vol": 5730.740000000002,
+  "oi": 4215.080000000001,
+  "med_spread": 0.06,
+  "med_touch_depth": 5.0,
+  "n_quoted": 8,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTMIN",
+  "title": "Low temperature Minneapolis",
+  "open": 12,
+  "events": [
+   "KXLOWTMIN-26DEC23",
+   "KXLOWTMIN-26DEC24"
+  ],
+  "vol24": 3239.55,
+  "vol": 4087.56,
+  "oi": 2379.2100000000005,
+  "med_spread": 0.09000000000000001,
+  "med_touch_depth": 4.0,
+  "n_quoted": 8,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTMMMX",
+  "title": "Daily low temp Mexico City",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTNOLA",
+  "title": "NOLA Low Temperature",
+  "open": 12,
+  "events": [
+   "KXLOWTNOLA-26DEC23",
+   "KXLOWTNOLA-26DEC24"
+  ],
+  "vol24": 3803.46,
+  "vol": 4901.59,
+  "oi": 3092.7299999999996,
+  "med_spread": 0.039999999999999994,
+  "med_touch_depth": 6.0,
+  "n_quoted": 7,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTNYC",
+  "title": "Lowest temperature in NYC",
+  "open": 12,
+  "events": [
+   "KXLOWTNYC-26DEC23",
+   "KXLOWTNYC-26DEC24"
+  ],
+  "vol24": 15720.61,
+  "vol": 17382.52,
+  "oi": 12575.44,
+  "med_spread": 0.020000000000000018,
+  "med_touch_depth": 7.0,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTOKC",
+  "title": "Low Temperature Oklahoma City",
+  "open": 12,
+  "events": [
+   "KXLOWTOKC-26DEC23",
+   "KXLOWTOKC-26DEC24"
+  ],
+  "vol24": 1096.32,
+  "vol": 1452.2899999999997,
+  "oi": 1205.67,
+  "med_spread": 0.020000000000000018,
+  "med_touch_depth": 4.0,
+  "n_quoted": 8,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTOMDB",
+  "title": "Daily low temp Dubai",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTORL",
+  "title": "Lowest temperature in Orlando",
+  "open": 12,
+  "events": [
+   "KXLOWTORL-26DEC23",
+   "KXLOWTORL-26DEC24"
+  ],
+  "vol24": 559.21,
+  "vol": 559.21,
+  "oi": 521.21,
+  "med_spread": 0.18999999999999997,
+  "med_touch_depth": 10.0,
+  "n_quoted": 6,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTPHIL",
+  "title": "Lowest temperature in Philadelphia",
+  "open": 12,
+  "events": [
+   "KXLOWTPHIL-26DEC23",
+   "KXLOWTPHIL-26DEC24"
+  ],
+  "vol24": 42762.009999999995,
+  "vol": 43687.380000000005,
+  "oi": 41065.520000000004,
+  "med_spread": 0.020000000000000018,
+  "med_touch_depth": 18.0,
+  "n_quoted": 6,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTPHX",
+  "title": "Low Temperature Phoenix",
+  "open": 12,
+  "events": [
+   "KXLOWTPHX-26DEC23",
+   "KXLOWTPHX-26DEC24"
+  ],
+  "vol24": 12156.599999999999,
+  "vol": 12393.529999999999,
+  "oi": 11035.919999999998,
+  "med_spread": 0.04000000000000001,
+  "med_touch_depth": 20.0,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTRJTT",
+  "title": "Daily low temp Tokyo",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTRKSI",
+  "title": "Daily low temp Seoul",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTSAN",
+  "title": "Low Temperature San Diego",
+  "open": 12,
+  "events": [
+   "KXLOWTSAN-26DEC23",
+   "KXLOWTSAN-26DEC24"
+  ],
+  "vol24": 7468.7300000000005,
+  "vol": 16443.47,
+  "oi": 4390.91,
+  "med_spread": 0.08,
+  "med_touch_depth": 8.0,
+  "n_quoted": 6,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTSATX",
+  "title": "Lowest Temperature SATX",
+  "open": 12,
+  "events": [
+   "KXLOWTSATX-26DEC23",
+   "KXLOWTSATX-26DEC24"
+  ],
+  "vol24": 1715.54,
+  "vol": 2277.58,
+  "oi": 1758.13,
+  "med_spread": 0.03,
+  "med_touch_depth": 1.0,
+  "n_quoted": 8,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTSBGR",
+  "title": "Daily low temp Sao Paulo ",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTSDF",
+  "title": "Lowest Temperature SDF",
+  "open": 12,
+  "events": [
+   "KXLOWTSDF-26DEC23",
+   "KXLOWTSDF-26DEC24"
+  ],
+  "vol24": 2614.8900000000003,
+  "vol": 3009.96,
+  "oi": 1888.98,
+  "med_spread": 0.09000000000000001,
+  "med_touch_depth": 5.0,
+  "n_quoted": 9,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTSEA",
+  "title": "Low Temperature Seattle",
+  "open": 12,
+  "events": [
+   "KXLOWTSEA-26DEC23",
+   "KXLOWTSEA-26DEC24"
+  ],
+  "vol24": 1769.7199999999998,
+  "vol": 2342.69,
+  "oi": 1900.8899999999999,
+  "med_spread": 0.07,
+  "med_touch_depth": 14.0,
+  "n_quoted": 4,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTSFO",
+  "title": "Lowest Temperature San Francisco",
+  "open": 12,
+  "events": [
+   "KXLOWTSFO-26DEC23",
+   "KXLOWTSFO-26DEC24"
+  ],
+  "vol24": 2911.78,
+  "vol": 3286.15,
+  "oi": 2607.28,
+  "med_spread": 0.030000000000000013,
+  "med_touch_depth": 7.0,
+  "n_quoted": 5,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTTTN",
+  "title": "Trenton Daily low temp ",
+  "open": 12,
+  "events": [
+   "KXLOWTTTN-26DEC23",
+   "KXLOWTTTN-26DEC24"
+  ],
+  "vol24": 2001.39,
+  "vol": 2120.63,
+  "oi": 1685.49,
+  "med_spread": 0.03,
+  "med_touch_depth": 1.0,
+  "n_quoted": 6,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXLOWTVABB",
+  "title": "Daily low temp Mumbai",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTVHHH",
+  "title": "Daily low temp Hong Kong",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTWSSS",
+  "title": "Daily low temp Singapore",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTYSSY",
+  "title": "Daily low temp Sydney",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTZBAA",
+  "title": "Beijing Daily Low Temperature",
+  "open": 0
+ },
+ {
+  "series": "KXLOWTZSPD",
+  "title": "Daily low temp Shanghai",
+  "open": 0
+ },
+ {
+  "series": "KXRAIN",
+  "title": "Where will it rain daily",
+  "open": 79,
+  "events": [
+   "KXRAIN-26DEC23",
+   "KXRAIN-26DEC24"
+  ],
+  "vol24": 790636.8199999998,
+  "vol": 888549.8999999999,
+  "oi": 463562.05,
+  "med_spread": 0.010000000000000009,
+  "med_touch_depth": 30.0,
+  "n_quoted": 20,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXRAIND",
+  "title": "Rain Daily",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDAUS",
+  "title": "Daily Rain - Austin",
+  "open": 1,
+  "events": [
+   "KXRAINDAUS-14FEB27"
+  ],
+  "vol24": 0.0,
+  "vol": 4.7,
+  "oi": 3.7,
+  "med_spread": 0.15999999999999998,
+  "med_touch_depth": 13.0,
+  "n_quoted": 1,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXRAINDBOS",
+  "title": "Daily Rain - Boston",
+  "open": 1,
+  "events": [
+   "KXRAINDBOS-261231"
+  ],
+  "vol24": 0.0,
+  "vol": 91.0,
+  "oi": 91.0,
+  "med_spread": 0.09,
+  "med_touch_depth": 19.0,
+  "n_quoted": 1,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXRAINDC",
+  "title": "Daily Rain DC",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDCHI",
+  "title": "Daily Rain - Chicago",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDCLL",
+  "title": "Daily Rain - College Station",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDCOACHELLA",
+  "title": "Daily Rain - Coachella",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDDAL",
+  "title": "Daily Rain - Dallas",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDDC",
+  "title": "Daily Rain - Washington, DC",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDDET",
+  "title": "Daily Rain - Detroit",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDHOU",
+  "title": "Daily Rain - Houston",
+  "open": 1,
+  "events": [
+   "KXRAINDHOU-270117"
+  ],
+  "vol24": 0.0,
+  "vol": 111.53,
+  "oi": 2.53,
+  "med_spread": 0.19,
+  "med_touch_depth": 0.38,
+  "n_quoted": 1,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXRAINDIND",
+  "title": "Daily Rain - Indianapolis",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDLAX",
+  "title": "Daily Rain - Los Angeles",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDLV",
+  "title": "Daily Rain - Las Vegas",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDMIA",
+  "title": "Daily Rain - Miami",
+  "open": 1,
+  "events": [
+   "KXRAINDMIA-270131"
+  ],
+  "vol24": 0.0,
+  "vol": 6.62,
+  "oi": 6.62,
+  "med_spread": 0.17999999999999997,
+  "med_touch_depth": 13.0,
+  "n_quoted": 1,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXRAINDMKE",
+  "title": "Daily Rain - Milwaukee",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDNOLA",
+  "title": "Daily Rain - New Orleans",
+  "open": 1,
+  "events": [
+   "KXRAINDNOLA-270209"
+  ],
+  "vol24": 0.0,
+  "vol": 0.0,
+  "oi": 0.0,
+  "med_spread": 0.17999999999999997,
+  "med_touch_depth": 13.0,
+  "n_quoted": 1,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXRAINDNYC",
+  "title": "Daily Rain - NYC",
+  "open": 1,
+  "events": [
+   "KXRAINDNYC-261231"
+  ],
+  "vol24": 0.0,
+  "vol": 125.57,
+  "oi": 107.0,
+  "med_spread": 0.08000000000000002,
+  "med_touch_depth": 5.0,
+  "n_quoted": 1,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXRAINDPARIS",
+  "title": "Daily Rain - Paris ",
+  "open": 1,
+  "events": [
+   "KXRAINDPARIS-03SEP27"
+  ],
+  "vol24": 0.19,
+  "vol": 23848.36,
+  "oi": 1312.68,
+  "med_spread": 0.010000000000000009,
+  "med_touch_depth": 7.31,
+  "n_quoted": 1,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXRAINDPHIL",
+  "title": "Daily Rain - Philadelphia",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDPIT",
+  "title": "Daily Rain - Pittsburgh",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDSAN",
+  "title": "Daily Rain - San Diego",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDSATX",
+  "title": "Daily Rain - San Antonio",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDSEA",
+  "title": "Daily Rain - Seattle",
+  "open": 0
+ },
+ {
+  "series": "KXRAINDSFO",
+  "title": "Daily Rain - San Francisco",
+  "open": 1,
+  "events": [
+   "KXRAINDSFO-270220"
+  ],
+  "vol24": 0.0,
+  "vol": 24.54,
+  "oi": 4.72,
+  "med_spread": 0.19999999999999996,
+  "med_touch_depth": 50.0,
+  "n_quoted": 1,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXRAINDTPA",
+  "title": "Daily Rain - Tampa",
+  "open": 1,
+  "events": [
+   "KXRAINDTPA-270130"
+  ],
+  "vol24": 0.0,
+  "vol": 162.38,
+  "oi": 39.69,
+  "med_spread": 0.09000000000000002,
+  "med_touch_depth": 9.0,
+  "n_quoted": 1,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXRAINNYC",
+  "title": "NYC rain",
+  "open": 0
+ },
+ {
+  "series": "KXRAINONT",
+  "title": "Rain in Ontario, California",
+  "open": 1,
+  "events": [
+   "KXRAINONT-27FEB27-27FEB27"
+  ],
+  "vol24": 4.73,
+  "vol": 27910.4,
+  "oi": 3491.2,
+  "med_spread": 0.03,
+  "med_touch_depth": 19.47,
+  "n_quoted": 1,
+  "sources": [
+   "The Weather Company"
+  ]
+ },
+ {
+  "series": "KXRAINORL",
+  "title": "Rain in Orlando",
+  "open": 0
+ },
+ {
+  "series": "KXRAINSEA",
+  "title": "Seattle rain",
+  "open": 0
+ },
+ {
+  "series": "KXSNOW",
+  "title": "Where will it snow daily",
+  "open": 46,
+  "events": [
+   "KXSNOW-26DEC23",
+   "KXSNOW-26DEC24"
+  ],
+  "vol24": 2351.32,
+  "vol": 4202.92,
+  "oi": 3361.65,
+  "med_spread": 0.33000000000000007,
+  "med_touch_depth": 3.0,
+  "n_quoted": 15,
+  "sources": [
+   "The Weather Company",
+   "National Weather Service"
+  ]
+ },
+ {
+  "series": "RAINNYC",
+  "title": "NYC rain",
+  "open": 0
+ },
+ {
+  "series": "RAINSEA",
+  "title": "Seattle rain",
+  "open": 0
+ }
+]

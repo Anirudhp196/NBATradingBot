@@ -1,0 +1,14 @@
+PM US markets 792, with an identical Kalshi bracket 342; matched hourly pairs 7268
+two-sided on both venues: 4628
+PM mid - Kalshi mid: median +0.0c, mean |diff| 0.8c, |diff| >= 3c in 4%
+spread: PM median 2c, Kalshi median 1c
+hours where buying YES on one venue and NO on the other cost < $1 after both taker fees: 41 of 4628; median gain 0.4c, distinct markets 24 city-days
+  crossed hours by local time: D-1 4/1528, D before 12 22/2557, D 12+ 15/543
+  gain quartiles 0.2c / 0.4c / 0.6c; gains >= 5c: 2
+  directions: Counter({'Kalshi YES + PM NO': 24, 'PM YES + Kalshi NO': 17})
+  PM point at t vs Kalshi candle closing at t-2h: mean |mid diff| 5.72c (n=4761)
+  PM point at t vs Kalshi candle closing at t-1h: mean |mid diff| 4.64c (n=4766)
+  PM point at t vs Kalshi candle closing at t+0h: mean |mid diff| 3.36c (n=4706)
+  PM point at t vs Kalshi candle closing at t+1h: mean |mid diff| 0.78c (n=4628)
+  PM point at t vs Kalshi candle closing at t+2h: mean |mid diff| 3.67c (n=4396)
+Brier on the same hours: Kalshi mid 0.1417, PM US mid 0.1422

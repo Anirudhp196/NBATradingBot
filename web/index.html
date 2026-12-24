@@ -67,6 +67,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
 .err{color:var(--neg)}a{color:var(--accent)}
 .note{font-size:13px;color:var(--mute);background:var(--chip);border-radius:8px;padding:8px 12px;margin:8px 0}
+.nowrap{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -87,8 +88,8 @@ const time=iso=>new Date(iso).toLocaleTimeString([],{hour:'numeric',minute:'2-di
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
 // One tab per strategy the owner bets (2026-12-23). The baseline parlays, practice orders and
 // research stay on the server (ledger, journal, research/) and are not shown here.
-const TABS=[['disciplined','Disciplined parlays'],['matchup','Matchup parlays'],['dk','DraftKings parlays'],['singles','Single legs']];
-const S={tab:'disciplined',slate:null,legs:{},err:null,ledger:null,ledgerPrev:null,safe:null,safePrev:null,mu:null,muPrev:null,open:{}};
+const TABS=[['disciplined','Disciplined parlays'],['matchup','Matchup parlays'],['dk','DraftKings parlays'],['singles','Single legs'],['crypto','Crypto (paper test)']];
+const S={tab:'disciplined',slate:null,legs:{},err:null,ledger:null,ledgerPrev:null,safe:null,safePrev:null,mu:null,muPrev:null,cx:null,open:{}};
 const VENUE={polymarket_us:'Polymarket US',kalshi:'Kalshi'};
 
 async function api(path,opt){const r=await fetch(path,opt);const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||r.statusText);return j}
@@ -109,6 +110,11 @@ async function loadMatchup(){
   render();
   if(!S.mu.rows.some(r=>r.day===today())){try{S.muPrev=await api('/api/matchup?preview=1')}catch(e){S.muPrev={error:e.message}}render()}
 }
+async function loadCrypto(){
+  try{S.cx=await api('/api/crypto')}catch(e){S.cx={rows:[],summary:{by_delay:{}},config:{},warning:'Could not load the crypto test: '+e.message}}
+  if(S.tab==='crypto')render();
+}
+setInterval(()=>{if(S.tab==='crypto')loadCrypto()},20000);
 async function loadLedger(){
   try{S.ledger=await api('/api/ledger')}catch(e){S.ledger={rows:[],summary:{},warning:'Could not load the paper ledger: '+e.message}}
   render();
@@ -236,6 +242,63 @@ function viewMatchup(){
   <h2>Past nights</h2>${history}`;
 }
 
+/* ---------- Crypto paper test (bot/crossfollow.py) ---------- */
+const clock=t=>new Date(t*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'});
+function viewCrypto(){
+  const D=S.cx;if(!D)return loading('the crypto test');
+  const c=D.config||{},L=D.latest,sm=D.summary||{by_delay:{}},LC=D.latest_by_coin||{};
+  const coinOf=r=>r.coin||(((r.tk||'').match(/^KX([A-Z]+)15M/)||[])[1]||'btc').toLowerCase(),up=s=>s.toUpperCase();
+  const coins=[...new Set([...Object.keys(c.coins||{}),...(D.rows||[]).map(coinOf)])];
+  const first={};for(const r of D.rows||[]){const k=coinOf(r);if(first[k]==null||r.t_signal<first[k])first[k]=r.t_signal}
+  const since=t=>t==null?'–':new Date(t*1000).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});
+  const gapTxt=s=>{const km=s&&s.k?(s.k.bid+s.k.ask)/2:null,pm=s&&s.pm.bids.length&&s.pm.offers.length?(s.pm.bids[0][0]+s.pm.offers[0][0])/2:null;
+    return km!=null&&pm!=null?`Kalshi ${c1(km)} vs Polymarket ${c1(pm)} (${((km-pm)*100>=0?'+':'−')+Math.abs((km-pm)*100).toFixed(1)})`:'no two-sided Polymarket book'};
+  const status=D.running?`<span class="chip bet">recording</span> last read ${clock(L.t)} · ${Math.round(L.close-L.t)} s left in this window<br>${coins.filter(k=>LC[k]).map(k=>`<b>${up(k)}</b> ${gapTxt(LC[k])}`).join(' · ')}`
+    :`<span class="chip lost">not running</span> ${L?'last read '+clock(L.t)+'. ':''}Start it in a terminal with <code>python3 run.py crypto start</code>.`;
+  const delays=(c.delays_s||[0,10,30,60]).map(String);
+  const LV=D.live||{},LS=LV.summary||{};
+  const liveLine=LV.on?`<span class="chip lost">real orders ON</span> $${LV.config?.stake??5} each; caps: ${LV.config?.max_per_window} a window, $${LV.config?.max_day_cost} a day, stop after −$${LV.config?.max_day_loss}. Stop with <code>python3 run.py crypto kill</code>.`
+    :`<span class="chip">real orders off</span> <span class="mute">${(LV.off_because||[]).length?esc(LV.off_because.join('; ')):'switches on; start with --live to send'}. Each signal shows the order it would send.</span>`;
+  const liveRec=LS.orders?`<p class="small">Real orders: ${LS.orders} sent, ${LS.filled} filled, ${LS.settled} settled, ${LS.won} won · <span class="${cls(LS.pnl)}">${money(LS.pnl)}</span> on ${money(LS.cost)} (fee estimated).</p>`:'';
+  const orderCell=r=>{const l=r.live,p=r.plan;if(l)return `${chip(l.status)} ${l.filled}/${l.count} @ ${cents(l.avg_price||l.limit)}${l.pnl!=null?` <span class="${cls(l.pnl)}">${smoney(l.pnl)}</span>`:''}`;
+    if(!p)return '<span class="mute">–</span>';if(p.skip)return `<span class="mute" title="${esc(p.skip)}">skip</span>`;
+    return `<span class="mute"${p.blocked?` title="${esc(p.blocked)}"`:''}>${p.blocked?'held: ':'would buy '}${p.count} @ ≤${cents(p.limit)}</span>`};
+  const stale=!sm.by_coin,bc=sm.by_coin||{},sel=!stale&&bc[S.cxCoin]?S.cxCoin:'all',ss=sel==='all'?sm:bc[sel];
+  const later=delays.filter(d=>d!=='0');
+  const ret=x=>x&&x.n?`<span class="${cls(x.app?.roi)}">${sp(x.app?.roi)}</span> <span class="mute small">(${x.n})</span>`:'<span class="mute">–</span>';
+  const coinRow=(name,s,top,t0)=>{const b=(s&&s.by_delay)||{},x=b['0']||{};return `<tr class="nowrap"${top?' style="border-top:2px solid var(--line)"':''}><td><b>${name}</b><br><span class="small mute">since ${since(t0)}</span></td>
+    <td class="r num nowrap">${x.n??0}${s&&s.open?` <span class="mute small">+${s.open} open</span>`:''}</td><td class="r num">${x.n?x.won+'–'+(x.n-x.won):'–'}</td>
+    <td class="r num ${cls(x.app?.pnl)}">${x.n?money(x.app.pnl):'–'}</td><td class="r num">${ret(x)}</td>
+    <td class="r num ${cls(x.app?.exp_roi)}">${x.n?sp(x.app.exp_roi):'–'}</td>${later.map(d=>`<td class="r num">${ret(b[d])}</td>`).join('')}</tr>`};
+  const byCoin=(stale?'':coins.map(k=>coinRow(up(k),bc[k],false,first[k])).join(''))+coinRow('All coins',sm,!stale,Math.min(...Object.values(first)));
+  const coinSeg=stale?'':`<div class="seg" role="group" aria-label="Show coin">${['all',...coins].map(k=>`<button data-coin="${k}" aria-pressed="${sel===k}">${k==='all'?'All coins':up(k)}</button>`).join('')}</div>`;
+  const rec=delays.map(d=>{const x=ss.by_delay[d]||{};return `<tr><td>${d==='0'?'At the signal':d+' s later'}</td><td class="r num">${x.n??0}</td><td class="r num">${x.n?x.won+'–'+(x.n-x.won):'–'}</td>
+    <td class="r num">${pct(x.hit_rate)}</td><td class="r num">${cents(x.avg_price)}</td><td class="r num ${cls(x.app?.pnl)}">${x.n?money(x.app.pnl):'–'}</td>
+    <td class="r num ${cls(x.app?.roi)}">${sp(x.app?.roi)}</td><td class="r num ${cls(x.api?.roi)}">${sp(x.api?.roi)}</td><td class="r num">${d==='0'?'–':pct(x.gap_held)}</td></tr>`}).join('');
+  const rows=[...(D.rows||[])].filter(r=>sel==='all'||coinOf(r)===sel).reverse().slice(0,60);
+  const fillCell=(r,d)=>{const f=r.fills[d];if(f===undefined)return `<span class="mute">${r.status==='open'?'…':'–'}</span>`;if(f===null)return '<span class="mute">–</span>';
+    const p=r.pnl&&r.pnl[d];return `${cents(f.price)}${p?` <span class="${cls(p.app)}">${smoney(p.app)}</span>`:''}`};
+  const trades=rows.length?`<div class="card scroll" style="padding:4px 18px"><table><thead><tr><th>Signal</th><th>Coin</th><th>Bought</th><th class="r">Kalshi</th><th class="r">Polymarket</th>
+    ${delays.map(d=>`<th class="r">${d==='0'?'Fill now':'+'+d+' s'}</th>`).join('')}<th class="r">Result</th><th class="r">Real order</th></tr></thead><tbody>${rows.map(r=>`<tr>
+    <td class="small">${clock(r.t_signal)} <span class="mute">· ${r.left_s} s left</span></td><td>${up(coinOf(r))}</td><td><b>${r.side==='up'?'Up':'Down'}</b></td>
+    <td class="r num">${c1(r.k_mid)}</td><td class="r num">${c1(r.pm_mid)}</td>${delays.map(d=>`<td class="r num small">${fillCell(r,d)}</td>`).join('')}
+    <td class="r">${r.status==='open'?`<span class="chip">${r.close*1000<Date.now()?'awaiting result':'window open'}</span>`:chip(r.status)}</td><td class="r small">${orderCell(r)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute small">No signals yet. BTC alone gave about four an hour on its first day.</p>';
+  return `${D.warning?`<div class="card warn small">${esc(D.warning)}</div>`:''}
+  <div class="card banner"><p style="margin:0">Paper test, no money. Kalshi and Polymarket US both list "up or down in the next 15 minutes" for ${coins.map(up).join(', ')}, each with the same settlement rule on both. Every ${c.every_s??5} s this reads both order books for each coin; when Kalshi's price for Up differs from Polymarket's by ${Math.round((c.min_gap??0.05)*100)}+ points with more than a minute left, it buys $${c.stake??10} on Polymarket of the side Kalshi prices higher. It prices that buy at the signal and again ${(c.delays_s||[]).filter(d=>d).join(', ')} s later, to show how fast you'd have to act. One trade per coin per window; results from Kalshi's settlement.</p></div>
+  <p class="small">${status}</p>
+  <p class="small">${liveLine}</p>${liveRec}
+  <h2>Profit by coin, all time</h2>
+  ${stale?`<div class="card warn small">The UI server is running code from before the per-coin split, so it cannot show the coins separately and the coin buttons are hidden. Restart it: press Ctrl+C in the terminal where it runs, then <code>python3 run.py</code>. The recorder keeps running.</div>`:''}
+  <div class="card scroll"><table><thead><tr><th>Coin</th><th class="r">Trades</th><th class="r" style="white-space:normal">Won–lost</th><th class="r">Profit</th><th class="r">Return</th><th class="r" style="white-space:normal">Kalshi's expected</th>
+    ${later.map(d=>`<th class="r">+${d} s</th>`).join('')}</tr></thead><tbody>${byCoin}</tbody></table>
+  <p class="small mute" style="margin:8px 0 0">$10 a trade, app fee. Profit, return and Kalshi's expected are for buying at the signal; +5 s to +60 s are the return if bought that much after the signal, with (n) = trades priced at that delay (the 5 s price started 13:27 ET). <b>Kalshi's expected</b> is what Kalshi's price at the signal said those buys were worth; luck moves it far less than won–lost, so it is the fairer way to compare coins while trades are few. Every trade since each coin started is counted; BTC's record includes the first night, when the Mac slept most hours (and one +$43.90 trade from a single unconfirmed reading).</p></div>
+  <h2>Record by reaction time</h2>
+  ${coinSeg?`<p>${coinSeg} <span class="small mute">also filters the signals below</span></p>`:''}
+  <div class="card scroll"><table><thead><tr><th>Bought</th><th class="r">Trades</th><th class="r">Won–lost</th><th class="r">Win rate</th><th class="r">Avg price</th><th class="r">Profit (app fee)</th><th class="r">Return (app)</th><th class="r">Return (API fee)</th><th class="r">Gap still open</th></tr></thead><tbody>${rec}</tbody></table>
+  <p class="small mute" style="margin:8px 0 0">${sel==='all'?'All coins together.':up(sel)+' only.'} If the return holds only at the signal and 5 s later and fades by 10–30 s, it needs automation through Polymarket's API, not manual trading. The research's +24% came from minute price histories that can be out of step by up to a minute; this live test is what checks it. About 100 trades are needed before the return means much.</p></div>
+  <h2>Signals</h2>${trades}`;
+}
+
 /* ---------- DraftKings parlays and single legs (bot/ledger.py) ---------- */
 function ledgerCard(r,status){
   const one=r.legs.length===1,done=status==='won'||status==='lost';
@@ -287,20 +350,21 @@ function chrome(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" ari
 function render(){
   chrome();
   const m=$('#main');
-  const html={disciplined:viewDisciplined,matchup:viewMatchup,dk:viewDK,singles:viewSingles}[S.tab]();
+  const html={disciplined:viewDisciplined,matchup:viewMatchup,dk:viewDK,singles:viewSingles,crypto:viewCrypto}[S.tab]();
   m.innerHTML=(S.err&&S.tab!=='disciplined'?`<div class="card err small">Could not load tonight's Kalshi prices: ${esc(S.err)}</div>`:'')+html;
 }
 function toggle(k){S.open[k]=!S.open[k];render();document.querySelector(`[data-open="${CSS.escape(k)}"]`)?.focus()}
 document.addEventListener('click',e=>{
   if(e.target.closest('.detail'))return;
   const t=e.target.closest('button,[data-open]');if(!t)return;const d=t.dataset;
-  if(d.tab){S.tab=d.tab;location.hash=d.tab;render();scrollTo(0,0)}
+  if(d.tab){S.tab=d.tab;location.hash=d.tab;render();scrollTo(0,0);if(d.tab==='crypto')loadCrypto()}
   else if(t.id==='refresh'){S.safePrev=null;S.ledgerPrev=null;S.muPrev=null;loadSlate(true).then(()=>{loadSafe();loadLedger();loadMatchup()})}
   else if(d.open){toggle(d.open)}
+  else if(d.coin){S.cxCoin=d.coin;render()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.open){e.preventDefault();toggle(e.target.dataset.open)}});
 if(TABS.some(t=>t[0]===location.hash.slice(1)))S.tab=location.hash.slice(1);
-chrome();loadSlate();loadSafe();loadLedger();loadMatchup();
+chrome();loadSlate();loadSafe();loadLedger();loadMatchup();loadCrypto();
 </script>
 </body>
 </html>

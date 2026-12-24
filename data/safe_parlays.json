@@ -20,7 +20,8 @@
     "label": "Austin Reaves 15+ points",
     "mpg": 36.3,
     "start_share": 1.0,
-    "game_spread": 3.5
+    "game_spread": 3.5,
+    "actual": 18
    },
    {
     "player": "Jalen Brunson",
@@ -37,14 +38,18 @@
     "label": "Jalen Brunson 1+ threes",
     "mpg": 35.2,
     "start_share": 1.0,
-    "game_spread": 8.5
+    "game_spread": 8.5,
+    "actual": 2
    }
   ],
   "price": 0.81,
   "fee_per_contract": 0.0108,
   "stake": 10.0,
   "contracts": 12.1836,
-  "status": "open"
+  "status": "won",
+  "payout": 12.18,
+  "pnl": 2.18,
+  "settled_at": "2026-12-24T07:42:46+00:00"
  },
  {
   "id": "2026-12-23:kalshi:KXNBAPTS-26DEC23DENLAL-DENNJOKIC15-15+KXNBAPTS-26DEC23UTANYK-UTAKGEORGE3-10",
@@ -67,7 +72,8 @@
     "label": "Nikola Jokic 15+ points",
     "mpg": 36.1,
     "start_share": 1.0,
-    "game_spread": 3.5
+    "game_spread": 3.5,
+    "actual": 14
    },
    {
     "player": "Keyonte George",
@@ -84,14 +90,18 @@
     "label": "Keyonte George 10+ points",
     "mpg": 34.0,
     "start_share": 1.0,
-    "game_spread": 8.5
+    "game_spread": 8.5,
+    "actual": 17
    }
   ],
   "price": 0.81,
   "fee_per_contract": 0.0108,
   "stake": 10.0,
   "contracts": 12.1836,
-  "status": "open"
+  "status": "lost",
+  "payout": 0.0,
+  "pnl": -10.0,
+  "settled_at": "2026-12-24T07:42:46+00:00"
  },
  {
   "id": "2026-12-23:kalshi:KXNBA3PT-26DEC23UTANYK-NYKOANUNOBY8-1+KXNBA3PT-26DEC23GSWLAC-LACDGARLAND10-1",
@@ -114,7 +124,8 @@
     "label": "OG Anunoby 1+ threes",
     "mpg": 33.6,
     "start_share": 1.0,
-    "game_spread": 8.5
+    "game_spread": 8.5,
+    "actual": 2
    },
    {
     "player": "Darius Garland",
@@ -131,14 +142,18 @@
     "label": "Darius Garland 1+ threes",
     "mpg": 32.2,
     "start_share": 1.0,
-    "game_spread": 4.5
+    "game_spread": 4.5,
+    "actual": 0
    }
   ],
   "price": 0.81,
   "fee_per_contract": 0.0108,
   "stake": 10.0,
   "contracts": 12.1836,
-  "status": "open"
+  "status": "lost",
+  "payout": 0.0,
+  "pnl": -10.0,
+  "settled_at": "2026-12-24T07:42:46+00:00"
  },
  {
   "id": "2026-12-23:polymarket_us:astatc-nba-den-lal-2026-12-23-reb-ausrea-gte2+astatc-nba-uta-ny-2026-12-23-3pm-keygeo-gte1",
@@ -162,7 +177,8 @@
     "label": "Austin Reaves 2+ rebounds",
     "mpg": 36.3,
     "start_share": 1.0,
-    "game_spread": 3.5
+    "game_spread": 3.5,
+    "actual": 3
    },
    {
     "player": "Keyonte George",
@@ -180,14 +196,18 @@
     "label": "Keyonte George 1+ threes",
     "mpg": 34.0,
     "start_share": 1.0,
-    "game_spread": 8.5
+    "game_spread": 8.5,
+    "actual": 1
    }
   ],
   "price": 0.819,
   "fee_per_contract": 0.0344,
   "stake": 10.0,
   "contracts": 11.7183,
-  "status": "open"
+  "status": "won",
+  "payout": 11.72,
+  "pnl": 1.72,
+  "settled_at": "2026-12-24T07:42:46+00:00"
  },
  {
   "id": "2026-12-23:polymarket_us:astatc-nba-den-lal-2026-12-23-pts-nikjok-gte15+astatc-nba-hou-phi-2026-12-23-pra-ametho-gte20",
@@ -211,7 +231,8 @@
     "label": "Nikola Jokic 15+ points",
     "mpg": 36.1,
     "start_share": 1.0,
-    "game_spread": 3.5
+    "game_spread": 3.5,
+    "actual": 14
    },
    {
     "player": "Amen Thompson",
@@ -229,14 +250,18 @@
     "label": "Amen Thompson 20+ pts+reb+ast",
     "mpg": 32.5,
     "start_share": 1.0,
-    "game_spread": 5.5
+    "game_spread": 5.5,
+    "actual": 27
    }
   ],
   "price": 0.819,
   "fee_per_contract": 0.0344,
   "stake": 10.0,
   "contracts": 11.7183,
-  "status": "open"
+  "status": "lost",
+  "payout": 0.0,
+  "pnl": -10.0,
+  "settled_at": "2026-12-24T07:42:46+00:00"
  },
  {
   "id": "2026-12-23:polymarket_us:astatc-nba-chi-mia-2026-12-23-pts-giaant-gte20+astatc-nba-ind-pho-2026-12-23-pra-passia-gte20",
@@ -260,7 +285,8 @@
     "label": "Giannis Antetokounmpo 20+ points",
     "mpg": 32.2,
     "start_share": 0.96,
-    "game_spread": 8.5
+    "game_spread": 8.5,
+    "actual": 28
    },
    {
     "player": "Pascal Siakam",
@@ -278,13 +304,17 @@
     "label": "Pascal Siakam 20+ pts+reb+ast",
     "mpg": 31.7,
     "start_share": 1.0,
-    "game_spread": 1.5
+    "game_spread": 1.5,
+    "actual": 29
    }
   ],
   "price": 0.863,
   "fee_per_contract": 0.0348,
   "stake": 10.0,
   "contracts": 11.1377,
-  "status": "open"
+  "status": "won",
+  "payout": 11.14,
+  "pnl": 1.14,
+  "settled_at": "2026-12-24T05:12:53+00:00"
  }
 ]

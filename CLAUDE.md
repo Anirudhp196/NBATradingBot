@@ -31,8 +31,8 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
 - `python3 run.py` serves a UI at http://127.0.0.1:8787 with **one tab per strategy the
   owner bets** (owner's request, 2026-12-23: the earlier six tabs were too cluttered):
   Disciplined parlays (`#disciplined`, default), Matchup parlays (`#matchup`, the owner's
-  rule, below), DraftKings parlays (`#dk`, the `edge-parlay` strategy) and Single legs
-  (`#singles`, `edge-singles`). The Matchup tab also lists how every team's top-usage player
+  rule, below), DraftKings parlays (`#dk`, the `edge-parlay` strategy), Single legs
+  (`#singles`, `edge-singles`) and Crypto (paper test) (`#crypto`, below; refreshes every 20 s). The Matchup tab also lists how every team's top-usage player
   was checked that night and why he did or did not qualify. Each tab shows a
   one-paragraph rule, tonight's picks (the logged ones, or a preview at current prices
   until the loop logs them 45 minutes before the first tip), the record and past nights.
@@ -55,12 +55,52 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
 - The pipeline priced about 1,227 legs (887 tradable); 8 passed the bet rule and 33
   qualified for a resting bid. The average tradable leg was worth 6.5% less than its
   cost after fees.
+- **Crypto paper test** (owner's request, 2026-12-24; `bot/crossfollow.py`, rule in §4): a separate
+  detached recorder, `run.py crypto start|stop|status`, reads Kalshi's and Polymarket US's books for the
+  current 15-minute up/down window every 5 s (BTC; ETH, SOL, XRP added 13:30 ET 2026-12-24) and paper-buys
+  on Polymarket the side Kalshi favours
+  when the mids differ by 5+ points. Started 2026-12-24 00:25 ET (process 98947 then); it runs until
+  `crypto stop` or a reboot, and pauses while the Mac sleeps (it slept on battery 00:37–01:08 ET the first
+  night, so delayed fills in those windows are missing). Restarted 02:19 ET (process 4586) so that a 404 from
+  a window Polymarket has not listed yet (still missing up to 62 s after a window opened) no longer
+  triggers the failure back-off. Verified: 6 offline tests, a 40 s live trial (one signal: Kalshi 94¢ vs
+  Polymarket 87.5¢; Polymarket reached 95¢ ten seconds later), the API and a headless screenshot.
+  First two hours: a signal in all 9 windows (the backtest implied 3–4 a day); 8 of them came 1–2 minutes
+  into the window, soon after Polymarket listed it, with Polymarket's mid at 44–56¢ in 6 of the 8; 7 settled,
+  5 won, +$12.84 on $70 at the signal price (app fee). Too few to mean anything.
+  To 12:50 ET 12-24 (the Mac slept about 03:00–12:40, so those hours have 2–4% of their readings): 31
+  signals, 30 settled, 20 won (Kalshi's prices expected 18.7), +$80.81 on $300 at the signal (app fee).
+  One 08:25 trade from a single reading during a brief wake (Kalshi 53.5 vs Polymarket 16.5, bought at
+  17¢) made +$43.90; without it +12.7%. Gaps 5–8 pts: 18 trades, −$0.56, bought-both-sides +1.4%;
+  8+ pts: 12 trades, +$81.36, both sides +9.4% and positive in all 12 (Kalshi fee assumed 0.07, legs at
+  the snapshot's prices). 28% of readings with 60–840 s left showed a 5+ pt gap, not only window starts.
+  From about 12:55 to 13:24 ET 2026-12-24 two recorders ran at once: the owner's `crypto start` after the Mac
+  woke passed the old "last read under 30 s ago" check. Both recorded the same two BTC signals at the same
+  fills; follow.json kept one row each (checked), and those minutes' snapshot lines are doubled. `start`,
+  `run` and `settle` now refuse while `data/crypto/PID` names a live recorder (`crossfollow.loop_pid`).
+  Restarted 13:27 ET (process 13990) with four coins and a 5 s fill, and 13:50 ET (process 16162, paper only)
+  with the real-money step built in and switched off (§4); no key exists and nothing has been sent.
+  The Crypto tab shows profit by coin, all time from each coin's first trade (trades, won–lost, profit, return, Kalshi's
+  expected return, return if bought 5/10/30/60 s later; owner's request 2026-12-24) and a coin filter for the
+  reaction-time table and the signals. The numbers come from the server's `summary()`, so a UI server started before
+  that change shows a "restart it" notice and no coin buttons (the owner's 13:04 server did: the filter seemed broken).
+  First two windows with four coins (13:30–14:00 ET): 7 settled, 1 won where Kalshi's prices expected 3.0, −$50.67;
+  the coins mostly bought the same side together (3 Ups lost in the 13:30 window), so they are not independent trades.
+- **Other markets researched 2026-12-24** (three sub-agents; scripts and results in `research/tennis/`,
+  `research/weather/`, `research/crypto/`; their write-ups were not saved as files): see §3.
 - **2026-12-22 results** (settled 2026-12-23; `settle` verified on real results): the 14
   practice picks lost $15.96 on $120. Singles won 5 of 8 (expected 5.4), −$6.99; best-value
   parlays 1 of 3, −$5.43; baseline parlays 2 of 3, −$3.54. Two rungs on Caleb Martin lost
   together (−$17.51), and the largest stake (83¢ leg, $15) lost. The 8 practice orders
   placed an hour later by the same rule made +$12.82; the 3 resting bids never filled.
   One night: noise. What it changed is in §3 and §4.
+- **2026-12-23 results** (settled 2026-12-24 12:49 ET): disciplined parlays Kalshi 1 of 3 (−$17.82),
+  Polymarket US 2 of 3 (−$7.14); 9 of 11 distinct legs hit. Misses: Jokic 15+ points (14 in 30 minutes;
+  DEN, the underdog, won by 22; the leg was on both venues' lists, so it lost two parlays) and Garland 1+
+  threes (played 8 minutes, reason not checked). Matchup parlay won (+$0.92), its two singles +$1.18.
+  edge-singles 4 of 12 (fair expected 7.2), −$47.40; edge-parlay 0 of 3, −$15; hit-rate-parlay 3 of 3,
+  +$2.19. The 12 practice orders sent before the floor (9–27¢, incl. Jokic under 15 points) won 4 (fair
+  expected 2.6), +$55.52 on $48.48. One night.
 - The 15 picks logged at 2:24 AM on 2026-12-23 (17 h before tip) were removed at the
   owner's request; backup in `data/ledger.backup-2026-12-23.json`. Picks are now logged
   by `trade loop paper` 45 minutes before the first tip.
@@ -77,7 +117,7 @@ Not working or not verified:
   `fair.build_ladders` returns nothing and the slate has zero legs (a warning is shown).
 - The UI was checked only by headless screenshots (all three tabs on the 2026-12-23 slate,
   and a 520px-wide view). Clicking a leg to expand it was not exercised in a real browser.
-- Tests: `tests/` (unittest, 58 tests, no network) cover matchup-parlay line and parlay choice, usage and defence ranks, disciplined-parlay choice, fees and settlement, order planning, risk limits,
+- Tests: `tests/` (unittest, 75 tests, no network) cover the crypto paper test's books, rule, delayed fills and scoring, matchup-parlay line and parlay choice, usage and defence ranks, disciplined-parlay choice, fees and settlement, order planning, risk limits,
   the journal, paper cycles, practice-pick limits, order settlement, both venue clients' request format and signing, credential
   checks, Polymarket matching and venue routing. Nothing else is tested.
 - **Execution layer** (`bot/trade/`, `python3 run.py trade …`): plan → risk check → send →
@@ -149,6 +189,20 @@ the same amount, so won − price sits 0 to −2 points in every price band (str
 of 49 cuts). Fading streaks loses (−14% on the < 70¢ side). Streak parlays: 5+ at 85–98¢
 2 legs −1.7%, 3 legs −2.7%; 10+ any price −3.8% / −5.9%. Same-game streak pairs win together
 exactly as often as independent legs (teammates 83.6% vs 83.6%).
+
+**Other markets** (2026-12-24, sub-agents, measured from Kalshi public data; spot-checked against their
+output files by the main session; outside sources not re-read):
+
+| Market | Finding | Sample |
+|---|---|---|
+| Tennis (ATP/WTA/Challenger/ITF match winners) | 98–99% of volume is in-play; pre-match taker 70–98¢ −0.6% to −0.9%, < 30¢ −14% to −23%; mid within 2 pts; Kalshi within ~1¢ of Pinnacle de-vigged | ~11,000 matches, 2026-10-27 to 12-23 |
+| Tennis resting bids | +2–3% if every bid filled; bids a later trade printed at or through lost −2.8% / −7.3%; unfilled ones would have won +4.7% (adverse selection) | 1,200 Challenger/ITF bids |
+| Weather daily highs (9 cities) | YES at ask −7% to −9% (2–10¢ brackets −32% to −45%), NO −2% to −4%; market-implied forecast error 1.15°F vs NBM 1.73°F; model-vs-market trades −10% to −15%; resting bids +2–5% assumed filled, −1% to −8% counting printed-through fills | 1,026 city-days, Sep–Dec 2026 |
+| Weather afternoon | buying the bracket holding the running high at 3–4 PM: +9% [+3, +13] with 1-minute ASOS archive data, but about 0 with free real-time feeds (whole °C) | 456 / 301 days |
+| Crypto 15-minute up/down (Kalshi) | mid within 1.5 pts; taker −2% to −5%; resting bids −2% to −4%; a spot-price model predicted worse than Kalshi; Kalshi moves ~1 s ahead of Coinbase prints | ~3,240 windows per coin, 35 days |
+| Polymarket US following Kalshi (BTC 15m) | buy on Polymarket the side Kalshi favours when mids differ 5+ pts: +24% [+5, +41] same minute, +17% [−1, +35] a minute later; the minute alignment of the two histories moved the median gap 10 / 7 / 1 pts, so it may be an artefact. Being tested live (`bot/crossfollow.py`) | n = 102, 24 days |
+| Same, by time in the window (`research/crypto/time_in_window.py`, live 5 s readings replayed, first qualifying reading in each stretch, $10 walked book, app fee) | minutes 1-3 / 3-6 / 6-9 / 9-12 / 12-14: −18% / −3% / −1% / +13% / −16%, every 90% range spans zero (about ±30 pts); no stretch better. Wins 99 of 183 vs 108 Kalshi's prices expected and 93 Polymarket's: BTC 66 vs 65.8 / 57.2 (Kalshi right), ETH+SOL+XRP 33 vs 42.2 / 35.9 (Polymarket right or worse; 8 windows, one afternoon) | 79 settled windows, 41 close times, 2026-12-24 00:30–15:30 ET; stretches and coins overlap |
+| Same, per coin: book quality and who closes a gap (`research/crypto/coin_quality.py`) | Polymarket shares at its best price, median: BTC 251, ETH 16, SOL 8, XRP 10; Polymarket spread 1¢ (XRP 3¢); rule fires on 31 / 20 / 11 / 6% of readings. In the 30 s after a qualifying reading Polymarket's mid moved 9–13 pts toward Kalshi's and Kalshi's ~0 toward Polymarket's on all four coins: Kalshi leads on each | readings since 13:30 ET 2026-12-24, 8–9 windows per coin; readings within a window are autocorrelated |
 
 The 2026-12-22 rows come from `research/score_slate.py 20261222` (rerun 2026-12-23,
 same numbers); run it on each new night's snapshots. They are one night and do not
@@ -251,11 +305,42 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
   game, so no parlay was logged; at 18:25 the rule was corrected and the parlay (price 0.882,
   pays 1.09×) was added from the logged legs, with a `note` saying so.
 
+- **Crypto paper test** (`bot/crossfollow.py`, `config.CROSS`; owner's request 2026-12-24). Every 5 s, for
+  each coin in `CROSS["coins"]` (BTC, ETH, SOL, XRP; the last three since 13:30 ET 2026-12-24, spread across
+  the 5 s so Kalshi's reads are ~1.25 s apart): Kalshi `KX{COIN}15M` order book (full book; levels are sorted
+  lowest first, so the best is the last) and the Polymarket US book (`cpc-btc-updown-15m-…`,
+  `cpceth-eth-updown-15m-…`, `cpcsol-sol-…`, `cpcxrp-xrp-…`, window start UTC). Each pair settles on the same
+  CF Benchmarks index (60 one-second prices before the open and the close, averaged; Polymarket rounds the
+  average to 2–5 decimals). Signal: |Kalshi mid − Polymarket mid|
+  ≥ 5 pts, 60–840 s left, both spreads ≤ 3¢, ≥ 25 shares at Polymarket's best price for the side Kalshi
+  favours (Down = 1 − Up bid). First signal per coin per window only. $10 paper bought by walking Polymarket's
+  book at the signal and again 5 (since 13:27 ET 2026-12-24), 10, 30 and 60 s later for the same side (a fill
+  needs a snapshot within half its delay, 3–15 s, of its time; before 13:27 it was 15 s for every delay), so
+  the record shows how fast one would have to act. Fees: Polymarket app taker
+  0.11·p·(1−p) and API 0.0695 reported side by side. Settled from Kalshi's result (same rule). Snapshots
+  ~270 bytes, about 16 MB a day for four coins, gzipped after the UTC day ends. Kalshi runs no 5-minute crypto
+  markets (series `KXBTC5M` exists, lists none), so Polymarket US's 5-minute ones have nothing to compare with.
+- **Crypto real orders** (`bot/crosslive.py`, `config.CROSS_LIVE`; owner's request 2026-12-24; built, off). At each
+  paper signal the loop saves on the trade the order a live bot would send (`plan`): an immediate-or-cancel
+  limit buy of the same side on Polymarket US, limit = best offer + 1¢, but never so high that price + API fee
+  (0.0695) is within 2 points of Kalshi's chance for that side (else `skip`); $5 a trade in whole shares.
+  It sends only if every switch is on: `LIVE_ENABLED`, `POLYMARKET_US_APPROVED`, `CROSS_LIVE["enabled"]`, the
+  loop started with `crypto start --live` (which first checks the keys with one balance read and refuses to
+  start otherwise), keys in `~/.prop-edge/polymarket_us-prod.json`, and no `data/crypto/KILL` or
+  `data/trade/KILL`. Caps before each send: 2 orders per 15-minute window across all coins (they move
+  together), $50 sent per ET day, no new orders that day after −$25 settled, $20 open, 40 orders a day.
+  Orders go to `data/crypto/live.jsonl` (append-only; never edit by hand), client id from window and side,
+  sent as the Idempotency-Key; the paper trade is saved before the send, so a restart cannot resend a window.
+  Lost replies are looked up every minute; filled orders settle from Kalshi's result with an estimated fee.
+  Not yet run against a real account: confirm the UNVERIFIED items in §7 with one tiny order first. The
+  owner will supply Polymarket US (and later Kalshi) keys when ready; a Kalshi key is not used by this step
+  (it would allow Kalshi's live feed instead of 5 s polling, not built).
+
 ## 5. Code map
 
 | Path | Role |
 |---|---|
-| `run.py` | CLI and stdlib HTTP server (port 8787). Routes: `/`, `/api/slate?sport=&refresh=1`, `/api/ledger`, `/api/ledger?preview=1` (tonight's picks as `ledger.picks` would choose them, unsaved), `/api/research`, `POST /api/log?sport=`. Slate cached 120 s in memory. `/api/ledger` settles first; if Kalshi is unreachable it returns the saved ledger with a `warning`; it also returns `orders` (paper practice-order summary from `bot/trade/settle.py`). Disciplined parlays: `GET /api/safe` (settles, then rows + summary + config), `/api/safe?preview=1`, `POST /api/safe/log`. Matchup parlays: `GET /api/matchup` (settles), `/api/matchup?preview=1`. CLI: `serve` (default), `build`, `log`, `settle` (also scores disciplined parlays), `trade`, `safe [log|settle]` (no argument previews tonight's), `matchup [log|settle]` (no argument prints tonight's check of every team). |
+| `run.py` | CLI and stdlib HTTP server (port 8787). Routes: `/`, `/api/slate?sport=&refresh=1`, `/api/ledger`, `/api/ledger?preview=1` (tonight's picks as `ledger.picks` would choose them, unsaved), `/api/research`, `POST /api/log?sport=`. Slate cached 120 s in memory. `/api/ledger` settles first; if Kalshi is unreachable it returns the saved ledger with a `warning`; it also returns `orders` (paper practice-order summary from `bot/trade/settle.py`). Disciplined parlays: `GET /api/safe` (settles, then rows + summary + config), `/api/safe?preview=1`, `POST /api/safe/log`. Matchup parlays: `GET /api/matchup` (settles), `/api/matchup?preview=1`. Crypto: `GET /api/crypto` (rows, summary with `by_coin`, latest snapshot, `latest_by_coin`, `running` from the PID file, `live` {on, off_because, summary, config}; settles only when the loop is not running, because the loop is the file's writer). CLI: `serve` (default), `build`, `log`, `settle` (also scores disciplined parlays), `trade`, `safe [log|settle]` (no argument previews tonight's), `matchup [log|settle]` (no argument prints tonight's check of every team), `crypto start|stop|status|settle|run` (`start` launches `run` detached; `start --live` / `run --live` add real orders if every switch is on), `crypto check` (switches, keys, balance, positions; sends nothing), `crypto kill|unkill`. |
 | `bot/config.py` | All thresholds, fee rates, and per-sport mappings (Kalshi series ↔ DraftKings prop names ↔ ESPN game-log stat names ↔ team-abbreviation aliases). |
 | `bot/net.py` | `get_json(url, ttl)`: certifi TLS context, gzip, retry on 429/5xx, disk cache in `data/cache/`. |
 | `bot/kalshi.py` | `markets(series)`, `rungs(series)` (flattened prop rungs), `results(tickers)`. |
@@ -266,11 +351,13 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
 | `bot/box.py` | ESPN box scores: `update` (adds finished nights to `data/nba_box.json`), `form` (minutes, starts by athlete id as of a date), `game` (one game's final line, for settling). `research/pull_box.py` uses it for the research copy. |
 | `bot/safe.py` | Disciplined 2-leg parlays: `players_tonight`, `kalshi_legs`, `pm_legs`, `pm_depth`, `choose`, `build`, `log`, `settle`, `summary`, fee formulas. File `data/safe_parlays.json`. |
 | `bot/matchup.py` | Matchup parlays: `positions` / `parse_bref`, `season_facts` (usage, top-usage player per team, defence rank by position), `last_season_vs`, `pick_line`, `choose`, `build`, `entries`, `log`, `settle` (via `safe.settle`), `summary`. File `data/matchup_parlays.json`. |
+| `bot/crossfollow.py` | Crypto paper test: `kalshi_top`, `pm_top`, `side_levels`, `fill`, `signal`, `open_trade`, `add_fills`, `score`, `settle_rows` / `settle`, `coin_of`, `summary` (with `by_coin`; at delay 0 also `exp_roi`, the return Kalshi's price at the signal implied), `loop_pid`, `run` (the loop), `latest_snapshot`, `latest_by_coin`. Files `data/crypto/snapshots_YYYYMMDD.jsonl[.gz]`, `follow.json`, `loop.log`, `STOP`, `PID`, `LIVE` (present while real orders are on). |
+| `bot/crosslive.py` | Crypto real orders, off by default: `plan`, `limits`, `problems`, `broker`, `connect`, `act`, `reconcile`, `settle_live`, `summary`. Reuses `bot/trade` (`Order`, `Journal`, `PolymarketUSBroker`, `auth`). Files `data/crypto/live.jsonl`, `KILL`. |
 | `bot/ledger.py` | `snapshot`, `picks` (the choice, per-player and per-game limits, no saving), `log_slate` (`picks` + save, once per day), `settle`, `summary`. Files: `data/ledger.json`, `data/snapshots/{sport}_{YYYYMMDD}.jsonl`. |
 | `bot/polymarket_us.py` | Public Polymarket US data: `events`, `find_event` (by start time + team), `ladder`, `quote` (name match with surname+initial fallback). |
 | `bot/trade/` | Execution. `model` (Order, Result, Broker interface, `taker_fee` rounded up per order), `plan` (slate → orders, venue routing), `risk` (limits, kill switch `data/trade/KILL`), `journal` (append-only `data/trade/{mode}.jsonl`), `paper`, `kalshi`, `polymarket_us`, `auth` (keys from `~/.prop-edge/`, signing), `runner` (`reconcile`, `cycle`), `settle` (score filled orders), `cli` (incl. `loop`). |
-| `tests/` | `python3 -m unittest discover -s tests` (58 tests). `test_safe.py` covers the disciplined parlays, `test_matchup.py` the matchup parlays. `test_trade.py` and `test_paper.py` (pick limits, order settlement) are stdlib only; `test_venues.py` needs `cryptography`. |
-| `web/index.html` | Single-file UI, vanilla JS, no build step. Four strategy tabs; reads `/api/safe`, `/api/matchup`, `/api/ledger` (and their `?preview=1`), `/api/slate` for leg detail and the first tip. |
+| `tests/` | `python3 -m unittest discover -s tests` (75 tests). `test_crossfollow.py` covers the crypto paper test, `test_crosslive.py` its real-order step (fake broker). `test_safe.py` covers the disciplined parlays, `test_matchup.py` the matchup parlays. `test_trade.py` and `test_paper.py` (pick limits, order settlement) are stdlib only; `test_venues.py` needs `cryptography`. |
+| `web/index.html` | Single-file UI, vanilla JS, no build step. Five tabs; reads `/api/safe`, `/api/matchup`, `/api/crypto`, `/api/ledger` (and their `?preview=1`), `/api/slate` for leg detail and the first tip. |
 | `research/` | `kget.py`, `download_settled.py`, `pull_pregame.py`, `calib2.py`, `findings.json`. Run from inside the folder: download → pull → calib2, each with a series ticker. `score_slate.py YYYYMMDD` (run from anywhere) scores one night's snapshots against results. `pull_box.py` saves every ESPN box score this season to `nba_box.json` (re-run adds new nights; `--odds` backfills the DraftKings spread/total ESPN keeps on each game page); `streaks.py` tests hit streaks the same way; `high_prob.py` tests near-certain legs and parlays across all five stats (needs `{series}_settled.json`/`_pregame.json` for KXNBAPTS/REB/AST/3PT/PRA); `backtest_matchup.py` (needs `nba_box.json`, `KXNBAPRA_settled.json`/`_pregame.json`, `bref_advanced_2027.json`; caches last-season ESPN logs in `prev_logs/`) tests the usage × defence-vs-position × hit-rate rule. `compare_polymarket.py` (run from the project folder while the slate is fresh) compares tonight's Polymarket US ladders, prices and depth with Kalshi's. Downloaded data files there are large (settled file ~40 MB) and there is no `.gitignore`. |
 | `data/` (not code) | `ledger.json` (practice picks), `ledger.backup-2026-12-23.json`, `snapshots/{sport}_{YYYYMMDD}.jsonl` (every leg at every build; the input for closing-line value and vig refits), `slates/`, `cache/` (HTTP cache, safe to delete), `trade/{mode}.jsonl` (order journal; never edit by hand, it is how resends are prevented), `trade/KILL` (kill switch, if present), `safe_parlays.json` (disciplined parlays and results), `matchup_parlays.json` (matchup parlays, legs and nightly checks), `positions.json` (Basketball-Reference positions), `loop.log` and `server.log` (detached loop and UI server output), `nba_box.json` (season box scores the parlays use; started as a copy of `research/nba_box.json`). |
 
@@ -291,6 +378,10 @@ tunables in `config.py`; comments explain why, not what.
 **Kalshi** (reads need no auth; base used here `https://api.elections.kalshi.com/trade-api/v2`,
 also `https://external-api.kalshi.com/trade-api/v2`)
 
+- `GET /markets/{ticker}/orderbook` returns resting bids only (`yes_dollars`, `no_dollars`, `[price, size]`
+  strings) sorted from the **lowest** price up, so `depth=N` gives the N worst levels; YES ask = 1 − best NO
+  bid. On 15-minute crypto markets it ran a few seconds ahead of the market's own `yes_bid/ask` fields, and
+  prices there are in 0.1¢ ticks.
 - `GET /markets?series_ticker=&status=open|settled&limit=1000&cursor=`; batch lookup
   `GET /markets?tickers=a,b,c` (20 per call used).
 - Prices are strings: `yes_bid_dollars`, `yes_ask_dollars`, sizes `yes_bid_size_fp`,
@@ -361,6 +452,10 @@ also `https://external-api.kalshi.com/trade-api/v2`)
   30-day volume (0.10 / 0.09 / 0.0695 at higher tiers; 0.0695 for an account's first 7 days);
   API takers 0.0695 with 70% rebated until 2026-12-31; makers 0 at tier 1. Combos (2–10
   legs, same-game allowed, traded on an order book) have their own fee formula.
+- Crypto up/down markets: events by tag, `GET /v1/events?tagSlug={bitcoin|ethereum|solana|xrp}-{5m|15m}&active=true`;
+  market names differ by coin (`cpc-btc-updown-15m-…` but `cpceth-eth-updown-15m-…`), so guessing from the BTC
+  name 404s. One market: `GET /v1/market/slug/{slug}` (note: `market`, singular), with the rule in `description`.
+  A new 15-minute window's book can 404 for a minute or more after the window opens.
 - Public price history: `GET /v1/price-history?symbol={slug}&timestamp.startTimestamp=&
   timestamp.endTimestamp=&fidelity=60` (hourly book-derived `longPrice`/`shortPrice`, max
   24 h per call, not trades). No public trade prints. Past games' events stay served; NBA
@@ -415,9 +510,15 @@ UNVERIFIED on the Kalshi demo exchange before trusting them.
   polymarket.us/developer → Key ID + base64 Ed25519 secret (shown once; first 32 bytes =
   seed). Headers `X-PM-Access-Key`, `X-PM-Timestamp` (ms), `X-PM-Signature` = base64
   Ed25519 of `ts + METHOD + path` (no query, no body). **No sandbox.**
-- **Participant agreement s. I.19:** conformance tests and *written approval* before live
-  API use. Unclear whether a developer-portal key counts; the owner must ask support.
-  `config.POLYMARKET_US_APPROVED` blocks live Polymarket orders until then.
+- **API access (rechecked 2026-12-24):** the docs (`api-reference/authentication.md`,
+  `getting-started/quickstart.md`) let any identity-verified retail account create keys in the
+  developer portal, with no approval or conformance step; `trader-guide/onboarding.md` says
+  individual traders skip the institutional onboarding. The conformance-and-written-approval
+  clause read on 2026-12-22 (participant agreement s. I.19) is most likely in the institutional
+  participant agreement, which is only downloadable inside that portal; the retail terms
+  (polymarket.us/tos) render client-side and were not read. Higher rate limits for automated
+  systems: email support. `config.POLYMARKET_US_APPROVED` now just means the owner has
+  switched live Polymarket orders on.
 - Orders: `POST /v1/orders` `{marketSlug, type: ORDER_TYPE_LIMIT, price {value, currency:
   USD} (YES price), quantity, intent ORDER_INTENT_BUY_LONG|BUY_SHORT, tif
   TIME_IN_FORCE_IMMEDIATE_OR_CANCEL|GOOD_TILL_DATE, goodTillTime (UNVERIFIED: RFC 3339),
@@ -473,8 +574,12 @@ value shows direction in roughly 50–100.
 10. **Execution** — code done and tested offline (`bot/trade/`). Going live still needs the
     owner, in this order: demo key → `trade check demo` → `trade demo` cycles and compare
     with paper → confirm the UNVERIFIED fields in §7 → fund shard 3 → real key with small
-    limits → `LIVE_ENABLED = True` → `trade live --live`. Polymarket US also needs written
-    approval. Start with resting limit orders and small size.
+    limits → `LIVE_ENABLED = True` → `trade live --live`. Polymarket US needs a verified
+    account, a key and `POLYMARKET_US_APPROVED = True`. Start with resting limit orders and small size.
+    Crypto (owner's plan, 2026-12-24): paper to ~100 trades with the Mac awake → owner verifies a Polymarket US
+    account, deposits a small amount, saves the key in `~/.prop-edge/` → `crypto check` → one tiny order to
+    confirm the §7 UNVERIFIED fields → `CROSS_LIVE["enabled"]`, `LIVE_ENABLED`, `POLYMARKET_US_APPROVED` → stop the
+    paper loop, `crypto start --live` at $5 a trade for a week, comparing real fills with paper.
 
 Ideas outside sports that the research rated worth a later look: resting orders in
 weather and niche-sport markets, Kalshi's liquidity incentive payments, selling

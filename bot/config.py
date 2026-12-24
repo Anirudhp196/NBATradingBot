@@ -71,6 +71,51 @@ MATCHUP = {
     "skip_injury_tag": True,
 }
 
+# Crypto paper test (bot/crossfollow.py, owner's request 2026-12-24): buy on Polymarket US the side Kalshi
+# favours when their mids for the same 15-minute up/down window differ. research/crypto found +24% on BTC
+# minute history (n=102), which minute misalignment alone could produce; this records both live books.
+# BTC only until 2026-12-24 13:30 ET; ETH, SOL and XRP added then at the owner's request.
+CROSS = {
+    # coin -> (Kalshi series, Polymarket US market name; {start} = window start, UTC, e.g. 2026-12-24-0515).
+    # Each pair settles on the same CF Benchmarks index (BRTI, ETHUSD_RTI, SOLUSD_RTI, XRPUSD_RTI), 60-second
+    # average before the close vs before the open (both venues' rules, read 2026-12-24). Kalshi has no
+    # 5-minute markets running (its KXBTC5M series lists none), so Polymarket's 5-minute ones have no match.
+    "coins": {
+        "btc": ("KXBTC15M", "cpc-btc-updown-15m-{start}z"),
+        "eth": ("KXETH15M", "cpceth-eth-updown-15m-{start}z"),
+        "sol": ("KXSOL15M", "cpcsol-sol-updown-15m-{start}z"),
+        "xrp": ("KXXRP15M", "cpcxrp-xrp-updown-15m-{start}z"),
+    },
+    "every_s": 5,                               # each coin read once per 5 s; coins spread across it (Kalshi 429s bursts)
+    "min_gap": 0.05,                            # |Kalshi mid - Polymarket mid|, the research's threshold
+    "min_left_s": 60, "max_left_s": 840,        # more than a minute left, and past the first minute
+    "max_spread": 0.03,                         # both books; a wider book makes a fake gap
+    "min_depth": 25,                            # shares at Polymarket's best price for the side bought
+    "stake": 10.0,
+    "delays_s": (0, 5, 10, 30, 60),             # reaction times: the same side bought this long after the signal
+    "fill_slack_s": 15,                         # a delayed fill needs a snapshot within half its delay (3-15 s) of its time
+    "pm_fee_app": 0.11, "pm_fee_api": 0.0695,   # Polymarket US taker, app tier and API (docs, 2026-12-23)
+    "one_per_window": True,                     # first signal per coin per window, so trades are not repeats of one gap
+}
+
+# Real-money orders for the crypto test (bot/crosslive.py; owner's request 2026-12-24, built switched off).
+# An order goes out only with LIVE_ENABLED, POLYMARKET_US_APPROVED and "enabled" here all True, the loop
+# started with `run.py crypto start --live`, Polymarket US keys in ~/.prop-edge/, and no kill file
+# (data/crypto/KILL or data/trade/KILL). Otherwise each signal records the order it would have sent.
+CROSS_LIVE = {
+    "enabled": False,
+    "stake": 5.00,              # dollars per order, fee included (the paper test uses $10)
+    "max_slip": 0.01,           # pay at most 1c above the best offer seen at the signal
+    "min_edge": 0.02,           # and keep price + fee at least 2 points under Kalshi's chance for that side
+    "fee": 0.0695,              # Polymarket US API taker rate; the 70% rebate on it ends 2026-12-31
+    "max_per_window": 2,        # orders per 15-minute window across all coins: the coins move together
+    "max_day_cost": 50.00,      # dollars sent per ET day, fees included
+    "max_day_loss": 25.00,      # no new orders that ET day once settled losses reach this
+    "max_open_cost": 20.00,     # dollars in unsettled positions at once
+    "max_orders_per_day": 40,
+    "timeout_s": 5,             # an order call slower than this is recorded as unknown and looked up later
+}
+
 # Order execution (bot/trade). Nothing here can send a real order on its own: live
 # trading also needs LIVE_ENABLED = True *and* the --live flag on the command line.
 TRADING = {
@@ -102,8 +147,10 @@ POLYMARKET_US_API = "https://api.polymarket.us"
 POLYMARKET_US_GATEWAY = "https://gateway.polymarket.us"   # public market data, no key
 POLYMARKET_QUOTES = True             # add Polymarket US prices to each slate for comparison
 POLYMARKET_TTL_S = 1800              # refresh them every 30 min: ~3.5 MB per game per fetch, comparison only
-# Polymarket US's participant agreement (s. I.19) requires conformance tests and written approval
-# before API use in live production. Set True only once the owner has that approval.
+# Owner's go-ahead for real Polymarket US orders. Polymarket's docs (read 2026-12-24) let any
+# identity-verified retail account make API keys with no approval step; the conformance/written-
+# approval clause read on 2026-12-22 (s. I.19) appears to be in the institutional participant
+# agreement. Set True only when the owner decides to trade live there.
 POLYMARKET_US_APPROVED = False
 
 # stat key -> Kalshi series, DraftKings prop names as ESPN reports them, ESPN game-log stat names

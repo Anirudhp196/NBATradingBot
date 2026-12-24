@@ -1,0 +1,242 @@
+[
+{
+"sport": "Table tennis",
+"series": "KXTTELITEMATCH",
+"settled_30d": 0,
+"median_volume": null,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Table tennis",
+"series": "KXTTSTARMATCH",
+"settled_30d": 0,
+"median_volume": null,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Table tennis",
+"series": "KXLIGAPROMATCH",
+"settled_30d": 1000,
+"median_volume": 1825,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Table tennis",
+"series": "KXTABLETENNISMATCH",
+"settled_30d": 0,
+"median_volume": null,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Table tennis",
+"series": "KXWTTMATCH",
+"settled_30d": 0,
+"median_volume": null,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Esports",
+"series": "KXCS2GAME",
+"settled_30d": 1000,
+"median_volume": 16831,
+"open": 18,
+"median_open_spread_c": 1.0
+},
+{
+"sport": "Esports",
+"series": "KXLOLGAME",
+"settled_30d": 20,
+"median_volume": 19048,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Esports",
+"series": "KXVALORANTGAME",
+"settled_30d": 586,
+"median_volume": 5847,
+"open": 4,
+"median_open_spread_c": 11.0
+},
+{
+"sport": "Esports",
+"series": "KXDOTA2GAME",
+"settled_30d": 726,
+"median_volume": 7454,
+"open": 38,
+"median_open_spread_c": 3.0
+},
+{
+"sport": "Esports",
+"series": "KXCODGAME",
+"settled_30d": 68,
+"median_volume": 37696,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "MMA/boxing",
+"series": "KXUFCFIGHT",
+"settled_30d": 62,
+"median_volume": 1045765,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "MMA/boxing",
+"series": "KXMMAFIGHT",
+"settled_30d": 70,
+"median_volume": 30359,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "MMA/boxing",
+"series": "KXBOXINGFIGHT",
+"settled_30d": 0,
+"median_volume": null,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Darts",
+"series": "KXDARTSMATCH",
+"settled_30d": 626,
+"median_volume": 760,
+"open": 26,
+"median_open_spread_c": 4.0
+},
+{
+"sport": "Cricket",
+"series": "KXT20MATCH",
+"settled_30d": 544,
+"median_volume": 45846,
+"open": 32,
+"median_open_spread_c": 4.0
+},
+{
+"sport": "Cricket",
+"series": "KXBBLMATCH",
+"settled_30d": 0,
+"median_volume": null,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Cricket",
+"series": "KXCRICKETT20IMATCH",
+"settled_30d": 0,
+"median_volume": null,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Cricket",
+"series": "KXODIMATCH",
+"settled_30d": 236,
+"median_volume": 29556,
+"open": 38,
+"median_open_spread_c": 1.5
+},
+{
+"sport": "Golf H2H",
+"series": "KXPGAH2H",
+"settled_30d": 88,
+"median_volume": 7496,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Golf H2H",
+"series": "KXGOLFH2H",
+"settled_30d": 0,
+"median_volume": null,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Chess",
+"series": "KXCHESSGAME",
+"settled_30d": 0,
+"median_volume": null,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Hockey (non-NHL)",
+"series": "KXKHLGAME",
+"settled_30d": 190,
+"median_volume": 2151,
+"open": 22,
+"median_open_spread_c": 3.0
+},
+{
+"sport": "Hockey (non-NHL)",
+"series": "KXSHLGAME",
+"settled_30d": 86,
+"median_volume": 866,
+"open": 12,
+"median_open_spread_c": 6.0
+},
+{
+"sport": "Hockey (non-NHL)",
+"series": "KXDELGAME",
+"settled_30d": 154,
+"median_volume": 547,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Soccer (lower)",
+"series": "KXEFLL2GAME",
+"settled_30d": 156,
+"median_volume": 3160,
+"open": 36,
+"median_open_spread_c": 2.0
+},
+{
+"sport": "Soccer (lower)",
+"series": "KXKLEAGUEGAME",
+"settled_30d": 36,
+"median_volume": 73340,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Soccer (lower)",
+"series": "KXSUPERLIGGAME",
+"settled_30d": 108,
+"median_volume": 134544,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Volleyball",
+"series": "KXVOLLEYBALLMATCH",
+"settled_30d": 0,
+"median_volume": null,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Squash/padel",
+"series": "KXSQUASHMATCH",
+"settled_30d": 0,
+"median_volume": null,
+"open": 0,
+"median_open_spread_c": null
+},
+{
+"sport": "Squash/padel",
+"series": "KXPPLMATCH",
+"settled_30d": 14,
+"median_volume": 23,
+"open": 0,
+"median_open_spread_c": null
+}
+]

@@ -1,0 +1,27 @@
+records 1956 span min 41.2 median Kalshi REST round trip 0.043 s
+spot sigma 4.12 bp per sqrt(min) over the recording
+usable seconds 2220
+lag L (s): corr( d Kalshi-implied(t), d spot(t-L) )   [positive L = Kalshi behind spot]
+  L= -5: -0.023  (n=2205)
+  L= -4: +0.022  (n=2208)
+  L= -3: +0.037  (n=2211)
+  L= -2: -0.020  (n=2214)
+  L= -1: -0.026  (n=2217)
+  L= +0: +0.008  (n=2220)
+  L= +1: +0.046  (n=2217)
+  L= +2: +0.042  (n=2214)
+  L= +3: +0.037  (n=2211)
+  L= +4: +0.101  (n=2208)
+  L= +5: +0.059  (n=2205)
+  L= +6: +0.096  (n=2202)
+  L= +7: +0.133  (n=2199)
+  L= +8: +0.076  (n=2196)
+  L= +9: +0.087  (n=2193)
+  L=+10: +0.124  (n=2190)
+  L=+11: +0.046  (n=2187)
+  L=+12: +0.076  (n=2184)
+  L=+13: +0.022  (n=2181)
+  L=+14: +0.048  (n=2178)
+  L=+15: +0.006  (n=2175)
+peak at L = 7 s
+spot moves >= 3 bp within 2 s: 12; Kalshi followed in 11; seconds to half of its 20-s response: median 7, values [0, 0, 3, 4, 7, 7, 8, 9, 10, 12, 14]

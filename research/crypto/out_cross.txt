@@ -1,0 +1,43 @@
+offset -60s: n=19325 median |PM mid - Kalshi mid| 10.00 pts
+offset +0s: n=21455 median |PM mid - Kalshi mid| 7.00 pts
+offset +60s: n=23586 median |PM mid - Kalshi mid| 1.00 pts
+using offset 60s (Polymarket stamp t = the minute starting at t); 29060 market-minutes, 25 days
+Polymarket US spread (long + short - 1): median 1.0c, mean 1.06c
+Kalshi spread same minutes: median 1.0c, mean 0.92c
+
+1. Cross-venue locks (buy Up on one venue + Down on the other at the minute quotes)
+  gross: minutes with a positive lock 6480 of 29060 (22.3%); median gain 1.00c, share >= 2c 2.57% of minutes
+  api  : minutes with a positive lock 2422 of 29060 (8.3%); median gain 0.58c, share >= 2c 0.31% of minutes
+  app  : minutes with a positive lock 2291 of 29060 (7.9%); median gain 0.57c, share >= 2c 0.23% of minutes
+
+2. Polymarket US taker at its ask (book-derived minute quotes), after fee; result from Kalshi (same rule)
+  app 0.05-0.250: n= 8672 ROI -17.18% [-26.40,  -8.40]
+  app 0.25-0.400: n= 8296 ROI  -9.84% [-15.38,  -4.43]
+  app 0.40-0.600: n=13412 ROI  -6.05% [ -6.65,  -5.42]
+  app 0.60-0.750: n= 8705 ROI  -4.33% [ -7.37,  -1.37]
+  app 0.75-0.900: n= 6472 ROI  -0.95% [ -2.98,  +1.06]
+  app 0.90-0.970: n= 3179 ROI  -0.70% [ -2.19,  +0.77]
+  app 0.97-0.995: n= 4699 ROI  +0.07% [ -0.42,  +0.50]
+  api 0.05-0.250: n= 8672 ROI -14.54% [-24.06,  -5.49]
+  api 0.25-0.400: n= 8296 ROI  -7.50% [-13.19,  -1.95]
+  api 0.40-0.600: n=13412 ROI  -4.21% [ -4.83,  -3.57]
+  api 0.60-0.750: n= 8705 ROI  -3.08% [ -6.16,  -0.08]
+  api 0.75-0.900: n= 6472 ROI  -0.23% [ -2.29,  +1.79]
+  api 0.90-0.970: n= 3179 ROI  -0.43% [ -1.93,  +1.04]
+  api 0.97-0.995: n= 4699 ROI  +0.12% [ -0.36,  +0.56]
+
+3. Where the mids disagree by >= 3 pts: realised frequency vs each mid
+  >= 0.03 Kalshi higher: n=300 won 0.523, Kalshi mid 0.547, PM mid 0.504
+  >= 0.03 PM higher: n=318 won 0.440, Kalshi mid 0.460, PM mid 0.518
+  >= 0.05 Kalshi higher: n=56 won 0.571, Kalshi mid 0.580, PM mid 0.491
+  >= 0.05 PM higher: n=88 won 0.318, Kalshi mid 0.403, PM mid 0.525
+
+4. Follow Kalshi: buy on Polymarket US the side Kalshi favours when the mids differ by >= m (PM taker, app fee)
+  m=0.02 same: n= 2240 ROI  -0.46% [ -4.76,  +4.41]
+  m=0.02 next: n= 2237 ROI  -3.00% [ -6.77,  +0.83]; gap still >= m a minute later in 371 (17%)
+  m=0.03 same: n=  526 ROI  +4.02% [ -4.07, +12.74]
+  m=0.03 next: n=  525 ROI  -1.11% [ -7.98,  +6.33]; gap still >= m a minute later in 61 (12%)
+  m=0.05 same: n=  102 ROI +24.47% [ +5.19, +41.45]
+  m=0.05 next: n=  101 ROI +17.21% [ -0.71, +35.18]; gap still >= m a minute later in 27 (27%)
+  m=0.08 same: n=   38 ROI +28.84% [-10.68, +58.64]
+  m=0.08 next: n=   37 ROI +23.30% [-11.56, +51.80]; gap still >= m a minute later in 23 (62%)

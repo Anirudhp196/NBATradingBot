@@ -16,6 +16,7 @@ off: it runs in paper mode until you connect an account (see "Placing real order
     python3 run.py trade plan     # orders a cycle would send right now (sends nothing)
     python3 run.py safe           # tonight's disciplined 2-leg parlays (safe log records them)
     python3 run.py matchup        # tonight's check of the matchup rule (matchup log records it)
+    python3 run.py crypto start   # crypto paper test in the background (crypto stop / crypto status)
 
 Python 3.11, standard library plus `certifi`; real venues also need `cryptography`.
 Tests: `python3 -m unittest discover -s tests`.
@@ -91,8 +92,17 @@ his position, on the highest Polymarket US PRA line he cleared in 90%+ of season
 head-to-head games, 2–3 legs a parlay. Most nights will have 0–1 qualifying legs, so every
 leg is also tracked on its own.
 
+A **crypto paper test** (`bot/crossfollow.py`) watches the 15-minute "up or down" markets for BTC, ETH,
+SOL and XRP, listed on both Kalshi and Polymarket US with the same rule. When their prices differ by 5+
+points it paper-buys the side Kalshi favours on Polymarket, priced at the signal and 5, 10, 30 and 60 s later.
+Research on minute history suggested +24% (102 cases), possibly a timing artefact; the live test
+decides. Tennis, weather and the rest of crypto showed no edge (CLAUDE.md §3). A real-money step
+(`bot/crosslive.py`) is built but off: with every switch on and keys in `~/.prop-edge/`,
+`python3 run.py crypto start --live` sends $5 immediate-or-cancel buys on Polymarket US at each signal,
+with per-window and daily caps; `crypto check` tests the keys, `crypto kill` stops real orders.
+
 The UI has one tab per strategy you bet: Disciplined parlays, Matchup parlays, DraftKings
-parlays (best-value) and Single legs. The most-likely baseline parlays, practice orders and the
+parlays (best-value), Single legs and Crypto (paper test). The most-likely baseline parlays, practice orders and the
 research are still logged and scored, just not shown; `run.py settle` prints them.
 
 Each strategy takes a player at most once (two rungs on one player win or lose together),
@@ -166,8 +176,9 @@ Going live, in order (each step is yours to take):
 3. Fund exchange shard 3 on Kalshi (NBA markets; API orders do not move money between
    shards), create a real key with location attestation, set small limits.
 4. `LIVE_ENABLED = True` in `config.py`, then `trade live --live`.
-5. Polymarket US: verified account and API key, **and written approval for API trading**
-   (participant agreement s. I.19), then `POLYMARKET_US_APPROVED = True`. It has no demo.
+5. Polymarket US: identity-verified account, then an API key from polymarket.us/developer
+   (no approval step for retail accounts, per its docs, read 2026-12-24), then
+   `POLYMARKET_US_APPROVED = True`. It has no demo.
 
 ## Other markets worth a look later
 

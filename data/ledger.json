@@ -428,8 +428,8 @@
   "cost": 0.5474,
   "exp_roi": 0.0852,
   "stake": 12.9,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 10.67
  },
  {
   "id": "nba-2026-12-23-edge-singles-KXNBAPRA-26DEC23SASBKN-BKNDWOLF2-15:yes",
@@ -452,8 +452,8 @@
   "cost": 0.5275,
   "exp_roi": 0.0745,
   "stake": 10.4,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -10.4
  },
  {
   "id": "nba-2026-12-23-edge-singles-KXNBA3PT-26DEC23MINMIL-MILODIENG21-1:yes",
@@ -476,8 +476,8 @@
   "cost": 0.6659,
   "exp_roi": 0.0723,
   "stake": 15.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -15.0
  },
  {
   "id": "nba-2026-12-23-edge-singles-KXNBAAST-26DEC23PORBOS-BOSPPRITCHARD11-4:yes",
@@ -500,8 +500,8 @@
   "cost": 0.5772,
   "exp_roi": 0.0656,
   "stake": 11.21,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -11.21
  },
  {
   "id": "nba-2026-12-23-edge-singles-KXNBA3PT-26DEC23SASBKN-BKNEDEMIN8-2:yes",
@@ -524,8 +524,8 @@
   "cost": 0.5574,
   "exp_roi": 0.0641,
   "stake": 10.08,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 8.0
  },
  {
   "id": "nba-2026-12-23-edge-singles-KXNBAPRA-26DEC23MINMIL-MINADOSUNMU13-25:yes",
@@ -548,8 +548,8 @@
   "cost": 0.6069,
   "exp_roi": 0.0622,
   "stake": 12.02,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -12.02
  },
  {
   "id": "nba-2026-12-23-edge-singles-KXNBAREB-26DEC23MINMIL-MILRROLLINS13-4:yes",
@@ -572,8 +572,8 @@
   "cost": 0.6561,
   "exp_roi": 0.0614,
   "stake": 14.65,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 7.68
  },
  {
   "id": "nba-2026-12-23-edge-singles-KXNBAPRA-26DEC23SASBKN-SASSCASTLE5-30:yes",
@@ -596,8 +596,8 @@
   "cost": 0.5175,
   "exp_roi": 0.0591,
   "stake": 7.93,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -7.93
  },
  {
   "id": "nba-2026-12-23-edge-singles-KXNBAREB-26DEC23PORBOS-PORDCLINGAN23-10:no",
@@ -620,8 +620,8 @@
   "cost": 0.4673,
   "exp_roi": 0.059,
   "stake": 6.48,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 7.39
  },
  {
   "id": "nba-2026-12-23-edge-singles-KXNBAAST-26DEC23DALSAC-SACDSABONIS11-4:yes",
@@ -644,8 +644,8 @@
   "cost": 0.5872,
   "exp_roi": 0.0578,
   "stake": 10.27,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -10.27
  },
  {
   "id": "nba-2026-12-23-edge-singles-KXNBAREB-26DEC23CLEWAS-CLECPORTER9-4:yes",
@@ -668,8 +668,8 @@
   "cost": 0.5075,
   "exp_roi": 0.0528,
   "stake": 6.8,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -6.8
  },
  {
   "id": "nba-2026-12-23-edge-singles-KXNBA3PT-26DEC23CHAORL-CHAGALLEN8-3:yes",
@@ -692,8 +692,8 @@
   "cost": 0.5474,
   "exp_roi": 0.0496,
   "stake": 7.51,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -7.51
  },
  {
   "id": "nba-2026-12-23-edge-parlay-KXNBA3PT-26DEC23MINMIL-MILODIENG21-1:yes+KXNBAAST-26DEC23PORBOS-BOSPPRITCHARD11-4:yes+KXNBAAST-26DEC23DALSAC-SACDSABONIS11-4:yes",
@@ -732,8 +732,8 @@
   "cost": 0.219,
   "exp_roi": 0.2456,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -5.0
  },
  {
   "id": "nba-2026-12-23-edge-parlay-KXNBAPRA-26DEC23MINMIL-MINADOSUNMU13-25:yes+KXNBAREB-26DEC23OKCNOP-OKCSGILGEOUSALEXANDER2-4:yes+KXNBAAST-26DEC23CLEWAS-WASKGEORGE18-4:yes",
@@ -772,8 +772,8 @@
   "cost": 0.2132,
   "exp_roi": 0.2051,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -5.0
  },
  {
   "id": "nba-2026-12-23-edge-parlay-KXNBAREB-26DEC23PORBOS-PORDCLINGAN23-14:no+KXNBAAST-26DEC23UTANYK-UTAJNURKIC30-4:yes+KXNBAREB-26DEC23DETATL-ATLZEJIOFOR20-6:no",
@@ -844,8 +844,8 @@
   "cost": 0.8731,
   "exp_roi": 0.0305,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 0.73
  },
  {
   "id": "nba-2026-12-23-hit-rate-parlay-KXNBAAST-26DEC23PORBOS-PORSHENDERSON00-6:no+KXNBAAST-26DEC23TORMEM-TORCMURRAYBOYLES30-6:no",
@@ -876,8 +876,8 @@
   "cost": 0.8731,
   "exp_roi": 0.0117,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 0.73
  },
  {
   "id": "nba-2026-12-23-hit-rate-parlay-KXNBAPTS-26DEC23DETATL-DETIJOESF-25:no+KXNBA3PT-26DEC23MINMIL-MINADOSUNMU13-5:no",
@@ -908,7 +908,7 @@
   "cost": 0.8731,
   "exp_roi": 0.004,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 0.73
  }
 ]

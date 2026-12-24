@@ -1,0 +1,5664 @@
+[
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES taker @ask",
+"lo": 0.15,
+"hi": 0.3,
+"n": 107,
+"days": 29,
+"avg_price": 0.2367,
+"won": 0.2243,
+"roi": -0.1002,
+"ci": [
+-0.4062,
+0.1777
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES taker @ask",
+"lo": 0.3,
+"hi": 0.45,
+"n": 154,
+"days": 28,
+"avg_price": 0.3756,
+"won": 0.4026,
+"roi": 0.0273,
+"ci": [
+-0.1826,
+0.1979
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES taker @ask",
+"lo": 0.45,
+"hi": 0.55,
+"n": 91,
+"days": 20,
+"avg_price": 0.494,
+"won": 0.4615,
+"roi": -0.0975,
+"ci": [
+-0.1834,
+0.0029
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES taker @ask",
+"lo": 0.55,
+"hi": 0.7,
+"n": 162,
+"days": 28,
+"avg_price": 0.6193,
+"won": 0.5926,
+"roi": -0.0678,
+"ci": [
+-0.1913,
+0.0665
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES taker @ask",
+"lo": 0.7,
+"hi": 0.85,
+"n": 119,
+"days": 30,
+"avg_price": 0.7638,
+"won": 0.7647,
+"roi": -0.0149,
+"ci": [
+-0.0905,
+0.0739
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES taker @ask",
+"lo": 0.85,
+"hi": 0.98,
+"n": 30,
+"days": 15,
+"avg_price": 0.9077,
+"won": 0.9667,
+"roi": 0.0583,
+"ci": [
+-0.0465,
+0.1065
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES taker @ask",
+"lo": 0,
+"hi": 0.5,
+"n": 337,
+"days": 32,
+"avg_price": 0.3206,
+"won": 0.3205,
+"roi": -0.0432,
+"ci": [
+-0.2214,
+0.1239
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES taker @ask",
+"lo": 0.5,
+"hi": 1,
+"n": 357,
+"days": 32,
+"avg_price": 0.6814,
+"won": 0.6695,
+"roi": -0.0376,
+"ci": [
+-0.1063,
+0.0607
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO taker @1-bid",
+"lo": 0.15,
+"hi": 0.3,
+"n": 105,
+"days": 29,
+"avg_price": 0.235,
+"won": 0.219,
+"roi": -0.1147,
+"ci": [
+-0.3963,
+0.1774
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO taker @1-bid",
+"lo": 0.3,
+"hi": 0.45,
+"n": 166,
+"days": 28,
+"avg_price": 0.3784,
+"won": 0.4036,
+"roi": 0.0226,
+"ci": [
+-0.2245,
+0.1987
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO taker @1-bid",
+"lo": 0.45,
+"hi": 0.55,
+"n": 82,
+"days": 19,
+"avg_price": 0.4985,
+"won": 0.4756,
+"roi": -0.0783,
+"ci": [
+-0.1353,
+-0.0184
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO taker @1-bid",
+"lo": 0.55,
+"hi": 0.7,
+"n": 162,
+"days": 28,
+"avg_price": 0.6186,
+"won": 0.5864,
+"roi": -0.0765,
+"ci": [
+-0.1973,
+0.0764
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO taker @1-bid",
+"lo": 0.7,
+"hi": 0.85,
+"n": 118,
+"days": 30,
+"avg_price": 0.764,
+"won": 0.7712,
+"roi": -0.0068,
+"ci": [
+-0.0942,
+0.0768
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO taker @1-bid",
+"lo": 0.85,
+"hi": 0.98,
+"n": 32,
+"days": 15,
+"avg_price": 0.9109,
+"won": 0.9688,
+"roi": 0.057,
+"ci": [
+-0.0381,
+0.1066
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO taker @1-bid",
+"lo": 0,
+"hi": 0.5,
+"n": 340,
+"days": 32,
+"avg_price": 0.3212,
+"won": 0.3235,
+"roi": -0.0359,
+"ci": [
+-0.2007,
+0.1416
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO taker @1-bid",
+"lo": 0.5,
+"hi": 1,
+"n": 354,
+"days": 32,
+"avg_price": 0.6819,
+"won": 0.6695,
+"roi": -0.0383,
+"ci": [
+-0.109,
+0.0457
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "best route taker",
+"lo": 0.15,
+"hi": 0.3,
+"n": 107,
+"days": 29,
+"avg_price": 0.2354,
+"won": 0.2243,
+"roi": -0.0953,
+"ci": [
+-0.4071,
+0.1616
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "best route taker",
+"lo": 0.3,
+"hi": 0.45,
+"n": 164,
+"days": 28,
+"avg_price": 0.3784,
+"won": 0.4024,
+"roi": 0.0196,
+"ci": [
+-0.2024,
+0.2096
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "best route taker",
+"lo": 0.45,
+"hi": 0.55,
+"n": 82,
+"days": 19,
+"avg_price": 0.4974,
+"won": 0.4756,
+"roi": -0.0763,
+"ci": [
+-0.1272,
+-0.0019
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "best route taker",
+"lo": 0.55,
+"hi": 0.7,
+"n": 163,
+"days": 28,
+"avg_price": 0.6186,
+"won": 0.589,
+"roi": -0.0725,
+"ci": [
+-0.1984,
+0.0644
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "best route taker",
+"lo": 0.7,
+"hi": 0.85,
+"n": 117,
+"days": 30,
+"avg_price": 0.7635,
+"won": 0.7692,
+"roi": -0.0088,
+"ci": [
+-0.0827,
+0.0897
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "best route taker",
+"lo": 0.85,
+"hi": 0.98,
+"n": 32,
+"days": 15,
+"avg_price": 0.91,
+"won": 0.9688,
+"roi": 0.058,
+"ci": [
+-0.0314,
+0.105
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "best route taker",
+"lo": 0,
+"hi": 0.5,
+"n": 340,
+"days": 32,
+"avg_price": 0.3204,
+"won": 0.3235,
+"roi": -0.0334,
+"ci": [
+-0.2291,
+0.1414
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "best route taker",
+"lo": 0.5,
+"hi": 1,
+"n": 354,
+"days": 32,
+"avg_price": 0.681,
+"won": 0.6695,
+"roi": -0.0371,
+"ci": [
+-0.1106,
+0.0413
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 112,
+"days": 30,
+"avg_price": 0.2286,
+"won": 0.2143,
+"roi": -0.0749,
+"ci": [
+-0.3678,
+0.2299
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 158,
+"days": 28,
+"avg_price": 0.3711,
+"won": 0.4177,
+"roi": 0.1135,
+"ci": [
+-0.1119,
+0.3215
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 95,
+"days": 19,
+"avg_price": 0.4944,
+"won": 0.4947,
+"roi": -0.0081,
+"ci": [
+-0.0617,
+0.0346
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 159,
+"days": 28,
+"avg_price": 0.6182,
+"won": 0.5849,
+"roi": -0.0601,
+"ci": [
+-0.2027,
+0.084
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 112,
+"days": 29,
+"avg_price": 0.761,
+"won": 0.7857,
+"roi": 0.0282,
+"ci": [
+-0.0646,
+0.1251
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 348,
+"days": 32,
+"avg_price": 0.315,
+"won": 0.3333,
+"roi": 0.0465,
+"ci": [
+-0.1166,
+0.2071
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 346,
+"days": 32,
+"avg_price": 0.6757,
+"won": 0.6676,
+"roi": -0.0172,
+"ci": [
+-0.095,
+0.0709
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 112,
+"days": 29,
+"avg_price": 0.2282,
+"won": 0.2143,
+"roi": -0.0734,
+"ci": [
+-0.3487,
+0.2194
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 172,
+"days": 28,
+"avg_price": 0.376,
+"won": 0.407,
+"roi": 0.0708,
+"ci": [
+-0.1506,
+0.2768
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 84,
+"days": 19,
+"avg_price": 0.5024,
+"won": 0.5357,
+"roi": 0.0572,
+"ci": [
+-0.0513,
+0.125
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 156,
+"days": 28,
+"avg_price": 0.6187,
+"won": 0.5833,
+"roi": -0.0633,
+"ci": [
+-0.182,
+0.0861
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 112,
+"days": 30,
+"avg_price": 0.7604,
+"won": 0.7857,
+"roi": 0.029,
+"ci": [
+-0.071,
+0.1185
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 347,
+"days": 32,
+"avg_price": 0.3134,
+"won": 0.3343,
+"roi": 0.0549,
+"ci": [
+-0.1275,
+0.2114
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 347,
+"days": 32,
+"avg_price": 0.6743,
+"won": 0.6657,
+"roi": -0.018,
+"ci": [
+-0.0976,
+0.0699
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "calibration",
+"lo": 0.1,
+"hi": 0.2,
+"n": 41,
+"diff": -0.0359,
+"ci": [
+-0.155,
+0.1036
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "calibration",
+"lo": 0.2,
+"hi": 0.3,
+"n": 85,
+"diff": -0.0168,
+"ci": [
+-0.1024,
+0.0745
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "calibration",
+"lo": 0.3,
+"hi": 0.4,
+"n": 105,
+"diff": 0.038,
+"ci": [
+-0.078,
+0.1241
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "calibration",
+"lo": 0.4,
+"hi": 0.5,
+"n": 101,
+"diff": 0.0468,
+"ci": [
+-0.0531,
+0.147
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "calibration",
+"lo": 0.5,
+"hi": 0.6,
+"n": 100,
+"diff": -0.0529,
+"ci": [
+-0.1588,
+0.0541
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "calibration",
+"lo": 0.6,
+"hi": 0.7,
+"n": 106,
+"diff": -0.0348,
+"ci": [
+-0.1156,
+0.074
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "calibration",
+"lo": 0.7,
+"hi": 0.8,
+"n": 85,
+"diff": 0.0164,
+"ci": [
+-0.0765,
+0.1013
+],
+"lag": 2
+},
+{
+"tier": "ATP+WTA main tour",
+"strategy": "calibration",
+"lo": 0.8,
+"hi": 0.9,
+"n": 41,
+"diff": 0.035,
+"ci": [
+-0.0879,
+0.1458
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.02,
+"hi": 0.15,
+"n": 399,
+"days": 45,
+"avg_price": 0.0849,
+"won": 0.0777,
+"roi": -0.1389,
+"ci": [
+-0.3634,
+0.1029
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.15,
+"hi": 0.3,
+"n": 716,
+"days": 56,
+"avg_price": 0.2245,
+"won": 0.2011,
+"roi": -0.1499,
+"ci": [
+-0.2823,
+-0.0187
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.3,
+"hi": 0.45,
+"n": 988,
+"days": 56,
+"avg_price": 0.3733,
+"won": 0.3816,
+"roi": -0.0205,
+"ci": [
+-0.071,
+0.0261
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.45,
+"hi": 0.55,
+"n": 562,
+"days": 55,
+"avg_price": 0.4949,
+"won": 0.4929,
+"roi": -0.0379,
+"ci": [
+-0.0688,
+-0.0085
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.55,
+"hi": 0.7,
+"n": 995,
+"days": 56,
+"avg_price": 0.6191,
+"won": 0.6101,
+"roi": -0.0401,
+"ci": [
+-0.0761,
+-0.0019
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.7,
+"hi": 0.85,
+"n": 756,
+"days": 56,
+"avg_price": 0.7664,
+"won": 0.7659,
+"roi": -0.0166,
+"ci": [
+-0.0631,
+0.021
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.85,
+"hi": 0.98,
+"n": 442,
+"days": 50,
+"avg_price": 0.9101,
+"won": 0.9095,
+"roi": -0.0068,
+"ci": [
+-0.0355,
+0.0192
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0,
+"hi": 0.5,
+"n": 2381,
+"days": 56,
+"avg_price": 0.2914,
+"won": 0.286,
+"roi": -0.0614,
+"ci": [
+-0.1043,
+-0.0177
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.5,
+"hi": 1,
+"n": 2510,
+"days": 56,
+"avg_price": 0.7083,
+"won": 0.7048,
+"roi": -0.0232,
+"ci": [
+-0.0383,
+-0.0059
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.02,
+"hi": 0.15,
+"n": 402,
+"days": 45,
+"avg_price": 0.0861,
+"won": 0.0796,
+"roi": -0.13,
+"ci": [
+-0.3565,
+0.1152
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.15,
+"hi": 0.3,
+"n": 707,
+"days": 56,
+"avg_price": 0.2256,
+"won": 0.2008,
+"roi": -0.155,
+"ci": [
+-0.2741,
+-0.031
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.3,
+"hi": 0.45,
+"n": 1051,
+"days": 56,
+"avg_price": 0.378,
+"won": 0.3844,
+"roi": -0.0253,
+"ci": [
+-0.0772,
+0.0309
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.45,
+"hi": 0.55,
+"n": 506,
+"days": 54,
+"avg_price": 0.5,
+"won": 0.4862,
+"roi": -0.0604,
+"ci": [
+-0.0919,
+-0.0323
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.55,
+"hi": 0.7,
+"n": 988,
+"days": 56,
+"avg_price": 0.6197,
+"won": 0.6093,
+"roi": -0.0421,
+"ci": [
+-0.0777,
+-0.006
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.7,
+"hi": 0.85,
+"n": 761,
+"days": 56,
+"avg_price": 0.767,
+"won": 0.7661,
+"roi": -0.0171,
+"ci": [
+-0.0567,
+0.0237
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.85,
+"hi": 0.98,
+"n": 448,
+"days": 50,
+"avg_price": 0.9112,
+"won": 0.9018,
+"roi": -0.0163,
+"ci": [
+-0.0413,
+0.0087
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0,
+"hi": 0.5,
+"n": 2381,
+"days": 56,
+"avg_price": 0.2924,
+"won": 0.2843,
+"roi": -0.07,
+"ci": [
+-0.11,
+-0.0251
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.5,
+"hi": 1,
+"n": 2510,
+"days": 56,
+"avg_price": 0.7092,
+"won": 0.7028,
+"roi": -0.0271,
+"ci": [
+-0.0435,
+-0.0107
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "best route taker",
+"lo": 0.02,
+"hi": 0.15,
+"n": 406,
+"days": 45,
+"avg_price": 0.0845,
+"won": 0.0788,
+"roi": -0.1222,
+"ci": [
+-0.3806,
+0.1064
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "best route taker",
+"lo": 0.15,
+"hi": 0.3,
+"n": 712,
+"days": 56,
+"avg_price": 0.2249,
+"won": 0.2022,
+"roi": -0.1464,
+"ci": [
+-0.2769,
+-0.0231
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "best route taker",
+"lo": 0.3,
+"hi": 0.45,
+"n": 1041,
+"days": 56,
+"avg_price": 0.3767,
+"won": 0.389,
+"roi": -0.0102,
+"ci": [
+-0.0674,
+0.0449
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "best route taker",
+"lo": 0.45,
+"hi": 0.55,
+"n": 514,
+"days": 54,
+"avg_price": 0.4992,
+"won": 0.4883,
+"roi": -0.0549,
+"ci": [
+-0.0847,
+-0.0244
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "best route taker",
+"lo": 0.55,
+"hi": 0.7,
+"n": 991,
+"days": 56,
+"avg_price": 0.6192,
+"won": 0.6115,
+"roi": -0.0378,
+"ci": [
+-0.0725,
+-0.0061
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "best route taker",
+"lo": 0.7,
+"hi": 0.85,
+"n": 756,
+"days": 56,
+"avg_price": 0.7665,
+"won": 0.7685,
+"roi": -0.0133,
+"ci": [
+-0.0553,
+0.0274
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "best route taker",
+"lo": 0.85,
+"hi": 0.98,
+"n": 443,
+"days": 50,
+"avg_price": 0.9101,
+"won": 0.9097,
+"roi": -0.0066,
+"ci": [
+-0.0346,
+0.0189
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "best route taker",
+"lo": 0,
+"hi": 0.5,
+"n": 2390,
+"days": 56,
+"avg_price": 0.2912,
+"won": 0.287,
+"roi": -0.0573,
+"ci": [
+-0.0992,
+-0.0109
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "best route taker",
+"lo": 0.5,
+"hi": 1,
+"n": 2501,
+"days": 56,
+"avg_price": 0.7081,
+"won": 0.7053,
+"roi": -0.0222,
+"ci": [
+-0.0397,
+-0.0062
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.02,
+"hi": 0.15,
+"n": 437,
+"days": 50,
+"avg_price": 0.0822,
+"won": 0.0938,
+"roi": 0.1414,
+"ci": [
+-0.1261,
+0.4418
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 735,
+"days": 55,
+"avg_price": 0.2249,
+"won": 0.2109,
+"roi": -0.0622,
+"ci": [
+-0.2249,
+0.0861
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 983,
+"days": 56,
+"avg_price": 0.3717,
+"won": 0.3957,
+"roi": 0.0648,
+"ci": [
+0.011,
+0.1298
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 565,
+"days": 54,
+"avg_price": 0.4948,
+"won": 0.5009,
+"roi": 0.0123,
+"ci": [
+-0.0044,
+0.029
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 992,
+"days": 56,
+"avg_price": 0.6173,
+"won": 0.6079,
+"roi": -0.0153,
+"ci": [
+-0.0525,
+0.022
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 734,
+"days": 55,
+"avg_price": 0.7651,
+"won": 0.7929,
+"roi": 0.0363,
+"ci": [
+-0.0087,
+0.0802
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.85,
+"hi": 0.98,
+"n": 423,
+"days": 49,
+"avg_price": 0.9074,
+"won": 0.9125,
+"roi": 0.0057,
+"ci": [
+-0.021,
+0.0277
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 2448,
+"days": 56,
+"avg_price": 0.2855,
+"won": 0.2913,
+"roi": 0.02,
+"ci": [
+-0.0248,
+0.0633
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 2443,
+"days": 56,
+"avg_price": 0.7023,
+"won": 0.711,
+"roi": 0.0124,
+"ci": [
+-0.0086,
+0.0326
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.02,
+"hi": 0.15,
+"n": 428,
+"days": 49,
+"avg_price": 0.0816,
+"won": 0.0888,
+"roi": 0.0885,
+"ci": [
+-0.1904,
+0.3918
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 742,
+"days": 55,
+"avg_price": 0.2253,
+"won": 0.2075,
+"roi": -0.0787,
+"ci": [
+-0.2275,
+0.0598
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 1044,
+"days": 56,
+"avg_price": 0.3771,
+"won": 0.3956,
+"roi": 0.0491,
+"ci": [
+-0.0066,
+0.1045
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 506,
+"days": 54,
+"avg_price": 0.5002,
+"won": 0.5119,
+"roi": 0.0234,
+"ci": [
+-0.0084,
+0.0607
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 987,
+"days": 56,
+"avg_price": 0.6181,
+"won": 0.6039,
+"roi": -0.0231,
+"ci": [
+-0.0573,
+0.0123
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 732,
+"days": 55,
+"avg_price": 0.7654,
+"won": 0.7923,
+"roi": 0.0352,
+"ci": [
+-0.0073,
+0.0858
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.85,
+"hi": 0.98,
+"n": 430,
+"days": 49,
+"avg_price": 0.9074,
+"won": 0.9093,
+"roi": 0.0021,
+"ci": [
+-0.0253,
+0.0273
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 2448,
+"days": 56,
+"avg_price": 0.2864,
+"won": 0.2888,
+"roi": 0.0083,
+"ci": [
+-0.0367,
+0.057
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 2443,
+"days": 56,
+"avg_price": 0.7033,
+"won": 0.7098,
+"roi": 0.0092,
+"ci": [
+-0.0115,
+0.0291
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "calibration",
+"lo": 0.0,
+"hi": 0.1,
+"n": 274,
+"diff": -0.0137,
+"ci": [
+-0.0402,
+0.0143
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "calibration",
+"lo": 0.1,
+"hi": 0.2,
+"n": 380,
+"diff": 0.0015,
+"ci": [
+-0.0348,
+0.0366
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "calibration",
+"lo": 0.2,
+"hi": 0.3,
+"n": 520,
+"diff": -0.0218,
+"ci": [
+-0.0575,
+0.0182
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "calibration",
+"lo": 0.3,
+"hi": 0.4,
+"n": 658,
+"diff": 0.0295,
+"ci": [
+0.0039,
+0.0543
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "calibration",
+"lo": 0.4,
+"hi": 0.5,
+"n": 611,
+"diff": -0.0108,
+"ci": [
+-0.0393,
+0.0211
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "calibration",
+"lo": 0.5,
+"hi": 0.6,
+"n": 621,
+"diff": 0.0135,
+"ci": [
+-0.0199,
+0.046
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "calibration",
+"lo": 0.6,
+"hi": 0.7,
+"n": 647,
+"diff": -0.0254,
+"ci": [
+-0.0542,
+0.0028
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "calibration",
+"lo": 0.7,
+"hi": 0.8,
+"n": 532,
+"diff": 0.0208,
+"ci": [
+-0.0161,
+0.0578
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "calibration",
+"lo": 0.8,
+"hi": 0.9,
+"n": 371,
+"diff": 0.0035,
+"ci": [
+-0.028,
+0.038
+],
+"lag": 2
+},
+{
+"tier": "Challenger + WTA 125",
+"strategy": "calibration",
+"lo": 0.9,
+"hi": 1.0,
+"n": 277,
+"diff": 0.0151,
+"ci": [
+-0.0156,
+0.0392
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES taker @ask",
+"lo": 0.02,
+"hi": 0.15,
+"n": 2035,
+"days": 58,
+"avg_price": 0.0872,
+"won": 0.0663,
+"roi": -0.2844,
+"ci": [
+-0.3981,
+-0.18
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES taker @ask",
+"lo": 0.15,
+"hi": 0.3,
+"n": 2177,
+"days": 59,
+"avg_price": 0.2206,
+"won": 0.1989,
+"roi": -0.1445,
+"ci": [
+-0.2238,
+-0.0747
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES taker @ask",
+"lo": 0.3,
+"hi": 0.45,
+"n": 2166,
+"days": 59,
+"avg_price": 0.3709,
+"won": 0.368,
+"roi": -0.0495,
+"ci": [
+-0.0986,
+-0.0011
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES taker @ask",
+"lo": 0.45,
+"hi": 0.55,
+"n": 1420,
+"days": 58,
+"avg_price": 0.495,
+"won": 0.4754,
+"roi": -0.0724,
+"ci": [
+-0.1012,
+-0.0434
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES taker @ask",
+"lo": 0.55,
+"hi": 0.7,
+"n": 2111,
+"days": 59,
+"avg_price": 0.6191,
+"won": 0.6163,
+"roi": -0.0301,
+"ci": [
+-0.0687,
+0.0013
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES taker @ask",
+"lo": 0.7,
+"hi": 0.85,
+"n": 2132,
+"days": 59,
+"avg_price": 0.7706,
+"won": 0.7805,
+"roi": -0.003,
+"ci": [
+-0.034,
+0.0229
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES taker @ask",
+"lo": 0.85,
+"hi": 0.98,
+"n": 2233,
+"days": 59,
+"avg_price": 0.9158,
+"won": 0.9185,
+"roi": -0.0028,
+"ci": [
+-0.0132,
+0.008
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES taker @ask",
+"lo": 0,
+"hi": 0.5,
+"n": 7076,
+"days": 59,
+"avg_price": 0.2528,
+"won": 0.2373,
+"roi": -0.1037,
+"ci": [
+-0.1395,
+-0.0683
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES taker @ask",
+"lo": 0.5,
+"hi": 1,
+"n": 7297,
+"days": 59,
+"avg_price": 0.7492,
+"won": 0.7502,
+"roi": -0.014,
+"ci": [
+-0.0266,
+-0.003
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO taker @1-bid",
+"lo": 0.02,
+"hi": 0.15,
+"n": 1878,
+"days": 58,
+"avg_price": 0.0875,
+"won": 0.065,
+"roi": -0.3019,
+"ci": [
+-0.4134,
+-0.1921
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO taker @1-bid",
+"lo": 0.15,
+"hi": 0.3,
+"n": 2143,
+"days": 59,
+"avg_price": 0.2197,
+"won": 0.1932,
+"roi": -0.1658,
+"ci": [
+-0.2395,
+-0.0946
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO taker @1-bid",
+"lo": 0.3,
+"hi": 0.45,
+"n": 2240,
+"days": 59,
+"avg_price": 0.3768,
+"won": 0.3567,
+"roi": -0.0926,
+"ci": [
+-0.1382,
+-0.0399
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO taker @1-bid",
+"lo": 0.45,
+"hi": 0.55,
+"n": 1281,
+"days": 58,
+"avg_price": 0.5005,
+"won": 0.4731,
+"roi": -0.0866,
+"ci": [
+-0.1116,
+-0.06
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO taker @1-bid",
+"lo": 0.55,
+"hi": 0.7,
+"n": 2199,
+"days": 59,
+"avg_price": 0.6203,
+"won": 0.6057,
+"roi": -0.0486,
+"ci": [
+-0.0821,
+-0.0169
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO taker @1-bid",
+"lo": 0.7,
+"hi": 0.85,
+"n": 2151,
+"days": 59,
+"avg_price": 0.7712,
+"won": 0.7759,
+"roi": -0.0096,
+"ci": [
+-0.0353,
+0.0199
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO taker @1-bid",
+"lo": 0.85,
+"hi": 0.98,
+"n": 2412,
+"days": 59,
+"avg_price": 0.9172,
+"won": 0.9163,
+"roi": -0.0067,
+"ci": [
+-0.0173,
+0.004
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO taker @1-bid",
+"lo": 0,
+"hi": 0.5,
+"n": 6808,
+"days": 59,
+"avg_price": 0.2554,
+"won": 0.2321,
+"roi": -0.1323,
+"ci": [
+-0.1732,
+-0.0958
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO taker @1-bid",
+"lo": 0.5,
+"hi": 1,
+"n": 7565,
+"days": 59,
+"avg_price": 0.7514,
+"won": 0.7455,
+"roi": -0.0229,
+"ci": [
+-0.0353,
+-0.0114
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "best route taker",
+"lo": 0.02,
+"hi": 0.15,
+"n": 2048,
+"days": 58,
+"avg_price": 0.086,
+"won": 0.0674,
+"roi": -0.2626,
+"ci": [
+-0.3638,
+-0.1637
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "best route taker",
+"lo": 0.15,
+"hi": 0.3,
+"n": 2181,
+"days": 59,
+"avg_price": 0.2205,
+"won": 0.2013,
+"roi": -0.1339,
+"ci": [
+-0.2089,
+-0.0499
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "best route taker",
+"lo": 0.3,
+"hi": 0.45,
+"n": 2236,
+"days": 59,
+"avg_price": 0.3735,
+"won": 0.369,
+"roi": -0.0532,
+"ci": [
+-0.0968,
+-0.0074
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "best route taker",
+"lo": 0.45,
+"hi": 0.55,
+"n": 1346,
+"days": 58,
+"avg_price": 0.4973,
+"won": 0.4785,
+"roi": -0.0705,
+"ci": [
+-0.0937,
+-0.0457
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "best route taker",
+"lo": 0.55,
+"hi": 0.7,
+"n": 2122,
+"days": 59,
+"avg_price": 0.619,
+"won": 0.6183,
+"roi": -0.0269,
+"ci": [
+-0.0647,
+0.006
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "best route taker",
+"lo": 0.7,
+"hi": 0.85,
+"n": 2128,
+"days": 59,
+"avg_price": 0.7708,
+"won": 0.7824,
+"roi": -0.0007,
+"ci": [
+-0.0314,
+0.0268
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "best route taker",
+"lo": 0.85,
+"hi": 0.98,
+"n": 2264,
+"days": 59,
+"avg_price": 0.9156,
+"won": 0.9205,
+"roi": -0.0005,
+"ci": [
+-0.0114,
+0.0105
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "best route taker",
+"lo": 0,
+"hi": 0.5,
+"n": 7091,
+"days": 59,
+"avg_price": 0.2521,
+"won": 0.2379,
+"roi": -0.0987,
+"ci": [
+-0.1314,
+-0.06
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "best route taker",
+"lo": 0.5,
+"hi": 1,
+"n": 7281,
+"days": 59,
+"avg_price": 0.7481,
+"won": 0.7507,
+"roi": -0.0119,
+"ci": [
+-0.0249,
+-0.0004
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.02,
+"hi": 0.15,
+"n": 2343,
+"days": 59,
+"avg_price": 0.0774,
+"won": 0.0781,
+"roi": 0.0085,
+"ci": [
+-0.1225,
+0.1396
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 2148,
+"days": 59,
+"avg_price": 0.2196,
+"won": 0.2169,
+"roi": -0.0121,
+"ci": [
+-0.1056,
+0.0859
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 2195,
+"days": 59,
+"avg_price": 0.3705,
+"won": 0.3845,
+"roi": 0.0378,
+"ci": [
+-0.0126,
+0.0934
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 1418,
+"days": 58,
+"avg_price": 0.4948,
+"won": 0.5176,
+"roi": 0.0462,
+"ci": [
+0.0252,
+0.0668
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 2115,
+"days": 59,
+"avg_price": 0.6187,
+"won": 0.6392,
+"roi": 0.0333,
+"ci": [
+-0.0051,
+0.0639
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 2058,
+"days": 59,
+"avg_price": 0.7683,
+"won": 0.7954,
+"roi": 0.0353,
+"ci": [
+0.0103,
+0.0593
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.85,
+"hi": 0.98,
+"n": 2081,
+"days": 59,
+"avg_price": 0.9059,
+"won": 0.9274,
+"roi": 0.0237,
+"ci": [
+0.0139,
+0.0352
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 7418,
+"days": 59,
+"avg_price": 0.2436,
+"won": 0.2494,
+"roi": 0.0236,
+"ci": [
+-0.0116,
+0.0603
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 6955,
+"days": 59,
+"avg_price": 0.7394,
+"won": 0.7625,
+"roi": 0.0312,
+"ci": [
+0.0178,
+0.0434
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.02,
+"hi": 0.15,
+"n": 2196,
+"days": 59,
+"avg_price": 0.0781,
+"won": 0.0756,
+"roi": -0.0315,
+"ci": [
+-0.1502,
+0.0978
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 2110,
+"days": 59,
+"avg_price": 0.22,
+"won": 0.2128,
+"roi": -0.0325,
+"ci": [
+-0.1112,
+0.0505
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 2256,
+"days": 59,
+"avg_price": 0.3757,
+"won": 0.3754,
+"roi": -0.0008,
+"ci": [
+-0.0509,
+0.053
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 1282,
+"days": 58,
+"avg_price": 0.5002,
+"won": 0.5179,
+"roi": 0.0355,
+"ci": [
+0.011,
+0.0583
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 2166,
+"days": 59,
+"avg_price": 0.6195,
+"won": 0.6233,
+"roi": 0.006,
+"ci": [
+-0.0234,
+0.0369
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 2162,
+"days": 59,
+"avg_price": 0.7694,
+"won": 0.7909,
+"roi": 0.028,
+"ci": [
+0.0037,
+0.0539
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.85,
+"hi": 0.98,
+"n": 2185,
+"days": 59,
+"avg_price": 0.9083,
+"won": 0.9295,
+"roi": 0.0233,
+"ci": [
+0.0136,
+0.0351
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 7147,
+"days": 59,
+"avg_price": 0.2456,
+"won": 0.2446,
+"roi": -0.0042,
+"ci": [
+-0.0422,
+0.0306
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 7226,
+"days": 59,
+"avg_price": 0.742,
+"won": 0.7573,
+"roi": 0.0205,
+"ci": [
+0.0076,
+0.0328
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "calibration",
+"lo": 0.0,
+"hi": 0.1,
+"n": 1451,
+"diff": -0.0089,
+"ci": [
+-0.0182,
+0.0012
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "calibration",
+"lo": 0.1,
+"hi": 0.2,
+"n": 1504,
+"diff": -0.0092,
+"ci": [
+-0.0263,
+0.008
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "calibration",
+"lo": 0.2,
+"hi": 0.3,
+"n": 1450,
+"diff": -0.0127,
+"ci": [
+-0.0333,
+0.0076
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "calibration",
+"lo": 0.3,
+"hi": 0.4,
+"n": 1443,
+"diff": 0.0117,
+"ci": [
+-0.0081,
+0.0342
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "calibration",
+"lo": 0.4,
+"hi": 0.5,
+"n": 1447,
+"diff": -0.0069,
+"ci": [
+-0.0305,
+0.0163
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "calibration",
+"lo": 0.5,
+"hi": 0.6,
+"n": 1432,
+"diff": 0.0245,
+"ci": [
+0.0007,
+0.0463
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "calibration",
+"lo": 0.6,
+"hi": 0.7,
+"n": 1382,
+"diff": -0.0074,
+"ci": [
+-0.0281,
+0.0122
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "calibration",
+"lo": 0.7,
+"hi": 0.8,
+"n": 1438,
+"diff": 0.0177,
+"ci": [
+-0.003,
+0.041
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "calibration",
+"lo": 0.8,
+"hi": 0.9,
+"n": 1417,
+"diff": 0.0139,
+"ci": [
+-0.0029,
+0.0281
+],
+"lag": 2
+},
+{
+"tier": "ITF (men+women)",
+"strategy": "calibration",
+"lo": 0.9,
+"hi": 1.0,
+"n": 1409,
+"diff": 0.0133,
+"ci": [
+0.0046,
+0.0223
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES taker @ask",
+"lo": 0.02,
+"hi": 0.15,
+"n": 2463,
+"days": 58,
+"avg_price": 0.0869,
+"won": 0.0678,
+"roi": -0.2662,
+"ci": [
+-0.3564,
+-0.171
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES taker @ask",
+"lo": 0.15,
+"hi": 0.3,
+"n": 3000,
+"days": 59,
+"avg_price": 0.2221,
+"won": 0.2003,
+"roi": -0.1441,
+"ci": [
+-0.1993,
+-0.0899
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES taker @ask",
+"lo": 0.3,
+"hi": 0.45,
+"n": 3308,
+"days": 59,
+"avg_price": 0.3718,
+"won": 0.3736,
+"roi": -0.0372,
+"ci": [
+-0.0683,
+-0.004
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES taker @ask",
+"lo": 0.45,
+"hi": 0.55,
+"n": 2073,
+"days": 59,
+"avg_price": 0.4949,
+"won": 0.4795,
+"roi": -0.0641,
+"ci": [
+-0.0878,
+-0.0392
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES taker @ask",
+"lo": 0.55,
+"hi": 0.7,
+"n": 3268,
+"days": 59,
+"avg_price": 0.6191,
+"won": 0.6132,
+"roi": -0.035,
+"ci": [
+-0.0593,
+-0.0096
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES taker @ask",
+"lo": 0.7,
+"hi": 0.85,
+"n": 3007,
+"days": 59,
+"avg_price": 0.7693,
+"won": 0.7762,
+"roi": -0.0069,
+"ci": [
+-0.0267,
+0.0127
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES taker @ask",
+"lo": 0.85,
+"hi": 0.98,
+"n": 2705,
+"days": 59,
+"avg_price": 0.9147,
+"won": 0.9176,
+"roi": -0.0028,
+"ci": [
+-0.0123,
+0.0074
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES taker @ask",
+"lo": 0,
+"hi": 0.5,
+"n": 9794,
+"days": 59,
+"avg_price": 0.2645,
+"won": 0.252,
+"roi": -0.0899,
+"ci": [
+-0.1118,
+-0.0674
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES taker @ask",
+"lo": 0.5,
+"hi": 1,
+"n": 10164,
+"days": 59,
+"avg_price": 0.7367,
+"won": 0.7361,
+"roi": -0.017,
+"ci": [
+-0.0255,
+-0.0092
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO taker @1-bid",
+"lo": 0.02,
+"hi": 0.15,
+"n": 2309,
+"days": 58,
+"avg_price": 0.0874,
+"won": 0.0671,
+"roi": -0.2771,
+"ci": [
+-0.3764,
+-0.1927
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO taker @1-bid",
+"lo": 0.15,
+"hi": 0.3,
+"n": 2955,
+"days": 59,
+"avg_price": 0.2217,
+"won": 0.1959,
+"roi": -0.1613,
+"ci": [
+-0.2229,
+-0.1079
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO taker @1-bid",
+"lo": 0.3,
+"hi": 0.45,
+"n": 3457,
+"days": 59,
+"avg_price": 0.3773,
+"won": 0.3674,
+"roi": -0.0665,
+"ci": [
+-0.1007,
+-0.0336
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO taker @1-bid",
+"lo": 0.45,
+"hi": 0.55,
+"n": 1869,
+"days": 59,
+"avg_price": 0.5002,
+"won": 0.4767,
+"roi": -0.0791,
+"ci": [
+-0.0983,
+-0.0596
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO taker @1-bid",
+"lo": 0.55,
+"hi": 0.7,
+"n": 3349,
+"days": 59,
+"avg_price": 0.6201,
+"won": 0.6059,
+"roi": -0.048,
+"ci": [
+-0.0708,
+-0.0255
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO taker @1-bid",
+"lo": 0.7,
+"hi": 0.85,
+"n": 3030,
+"days": 59,
+"avg_price": 0.7699,
+"won": 0.7733,
+"roi": -0.0114,
+"ci": [
+-0.0318,
+0.0081
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO taker @1-bid",
+"lo": 0.85,
+"hi": 0.98,
+"n": 2892,
+"days": 59,
+"avg_price": 0.9162,
+"won": 0.9146,
+"roi": -0.0075,
+"ci": [
+-0.0177,
+0.0027
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO taker @1-bid",
+"lo": 0,
+"hi": 0.5,
+"n": 9529,
+"days": 59,
+"avg_price": 0.267,
+"won": 0.2484,
+"roi": -0.1111,
+"ci": [
+-0.1322,
+-0.0884
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO taker @1-bid",
+"lo": 0.5,
+"hi": 1,
+"n": 10429,
+"days": 59,
+"avg_price": 0.7389,
+"won": 0.7327,
+"roi": -0.0243,
+"ci": [
+-0.0323,
+-0.0158
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "best route taker",
+"lo": 0.02,
+"hi": 0.15,
+"n": 2483,
+"days": 58,
+"avg_price": 0.0858,
+"won": 0.0689,
+"roi": -0.2449,
+"ci": [
+-0.3414,
+-0.1524
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "best route taker",
+"lo": 0.15,
+"hi": 0.3,
+"n": 3000,
+"days": 59,
+"avg_price": 0.2221,
+"won": 0.2023,
+"roi": -0.1354,
+"ci": [
+-0.197,
+-0.0758
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "best route taker",
+"lo": 0.3,
+"hi": 0.45,
+"n": 3441,
+"days": 59,
+"avg_price": 0.3747,
+"won": 0.3766,
+"roi": -0.0366,
+"ci": [
+-0.0697,
+-0.0058
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "best route taker",
+"lo": 0.45,
+"hi": 0.55,
+"n": 1942,
+"days": 59,
+"avg_price": 0.4978,
+"won": 0.4809,
+"roi": -0.0666,
+"ci": [
+-0.0873,
+-0.0458
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "best route taker",
+"lo": 0.55,
+"hi": 0.7,
+"n": 3276,
+"days": 59,
+"avg_price": 0.619,
+"won": 0.6148,
+"roi": -0.0324,
+"ci": [
+-0.0593,
+-0.0111
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "best route taker",
+"lo": 0.7,
+"hi": 0.85,
+"n": 3001,
+"days": 59,
+"avg_price": 0.7694,
+"won": 0.7784,
+"roi": -0.0042,
+"ci": [
+-0.025,
+0.0156
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "best route taker",
+"lo": 0.85,
+"hi": 0.98,
+"n": 2739,
+"days": 59,
+"avg_price": 0.9146,
+"won": 0.9193,
+"roi": -0.0008,
+"ci": [
+-0.01,
+0.009
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "best route taker",
+"lo": 0,
+"hi": 0.5,
+"n": 9821,
+"days": 59,
+"avg_price": 0.264,
+"won": 0.2528,
+"roi": -0.0849,
+"ci": [
+-0.1084,
+-0.0627
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "best route taker",
+"lo": 0.5,
+"hi": 1,
+"n": 10136,
+"days": 59,
+"avg_price": 0.7359,
+"won": 0.7367,
+"roi": -0.0152,
+"ci": [
+-0.023,
+-0.0068
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.02,
+"hi": 0.15,
+"n": 2809,
+"days": 59,
+"avg_price": 0.0782,
+"won": 0.0801,
+"roi": 0.0236,
+"ci": [
+-0.0911,
+0.1402
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 2995,
+"days": 59,
+"avg_price": 0.2212,
+"won": 0.2154,
+"roi": -0.027,
+"ci": [
+-0.1041,
+0.0442
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 3336,
+"days": 59,
+"avg_price": 0.3709,
+"won": 0.3894,
+"roi": 0.0494,
+"ci": [
+0.0138,
+0.0845
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 2078,
+"days": 59,
+"avg_price": 0.4948,
+"won": 0.512,
+"roi": 0.0345,
+"ci": [
+0.0191,
+0.0472
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 3266,
+"days": 59,
+"avg_price": 0.6182,
+"won": 0.6271,
+"roi": 0.014,
+"ci": [
+-0.0081,
+0.0376
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 2904,
+"days": 59,
+"avg_price": 0.7672,
+"won": 0.7944,
+"roi": 0.0353,
+"ci": [
+0.0167,
+0.0535
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.85,
+"hi": 0.98,
+"n": 2533,
+"days": 59,
+"avg_price": 0.9062,
+"won": 0.9254,
+"roi": 0.0212,
+"ci": [
+0.0123,
+0.0318
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 10214,
+"days": 59,
+"avg_price": 0.2561,
+"won": 0.2623,
+"roi": 0.0236,
+"ci": [
+-0.0012,
+0.0494
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 9744,
+"days": 59,
+"avg_price": 0.7278,
+"won": 0.7462,
+"roi": 0.0251,
+"ci": [
+0.0162,
+0.0339
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.02,
+"hi": 0.15,
+"n": 2653,
+"days": 59,
+"avg_price": 0.0787,
+"won": 0.0773,
+"roi": -0.0178,
+"ci": [
+-0.1343,
+0.0897
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 2964,
+"days": 59,
+"avg_price": 0.2216,
+"won": 0.2115,
+"roi": -0.0459,
+"ci": [
+-0.1135,
+0.0225
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 3472,
+"days": 59,
+"avg_price": 0.3762,
+"won": 0.3831,
+"roi": 0.0178,
+"ci": [
+-0.0169,
+0.063
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 1872,
+"days": 59,
+"avg_price": 0.5003,
+"won": 0.5171,
+"roi": 0.0332,
+"ci": [
+0.012,
+0.0537
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 3309,
+"days": 59,
+"avg_price": 0.6191,
+"won": 0.6156,
+"roi": -0.0059,
+"ci": [
+-0.0264,
+0.0137
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 3006,
+"days": 59,
+"avg_price": 0.7681,
+"won": 0.7911,
+"roi": 0.0298,
+"ci": [
+0.0125,
+0.0484
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.85,
+"hi": 0.98,
+"n": 2644,
+"days": 59,
+"avg_price": 0.9081,
+"won": 0.9266,
+"roi": 0.0203,
+"ci": [
+0.0116,
+0.0307
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 9942,
+"days": 59,
+"avg_price": 0.258,
+"won": 0.2586,
+"roi": 0.0018,
+"ci": [
+-0.0218,
+0.0273
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "NO maker @1-ask (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 10016,
+"days": 59,
+"avg_price": 0.7302,
+"won": 0.7425,
+"roi": 0.0166,
+"ci": [
+0.0078,
+0.0257
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "calibration",
+"lo": 0.0,
+"hi": 0.1,
+"n": 1740,
+"diff": -0.0101,
+"ci": [
+-0.0194,
+-0.0018
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "calibration",
+"lo": 0.1,
+"hi": 0.2,
+"n": 1925,
+"diff": -0.0077,
+"ci": [
+-0.0239,
+0.0058
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "calibration",
+"lo": 0.2,
+"hi": 0.3,
+"n": 2055,
+"diff": -0.0152,
+"ci": [
+-0.0318,
+0.0004
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "calibration",
+"lo": 0.3,
+"hi": 0.4,
+"n": 2206,
+"diff": 0.0182,
+"ci": [
+0.0006,
+0.0378
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "calibration",
+"lo": 0.4,
+"hi": 0.5,
+"n": 2159,
+"diff": -0.0055,
+"ci": [
+-0.0236,
+0.0115
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "calibration",
+"lo": 0.5,
+"hi": 0.6,
+"n": 2153,
+"diff": 0.0177,
+"ci": [
+-0.0006,
+0.0352
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "calibration",
+"lo": 0.6,
+"hi": 0.7,
+"n": 2135,
+"diff": -0.0142,
+"ci": [
+-0.032,
+0.0037
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "calibration",
+"lo": 0.7,
+"hi": 0.8,
+"n": 2055,
+"diff": 0.0184,
+"ci": [
+0.001,
+0.0356
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "calibration",
+"lo": 0.8,
+"hi": 0.9,
+"n": 1829,
+"diff": 0.0123,
+"ci": [
+-0.0023,
+0.0263
+],
+"lag": 2
+},
+{
+"tier": "ALL tennis",
+"strategy": "calibration",
+"lo": 0.9,
+"hi": 1.0,
+"n": 1701,
+"diff": 0.014,
+"ci": [
+0.0048,
+0.0222
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES taker @ask",
+"lo": 0.15,
+"hi": 0.3,
+"n": 68,
+"days": 28,
+"avg_price": 0.235,
+"won": 0.2206,
+"roi": -0.1086,
+"ci": [
+-0.5397,
+0.312
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES taker @ask",
+"lo": 0.3,
+"hi": 0.45,
+"n": 85,
+"days": 27,
+"avg_price": 0.376,
+"won": 0.3765,
+"roi": -0.0404,
+"ci": [
+-0.3279,
+0.2127
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES taker @ask",
+"lo": 0.45,
+"hi": 0.55,
+"n": 45,
+"days": 18,
+"avg_price": 0.4922,
+"won": 0.4444,
+"roi": -0.128,
+"ci": [
+-0.2487,
+-0.0164
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES taker @ask",
+"lo": 0.55,
+"hi": 0.7,
+"n": 89,
+"days": 26,
+"avg_price": 0.6169,
+"won": 0.6292,
+"roi": -0.0064,
+"ci": [
+-0.1889,
+0.1601
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES taker @ask",
+"lo": 0.7,
+"hi": 0.85,
+"n": 76,
+"days": 29,
+"avg_price": 0.7662,
+"won": 0.7632,
+"roi": -0.0198,
+"ci": [
+-0.1327,
+0.1184
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES taker @ask",
+"lo": 0,
+"hi": 0.5,
+"n": 184,
+"days": 32,
+"avg_price": 0.3223,
+"won": 0.3152,
+"roi": -0.0645,
+"ci": [
+-0.3165,
+0.1646
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES taker @ask",
+"lo": 0.5,
+"hi": 1,
+"n": 198,
+"days": 32,
+"avg_price": 0.6762,
+"won": 0.6717,
+"roi": -0.0275,
+"ci": [
+-0.1349,
+0.0847
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "NO taker @1-bid",
+"lo": 0.15,
+"hi": 0.3,
+"n": 67,
+"days": 28,
+"avg_price": 0.2336,
+"won": 0.2239,
+"roi": -0.0899,
+"ci": [
+-0.5216,
+0.3161
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "NO taker @1-bid",
+"lo": 0.3,
+"hi": 0.45,
+"n": 93,
+"days": 27,
+"avg_price": 0.3804,
+"won": 0.3656,
+"roi": -0.0786,
+"ci": [
+-0.3746,
+0.2101
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "NO taker @1-bid",
+"lo": 0.45,
+"hi": 0.55,
+"n": 39,
+"days": 17,
+"avg_price": 0.4982,
+"won": 0.4872,
+"roi": -0.0552,
+"ci": [
+-0.1399,
+0.0598
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "NO taker @1-bid",
+"lo": 0.55,
+"hi": 0.7,
+"n": 87,
+"days": 25,
+"avg_price": 0.6157,
+"won": 0.6207,
+"roi": -0.0182,
+"ci": [
+-0.1791,
+0.1561
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "NO taker @1-bid",
+"lo": 0.7,
+"hi": 0.85,
+"n": 77,
+"days": 29,
+"avg_price": 0.7651,
+"won": 0.7662,
+"roi": -0.0145,
+"ci": [
+-0.1282,
+0.1061
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "NO taker @1-bid",
+"lo": 0,
+"hi": 0.5,
+"n": 187,
+"days": 32,
+"avg_price": 0.3243,
+"won": 0.3209,
+"roi": -0.0534,
+"ci": [
+-0.3166,
+0.1819
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "NO taker @1-bid",
+"lo": 0.5,
+"hi": 1,
+"n": 195,
+"days": 32,
+"avg_price": 0.6779,
+"won": 0.6718,
+"roi": -0.0298,
+"ci": [
+-0.1452,
+0.0811
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 70,
+"days": 29,
+"avg_price": 0.2263,
+"won": 0.2143,
+"roi": -0.0656,
+"ci": [
+-0.5206,
+0.3766
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 89,
+"days": 27,
+"avg_price": 0.3722,
+"won": 0.3933,
+"roi": 0.045,
+"ci": [
+-0.2951,
+0.3338
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 45,
+"days": 17,
+"avg_price": 0.4949,
+"won": 0.4667,
+"roi": -0.0653,
+"ci": [
+-0.1535,
+-0.0011
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 90,
+"days": 27,
+"avg_price": 0.6169,
+"won": 0.6222,
+"roi": 0.002,
+"ci": [
+-0.1603,
+0.1898
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 70,
+"days": 28,
+"avg_price": 0.7636,
+"won": 0.7857,
+"roi": 0.0248,
+"ci": [
+-0.1088,
+0.1722
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 191,
+"days": 32,
+"avg_price": 0.3183,
+"won": 0.3351,
+"roi": 0.0408,
+"ci": [
+-0.208,
+0.2766
+],
+"lag": 2
+},
+{
+"tier": "ATP",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 191,
+"days": 32,
+"avg_price": 0.672,
+"won": 0.6649,
+"roi": -0.0159,
+"ci": [
+-0.1192,
+0.1141
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES taker @ask",
+"lo": 0.15,
+"hi": 0.3,
+"n": 39,
+"days": 16,
+"avg_price": 0.2397,
+"won": 0.2308,
+"roi": -0.0857,
+"ci": [
+-0.5957,
+0.4529
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES taker @ask",
+"lo": 0.3,
+"hi": 0.45,
+"n": 69,
+"days": 21,
+"avg_price": 0.3751,
+"won": 0.4348,
+"roi": 0.111,
+"ci": [
+-0.145,
+0.3564
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES taker @ask",
+"lo": 0.45,
+"hi": 0.55,
+"n": 46,
+"days": 12,
+"avg_price": 0.4957,
+"won": 0.4783,
+"roi": -0.0679,
+"ci": [
+-0.1804,
+0.0843
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES taker @ask",
+"lo": 0.55,
+"hi": 0.7,
+"n": 73,
+"days": 21,
+"avg_price": 0.6223,
+"won": 0.5479,
+"roi": -0.142,
+"ci": [
+-0.2913,
+0.0353
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES taker @ask",
+"lo": 0.7,
+"hi": 0.85,
+"n": 43,
+"days": 17,
+"avg_price": 0.7595,
+"won": 0.7674,
+"roi": -0.0062,
+"ci": [
+-0.1598,
+0.1328
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES taker @ask",
+"lo": 0,
+"hi": 0.5,
+"n": 153,
+"days": 23,
+"avg_price": 0.3184,
+"won": 0.3268,
+"roi": -0.0172,
+"ci": [
+-0.2142,
+0.1712
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES taker @ask",
+"lo": 0.5,
+"hi": 1,
+"n": 159,
+"days": 23,
+"avg_price": 0.6879,
+"won": 0.6667,
+"roi": -0.0501,
+"ci": [
+-0.1389,
+0.0477
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "NO taker @1-bid",
+"lo": 0.15,
+"hi": 0.3,
+"n": 38,
+"days": 16,
+"avg_price": 0.2374,
+"won": 0.2105,
+"roi": -0.1577,
+"ci": [
+-0.6762,
+0.3307
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "NO taker @1-bid",
+"lo": 0.3,
+"hi": 0.45,
+"n": 73,
+"days": 21,
+"avg_price": 0.3758,
+"won": 0.4521,
+"roi": 0.1531,
+"ci": [
+-0.1139,
+0.3755
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "NO taker @1-bid",
+"lo": 0.45,
+"hi": 0.55,
+"n": 43,
+"days": 12,
+"avg_price": 0.4988,
+"won": 0.4651,
+"roi": -0.0991,
+"ci": [
+-0.1813,
+-0.0074
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "NO taker @1-bid",
+"lo": 0.55,
+"hi": 0.7,
+"n": 75,
+"days": 21,
+"avg_price": 0.622,
+"won": 0.5467,
+"roi": -0.1436,
+"ci": [
+-0.306,
+0.0374
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "NO taker @1-bid",
+"lo": 0.7,
+"hi": 0.85,
+"n": 41,
+"days": 17,
+"avg_price": 0.762,
+"won": 0.7805,
+"roi": 0.0077,
+"ci": [
+-0.1516,
+0.149
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "NO taker @1-bid",
+"lo": 0,
+"hi": 0.5,
+"n": 153,
+"days": 23,
+"avg_price": 0.3174,
+"won": 0.3268,
+"roi": -0.0141,
+"ci": [
+-0.2137,
+0.1946
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "NO taker @1-bid",
+"lo": 0.5,
+"hi": 1,
+"n": 159,
+"days": 23,
+"avg_price": 0.6867,
+"won": 0.6667,
+"roi": -0.0485,
+"ci": [
+-0.1428,
+0.043
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 42,
+"days": 17,
+"avg_price": 0.2324,
+"won": 0.2143,
+"roi": -0.09,
+"ci": [
+-0.5378,
+0.4575
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 69,
+"days": 21,
+"avg_price": 0.3696,
+"won": 0.4493,
+"roi": 0.2025,
+"ci": [
+-0.051,
+0.4431
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 50,
+"days": 12,
+"avg_price": 0.494,
+"won": 0.52,
+"roi": 0.0434,
+"ci": [
+0.0026,
+0.1084
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 69,
+"days": 21,
+"avg_price": 0.6199,
+"won": 0.5362,
+"roi": -0.1406,
+"ci": [
+-0.302,
+0.0349
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 42,
+"days": 17,
+"avg_price": 0.7567,
+"won": 0.7857,
+"roi": 0.034,
+"ci": [
+-0.1261,
+0.1782
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 157,
+"days": 23,
+"avg_price": 0.3109,
+"won": 0.3312,
+"roi": 0.0536,
+"ci": [
+-0.157,
+0.2793
+],
+"lag": 2
+},
+{
+"tier": "WTA",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 155,
+"days": 23,
+"avg_price": 0.6803,
+"won": 0.671,
+"roi": -0.0187,
+"ci": [
+-0.1033,
+0.0771
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES taker @ask",
+"lo": 0.02,
+"hi": 0.15,
+"n": 315,
+"days": 42,
+"avg_price": 0.0872,
+"won": 0.0857,
+"roi": -0.0751,
+"ci": [
+-0.3318,
+0.2277
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES taker @ask",
+"lo": 0.15,
+"hi": 0.3,
+"n": 621,
+"days": 55,
+"avg_price": 0.2245,
+"won": 0.2029,
+"roi": -0.1423,
+"ci": [
+-0.2615,
+-0.0126
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES taker @ask",
+"lo": 0.3,
+"hi": 0.45,
+"n": 869,
+"days": 56,
+"avg_price": 0.3731,
+"won": 0.382,
+"roi": -0.0188,
+"ci": [
+-0.0687,
+0.0414
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES taker @ask",
+"lo": 0.45,
+"hi": 0.55,
+"n": 472,
+"days": 55,
+"avg_price": 0.4942,
+"won": 0.4915,
+"roi": -0.0393,
+"ci": [
+-0.0736,
+-0.0016
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES taker @ask",
+"lo": 0.55,
+"hi": 0.7,
+"n": 874,
+"days": 56,
+"avg_price": 0.6188,
+"won": 0.6087,
+"roi": -0.0417,
+"ci": [
+-0.0818,
+-0.0082
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES taker @ask",
+"lo": 0.7,
+"hi": 0.85,
+"n": 663,
+"days": 56,
+"avg_price": 0.7662,
+"won": 0.7632,
+"roi": -0.0198,
+"ci": [
+-0.0585,
+0.0234
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES taker @ask",
+"lo": 0.85,
+"hi": 0.98,
+"n": 358,
+"days": 46,
+"avg_price": 0.9086,
+"won": 0.9078,
+"roi": -0.0071,
+"ci": [
+-0.0376,
+0.0217
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES taker @ask",
+"lo": 0,
+"hi": 0.5,
+"n": 2040,
+"days": 56,
+"avg_price": 0.2947,
+"won": 0.2917,
+"roi": -0.0536,
+"ci": [
+-0.0947,
+-0.0119
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES taker @ask",
+"lo": 0.5,
+"hi": 1,
+"n": 2151,
+"days": 56,
+"avg_price": 0.7047,
+"won": 0.6992,
+"roi": -0.0263,
+"ci": [
+-0.0424,
+-0.0099
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "NO taker @1-bid",
+"lo": 0.02,
+"hi": 0.15,
+"n": 316,
+"days": 42,
+"avg_price": 0.0885,
+"won": 0.0854,
+"roi": -0.0919,
+"ci": [
+-0.3592,
+0.1966
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "NO taker @1-bid",
+"lo": 0.15,
+"hi": 0.3,
+"n": 616,
+"days": 55,
+"avg_price": 0.226,
+"won": 0.2029,
+"roi": -0.1477,
+"ci": [
+-0.2703,
+-0.014
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "NO taker @1-bid",
+"lo": 0.3,
+"hi": 0.45,
+"n": 924,
+"days": 56,
+"avg_price": 0.3785,
+"won": 0.3864,
+"roi": -0.0214,
+"ci": [
+-0.0797,
+0.0379
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "NO taker @1-bid",
+"lo": 0.45,
+"hi": 0.55,
+"n": 422,
+"days": 54,
+"avg_price": 0.4997,
+"won": 0.481,
+"roi": -0.0699,
+"ci": [
+-0.0998,
+-0.0372
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "NO taker @1-bid",
+"lo": 0.55,
+"hi": 0.7,
+"n": 867,
+"days": 56,
+"avg_price": 0.6197,
+"won": 0.609,
+"roi": -0.0426,
+"ci": [
+-0.077,
+-0.0105
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "NO taker @1-bid",
+"lo": 0.7,
+"hi": 0.85,
+"n": 664,
+"days": 56,
+"avg_price": 0.7668,
+"won": 0.7636,
+"roi": -0.0201,
+"ci": [
+-0.0635,
+0.0207
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "NO taker @1-bid",
+"lo": 0.85,
+"hi": 0.98,
+"n": 367,
+"days": 46,
+"avg_price": 0.9096,
+"won": 0.8992,
+"roi": -0.0175,
+"ci": [
+-0.0476,
+0.0073
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "NO taker @1-bid",
+"lo": 0,
+"hi": 0.5,
+"n": 2041,
+"days": 56,
+"avg_price": 0.2962,
+"won": 0.2896,
+"roi": -0.0651,
+"ci": [
+-0.1054,
+-0.0181
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "NO taker @1-bid",
+"lo": 0.5,
+"hi": 1,
+"n": 2150,
+"days": 56,
+"avg_price": 0.7061,
+"won": 0.6981,
+"roi": -0.0296,
+"ci": [
+-0.0471,
+-0.0144
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.02,
+"hi": 0.15,
+"n": 350,
+"days": 46,
+"avg_price": 0.0842,
+"won": 0.0971,
+"roi": 0.1537,
+"ci": [
+-0.115,
+0.4578
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 644,
+"days": 55,
+"avg_price": 0.2251,
+"won": 0.2143,
+"roi": -0.0479,
+"ci": [
+-0.2007,
+0.0997
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 864,
+"days": 56,
+"avg_price": 0.372,
+"won": 0.3981,
+"roi": 0.0702,
+"ci": [
+0.0105,
+0.1349
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 471,
+"days": 54,
+"avg_price": 0.495,
+"won": 0.5011,
+"roi": 0.0122,
+"ci": [
+-0.0064,
+0.0334
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 875,
+"days": 56,
+"avg_price": 0.6171,
+"won": 0.6046,
+"roi": -0.0203,
+"ci": [
+-0.0584,
+0.0179
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 636,
+"days": 55,
+"avg_price": 0.7649,
+"won": 0.794,
+"roi": 0.0381,
+"ci": [
+-0.0013,
+0.0844
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.85,
+"hi": 0.98,
+"n": 339,
+"days": 45,
+"avg_price": 0.905,
+"won": 0.9056,
+"roi": 0.0007,
+"ci": [
+-0.0318,
+0.0284
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 2098,
+"days": 56,
+"avg_price": 0.2888,
+"won": 0.2965,
+"roi": 0.0267,
+"ci": [
+-0.0166,
+0.0727
+],
+"lag": 2
+},
+{
+"tier": "ATP Challenger",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 2093,
+"days": 56,
+"avg_price": 0.6987,
+"won": 0.7057,
+"roi": 0.01,
+"ci": [
+-0.0088,
+0.0286
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.02,
+"hi": 0.15,
+"n": 84,
+"days": 29,
+"avg_price": 0.0762,
+"won": 0.0476,
+"roi": -0.4123,
+"ci": [
+-1.0,
+0.1018
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.15,
+"hi": 0.3,
+"n": 95,
+"days": 41,
+"avg_price": 0.2246,
+"won": 0.1895,
+"roi": -0.1995,
+"ci": [
+-0.5715,
+0.2295
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.3,
+"hi": 0.45,
+"n": 119,
+"days": 45,
+"avg_price": 0.3747,
+"won": 0.3782,
+"roi": -0.0328,
+"ci": [
+-0.2364,
+0.1868
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.45,
+"hi": 0.55,
+"n": 90,
+"days": 28,
+"avg_price": 0.4982,
+"won": 0.5,
+"roi": -0.0304,
+"ci": [
+-0.105,
+0.0669
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.55,
+"hi": 0.7,
+"n": 121,
+"days": 44,
+"avg_price": 0.6215,
+"won": 0.6198,
+"roi": -0.0282,
+"ci": [
+-0.1827,
+0.1017
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.7,
+"hi": 0.85,
+"n": 93,
+"days": 40,
+"avg_price": 0.768,
+"won": 0.7849,
+"roi": 0.0059,
+"ci": [
+-0.109,
+0.1078
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.85,
+"hi": 0.98,
+"n": 84,
+"days": 31,
+"avg_price": 0.9164,
+"won": 0.9167,
+"roi": -0.0054,
+"ci": [
+-0.0693,
+0.0545
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0,
+"hi": 0.5,
+"n": 341,
+"days": 50,
+"avg_price": 0.2716,
+"won": 0.2522,
+"roi": -0.1121,
+"ci": [
+-0.293,
+0.0718
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES taker @ask",
+"lo": 0.5,
+"hi": 1,
+"n": 359,
+"days": 50,
+"avg_price": 0.7296,
+"won": 0.7382,
+"roi": -0.005,
+"ci": [
+-0.0667,
+0.0522
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.02,
+"hi": 0.15,
+"n": 86,
+"days": 29,
+"avg_price": 0.0771,
+"won": 0.0581,
+"roi": -0.2908,
+"ci": [
+-0.8451,
+0.2514
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.15,
+"hi": 0.3,
+"n": 91,
+"days": 40,
+"avg_price": 0.2231,
+"won": 0.1868,
+"roi": -0.2053,
+"ci": [
+-0.5478,
+0.1895
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.3,
+"hi": 0.45,
+"n": 127,
+"days": 46,
+"avg_price": 0.3748,
+"won": 0.3701,
+"roi": -0.0537,
+"ci": [
+-0.2582,
+0.1835
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.45,
+"hi": 0.55,
+"n": 84,
+"days": 28,
+"avg_price": 0.5012,
+"won": 0.5119,
+"roi": -0.013,
+"ci": [
+-0.0667,
+0.0544
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.55,
+"hi": 0.7,
+"n": 121,
+"days": 44,
+"avg_price": 0.6198,
+"won": 0.6116,
+"roi": -0.0386,
+"ci": [
+-0.201,
+0.084
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.7,
+"hi": 0.85,
+"n": 97,
+"days": 39,
+"avg_price": 0.7688,
+"won": 0.7835,
+"roi": 0.0031,
+"ci": [
+-0.103,
+0.104
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.85,
+"hi": 0.98,
+"n": 81,
+"days": 31,
+"avg_price": 0.9186,
+"won": 0.9136,
+"roi": -0.011,
+"ci": [
+-0.0792,
+0.0536
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0,
+"hi": 0.5,
+"n": 340,
+"days": 50,
+"avg_price": 0.2694,
+"won": 0.2529,
+"roi": -0.1024,
+"ci": [
+-0.2601,
+0.0479
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "NO taker @1-bid",
+"lo": 0.5,
+"hi": 1,
+"n": 360,
+"days": 50,
+"avg_price": 0.7272,
+"won": 0.7306,
+"roi": -0.0121,
+"ci": [
+-0.0662,
+0.0454
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.02,
+"hi": 0.15,
+"n": 87,
+"days": 31,
+"avg_price": 0.0741,
+"won": 0.0805,
+"roi": 0.0853,
+"ci": [
+-0.6633,
+0.8006
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 91,
+"days": 39,
+"avg_price": 0.2234,
+"won": 0.1868,
+"roi": -0.1638,
+"ci": [
+-0.5378,
+0.2603
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 119,
+"days": 45,
+"avg_price": 0.369,
+"won": 0.3782,
+"roi": 0.0248,
+"ci": [
+-0.1819,
+0.3042
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 94,
+"days": 28,
+"avg_price": 0.4936,
+"won": 0.5,
+"roi": 0.0129,
+"ci": [
+0.0114,
+0.0146
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 117,
+"days": 45,
+"avg_price": 0.6188,
+"won": 0.6325,
+"roi": 0.0221,
+"ci": [
+-0.1186,
+0.1554
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 98,
+"days": 41,
+"avg_price": 0.7668,
+"won": 0.7857,
+"roi": 0.0246,
+"ci": [
+-0.088,
+0.1401
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.85,
+"hi": 0.98,
+"n": 84,
+"days": 29,
+"avg_price": 0.9169,
+"won": 0.9405,
+"roi": 0.0257,
+"ci": [
+-0.0227,
+0.0813
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 350,
+"days": 50,
+"avg_price": 0.2663,
+"won": 0.26,
+"roi": -0.0237,
+"ci": [
+-0.1981,
+0.15
+],
+"lag": 2
+},
+{
+"tier": "WTA 125",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 350,
+"days": 50,
+"avg_price": 0.724,
+"won": 0.7429,
+"roi": 0.026,
+"ci": [
+-0.0402,
+0.0845
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES taker @ask",
+"lo": 0.02,
+"hi": 0.15,
+"n": 942,
+"days": 54,
+"avg_price": 0.089,
+"won": 0.0648,
+"roi": -0.3159,
+"ci": [
+-0.4619,
+-0.1694
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES taker @ask",
+"lo": 0.15,
+"hi": 0.3,
+"n": 1088,
+"days": 59,
+"avg_price": 0.2187,
+"won": 0.204,
+"roi": -0.1147,
+"ci": [
+-0.2209,
+-0.0069
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES taker @ask",
+"lo": 0.3,
+"hi": 0.45,
+"n": 1051,
+"days": 59,
+"avg_price": 0.3698,
+"won": 0.3616,
+"roi": -0.0633,
+"ci": [
+-0.1214,
+0.0047
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES taker @ask",
+"lo": 0.45,
+"hi": 0.55,
+"n": 705,
+"days": 55,
+"avg_price": 0.4949,
+"won": 0.4709,
+"roi": -0.0809,
+"ci": [
+-0.1207,
+-0.0415
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES taker @ask",
+"lo": 0.55,
+"hi": 0.7,
+"n": 1029,
+"days": 59,
+"avg_price": 0.6192,
+"won": 0.622,
+"roi": -0.0214,
+"ci": [
+-0.0689,
+0.0211
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES taker @ask",
+"lo": 0.7,
+"hi": 0.85,
+"n": 1057,
+"days": 59,
+"avg_price": 0.7723,
+"won": 0.789,
+"roi": 0.0058,
+"ci": [
+-0.0364,
+0.0453
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES taker @ask",
+"lo": 0.85,
+"hi": 0.98,
+"n": 1061,
+"days": 58,
+"avg_price": 0.9146,
+"won": 0.9133,
+"roi": -0.0073,
+"ci": [
+-0.027,
+0.0091
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES taker @ask",
+"lo": 0,
+"hi": 0.5,
+"n": 3424,
+"days": 59,
+"avg_price": 0.2545,
+"won": 0.2363,
+"roi": -0.1136,
+"ci": [
+-0.1631,
+-0.0634
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES taker @ask",
+"lo": 0.5,
+"hi": 1,
+"n": 3540,
+"days": 59,
+"avg_price": 0.7464,
+"won": 0.7514,
+"roi": -0.0089,
+"ci": [
+-0.0262,
+0.0075
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "NO taker @1-bid",
+"lo": 0.02,
+"hi": 0.15,
+"n": 858,
+"days": 55,
+"avg_price": 0.0893,
+"won": 0.0676,
+"roi": -0.2877,
+"ci": [
+-0.4594,
+-0.1028
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "NO taker @1-bid",
+"lo": 0.15,
+"hi": 0.3,
+"n": 1073,
+"days": 59,
+"avg_price": 0.2185,
+"won": 0.1948,
+"roi": -0.1544,
+"ci": [
+-0.2437,
+-0.0439
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "NO taker @1-bid",
+"lo": 0.3,
+"hi": 0.45,
+"n": 1087,
+"days": 59,
+"avg_price": 0.3765,
+"won": 0.3459,
+"roi": -0.1194,
+"ci": [
+-0.1905,
+-0.0412
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "NO taker @1-bid",
+"lo": 0.45,
+"hi": 0.55,
+"n": 639,
+"days": 56,
+"avg_price": 0.5003,
+"won": 0.4648,
+"roi": -0.1022,
+"ci": [
+-0.1426,
+-0.0605
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "NO taker @1-bid",
+"lo": 0.55,
+"hi": 0.7,
+"n": 1058,
+"days": 59,
+"avg_price": 0.6206,
+"won": 0.6096,
+"roi": -0.0429,
+"ci": [
+-0.0846,
+-0.0021
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "NO taker @1-bid",
+"lo": 0.7,
+"hi": 0.85,
+"n": 1065,
+"days": 59,
+"avg_price": 0.7725,
+"won": 0.7812,
+"roi": -0.0044,
+"ci": [
+-0.0445,
+0.0297
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "NO taker @1-bid",
+"lo": 0.85,
+"hi": 0.98,
+"n": 1154,
+"days": 58,
+"avg_price": 0.9151,
+"won": 0.9081,
+"roi": -0.0133,
+"ci": [
+-0.0298,
+0.0013
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "NO taker @1-bid",
+"lo": 0,
+"hi": 0.5,
+"n": 3284,
+"days": 59,
+"avg_price": 0.2578,
+"won": 0.229,
+"roi": -0.1516,
+"ci": [
+-0.1966,
+-0.0968
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "NO taker @1-bid",
+"lo": 0.5,
+"hi": 1,
+"n": 3680,
+"days": 59,
+"avg_price": 0.7495,
+"won": 0.7454,
+"roi": -0.0208,
+"ci": [
+-0.0369,
+-0.0058
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.02,
+"hi": 0.15,
+"n": 1109,
+"days": 58,
+"avg_price": 0.0793,
+"won": 0.083,
+"roi": 0.0468,
+"ci": [
+-0.1304,
+0.2196
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 1077,
+"days": 59,
+"avg_price": 0.2184,
+"won": 0.2154,
+"roi": -0.0136,
+"ci": [
+-0.1355,
+0.1158
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 1056,
+"days": 59,
+"avg_price": 0.3709,
+"won": 0.3816,
+"roi": 0.0291,
+"ci": [
+-0.0413,
+0.0953
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 700,
+"days": 56,
+"avg_price": 0.4954,
+"won": 0.5243,
+"roi": 0.0583,
+"ci": [
+0.0255,
+0.0924
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 1024,
+"days": 59,
+"avg_price": 0.6188,
+"won": 0.6465,
+"roi": 0.0448,
+"ci": [
+-0.0113,
+0.0915
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 1054,
+"days": 59,
+"avg_price": 0.7713,
+"won": 0.8027,
+"roi": 0.0407,
+"ci": [
+0.0076,
+0.0724
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.85,
+"hi": 0.98,
+"n": 937,
+"days": 58,
+"avg_price": 0.9052,
+"won": 0.9221,
+"roi": 0.0187,
+"ci": [
+-0.0036,
+0.0376
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 3603,
+"days": 59,
+"avg_price": 0.2451,
+"won": 0.249,
+"roi": 0.0156,
+"ci": [
+-0.0339,
+0.0648
+],
+"lag": 2
+},
+{
+"tier": "ITF men",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 3361,
+"days": 59,
+"avg_price": 0.7367,
+"won": 0.7652,
+"roi": 0.0388,
+"ci": [
+0.0195,
+0.0561
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES taker @ask",
+"lo": 0.02,
+"hi": 0.15,
+"n": 1093,
+"days": 57,
+"avg_price": 0.0856,
+"won": 0.0677,
+"roi": -0.2561,
+"ci": [
+-0.4022,
+-0.104
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES taker @ask",
+"lo": 0.15,
+"hi": 0.3,
+"n": 1089,
+"days": 59,
+"avg_price": 0.2225,
+"won": 0.1938,
+"roi": -0.1737,
+"ci": [
+-0.291,
+-0.0727
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES taker @ask",
+"lo": 0.3,
+"hi": 0.45,
+"n": 1115,
+"days": 59,
+"avg_price": 0.3719,
+"won": 0.374,
+"roi": -0.0365,
+"ci": [
+-0.1056,
+0.0328
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES taker @ask",
+"lo": 0.45,
+"hi": 0.55,
+"n": 715,
+"days": 57,
+"avg_price": 0.4951,
+"won": 0.4797,
+"roi": -0.064,
+"ci": [
+-0.104,
+-0.0254
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES taker @ask",
+"lo": 0.55,
+"hi": 0.7,
+"n": 1082,
+"days": 58,
+"avg_price": 0.6189,
+"won": 0.6109,
+"roi": -0.0384,
+"ci": [
+-0.0833,
+0.005
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES taker @ask",
+"lo": 0.7,
+"hi": 0.85,
+"n": 1075,
+"days": 59,
+"avg_price": 0.7689,
+"won": 0.7721,
+"roi": -0.0116,
+"ci": [
+-0.0455,
+0.0196
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES taker @ask",
+"lo": 0.85,
+"hi": 0.98,
+"n": 1172,
+"days": 57,
+"avg_price": 0.9168,
+"won": 0.9232,
+"roi": 0.0013,
+"ci": [
+-0.0164,
+0.0158
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES taker @ask",
+"lo": 0,
+"hi": 0.5,
+"n": 3652,
+"days": 59,
+"avg_price": 0.2512,
+"won": 0.2382,
+"roi": -0.0944,
+"ci": [
+-0.1371,
+-0.053
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES taker @ask",
+"lo": 0.5,
+"hi": 1,
+"n": 3757,
+"days": 59,
+"avg_price": 0.7518,
+"won": 0.749,
+"roi": -0.0188,
+"ci": [
+-0.0344,
+-0.0031
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "NO taker @1-bid",
+"lo": 0.02,
+"hi": 0.15,
+"n": 1020,
+"days": 57,
+"avg_price": 0.0861,
+"won": 0.0627,
+"roi": -0.3142,
+"ci": [
+-0.4509,
+-0.1808
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "NO taker @1-bid",
+"lo": 0.15,
+"hi": 0.3,
+"n": 1070,
+"days": 58,
+"avg_price": 0.2209,
+"won": 0.1916,
+"roi": -0.1771,
+"ci": [
+-0.2766,
+-0.0854
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "NO taker @1-bid",
+"lo": 0.3,
+"hi": 0.45,
+"n": 1153,
+"days": 59,
+"avg_price": 0.3771,
+"won": 0.3669,
+"roi": -0.0673,
+"ci": [
+-0.1384,
+-0.0008
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "NO taker @1-bid",
+"lo": 0.45,
+"hi": 0.55,
+"n": 642,
+"days": 57,
+"avg_price": 0.5007,
+"won": 0.4813,
+"roi": -0.071,
+"ci": [
+-0.1114,
+-0.0294
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "NO taker @1-bid",
+"lo": 0.55,
+"hi": 0.7,
+"n": 1141,
+"days": 59,
+"avg_price": 0.62,
+"won": 0.6021,
+"roi": -0.0538,
+"ci": [
+-0.1003,
+-0.0105
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "NO taker @1-bid",
+"lo": 0.7,
+"hi": 0.85,
+"n": 1086,
+"days": 59,
+"avg_price": 0.7699,
+"won": 0.7707,
+"roi": -0.0147,
+"ci": [
+-0.0488,
+0.0252
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "NO taker @1-bid",
+"lo": 0.85,
+"hi": 0.98,
+"n": 1258,
+"days": 57,
+"avg_price": 0.9191,
+"won": 0.9237,
+"roi": -0.0006,
+"ci": [
+-0.0173,
+0.016
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "NO taker @1-bid",
+"lo": 0,
+"hi": 0.5,
+"n": 3524,
+"days": 59,
+"avg_price": 0.2533,
+"won": 0.235,
+"roi": -0.114,
+"ci": [
+-0.1658,
+-0.0595
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "NO taker @1-bid",
+"lo": 0.5,
+"hi": 1,
+"n": 3885,
+"days": 59,
+"avg_price": 0.7531,
+"won": 0.7457,
+"roi": -0.0248,
+"ci": [
+-0.0402,
+-0.0097
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.02,
+"hi": 0.15,
+"n": 1234,
+"days": 57,
+"avg_price": 0.0758,
+"won": 0.0737,
+"roi": -0.0274,
+"ci": [
+-0.2136,
+0.1557
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.15,
+"hi": 0.3,
+"n": 1071,
+"days": 59,
+"avg_price": 0.2208,
+"won": 0.2185,
+"roi": -0.0106,
+"ci": [
+-0.1365,
+0.1035
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.3,
+"hi": 0.45,
+"n": 1139,
+"days": 59,
+"avg_price": 0.3701,
+"won": 0.3872,
+"roi": 0.046,
+"ci": [
+-0.0256,
+0.1197
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.45,
+"hi": 0.55,
+"n": 718,
+"days": 57,
+"avg_price": 0.4941,
+"won": 0.5111,
+"roi": 0.0344,
+"ci": [
+-0.0022,
+0.069
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.55,
+"hi": 0.7,
+"n": 1091,
+"days": 59,
+"avg_price": 0.6186,
+"won": 0.6324,
+"roi": 0.0225,
+"ci": [
+-0.0247,
+0.0641
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.7,
+"hi": 0.85,
+"n": 1004,
+"days": 58,
+"avg_price": 0.7652,
+"won": 0.7878,
+"roi": 0.0297,
+"ci": [
+-0.0018,
+0.064
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.85,
+"hi": 0.98,
+"n": 1144,
+"days": 57,
+"avg_price": 0.9066,
+"won": 0.9318,
+"roi": 0.0279,
+"ci": [
+0.0111,
+0.0446
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0,
+"hi": 0.5,
+"n": 3815,
+"days": 59,
+"avg_price": 0.2422,
+"won": 0.2498,
+"roi": 0.0313,
+"ci": [
+-0.0221,
+0.0801
+],
+"lag": 2
+},
+{
+"tier": "ITF women",
+"strategy": "YES maker @bid (if filled)",
+"lo": 0.5,
+"hi": 1,
+"n": 3594,
+"days": 59,
+"avg_price": 0.7419,
+"won": 0.7599,
+"roi": 0.0242,
+"ci": [
+0.0072,
+0.0429
+],
+"lag": 2
+}
+]

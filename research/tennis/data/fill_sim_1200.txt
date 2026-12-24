@@ -1,0 +1,18 @@
+candidates 5350
+100 done
+200 done
+300 done
+400 done
+500 done
+600 done
+700 done
+800 done
+900 done
+1000 done
+1100 done
+1200 done
+sampled 1200 favourite bids (70-97c), window median 1.0 h
+  all bids (if every one filled)       n=1200 (100%) avg bid 0.831 won 0.846 ROI +1.8% [-0.5, +4.0]
+  filled, optimistic (trade <= bid)    n= 469 (39%) avg bid 0.824 won 0.801 ROI -2.8% [-7.2, +1.7]
+  filled, conservative (trade < bid)   n= 290 (24%) avg bid 0.817 won 0.757 ROI -7.3% [-13.2, -1.3]
+  not filled (no trade <= bid)         n= 731 (61%) avg bid 0.836 won 0.875 ROI +4.7% [+2.3, +7.3]

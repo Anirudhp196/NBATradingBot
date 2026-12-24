@@ -61,8 +61,8 @@ def _brokers(mode, slate, journal, argv, sends=True):
         out["kalshi"] = KalshiBroker(C.KALSHI_PROD, auth.load("kalshi", "prod"), live=True)
     if "polymarket_us" in venues:
         if sends and not C.POLYMARKET_US_APPROVED:
-            sys.exit("Polymarket US needs written approval for API trading first (participant agreement "
-                     "s. I.19); then set config.POLYMARKET_US_APPROVED = True. Nothing was sent.")
+            sys.exit("Live Polymarket US orders are switched off until the owner decides to trade there: "
+                     "set config.POLYMARKET_US_APPROVED = True. Nothing was sent.")
         from .polymarket_us import PolymarketUSBroker
         out["polymarket_us"] = PolymarketUSBroker(C.POLYMARKET_US_API, auth.load("polymarket_us", "prod"))
     return out
