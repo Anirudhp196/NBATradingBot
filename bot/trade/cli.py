@@ -120,6 +120,21 @@ def _loop(mode, argv):
             added = ledger.log_slate(slate)
             if added:
                 print(f"logged {len(added)} practice picks for {P.trade_day(time.time())}")
+            try:                                  # disciplined parlays: once a day, both venues
+                from .. import safe
+                got = safe.log()
+                if got:
+                    print(f"logged {sum(bool(e['legs']) for e in got)} disciplined parlays")
+            except Exception as e:
+                print(f"disciplined parlays not logged: {type(e).__name__}: {e}")
+            try:                                  # the owner's matchup parlays: once a day
+                from .. import matchup
+                got = matchup.log()
+                if got:
+                    print(f"logged the matchup check: {sum(r['kind'] == 'leg' for r in got)} legs, "
+                          f"{sum(r['kind'] == 'parlay' for r in got)} parlay")
+            except Exception as e:
+                print(f"matchup parlays not logged: {type(e).__name__}: {e}")
         sys.stdout.flush()
         time.sleep(every * 60)
 

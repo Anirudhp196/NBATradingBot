@@ -48,6 +48,15 @@ class PickLimits(unittest.TestCase):
         pars = [r for r in ledger.log_slate(slate) if r["strategy"] == "edge-parlay"]
         self.assertEqual(len(pars), 1)                       # second parlay reuses player A
 
+    def test_preview_matches_log_and_saves_nothing(self):
+        # The UI shows ledger.picks() before the loop logs; it must be the same choice, unsaved.
+        legs = [leg(1, "A", "G1"), leg(2, "B", "G2")]
+        slate = {"sport": "nba", "built_at": "t", "legs": legs, "parlays": {"value": [], "hit": []}}
+        preview = ledger.picks(slate)
+        self.assertEqual(ledger.load(), [])
+        self.assertEqual([r["id"] for r in preview], [r["id"] for r in ledger.log_slate(slate)])
+        self.assertEqual(ledger.log_slate(slate), [])        # once per day
+
 
 class OrderSettlement(unittest.TestCase):
     def setUp(self):

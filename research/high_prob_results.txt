@@ -1,0 +1,51 @@
+93542 legs (both sides), 47 nights 2026-11-04 to 2026-12-22, stats: {'PTS': 10357, 'REB': 10396, 'AST': 8319, '3PM': 11154, 'PRA': 6545}
+
+1) Are near-certain legs priced right? By price at the ask (ranges resample whole nights)
+  YES 80%-85%                                  n= 2017  won 81.85%  price 81.98%  ROI -1.40% [-3.4%, +0.5%]
+  YES 85%-90%                                  n= 1954  won 87.62%  price 86.96%  ROI -0.16% [-2.3%, +1.9%]
+  YES 90%-95%                                  n= 1473  won 91.11%  price 91.69%  ROI -1.21% [-2.8%, +0.3%]
+  YES 95%-99%                                  n=  566  won 95.94%  price 96.16%  ROI -0.50% [-2.4%, +1.1%]
+  NO  80%-85%                                  n= 3163  won 80.84%  price 82.09%  ROI -2.74% [-5.0%, -0.4%]
+  NO  85%-90%                                  n= 3549  won 84.95%  price 86.99%  ROI -3.22% [-4.8%, -1.8%]
+  NO  90%-95%                                  n= 3564  won 90.71%  price 92.03%  ROI -1.98% [-3.0%, -1.0%]
+  NO  95%-99%                                  n= 3605  won 94.51%  price 96.74%  ROI -2.53% [-3.5%, -1.6%]
+
+2) Why near-certain legs lose: 14711 legs priced 85-98c, 1459 lost
+  of the losses with a box score, 6% played under 75% of his usual minutes (vs 8% of the wins)
+  pre-game warning signs (85-98c legs), each split in two:
+  game spread 10+ points                       n= 2371  won 89.62%  price 91.43%  ROI -2.55% [-4.5%, -1.2%]
+    otherwise                                  n=12340  won 90.17%  price 91.42%  ROI -1.94% [-2.7%, -1.2%]
+  his team favoured by 10+                     n= 1394  won 90.96%  price 91.46%  ROI -1.12% [-3.0%, +0.4%]
+    otherwise                                  n=13317  won 89.99%  price 91.42%  ROI -2.14% [-2.8%, -1.5%]
+  second night of a back-to-back               n= 1871  won 88.88%  price 91.51%  ROI -3.44% [-5.7%, -1.5%]
+    otherwise                                  n=12840  won 90.26%  price 91.41%  ROI -1.84% [-2.5%, -1.2%]
+  minutes down 3+ over last 5                  n=  613  won 91.68%  price 91.63%  ROI -0.51% [-3.9%, +2.3%]
+    otherwise                                  n=14098  won 90.01%  price 91.41%  ROI -2.11% [-2.7%, -1.5%]
+  starts under 80% of games                    n= 5290  won 89.96%  price 91.93%  ROI -2.67% [-3.9%, -1.5%]
+    otherwise                                  n= 9421  won 90.15%  price 91.14%  ROI -1.68% [-2.4%, -1.0%]
+  under 28 minutes a game                      n= 6215  won 89.94%  price 91.96%  ROI -2.73% [-3.8%, -1.8%]
+    otherwise                                  n= 8496  won 90.18%  price 91.03%  ROI -1.53% [-2.3%, -0.8%]
+  season hit rate below the price              n= 7066  won 89.71%  price 91.48%  ROI -2.50% [-3.2%, -1.8%]
+    otherwise                                  n= 7645  won 90.43%  price 91.37%  ROI -1.61% [-2.6%, -0.7%]
+  season hit rate 100%                         n= 3612  won 92.75%  price 93.94%  ROI -1.67% [-2.9%, -0.6%]
+    otherwise                                  n=11099  won 89.22%  price 90.60%  ROI -2.16% [-2.8%, -1.5%]
+
+3) Parlays: each night, every cross-game pair / triple from the legs below (one leg per player and game)
+  YES legs 90-98c                                  2-leg n=  3074 (47 nights)  won 88.8%  priced 90.7%  ROI -2.8% [-6.1%, +0.3%]
+  YES legs 90-98c                                  3-leg n=  7562 (47 nights)  won 83.6%  priced 87.1%  ROI -4.8% [-10.2%, -0.1%]
+  YES legs 90-98c                                  4-leg n= 10954 (47 nights)  won 79.6%  priced 84.0%  ROI -6.3% [-15.1%, +0.5%]
+  YES legs 90-98c, starter, no 10+ spread, not b2b 2-leg n=  2117 (47 nights)  won 89.7%  priced 89.8%  ROI -0.7% [-5.2%, +3.8%]
+  YES legs 90-98c, starter, no 10+ spread, not b2b 3-leg n=  4890 (47 nights)  won 84.6%  priced 86.0%  ROI -2.6% [-10.5%, +4.9%]
+  YES legs 90-98c, starter, no 10+ spread, not b2b 4-leg n=  6960 (47 nights)  won 78.6%  priced 82.8%  ROI -6.2% [-17.0%, +4.6%]
+  NO legs (unders) 90-98c                          2-leg n=  3182 (47 nights)  won 93.0%  priced 95.9%  ROI -3.3% [-6.5%, -0.5%]
+  NO legs (unders) 90-98c                          3-leg n=  7864 (47 nights)  won 88.7%  priced 94.0%  ROI -6.0% [-11.0%, -1.1%]
+  NO legs (unders) 90-98c                          4-leg n= 11505 (47 nights)  won 84.5%  priced 92.1%  ROI -8.7% [-15.3%, -1.5%]
+  any side 85-98c                                  2-leg n=  3194 (47 nights)  won 92.3%  priced 95.9%  ROI -4.0% [-7.8%, -0.7%]
+  any side 85-98c                                  3-leg n=  7760 (47 nights)  won 87.8%  priced 94.0%  ROI -7.0% [-12.3%, -1.9%]
+  any side 85-98c                                  4-leg n= 10931 (47 nights)  won 82.6%  priced 92.1%  ROI -10.9% [-19.0%, -3.7%]
+
+4) Same-game: do two near-certain legs in one game win together more often than independent legs would?
+  teammates, both YES          pairs= 3874  both won 84.9%   if independent 84.5%   product of prices 84.0%
+  opponents, both YES          pairs= 4329  both won 84.9%   if independent 84.9%   product of prices 84.1%
+  teammates, both NO           pairs= 8087  both won 86.6%   if independent 86.6%   product of prices 91.5%
+  one YES one NO, teammates    pairs=10873  both won 85.8%   if independent 85.7%   product of prices 87.6%

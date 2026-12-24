@@ -1,7 +1,7 @@
 # Agent context — Prop Edge (Kalshi / Polymarket sports prop bot)
 
 Read this before changing anything. It records the owner's goal, what was built on
-2026-12-22, the evidence behind the strategy, every external endpoint with its
+2026-12-22 and 12-23, the evidence behind the strategy, every external endpoint with its
 gotchas, and the ordered plan. `README.md` is the short human overview; this file is
 the fuller source of truth.
 
@@ -28,17 +28,30 @@ the fuller source of truth.
 
 Working, verified on the 2026-12-22 NBA slate (3 games):
 
-- `python3 run.py` serves a UI at http://127.0.0.1:8787 (tabs: Top bets, Parlays, All
-  markets, Games & injuries, Paper results, Research). Deep links: `#top` (default),
-  `#parlays`, `#legs`, `#games`, `#paper`, `#research`. Top bets ranks the legs that pass
-  the bet rule (by expected return, expected profit at the quarter-Kelly paper stake, or
-  chance to win), then resting-bid candidates by return if filled, then the three
-  parlays the logger would pick. Rows flag thin size, a second leg on the same player,
-  injuries, and legs already in today's paper test.
+- `python3 run.py` serves a UI at http://127.0.0.1:8787 with **one tab per strategy the
+  owner bets** (owner's request, 2026-12-23: the earlier six tabs were too cluttered):
+  Disciplined parlays (`#disciplined`, default), Matchup parlays (`#matchup`, the owner's
+  rule, below), DraftKings parlays (`#dk`, the `edge-parlay` strategy) and Single legs
+  (`#singles`, `edge-singles`). The Matchup tab also lists how every team's top-usage player
+  was checked that night and why he did or did not qualify. Each tab shows a
+  one-paragraph rule, tonight's picks (the logged ones, or a preview at current prices
+  until the loop logs them 45 minutes before the first tip), the record and past nights.
+  Single legs is a table; clicking a leg opens its detail (fair value, book line, last ten
+  games). Not shown, on purpose, but still logged and settled in the backend: the
+  `hit-rate-parlay` baseline, practice orders, the full market list, games/injuries and
+  research (use the CLI, `data/` and `research/`). The UI has no log button; logging is the
+  loop's job. The old UI is in git history (commit 73a21e0) if a view is wanted back.
+- **Disciplined 2-leg parlays** (owner's request, 2026-12-23; `bot/safe.py`, rule in §4): logged
+  each night for Kalshi lines and Polymarket US lines side by side, scored from ESPN box
+  scores, shown in the Disciplined parlays tab (tonight per venue, record, past nights). `trade loop paper` logs them with the other picks; `run.py safe` previews,
+  `safe log` records, `settle` scores them. First night 2026-12-23, logged at 18:15 ET by a
+  one-off background job (the loop running that night predates the code). Verified: 12 offline
+  tests, tonight's preview on both venues, the API and headless screenshots of the tab.
 - **The UI is NBA-only** (owner's request, 2026-12-22): the NFL toggle was removed until
   NFL has a priced feed. The server and CLI still accept `nfl`.
 - `python3 run.py build nba` prints the top parlays; `log nba` records paper picks;
-  `settle` settles them from Kalshi results.
+  `settle` scores both practice picks (ledger) and practice orders (`data/trade/paper.jsonl`)
+  from Kalshi results; `trade …` is the execution CLI (`trade` alone lists its commands).
 - The pipeline priced about 1,227 legs (887 tradable); 8 passed the bet rule and 33
   qualified for a resting bid. The average tradable leg was worth 6.5% less than its
   cost after fees.
@@ -51,15 +64,20 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
 - The 15 picks logged at 2:24 AM on 2026-12-23 (17 h before tip) were removed at the
   owner's request; backup in `data/ledger.backup-2026-12-23.json`. Picks are now logged
   by `trade loop paper` 45 minutes before the first tip.
+- **2026-12-23 slate:** the loop started at 02:49 ET had died with its session by 15:14;
+  it was restarted at 15:14 ET, then at 17:40 and 17:46 ET for the price floor, detached
+  (`nohup`, log `data/loop.log`), so it survives the agent session; it also logs the
+  disciplined parlays. Practice orders sent before 17:40 (up to the $50 day limit) predate
+  the floor. If no 2026-12-23 rows are in `data/ledger.json` and `data/safe_parlays.json`
+  after tip, it did not run.
 
 Not working or not verified:
 
 - **NFL is not priced.** ESPN's feed lists NFL prop lines with no prices, so
   `fair.build_ladders` returns nothing and the slate has zero legs (a warning is shown).
-- The UI was checked only by headless screenshots (Top bets, All markets, Paper, and a
-  520px-wide mobile view). Clicking, sorting and expanding rows were not exercised in a
-  real browser.
-- Tests: `tests/` (unittest, 39 tests, no network) cover order planning, risk limits,
+- The UI was checked only by headless screenshots (all three tabs on the 2026-12-23 slate,
+  and a 520px-wide view). Clicking a leg to expand it was not exercised in a real browser.
+- Tests: `tests/` (unittest, 58 tests, no network) cover matchup-parlay line and parlay choice, usage and defence ranks, disciplined-parlay choice, fees and settlement, order planning, risk limits,
   the journal, paper cycles, practice-pick limits, order settlement, both venue clients' request format and signing, credential
   checks, Polymarket matching and venue routing. Nothing else is tested.
 - **Execution layer** (`bot/trade/`, `python3 run.py trade …`): plan → risk check → send →
@@ -74,7 +92,7 @@ Not working or not verified:
 
 ## 3. Evidence (why the strategy is what it is)
 
-Own measurements (scripts and numbers in `research/`, also shown in the Research tab):
+Own measurements (scripts and numbers in `research/`; `/api/research` still serves `findings.json`, no longer shown in the UI):
 
 | Finding | Number | Sample |
 |---|---|---|
@@ -88,10 +106,55 @@ Own measurements (scripts and numbers in `research/`, also shown in the Research
 | DraftKings fair vs Kalshi mid as a predictor | Brier 0.1686 vs 0.1681: no better | 633 YES rungs, 184 player-stats, 2026-12-22, last snapshot ~5 PM ET |
 | Where they disagreed by ≥ 3 points | results sat closer to Kalshi both ways (fair above: hit 48% vs Kalshi 49%, fair 53%; fair below: hit 40% vs Kalshi 32%, fair 28%) | 31 + 25 rungs, one night, correlated within players |
 | Gap closing on flagged legs, ~70 min | Kalshi ask +0.3¢, DraftKings fair −0.6¢ | 13 legs, 2026-12-22 |
+| Bet-rule legs, 1 contract each, at first / last snapshot | won 7 of 13 (fair expected 7.7), −3.9%; 8 of 17 (8.5), −0.4%; 90% ranges about ±45% | 2026-12-22 |
 
-The 2026-12-22 rows are one night and do not settle anything, but they lean against the
-premise that Kalshi lags DraftKings. Snapshots then covered only 3:49–5 PM ET, so there
-was no closing price; scheduled snapshots (`trade loop`) fix that.
+**Owner's matchup rule** (proposed 2026-12-23; `research/backtest_matchup.py`, 4,991 quoted
+Kalshi PRA rungs of 25+ mpg players, 2026-10-26 to 12-22, last hourly quote before tip,
+spread ≤ 6¢, taker at the ask; usage % and defence-vs-position rebuilt as of each morning
+from ESPN box scores with Basketball-Reference positions):
+
+| Finding | Number |
+|---|---|
+| Rule as stated (team's top-usage player, bottom-5 position defence, alt PRA line cleared in ≥ 90% of season and h2h games) | 0 legs: Kalshi's PRA ladder starts above a star's 90% line on 94% of nights (median 5 PRA above) |
+| Lines cleared in ≥ 90% of season games, any 25+ mpg player | history 94%, hit 83%, ask 79%; ROI +3.5% [−3.6%, +9.7%], n = 165 |
+| Season hit rate minus ask, five buckets | no relation to results; lines with history ≥ ask + 20 pts hit 44% at a 47% ask |
+| Head-to-head (this + last season, median 3 games) | none: cleared in every h2h game (2+) → hit 64.0% at a 64.3% ask |
+| Team top-usage player by opponent's position defence | bottom 5 +2.1%, 6–10 +0.9%, middle −9.2%, top 5 −22.5% [−42%, −2%]; same order in both halves of the sample; not seen across all players |
+| Top-usage + bottom-10 defence + history ≥ ask + 10 pts | +19.9% [−7%, +42%], n = 66, but −1.6% through November and +30% in December: found after looking, not stable |
+
+Usage % from box scores matches Basketball-Reference to a median 0.2 points (211 players).
+
+**High-probability legs and parlays** (`research/high_prob.py`, output in
+`research/high_prob_results.txt`; 93,542 legs, both sides, PTS/REB/AST/3PM/PRA, 47 nights
+2026-11-04 to 12-22, last hourly quote before tip, spread ≤ 6¢, taker at the ask):
+
+| Finding | Number |
+|---|---|
+| YES 80–99¢ by 5¢ band | −0.2% to −1.4%; every 95% range spans zero (e.g. 90–95¢: won 91.1% at 91.7%) |
+| NO 80–99¢ | −2.0% to −3.2%, ranges exclude zero (95–99¢: won 94.5% at 96.7%) |
+| Why 85–98¢ legs lose | ordinary variance: 6% of losses came with < 75% of usual minutes vs 8% of wins. Worse than average: back-to-back (−3.4%), < 28 mpg (−2.7%), non-starters, 10+ spreads; none of the splits is profitable |
+| Cross-game parlays, YES legs 90–98¢ | 2/3/4 legs: won 89/84/80% at 91/87/84%: −2.8/−4.8/−6.3% |
+| Same, starters, spread < 10, not back-to-back | −0.7% [−5%, +4%] / −2.6% / −6.2% |
+| Parlays of unders 90–98¢ | −3.3/−6.0/−8.7% |
+| Same-game pairs of 85–98¢ legs | win together as often as independent legs (teammates' overs 84.9% vs 84.5%): no correlation to exploit or avoid |
+
+Parlay price assumed = product of leg asks with one taker fee; Polymarket combos are
+priced on their own book with a different fee formula, not measured.
+
+**Hit streaks** (`research/streaks.py`, output `research/streaks_results.txt`; 101,924 legs,
+52 nights; streak = consecutive games played before the date clearing the exact line, a
+missed game neither extends nor breaks it): longer streaks win more but are priced up by
+the same amount, so won − price sits 0 to −2 points in every price band (streak 10+ at
+85–98¢: won 92.0% at 93.1%, −1.6%; YES streak 5+ at 70–85¢: +0.5% [−2.0%, +2.7%], the best
+of 49 cuts). Fading streaks loses (−14% on the < 70¢ side). Streak parlays: 5+ at 85–98¢
+2 legs −1.7%, 3 legs −2.7%; 10+ any price −3.8% / −5.9%. Same-game streak pairs win together
+exactly as often as independent legs (teammates 83.6% vs 83.6%).
+
+The 2026-12-22 rows come from `research/score_slate.py 20261222` (rerun 2026-12-23,
+same numbers); run it on each new night's snapshots. They are one night and do not
+settle anything, but they lean against the premise that Kalshi lags DraftKings.
+Snapshots then covered only 3:49–5 PM ET, so there was no closing price; scheduled
+snapshots (`trade loop`) fix that.
 
 Backtest method and caveats: last hourly candle ending at or before tip; tip-off
 assumed to be `expected_expiration_time` − 3h; quotes with spread > 6¢ dropped;
@@ -130,8 +193,18 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
     edges per slate — do not go back to it.
   - Kalshi rung not on the book's ladder: logit interpolation between neighbours; no
     extrapolation.
-- **Bet candidate:** `fair − ask − 0.07·ask·(1−ask) ≥ 0.02`, two-sided quote, spread ≤ 5¢,
-  ≥ 25 contracts at the ask, and the player has a two-sided main line.
+- **Price floor:** no buy, taken or resting, on a leg whose ask is under 45¢
+  (`MIN_BET_PRICE`; owner's rule, 2026-12-23: 30¢ at 17:40 ET, raised to 45¢ at 17:46 ET
+  after the finer bands below). Applies to singles and practice orders on both venues.
+  Season legs at the Kalshi ask (`research/high_prob.py` legs, both sides): 2–10¢ −18%,
+  10–20¢ −10% (NO −22%), 20–30¢ −7% (NO −14%), 30–35¢ −13%, 35–45¢ YES −5%, NO −9 to −12%,
+  45–50¢ −2 to −3%; everything at or above a 45¢ floor −2.6% [−3.2, −2.2], above 50¢ −2.7%,
+  so raising it further changes nothing measurable. Pricier legs also swing less, so the
+  test needs fewer picks. These are base rates for all legs, not the DraftKings-flagged
+  ones (no historical DraftKings prices to test those). Before the floor, 9 of 2026-12-23's
+  12 previewed singles were 8–27¢; at 45¢ 55 legs still passed and all 12 slots filled.
+- **Bet candidate:** ask ≥ the floor, `fair − ask − 0.07·ask·(1−ask) ≥ 0.02`, two-sided
+  quote, spread ≤ 5¢, ≥ 25 contracts at the ask, and the player has a two-sided main line.
 - **Resting bid:** `floor(fair − 0.02)` in cents, never at or above the ask; shown when it
   would be the best bid and fair ≥ 50%.
 - **Parlays:** 2–3 legs, one rung per player and stat, each leg fair ≥ 60% with a main
@@ -145,13 +218,44 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
   - Since 2026-12-23 each strategy holds a player at most once, and singles are capped at
     3 per game and 12 per day (`PAPER_MAX_SINGLES*`). 2026-12-22 picks predate this.
   - Logged once per ET day, 45 minutes before the first tip (`PAPER_LOG_BEFORE_MIN`), by
-    `trade loop paper`. The UI's manual log button asks for confirmation if earlier.
+    `trade loop paper` (or `run.py log nba` by hand). The UI has no log button.
+- **Disciplined 2-leg parlays** (`bot/safe.py`, `config.SAFE`; the owner's high-probability
+  habit made strict, 2026-12-23). Overs only; each leg's ask 90–98¢ with a spread ≤ 6¢; the
+  player has 8+ games, started ≥ 80% of them, averages 28+ minutes, has no injury tag; his
+  team is not on the second night of a back-to-back; the game spread is under 10. Two legs
+  from different games, one leg per player, legs nearest 90¢ first (`pick`), up to 3 parlays
+  a night per venue, $10 paper each, stats PTS/REB/AST/3PM/PRA. Kalshi legs at the ask;
+  Polymarket legs priced from the book for ~12 contracts (its best ask is often a dust order)
+  and include lines Kalshi does not list. Parlay price = product of legs; fee Kalshi
+  0.07·p·(1−p), Polymarket the combo formula at the 0.11 app tier. Scored from ESPN box
+  scores; a player who does not play voids the parlay. Backtest (`research/high_prob.py`
+  section 5, 47 nights, 120 parlays): nearest-90¢ +6.7% (Kalshi fee) / +3.7% (Polymarket),
+  but the same legs one by one were only +0.9% [−3%, +4%] and the first half was negative,
+  so treat it as about break-even; likeliest-first −0.8% / −3.3% and pays only 1.02–1.06×.
+- **Matchup parlays** (`bot/matchup.py`, `config.MATCHUP`; owner's request 2026-12-23, his
+  first-session rule as stated, as a second track next to the disciplined parlays). Each
+  team's top-usage player (usage % from this season's box scores, players with 8+ games and
+  25+ mpg); his opponent among the 5 teams allowing the most PRA per game to his position
+  (Basketball-Reference positions, `data/positions.json`, refetched at most once a day); the
+  highest Polymarket US PRA line he cleared in ≥ 90% of season games and ≥ 90% of games against
+  that opponent this season and last (ESPN `gamelog?season=2026`; with no such games, the
+  season test alone, shown as "no games vs"); priced from the book for ~14 contracts, at most
+  98¢; no injury tag. 2–3 legs (highest season hit rate first; same-game legs allowed, as in his
+  rule and on Polymarket combos, `one_per_game: False`) make one $10 parlay a night with the
+  Polymarket combo fee; fewer than 2 legs, no parlay. Every qualifying
+  leg is also recorded as a $10 single at the 0.11 app fee (`kind: "leg"`), and each night's
+  check of all 30 teams is stored (`kind: "night"`). Scored by `safe.settle`. The backtest
+  (`research/backtest_matchup.py`, §3) found 0 such legs on Kalshi and no stable edge; this is
+  a forward test. First night 2026-12-23 (logged 18:24 ET): Norman Powell 15+ PRA (98¢) and
+  Giannis Antetokounmpo 35+ PRA (90¢), both CHI @ MIA. The code then still required one leg per
+  game, so no parlay was logged; at 18:25 the rule was corrected and the parlay (price 0.882,
+  pays 1.09×) was added from the logged legs, with a `note` saying so.
 
 ## 5. Code map
 
 | Path | Role |
 |---|---|
-| `run.py` | CLI and stdlib HTTP server (port 8787). Routes: `/`, `/api/slate?sport=&refresh=1`, `/api/ledger`, `/api/research`, `POST /api/log?sport=`. Slate cached 120 s in memory. `/api/ledger` settles first; if Kalshi is unreachable it returns the saved ledger with a `warning`. |
+| `run.py` | CLI and stdlib HTTP server (port 8787). Routes: `/`, `/api/slate?sport=&refresh=1`, `/api/ledger`, `/api/ledger?preview=1` (tonight's picks as `ledger.picks` would choose them, unsaved), `/api/research`, `POST /api/log?sport=`. Slate cached 120 s in memory. `/api/ledger` settles first; if Kalshi is unreachable it returns the saved ledger with a `warning`; it also returns `orders` (paper practice-order summary from `bot/trade/settle.py`). Disciplined parlays: `GET /api/safe` (settles, then rows + summary + config), `/api/safe?preview=1`, `POST /api/safe/log`. Matchup parlays: `GET /api/matchup` (settles), `/api/matchup?preview=1`. CLI: `serve` (default), `build`, `log`, `settle` (also scores disciplined parlays), `trade`, `safe [log|settle]` (no argument previews tonight's), `matchup [log|settle]` (no argument prints tonight's check of every team). |
 | `bot/config.py` | All thresholds, fee rates, and per-sport mappings (Kalshi series ↔ DraftKings prop names ↔ ESPN game-log stat names ↔ team-abbreviation aliases). |
 | `bot/net.py` | `get_json(url, ttl)`: certifi TLS context, gzip, retry on 429/5xx, disk cache in `data/cache/`. |
 | `bot/kalshi.py` | `markets(series)`, `rungs(series)` (flattened prop rungs), `results(tickers)`. |
@@ -159,12 +263,16 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
 | `bot/fair.py` | `build_ladders(items, stats_cfg)`, `fair_at(ladder, k)`. |
 | `bot/edge.py` | `fee`, `price_leg`, `maker_bid`, `kelly_stake`, `build_parlays`. |
 | `bot/pipeline.py` | `build(sport)` → slate dict, also written to `data/slates/{sport}_latest.json`. |
-| `bot/ledger.py` | `snapshot`, `log_slate` (per-player and per-game limits), `settle`, `summary`. Files: `data/ledger.json`, `data/snapshots/{sport}_{YYYYMMDD}.jsonl`. |
+| `bot/box.py` | ESPN box scores: `update` (adds finished nights to `data/nba_box.json`), `form` (minutes, starts by athlete id as of a date), `game` (one game's final line, for settling). `research/pull_box.py` uses it for the research copy. |
+| `bot/safe.py` | Disciplined 2-leg parlays: `players_tonight`, `kalshi_legs`, `pm_legs`, `pm_depth`, `choose`, `build`, `log`, `settle`, `summary`, fee formulas. File `data/safe_parlays.json`. |
+| `bot/matchup.py` | Matchup parlays: `positions` / `parse_bref`, `season_facts` (usage, top-usage player per team, defence rank by position), `last_season_vs`, `pick_line`, `choose`, `build`, `entries`, `log`, `settle` (via `safe.settle`), `summary`. File `data/matchup_parlays.json`. |
+| `bot/ledger.py` | `snapshot`, `picks` (the choice, per-player and per-game limits, no saving), `log_slate` (`picks` + save, once per day), `settle`, `summary`. Files: `data/ledger.json`, `data/snapshots/{sport}_{YYYYMMDD}.jsonl`. |
 | `bot/polymarket_us.py` | Public Polymarket US data: `events`, `find_event` (by start time + team), `ladder`, `quote` (name match with surname+initial fallback). |
 | `bot/trade/` | Execution. `model` (Order, Result, Broker interface, `taker_fee` rounded up per order), `plan` (slate → orders, venue routing), `risk` (limits, kill switch `data/trade/KILL`), `journal` (append-only `data/trade/{mode}.jsonl`), `paper`, `kalshi`, `polymarket_us`, `auth` (keys from `~/.prop-edge/`, signing), `runner` (`reconcile`, `cycle`), `settle` (score filled orders), `cli` (incl. `loop`). |
-| `tests/` | `python3 -m unittest discover -s tests`. `test_trade.py` (stdlib only), `test_venues.py` (needs `cryptography`). |
-| `web/index.html` | Single-file UI, vanilla JS, no build step. |
-| `research/` | `kget.py`, `download_settled.py`, `pull_pregame.py`, `calib2.py`, `findings.json`. Run from inside the folder: download → pull → calib2, each with a series ticker. |
+| `tests/` | `python3 -m unittest discover -s tests` (58 tests). `test_safe.py` covers the disciplined parlays, `test_matchup.py` the matchup parlays. `test_trade.py` and `test_paper.py` (pick limits, order settlement) are stdlib only; `test_venues.py` needs `cryptography`. |
+| `web/index.html` | Single-file UI, vanilla JS, no build step. Four strategy tabs; reads `/api/safe`, `/api/matchup`, `/api/ledger` (and their `?preview=1`), `/api/slate` for leg detail and the first tip. |
+| `research/` | `kget.py`, `download_settled.py`, `pull_pregame.py`, `calib2.py`, `findings.json`. Run from inside the folder: download → pull → calib2, each with a series ticker. `score_slate.py YYYYMMDD` (run from anywhere) scores one night's snapshots against results. `pull_box.py` saves every ESPN box score this season to `nba_box.json` (re-run adds new nights; `--odds` backfills the DraftKings spread/total ESPN keeps on each game page); `streaks.py` tests hit streaks the same way; `high_prob.py` tests near-certain legs and parlays across all five stats (needs `{series}_settled.json`/`_pregame.json` for KXNBAPTS/REB/AST/3PT/PRA); `backtest_matchup.py` (needs `nba_box.json`, `KXNBAPRA_settled.json`/`_pregame.json`, `bref_advanced_2027.json`; caches last-season ESPN logs in `prev_logs/`) tests the usage × defence-vs-position × hit-rate rule. `compare_polymarket.py` (run from the project folder while the slate is fresh) compares tonight's Polymarket US ladders, prices and depth with Kalshi's. Downloaded data files there are large (settled file ~40 MB) and there is no `.gitignore`. |
+| `data/` (not code) | `ledger.json` (practice picks), `ledger.backup-2026-12-23.json`, `snapshots/{sport}_{YYYYMMDD}.jsonl` (every leg at every build; the input for closing-line value and vig refits), `slates/`, `cache/` (HTTP cache, safe to delete), `trade/{mode}.jsonl` (order journal; never edit by hand, it is how resends are prevented), `trade/KILL` (kill switch, if present), `safe_parlays.json` (disciplined parlays and results), `matchup_parlays.json` (matchup parlays, legs and nightly checks), `positions.json` (Basketball-Reference positions), `loop.log` and `server.log` (detached loop and UI server output), `nba_box.json` (season box scores the parlays use; started as a copy of `research/nba_box.json`). |
 
 Slate leg fields: `id` (`ticker:side`), `ticker`, `side` (yes/no), `label`, `player`,
 `aid` (ESPN athlete id), `team`, `injury`, `game`, `game_id`, `start`, `stat`, `k`,
@@ -241,6 +349,26 @@ also `https://external-api.kalshi.com/trade-api/v2`)
   there; per market `GET /v1/markets/{slug}/book` or `/bbo`. Names can differ from Kalshi
   ("Ron Holland II" vs "Ronald Holland II"). `feeCoefficient` on markets shows 0.11 (app
   tier), not the API rate.
+- **Compared with Kalshi on 2026-12-23** (`research/compare_polymarket.py`, 15 games): Polymarket
+  US lists almost every Kalshi rung plus more (PRA 766 lines vs 485; PTS 870 vs 662), starts
+  PRA ladders lower on 70% of players (median 5 lower), and has steals/blocks for many more
+  players plus quarter/half spreads and totals, team totals, race-to-points, double-doubles.
+  The line a 25+ mpg player cleared in 90% of games is listed for 43% of players there
+  (PRA) vs 9% on Kalshi. Headline asks differ by ±1–3¢ either way, but the best ask is often
+  a dust order (< 1 contract on 12 of 40 sampled); buying 25 contracts cost the same as
+  Kalshi's ask (median 0¢, cheaper on 1 of 33, dearer on 13).
+- Fees (docs.polymarket.us/fees, read 2026-12-23): app/web takers 0.11·p·(1−p) under $10k
+  30-day volume (0.10 / 0.09 / 0.0695 at higher tiers; 0.0695 for an account's first 7 days);
+  API takers 0.0695 with 70% rebated until 2026-12-31; makers 0 at tier 1. Combos (2–10
+  legs, same-game allowed, traded on an order book) have their own fee formula.
+- Public price history: `GET /v1/price-history?symbol={slug}&timestamp.startTimestamp=&
+  timestamp.endTimestamp=&fidelity=60` (hourly book-derived `longPrice`/`shortPrice`, max
+  24 h per call, not trades). No public trade prints. Past games' events stay served; NBA
+  props created after 2026-12-19 settle after stat corrections, so use ESPN box scores for
+  results.
+- Each game's event fetch is ~3.5 MB, so the per-game ladder is cached
+  `POLYMARKET_TTL_S` = 1800 s; Polymarket prices can be up to 30 minutes old next to Kalshi's.
+  Set `POLYMARKET_QUOTES = False` to skip them. A failure adds a slate warning, nothing more.
 
 **Python environment:** python.org builds lack system CA certificates; always pass the
 certifi context (done in `net.py`). Never disable TLS verification. On the owner's Mac
@@ -308,7 +436,7 @@ UNVERIFIED on the Kalshi demo exchange before trusting them.
 | NBA prop prices + alt ladders | ESPN `propBets` (DraftKings) — in use | The Odds API $30/mo (declined for now) |
 | Sharp NBA main lines | Pinnacle guest API `guest.api.arcadia.pinnacle.com/0.1/leagues/487/matchups` and `/markets/straight` — responded with 100 NBA props, no alternates; unofficial; not integrated | TheRundown $69/mo |
 | NFL prop prices | none found (ESPN has lines without prices; Pinnacle guest had no NFL player props) | The Odds API; balldontlie $39.99/league |
-| Stats | ESPN game logs — in use. `stats.nba.com` timed out. nflverse releases for NFL | — |
+| Stats | ESPN game logs — in use (last season: `gamelog?season=2026`). ESPN box scores `…/summary?event=` carry FGA/FTA/TOV/MIN, enough for usage % (`research/pull_box.py`). Basketball-Reference advanced page (PG/SG/SF/PF/C, USG%) responds; one fetch per day, they ask ≤ 20 requests/min. Defence vs position: Hashtag Basketball and FantasyPros pages respond (today only, HTML); ESPN positions are only G/F/C. `stats.nba.com` timed out again 2026-12-23 with browser headers; `cdn.nba.com` 403; balldontlie needs a key. nflverse releases for NFL | — |
 | Injuries | ESPN roster/injuries — in use. Official NBA PDF every 15 min: `ak-static.cms.nba.com/referee/injury/Injury-Report_YYYY-MM-DD_HH_MMPM.pdf` — not integrated | X API pay-per-read |
 | Other free feeds seen responding | Bovada public JSON, Sleeper projections, PBP Stats, Open-Meteo | — |
 
@@ -331,13 +459,15 @@ value shows direction in roughly 50–100.
    runs while something keeps it running: not yet scheduled with launchd or cron.
 2. **Scheduled snapshots** — covered by the loop above while it runs.
 3. **Closing-line value** in the ledger: entry price vs last pre-tip snapshot, and vs
-   closing fair value. Show it in the Paper tab.
+   closing fair value. Show it in the strategy tabs.
 4. **Second free reference** for NBA: Pinnacle guest API main lines; require agreement
    within ~2 points before a leg is a bet candidate.
 5. **Refit the vig curve** from accumulated snapshots instead of one slate.
 6. **Extend the backtest** to rebounds, assists, threes, PRA (scripts in `research/`).
 7. **Resting-bid simulation:** from snapshots and trade prints, estimate fill rate and
-   post-fill performance.
+   post-fill performance. The paper broker counts a bid filled only when a later
+   snapshot shows the ask at or below it (no queue position, no trade prints), so its
+   fill rate is a rough guide; 0 of 3 filled on 2026-12-22.
 8. **Injury-report polling** and time-to-reprice logging.
 9. **NFL** — blocked on a priced feed; needs the owner's decision on a paid source.
 10. **Execution** — code done and tested offline (`bot/trade/`). Going live still needs the

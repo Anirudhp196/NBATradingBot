@@ -8,12 +8,14 @@ off: it runs in paper mode until you connect an account (see "Placing real order
 
     python3 run.py                # UI at http://127.0.0.1:8787
     python3 run.py build nba      # print tonight's parlays in the terminal
-    python3 run.py log nba        # record tonight's paper picks (also a button in the UI)
+    python3 run.py log nba        # record tonight's paper picks by hand (the loop does it)
     python3 run.py settle         # next morning: score practice picks and practice orders
 
     python3 run.py trade loop paper --every 10   # leave running on game days: records prices,
                                   # practises orders, logs picks 45 min before the first tip
     python3 run.py trade plan     # orders a cycle would send right now (sends nothing)
+    python3 run.py safe           # tonight's disciplined 2-leg parlays (safe log records them)
+    python3 run.py matchup        # tonight's check of the matchup rule (matchup log records it)
 
 Python 3.11, standard library plus `certifi`; real venues also need `cryptography`.
 Tests: `python3 -m unittest discover -s tests`.
@@ -21,7 +23,7 @@ Tests: `python3 -m unittest discover -s tests`.
 ## The idea, and the evidence behind it
 
 The starting idea was "parlay 2–3 high-probability alternate lines chosen by matchup
-research". The research (Research tab, and `research/`) says that as stated it does not
+research". The research (`research/` and `research/findings.json`) says that as stated it does not
 have an edge, and points at what does:
 
 1. **High-probability lines are priced about right.** 12,267 Kalshi NBA points markets,
@@ -39,6 +41,16 @@ have an edge, and points at what does:
    takers lose and liquidity providers earn roughly 1–2%; two independent hobby
    backtests found matchup and defence-vs-position research added nothing over the
    sportsbook line; copying leaderboard wallets mostly copies luck.
+5. **First night scored (2026-12-22, one night only):** across 633 Kalshi rungs, DraftKings'
+   de-vigged price predicted results no better than Kalshi's own mid (Brier 0.1686 vs
+   0.1681), and where the two disagreed by 3+ points the results sat closer to Kalshi.
+   That leans against "Kalshi lags the sportsbook" but settles nothing yet
+   (`research/score_slate.py 20261222`).
+6. **Usage × defence-vs-position × hit-rate rule** (`research/backtest_matchup.py`, 4,991
+   Kalshi PRA rungs, 55 nights): Kalshi rarely lists a line low enough for a star to have
+   cleared it 90% of the time. On the lines it does list, season and head-to-head hit rates
+   added nothing beyond the price. Top-usage players did worse the better the opponent
+   defended their position (−23% against the top 5), but that is not yet a profitable rule.
 
 So the strategy is: **treat the sportsbook ladder as fair value, buy a Kalshi leg only
 when it is cheaper than that by more than the fee, prefer resting bids, parlay only
@@ -58,15 +70,34 @@ legs that each pass, and prove it on paper before using money.**
 | `bot/polymarket_us.py` | Polymarket US public prices, matched to each Kalshi leg |
 | `bot/trade/` | Order execution: plan, risk limits, journal, paper / Kalshi / Polymarket US brokers |
 | `run.py`, `web/index.html` | Local server and single-page UI |
-| `research/` | Scripts and results for the calibration backtest |
+| `research/` | Scripts and results for the calibration backtest; `score_slate.py` scores one night's snapshots |
 
 Rules (all in `config.py`): bet candidate = ask at least 2¢ under fair after the
-0.07·p·(1−p) taker fee, two-sided quote, 25+ contracts, player has a two-sided
-sportsbook line. Resting bid = fair − 2¢. Parlay legs need fair ≥ 60%. Stake =
+0.07·p·(1−p) taker fee, ask 45¢ or more (cheaper legs lost 5–18% at the ask over the
+season; the floor also blocks resting bids), two-sided quote, 25+ contracts, player has a two-sided sportsbook line. Resting bid = fair − 2¢. Parlay legs need fair ≥ 60%. Stake =
 quarter Kelly, capped at 3% of bankroll.
 
 The ledger logs three strategies per slate so they can be compared: single legs that
 pass, best-value parlays, and most-likely-to-hit parlays (the original habit, as baseline).
+A separate track, **disciplined 2-leg parlays** (`bot/safe.py`), applies the owner's
+high-probability habit strictly: overs priced 90–98¢ on starters playing 28+ minutes, no
+back-to-backs, no game spread of 10+, no injury tag, two legs from different games, up to
+three a night, logged for Kalshi and Polymarket US lines side by side and scored from box
+scores. On Kalshi history it was about break-even; its tab in the UI shows whether it pays.
+
+A second track, **matchup parlays** (`bot/matchup.py`), tests the owner's original rule as
+stated: each team's top-usage player against one of the 5 defences allowing the most PRA to
+his position, on the highest Polymarket US PRA line he cleared in 90%+ of season and
+head-to-head games, 2–3 legs a parlay. Most nights will have 0–1 qualifying legs, so every
+leg is also tracked on its own.
+
+The UI has one tab per strategy you bet: Disciplined parlays, Matchup parlays, DraftKings
+parlays (best-value) and Single legs. The most-likely baseline parlays, practice orders and the
+research are still logged and scored, just not shown; `run.py settle` prints them.
+
+Each strategy takes a player at most once (two rungs on one player win or lose together),
+and singles are capped at 3 per game and 12 per day. Picks are logged once a day, 45
+minutes before the first tip, so they use near-final prices.
 
 ## Known limits — read before trusting a number
 

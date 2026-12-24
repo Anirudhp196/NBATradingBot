@@ -60,6 +60,14 @@ def log_slate(slate):
     day = dt.datetime.now(ET).strftime("%Y-%m-%d")
     if any(r["day"] == day and r["sport"] == slate["sport"] for r in rows):
         return []
+    new = picks(slate, day)
+    _save(rows + new)
+    return new
+
+
+def picks(slate, day=None):
+    """The entries log_slate would record for this slate, without saving them."""
+    day = day or dt.datetime.now(ET).strftime("%Y-%m-%d")
     by_id = {l["id"]: l for l in slate["legs"]}
     flat = round(C.PAPER_BANKROLL * 0.01, 2)
     new, players, per_game = [], set(), defaultdict(int)
@@ -84,7 +92,6 @@ def log_slate(slate):
             n += 1
             if n == 3:
                 break
-    _save(rows + new)
     return new
 
 

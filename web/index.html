@@ -32,7 +32,7 @@ button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .stat b{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.2}.stat span{font-size:13px;color:var(--mute)}
 .chip{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 9px;font-size:12px;white-space:nowrap;line-height:1.6}
 .chip.bet{background:var(--pos);color:#fff}.chip.rest{background:var(--accent);color:#fff}
-.chip.w{background:var(--warn-bg);color:var(--warn)}.chip.logged{background:var(--pos-bg);color:var(--pos)}
+.chip.w{background:var(--warn-bg);color:var(--warn)}.chip.lost{color:var(--neg)}.chip.logged{background:var(--pos-bg);color:var(--pos)}
 @media (prefers-color-scheme:dark){.chip.bet,.chip.rest{color:#111}}
 .side{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:4px;border:1px solid currentColor;margin-right:4px;vertical-align:1px}
 /* ranked pick lists */
@@ -77,299 +77,230 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
   <span class="small mute" id="built"></span>
   <button id="refresh">Refresh prices</button>
 </header>
-<main id="main"><p class="mute">Loading tonight's markets…</p></main>
+<main id="main"><p class="mute">Loading…</p></main>
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=(x,d=0)=>x==null?'–':(x*100).toFixed(d)+'%', sp=(x,d=1)=>x==null?'–':(x>=0?'+':'−')+Math.abs(x*100).toFixed(d)+'%';
 const cents=x=>x==null?'–':Math.round(x*100)+'¢', c1=x=>x==null?'–':(x*100).toFixed(1)+'¢', cls=x=>x>0?'pos':x<0?'neg':'';
 const money=x=>(x<0?'−':'')+'$'+Math.abs(x).toFixed(2), smoney=x=>(x<0?'−':'+')+'$'+Math.abs(x).toFixed(2);
 const time=iso=>new Date(iso).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-// NFL is hidden from the UI until it has a priced prop feed (see CLAUDE.md §2); the server still accepts sport=nfl.
-const S={sport:'nba',tab:'top',slate:null,ledger:null,research:null,open:{},betSort:'roi',allRest:false,
-         rank:'value',n:0,minp:70,same:false,legSort:'roi',legDir:-1,verdict:'bet',stat:''};
-const TABS=[['top','Top bets'],['parlays','Parlays'],['legs','All markets'],['games','Games & injuries'],['paper','Paper results'],['research','Research']];
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
+// One tab per strategy the owner bets (2026-12-23). The baseline parlays, practice orders and
+// research stay on the server (ledger, journal, research/) and are not shown here.
+const TABS=[['disciplined','Disciplined parlays'],['matchup','Matchup parlays'],['dk','DraftKings parlays'],['singles','Single legs']];
+const S={tab:'disciplined',slate:null,legs:{},err:null,ledger:null,ledgerPrev:null,safe:null,safePrev:null,mu:null,muPrev:null,open:{}};
+const VENUE={polymarket_us:'Polymarket US',kalshi:'Kalshi'};
 
-function chrome(){
-  $('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${S.tab===k}" data-tab="${k}">${l}</button>`).join('');
-}
 async function api(path,opt){const r=await fetch(path,opt);const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||r.statusText);return j}
-async function load(refresh){
-  $('#built').textContent='Loading…';
-  try{S.slate=await api(`/api/slate?sport=${S.sport}${refresh?'&refresh=1':''}`);S.legs=Object.fromEntries(S.slate.legs.map(l=>[l.id,l]));
-    $('#built').textContent='Prices as of '+time(S.slate.built_at);}
+async function loadSlate(refresh){
+  $('#built').textContent='Loading prices…';
+  try{S.slate=await api('/api/slate?sport=nba'+(refresh?'&refresh=1':''));S.legs=Object.fromEntries(S.slate.legs.map(l=>[l.id,l]));S.err=null;
+    $('#built').textContent='Prices as of '+time(S.slate.built_at)}
   catch(e){S.slate=null;S.err=e.message;$('#built').textContent=''}
   render();
 }
-async function loadLedger(){try{S.ledger=await api('/api/ledger')}catch(e){S.ledger={rows:[],summary:{},bankroll:0,warning:'Could not load the paper ledger: '+e.message}}render()}
-
-// Same formula as edge.kelly_stake; the fallbacks cover a server started before the slate carried these numbers.
-function stake(fair,cost){
-  const c=S.slate.config,f=(fair-cost)/(1-cost)*(c.kelly_fraction??0.25);
-  return cost>=1||fair<=cost?0:Math.round(Math.min(f,c.max_stake_pct??0.03)*(c.bankroll??500)*100)/100;
+async function loadSafe(){
+  try{S.safe=await api('/api/safe')}catch(e){S.safe={rows:[],summary:{},config:{},warning:'Could not load the disciplined parlays: '+e.message}}
+  render();
+  if(!S.safe.rows.some(r=>r.day===today())){try{S.safePrev=await api('/api/safe?preview=1')}catch(e){S.safePrev={error:e.message}}render()}
 }
-const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
-function loggedIds(){
-  const ids=new Set();
-  for(const r of S.ledger?.rows||[])if(r.day===today()&&r.sport===S.sport)r.legs.forEach(l=>ids.add(l.ticker+':'+l.side));
-  return ids;
+async function loadMatchup(){
+  try{S.mu=await api('/api/matchup')}catch(e){S.mu={rows:[],summary:{},config:{},warning:'Could not load the matchup parlays: '+e.message}}
+  render();
+  if(!S.mu.rows.some(r=>r.day===today())){try{S.muPrev=await api('/api/matchup?preview=1')}catch(e){S.muPrev={error:e.message}}render()}
+}
+async function loadLedger(){
+  try{S.ledger=await api('/api/ledger')}catch(e){S.ledger={rows:[],summary:{},warning:'Could not load the paper ledger: '+e.message}}
+  render();
+  if(!S.ledger.rows.some(r=>r.day===today())){try{S.ledgerPrev=await api('/api/ledger?sport=nba&preview=1')}catch(e){S.ledgerPrev={error:e.message}}render()}
 }
 
+/* ---------- shared pieces ---------- */
+function logTime(){
+  // First tip from the slate, or from tonight's preview legs while the slate is still loading.
+  const starts=(S.slate?.games||[]).filter(g=>g.state==='pre').map(g=>g.start);
+  Object.values(S.safePrev?.preview||{}).flat().forEach(e=>e.legs.forEach(l=>starts.push(l.start)));
+  const t=starts.map(x=>new Date(x)).filter(d=>d>Date.now()).sort((a,b)=>a-b)[0];
+  return t?new Date(t-(S.slate?.config?.log_before_min??45)*60000):null;
+}
+function tonightNote(logged,at){
+  if(logged)return `<p class="sub">Logged at ${time(at)}, at the prices then. Results fill in after the games.</p>`;
+  const lt=logTime();
+  return `<p class="sub">Preview at current prices. ${lt?`The final picks are logged automatically at <b>${time(lt)}</b> (45 minutes before the first tip) and can change until then.`:'No games left to start today.'}</p>`;
+}
+const chip=st=>({won:'<span class="chip bet">won</span>',lost:'<span class="chip lost">lost</span>',void:'<span class="chip">void: a player sat</span>',
+  open:'<span class="chip">waiting for the games</span>',preview:'<span class="chip w">preview</span>'}[st]||`<span class="chip">${esc(st)}</span>`);
+function tiles(items){return `<div class="stats">${items.map(([v,l,c])=>`<div class="stat"><b class="${c||''}">${v}</b><span>${l}</span></div>`).join('')}</div>`}
+function history(rows,group){
+  if(!rows.length)return '<h2>Past nights</h2><p class="mute small">Nothing yet. Results appear the morning after the first logged night.</p>';
+  const days=[...new Set(rows.map(r=>r.day))].sort().reverse();
+  return '<h2>Past nights</h2>'+days.map((d,i)=>{
+    const rs=rows.filter(r=>r.day===d),done=rs.filter(r=>r.status==='won'||r.status==='lost'),pnl=done.reduce((a,r)=>a+(r.pnl||0),0);
+    return `<details ${i<2?'open':''}><summary><b>${esc(d)}</b> <span class="mute">· ${done.filter(r=>r.status==='won').length} won of ${done.length}${rs.length>done.length?`, ${rs.length-done.length} not settled`:''} ·</span> <span class="num ${cls(pnl)}">${smoney(pnl)}</span></summary>${group(rs,false)}</details>`}).join('');
+}
 function dots(h,side,k){if(!h||!h.last.length)return'';return `<span class="dots" title="Last ${h.last.length} games, newest first: ${h.last.join(', ')}">`+h.last.map(v=>`<i class="${(side==='yes'?v>=k:v<k)?'h':''}"></i>`).join('')+'</span>'}
-function sideTag(l){return `<span class="side ${l.side==='yes'?'pos':'neg'}">${l.side.toUpperCase()}</span>`}
 function legDetail(l){
-  const h=l.hist,b=l.book,rest=l.maker_bid>0?(l.fair-l.maker_bid)/l.maker_bid:null;
+  const h=l.hist,b=l.book;
   return `<div class="detail card" style="margin:10px 0 2px">
     <div class="facts">
-      <div><b>${cents(l.price)}</b><span>Kalshi ask · ${Math.round(l.size)} contracts available</span></div>
+      <div><b>${cents(l.price)}</b><span>Kalshi ask · ${Math.round(l.size)} contracts there</span></div>
       <div><b>${c1(l.fair)}</b><span>fair value (DraftKings, margin removed)</span></div>
-      <div><b class="${cls(l.roi)}">${sp(l.roi)}</b><span>expected return buying at the ask, after fee</span></div>
-      <div><b>${cents(l.maker_bid)}</b><span>resting bid to post · ${sp(rest)} if filled · best bid now ${cents(l.best_bid)}</span></div>
+      <div><b class="${cls(l.roi)}">${sp(l.roi)}</b><span>expected return at the ask, after fee</span></div>
       ${h?`<div><b>${pct(h.l10)} <span class="mute" style="font-size:14px">/ ${pct(h.season)}</span></b><span>hit rate, last 10 / season (${h.n} games)</span></div>`:''}
     </div>
-    ${l.alt?.polymarket_us?`<p class="small mute">Polymarket US: buy at <b>${cents(l.alt.polymarket_us.price)}</b> (best bid ${cents(l.alt.polymarket_us.best_bid)})${l.alt.polymarket_us.price<l.price?' <span class="pos">cheaper than Kalshi; fees differ slightly (6.95% vs 7%)</span>':''}.</p>`:''}
+    ${l.alt?.polymarket_us?`<p class="small mute">Polymarket US: ${cents(l.alt.polymarket_us.price)} to buy (best bid ${cents(l.alt.polymarket_us.best_bid)}). Its app fee is higher than Kalshi's (0.11 vs 0.07 × p × (1−p)).</p>`:''}
     ${b.line!=null?`<p class="small mute">DraftKings main line ${b.line}: over ${pct(b.p_over)} after removing a ${pct(b.hold,1)} margin.</p>`:'<p class="small warn">No two-sided sportsbook line for this player, so the fair value is less reliable.</p>'}
     ${h?`<p class="small mute">Last ${h.last.length} games: ${h.last.map((v,i)=>`<b>${v}</b> ${esc(h.opps[i])}`).join(' · ')}. Season average ${h.avg}, last five ${h.avg_l5}${h.min_avg?`; minutes ${h.min_avg} season, ${h.min_l5} last five`:''}.</p>`:''}
     ${l.notes.length?'<ul class="small">'+l.notes.map(n=>`<li>${esc(n)}</li>`).join('')+'</ul>':''}
     <p class="small mute" style="margin-bottom:0">${esc(l.ticker)} · buy ${l.side.toUpperCase()}</p></div>`;
 }
-function flags(l,extra=[]){
-  const f=[...extra];
-  if(l.injury)f.push(`<span class="chip w">${esc(l.injury)}</span>`);
-  if(l.src==='interp')f.push('<span class="chip w" title="Fair value interpolated between two sportsbook rungs">interpolated</span>');
-  const pm=l.alt?.polymarket_us;
-  if(pm&&pm.price<l.price)f.push(`<span class="chip logged" title="Same market on Polymarket US">Polymarket ${cents(pm.price)}</span>`);
-  if(l.verdict==='bet'&&l.size<50)f.push(`<span class="chip w" title="Contracts available at this price">only ${Math.round(l.size)} available</span>`);
-  return f.join(' ');
-}
+const loading=what=>`<p class="mute">Loading ${what}…</p>`;
 
-/* ---------- Top bets ---------- */
-function viewTop(){
-  const s=S.slate,sm=s.summary,logged=loggedIds();
-  const pre=s.games.filter(g=>g.state==='pre').sort((a,b)=>a.start.localeCompare(b.start));
-  const bets=s.legs.filter(l=>l.verdict==='bet').map(l=>{const st=stake(l.fair,l.cost);return {...l,stake:st,profit:st*l.roi}});
-  const key={roi:l=>l.roi,profit:l=>l.profit,fair:l=>l.fair}[S.betSort];bets.sort((a,b)=>key(b)-key(a));
-  const firstSeen={};bets.forEach((l,i)=>{if(!(l.player in firstSeen))firstSeen[l.player]=i+1});
-  const byGame={};bets.forEach(l=>byGame[l.game]=(byGame[l.game]||0)+1);
-  const heavy=Object.entries(byGame).find(([,n])=>bets.length>=4&&n/bets.length>0.5);
-  const rest=s.legs.filter(l=>l.verdict==='rest').map(l=>({...l,rroi:(l.fair-l.maker_bid)/l.maker_bid})).sort((a,b)=>b.rroi-a.rroi);
-  const restShown=S.allRest?rest:rest.slice(0,8);
-  const used=new Set(),pars=[];
-  for(const p of s.parlays.value){if(p.same_game||p.ev<=0||p.legs.some(i=>used.has(i)))continue;p.legs.forEach(i=>used.add(i));pars.push(p);if(pars.length===3)break}
-  const nLogged=(S.ledger?.rows||[]).filter(r=>r.day===today()&&r.sport===S.sport).length;
-  const totStake=bets.reduce((a,l)=>a+l.stake,0),totProfit=bets.reduce((a,l)=>a+l.profit,0);
-
-  const betRow=(l,i)=>{
-    const same=firstSeen[l.player]!==i+1?[`<span class="chip w" title="Two legs on one player win or lose together">same player as #${firstSeen[l.player]}</span>`]:[];
-    const tag=logged.has(l.id)?['<span class="chip logged">in tonight\'s paper test</span>']:[];
-    const key='b'+l.id;
-    return `<div class="pick" tabindex="0" data-open="${esc(key)}">
-      <div class="rank">${i+1}</div>
-      <div class="what"><b>${esc(l.label)}</b>
-        <div class="meta">${esc(l.game)} · ${time(l.start)} ${dots(l.hist,l.side,l.k)} ${flags(l,[...tag,...same])}</div></div>
-      <div class="c"><span class="lbl">Buy at</span><b>${sideTag(l)}${cents(l.price)}</b></div>
-      <div class="c"><span class="lbl">Fair value</span><b>${c1(l.fair)}</b></div>
-      <div class="c big"><span class="lbl">Expected return</span><b class="${cls(l.roi)}">${sp(l.roi)}</b></div>
-      <div class="c"><span class="lbl">Paper stake</span><b>${money(l.stake)}</b><small class="pos">exp. ${smoney(l.profit)}</small></div>
-      ${S.open[key]?legDetail(l):''}</div>`;
-  };
-  const restRow=(l,i)=>{
-    const key='r'+l.id;
-    return `<div class="pick" tabindex="0" data-open="${esc(key)}">
-      <div class="rank">${i+1}</div>
-      <div class="what"><b>${esc(l.label)}</b>
-        <div class="meta">${esc(l.game)} · ${time(l.start)} ${dots(l.hist,l.side,l.k)} ${flags(l)}</div></div>
-      <div class="c"><span class="lbl">Post bid at</span><b>${sideTag(l)}${cents(l.maker_bid)}</b></div>
-      <div class="c"><span class="lbl">Market now</span><b>${cents(l.best_bid)} / ${cents(l.price)}</b><small>bid / ask</small></div>
-      <div class="c"><span class="lbl">Fair value</span><b>${c1(l.fair)}</b></div>
-      <div class="c big"><span class="lbl">Return if filled</span><b class="pos">${sp(l.rroi)}</b></div>
-      ${S.open[key]?legDetail(l):''}</div>`;
-  };
-
-  return `<div class="card banner">
-    <div class="stats">
-      <div class="stat"><b>${pre.length}</b><span>games tonight${pre.length?` · first tip ${time(pre[0].start)}`:''}</span></div>
-      <div class="stat"><b class="pos">${sm.bets}</b><span>bets to take now</span></div>
-      <div class="stat"><b style="color:var(--accent)">${sm.rest}</b><span>resting bids to post</span></div>
-      <div class="stat"><b class="${cls(sm.avg_roi_usable)}">${sp(sm.avg_roi_usable)}</b><span>average market, bought blind</span></div>
-    </div>
-    <p class="small mute" style="margin:12px 0 0">Out of ${sm.usable} tradable markets, these are the few where Kalshi's price sits below DraftKings' fair value. That is a disagreement between two markets, not a proven edge. The paper test is what will show whether it pays.</p>
-    <p class="small" style="margin:8px 0 0">${!S.ledger?'<span class="mute">Checking the paper ledger…</span>':nLogged?`<span class="chip logged">${nLogged} paper picks logged for tonight</span> <a href="#paper" data-tab="paper">See paper results</a>`:`<span class="mute">Tonight's paper picks are logged ${s.config.log_before_min??45} minutes before the first tip-off by <code>trade loop paper</code>, so they use near-final prices.</span>`}</p>
-  </div>
-
-  <h2>Bets to take now</h2>
-  <p class="sub">Buy at the current ask. Expected return is after Kalshi's fee, using the sportsbook's fair value. Green dots are the last ten games this leg would have won. Click a row for detail.</p>
-  <div class="controls"><span class="small mute">Rank by</span>
-    <div class="seg" role="group" aria-label="Rank bets by">${[['roi','Expected return'],['profit','Expected profit'],['fair','Chance to win']].map(([k,l])=>`<button data-betsort="${k}" aria-pressed="${S.betSort===k}">${l}</button>`).join('')}</div></div>
-  ${heavy?`<div class="note">${heavy[1]} of the ${bets.length} bets are in ${esc(heavy[0])}, so one game decides most of the result.</div>`:''}
-  ${bets.length?`<div class="list"><div class="pick head"><div>#</div><div>Leg</div><div class="c">Buy at</div><div class="c">Fair value</div><div class="c">Exp. return</div><div class="c">Paper stake</div></div>
-    ${bets.map(betRow).join('')}</div>
-    <p class="small mute">All ${bets.length} at quarter-Kelly stakes: ${money(totStake)} staked, ${smoney(totProfit)} expected on a $${s.config.bankroll??500} paper bankroll.</p>`
-  :'<div class="card mute">No leg passes the bet rule right now. That is normal on many slates. Check the resting bids below, or pass.</div>'}
-
-  <h2>Resting bids to post</h2>
-  <p class="sub">A limit order 2¢ below fair value that would be the best bid in the market. Prop markets charge no fee on resting orders, and this is where the backtest showed a positive return. The return assumes the order fills, and it only fills if someone sells to you.</p>
-  ${rest.length?`<div class="list"><div class="pick head"><div>#</div><div>Leg</div><div class="c">Post bid at</div><div class="c">Bid / ask now</div><div class="c">Fair value</div><div class="c">If filled</div></div>
-    ${restShown.map(restRow).join('')}
-    ${rest.length>8?`<button class="more" id="allrest">${S.allRest?'Show fewer':`Show all ${rest.length}`}</button>`:''}</div>`
-  :'<div class="card mute">No resting-bid candidates right now.</div>'}
-
-  <h2>Best parlays</h2>
-  <p class="sub">Cross-game parlays built from the best-value legs, no leg used twice: the same rule the paper test uses when it logs a slate. A parlay multiplies its legs' edge; it does not add one. <a href="#parlays" data-tab="parlays">See all parlays</a></p>
-  ${pars.length?pars.map((p,i)=>parlayCard(p,'tp'+i)).join(''):'<div class="card mute">No cross-game parlay is worth more than it costs right now.</div>'}`;
-}
-function parlayCard(p,ctx){
-  const chip=p.same_game?'<span class="chip w">Same game: correlation not priced</span>':p.ev>0?'<span class="chip bet">Worth more than it costs</span>':'<span class="chip">Pass: costs more than it is worth</span>';
-  return `<div class="card parlay">
-    <div class="top">
-      <div><b class="num ${cls(p.roi)}">${sp(p.roi)}</b> <span>expected return</span></div>
-      <div><b class="num">${pct(p.p)}</b> <span>chance all ${p.n} hit</span></div>
-      <div><b class="num">${cents(p.price)}</b> <span>est. price · pays $${p.payout.toFixed(2)} per $1</span></div>
-      <span style="flex:1"></span>${chip}
-    </div>
-    ${p.legs.map(id=>{const l=S.legs[id],key=ctx+id;return `<div class="pleg" tabindex="0" data-open="${esc(key)}">
-      <div><b>${esc(l.label)}</b> <span class="mute small">${esc(l.game)}</span> ${dots(l.hist,l.side,l.k)} ${l.injury?`<span class="chip w">${esc(l.injury)}</span>`:''}</div>
-      <div class="num small">${sideTag(l)}${cents(l.price)} <span class="mute">fair</span> ${c1(l.fair)} <span class="${cls(l.roi)}">${sp(l.roi)}</span></div>
-      ${S.open[key]?legDetail(l):''}</div>`}).join('')}
+/* ---------- Disciplined parlays (bot/safe.py) ---------- */
+function safeCard(e,status){
+  const back=e.stake/(e.price+e.fee_per_contract),done=['won','lost','void'].includes(status);
+  return `<div class="card parlay"><div class="top">
+      <div><b class="num">${pct(e.price,1)}</b> <span>price</span></div>
+      <div><b class="num">$${back.toFixed(2)}</b> <span>back on $${e.stake} if both hit (after a ${c1(e.fee_per_contract)} fee)</span></div>
+      ${done?`<div><b class="num ${cls(e.pnl)}">${smoney(e.pnl)}</b> <span>result</span></div>`:''}
+      <span style="flex:1"></span><span class="chip">${esc(VENUE[e.venue]||e.venue)}</span> ${chip(status)}</div>
+    ${e.legs.map(l=>`<div class="pleg"><div><b>${esc(l.label)}</b> <span class="mute small">${esc(l.game)} · ${time(l.start)}</span></div>
+      <div class="num small">${cents(l.price)}${l.quoted&&l.quoted!==l.price?` <span class="mute" title="The best ask was for a fraction of a contract; this is the price for a real order">(shows ${cents(l.quoted)})</span>`:''}${l.actual!=null?` · <span class="${l.actual>=l.k?'pos':'neg'}">had ${l.actual}</span>`:''}</div></div>`).join('')}
   </div>`;
 }
-
-/* ---------- Parlays ---------- */
-function viewParlays(){
-  const s=S.slate,all=s.parlays[S.rank];
-  const used={},list=[];                       // show each leg in at most two parlays so the list is not one idea repeated
-  for(const p of all){
-    if(!((S.same||!p.same_game)&&(!S.n||p.n===S.n)&&p.min_leg_p*100>=S.minp))continue;
-    if(p.legs.some(id=>(used[id]||0)>=2))continue;
-    p.legs.forEach(id=>used[id]=(used[id]||0)+1);list.push(p);if(list.length===10)break;
-  }
-  return `<div class="controls">
-    <div class="seg" role="group" aria-label="Ranking">${[['value','Best value'],['hit','Most likely to hit']].map(([k,l])=>`<button data-rank="${k}" aria-pressed="${S.rank===k}">${l}</button>`).join('')}</div>
-    <div class="seg" role="group" aria-label="Legs">${[[0,'2–3 legs'],[2,'2'],[3,'3']].map(([k,l])=>`<button data-n="${k}" aria-pressed="${S.n===k}">${l}</button>`).join('')}</div>
-    <label>Every leg at least <input type="range" id="minp" min="60" max="90" step="5" value="${S.minp}"> <b class="num">${S.minp}%</b></label>
-    <label><input type="checkbox" id="same" ${S.same?'checked':''}> include same-game</label>
-  </div>
-  <p class="sub">${S.rank==='hit'?'The likeliest parlays on the board regardless of price: the "pick the safest legs" approach, kept as the baseline. Compare the expected return with the best-value list: a high hit rate and a positive return are different things.':'Ranked by expected return after the fee. Joint probability is the product of the legs, which is only right across different games.'}</p>
-  ${list.length?list.map((p,i)=>parlayCard(p,'p'+S.rank+i)).join(''):'<div class="card mute">No parlay meets these filters. Lower the minimum leg probability, or pass on this slate.</div>'}`;
+function viewDisciplined(){
+  const D=S.safe;if(!D)return loading('disciplined parlays');
+  const c=D.config||{},todays=D.rows.filter(r=>r.day===today()),logged=todays.length>0;
+  let tonight=null;
+  if(logged){tonight={};todays.forEach(e=>(tonight[e.venue]=tonight[e.venue]||[]).push(e))}
+  else if(S.safePrev?.preview)tonight=S.safePrev.preview;
+  const col=v=>`<div><h3>${VENUE[v]} lines</h3>${(tonight[v]||[]).filter(e=>e.legs.length).map(e=>safeCard(e,logged?e.status:'preview')).join('')||'<div class="card mute small">No parlay meets the recipe tonight.</div>'}</div>`;
+  const rec=Object.entries(D.summary).map(([v,s])=>`<tr><td>${esc(VENUE[v]||v)}</td>
+    <td class="r num">${s.won}–${s.settled-s.won}${s.void?` <span class="mute">+${s.void} void</span>`:''}</td><td class="r num">${pct(s.hit_rate)}</td><td class="r num mute">${pct(s.breakeven,1)}</td>
+    <td class="r num">$${s.staked.toFixed(2)}</td><td class="r num ${cls(s.pnl)}">${money(s.pnl)}</td><td class="r num ${cls(s.roi)}">${sp(s.roi)}</td></tr>`).join('');
+  return `${D.warning?`<div class="card warn small">${esc(D.warning)}</div>`:''}
+  <div class="card banner"><p style="margin:0">Two overs from different games, each priced ${cents(c.min_price)}–${cents(c.max_price)}, on starters averaging ${c.min_mpg}+ minutes. No back-to-backs, no game spread of ${c.max_game_spread}+, no injury tags. Up to ${c.parlays_per_night} a night on each venue, $${c.stake} paper each, scored from the box score.</p></div>
+  <h2>Tonight</h2>${tonightNote(logged,todays[0]?.logged_at)}
+  ${(S.safePrev?.notes?.errors||[]).map(e=>`<div class="card warn small">${esc(e)}</div>`).join('')}
+  ${tonight?`<div class="grid2">${col('polymarket_us')}${col('kalshi')}</div>`:S.safePrev?.error?`<div class="card err small">Could not build tonight's picks: ${esc(S.safePrev.error)}</div>`:loading("tonight's legs")}
+  <h2>Record</h2>
+  <div class="card scroll"><table><thead><tr><th>Lines from</th><th class="r">Won–lost</th><th class="r">Win rate</th><th class="r">Break-even</th><th class="r">Staked</th><th class="r">Profit</th><th class="r">Return</th></tr></thead><tbody>${rec}</tbody></table>
+  <p class="small mute" style="margin:8px 0 0">It makes money only while the win rate stays above break-even (the price plus the fee). Each parlay's price is its two legs multiplied; a real combo can quote a little differently. A few hundred parlays are needed before the gap means much.</p></div>
+  ${history(D.rows.filter(r=>r.day!==today()&&r.status!=='none'),rs=>rs.map(r=>safeCard(r,r.status)).join(''))}`;
 }
 
-/* ---------- All markets ---------- */
-function viewLegs(){
-  const stats=[...new Set(S.slate.legs.map(l=>l.stat))];
-  let rows=S.slate.legs.filter(l=>(S.verdict==='all'||l.verdict===S.verdict||(S.verdict==='usable'&&l.usable))&&(!S.stat||l.stat===S.stat)&&l.fair*100>=(['bet','rest'].includes(S.verdict)?0:S.minp));
-  const k=S.legSort;rows.sort((a,b)=>S.legDir*((k==='l10'?(a.hist?.l10??-1)-(b.hist?.l10??-1):k==='label'?a.label.localeCompare(b.label):a[k]-b[k])));
-  const th=(key,label,r)=>`<th data-k="${key}" class="${r?'r':''}" aria-sort="${S.legSort===key?(S.legDir<0?'descending':'ascending'):'none'}">${label}${S.legSort===key?(S.legDir<0?' ↓':' ↑'):''}</th>`;
-  return `<div class="controls">
-    <div class="seg" role="group" aria-label="Filter">${[['bet','Bets'],['rest','Resting bids'],['usable','All tradable'],['all','Everything']].map(([k,l])=>`<button data-verdict="${k}" aria-pressed="${S.verdict===k}">${l}</button>`).join('')}</div>
-    <select id="stat" aria-label="Stat"><option value="">All stats</option>${stats.map(s=>`<option ${S.stat===s?'selected':''}>${esc(s)}</option>`).join('')}</select>
-    ${['bet','rest'].includes(S.verdict)?'':`<label>Fair value at least <input type="range" id="minp" min="60" max="90" step="5" value="${S.minp}"> <b class="num">${S.minp}%</b></label>`}
-    <span class="mute small">${rows.length} legs${rows.length>150?' · showing 150':''}</span>
-  </div>
-  <div class="card scroll" style="padding:4px 10px"><table><thead><tr>${th('label','Leg')}${th('price','Ask',1)}${th('fair','Fair',1)}${th('roi','Return',1)}${th('maker_bid','Bid to post',1)}${th('l10','Last 10',1)}${th('size','Available',1)}<th>Status</th></tr></thead><tbody>
-  ${rows.slice(0,150).map(l=>`<tr class="row" tabindex="0" data-open="${esc('t'+l.id)}"><td><b>${esc(l.label)}</b><br><span class="mute small">${esc(l.game)} · ${esc(l.team)}</span></td>
-    <td class="r num">${sideTag(l)}${cents(l.price)}</td><td class="r num">${c1(l.fair)}</td><td class="r num ${cls(l.roi)}"><b>${sp(l.roi)}</b></td><td class="r num">${cents(l.maker_bid)}</td>
-    <td class="r num">${l.hist?pct(l.hist.l10):'–'}</td><td class="r num">${Math.round(l.size)}</td>
-    <td><span class="chip ${l.verdict==='pass'?'':l.verdict}">${{bet:'Bet',rest:'Post a bid',pass:'Pass'}[l.verdict]}</span></td></tr>
-    ${S.open['t'+l.id]?`<tr><td colspan="8">${legDetail(l)}</td></tr>`:''}`).join('')||'<tr><td colspan="8" class="mute">Nothing matches. On most slates only a handful of legs pass.</td></tr>'}
-  </tbody></table></div>`;
+/* ---------- Matchup parlays (bot/matchup.py) ---------- */
+const nth=n=>n==null?'?':n+(n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+function checkedTable(rows){
+  const order=[...rows].sort((a,b)=>(b.leg?1:0)-(a.leg?1:0)||(a.def_rank??99)-(b.def_rank??99));
+  return `<div class="card scroll" style="padding:4px 18px"><table><thead><tr><th>Top-usage player</th><th class="r">Usage</th><th>Opponent's defence vs his position</th><th>Result</th></tr></thead><tbody>${order.map(r=>`<tr>
+    <td><b>${esc(r.player||'–')}</b> <span class="mute small">${esc(r.team)} vs ${esc(r.opp)} · ${time(r.start)}</span></td>
+    <td class="r num">${r.usage!=null?r.usage.toFixed(1)+'%':'–'}</td>
+    <td class="small">${r.def_rank?`<span class="${r.def_rank<=(S.mu?.config?.worst_defences??5)?'pos':'mute'}">${nth(r.def_rank)}-worst</span> vs ${esc(r.pos)}s`:'–'}</td>
+    <td class="small">${r.leg?`<span class="chip bet">leg</span> ${r.line}+ PRA at ${cents(r.price)} · season ${pct(r.season_hit)}${r.h2h_hit!=null?` · vs ${esc(r.opp)} ${pct(r.h2h_hit)} of ${r.h2h.length}`:' · no games vs '+esc(r.opp)}`:`<span class="mute">${esc(r.def_rank>(S.mu?.config?.worst_defences??5)?'not one of the '+(S.mu?.config?.worst_defences??5)+' worst':r.why||'')}</span>`}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function muLegs(rs){
+  return `<div class="card scroll" style="padding:4px 18px"><table><thead><tr><th>Leg (on its own)</th><th class="r">Price</th><th class="r">Season</th><th class="r">Head-to-head</th><th class="r">Result</th></tr></thead><tbody>${rs.map(r=>{const l=r.legs[0],done=r.status==='won'||r.status==='lost';
+    return `<tr><td><b>${esc(l.label)}</b> <span class="mute small">${esc(l.game)}${r.in_parlay?'':' · not in a parlay'}</span></td><td class="r num">${cents(l.price)}</td>
+    <td class="r num">${pct(l.season_hit)}</td><td class="r num">${l.h2h_hit!=null?pct(l.h2h_hit)+' of '+l.h2h_n:'none'}</td>
+    <td class="r num">${done?`<span class="${l.actual>=l.k?'pos':'neg'}">had ${l.actual}</span>`:chip(r.status)}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+function pmFee(p){return p*(0.11*(1-p)+0.06*(1-p)**4)+0.60*p**8*p*(1-p)}
+function viewMatchup(){
+  const D=S.mu;if(!D)return loading('matchup parlays');
+  const c=D.config||{},todays=D.rows.filter(r=>r.day===today()),logged=todays.length>0;
+  let night=null,parlay=null,legs=[];
+  if(logged){night=todays.find(r=>r.kind==='night');parlay=todays.find(r=>r.kind==='parlay');legs=todays.filter(r=>r.kind==='leg')}
+  else if(S.muPrev?.preview){const b=S.muPrev.preview;night={checked:b.checked,notes:b.notes};
+    if(b.parlay.length){const pr=b.parlay.reduce((a,l)=>a*l.price,1);parlay={legs:b.parlay,venue:'polymarket_us',stake:c.stake,price:pr,fee_per_contract:pmFee(pr)}}}
+  const nLegs=night?night.checked.filter(r=>r.leg).length:0;
+  const rec=['parlay','leg'].map(k=>{const s=D.summary[k];if(!s)return'';return `<tr><td>${k==='parlay'?'Parlays':'Each leg on its own'}</td>
+    <td class="r num">${s.won}–${s.settled-s.won}${s.void?` <span class="mute">+${s.void} void</span>`:''}</td><td class="r num">${pct(s.hit_rate)}</td><td class="r num mute">${pct(s.breakeven,1)}</td>
+    <td class="r num">$${s.staked.toFixed(2)}</td><td class="r num ${cls(s.pnl)}">${money(s.pnl)}</td><td class="r num ${cls(s.roi)}">${sp(s.roi)}</td></tr>`}).join('');
+  const past=[...new Set(D.rows.filter(r=>r.day!==today()).map(r=>r.day))].sort().reverse();
+  const tonight=night?`${parlay?safeCard(parlay,logged?parlay.status:'preview'):`<div class="card small">No parlay tonight: ${nLegs} leg${nLegs===1?'':'s'} qualified, ${c.legs_min??2} needed.${nLegs?' It is still tracked on its own.':''}</div>`}
+    ${logged&&legs.length?muLegs(legs):''}
+    <h3 style="margin-top:18px">How each team's top-usage player was checked</h3>${checkedTable(night.checked)}
+    ${(night.notes||[]).map(n=>`<p class="small warn">${esc(n)}</p>`).join('')}`
+    :S.muPrev?.error?`<div class="card err small">Could not run tonight's check: ${esc(S.muPrev.error)}</div>`:loading("tonight's check (about 10 seconds)");
+  const history=past.length?past.map((d,i)=>{const rs=D.rows.filter(r=>r.day===d),p=rs.find(r=>r.kind==='parlay'),ls=rs.filter(r=>r.kind==='leg'),n=rs.find(r=>r.kind==='night');
+    return `<details ${i<2?'open':''}><summary><b>${esc(d)}</b> <span class="mute">· ${ls.length} leg${ls.length===1?'':'s'}${p?` · parlay ${p.status}`:' · no parlay'}</span>${p&&['won','lost'].includes(p.status)?` <span class="num ${cls(p.pnl)}">${smoney(p.pnl)}</span>`:''}</summary>
+      ${p?safeCard(p,p.status):''}${ls.length?muLegs(ls):''}${n?`<details><summary class="small">How each team was checked</summary>${checkedTable(n.checked)}</details>`:''}</details>`}).join('')
+    :'<p class="mute small">Nothing yet. Results appear the morning after the first logged night.</p>';
+  return `${D.warning?`<div class="card warn small">${esc(D.warning)}</div>`:''}
+  <div class="card banner"><p style="margin:0">Your rule: each team's top-usage player, facing one of the ${c.worst_defences??5} defences that allow the most PRA to his position, on the highest Polymarket PRA line he cleared in ${pct(c.hit??0.9)}+ of this season's games and of his games against that team (this season and last). Two or three such legs, one per game, make one $${c.stake??10} paper parlay. Every leg is also tracked on its own.</p></div>
+  <h2>Tonight</h2>${tonightNote(logged,night?.logged_at)}${tonight}
+  <h2>Record</h2>
+  <div class="card scroll"><table><thead><tr><th></th><th class="r">Won–lost</th><th class="r">Win rate</th><th class="r">Break-even</th><th class="r">Staked</th><th class="r">Profit</th><th class="r">Return</th></tr></thead><tbody>${rec}</tbody></table>
+  <p class="small mute" style="margin:8px 0 0">"Each leg on its own" is $${c.stake??10} on every qualifying leg as a single, so nights with one leg still count. Many nights will have no parlay; a meaningful sample takes months.</p></div>
+  <h2>Past nights</h2>${history}`;
 }
 
-/* ---------- Games ---------- */
-function viewGames(){
-  return (S.slate.warnings.length?`<div class="card err small">${S.slate.warnings.map(esc).join('<br>')}</div>`:'')+'<div class="grid2">'+S.slate.games.map(g=>`<div class="card">
-    <h3>${esc(g.away.name)} at ${esc(g.home.name)}</h3>
-    <div class="small mute">${esc(g.start_et)} · ${esc(g.away.record)} vs ${esc(g.home.record)}${g.spread?` · ${esc(g.spread)}, total ${esc(g.total)}`:''}</div>
-    <p class="small">${g.note?esc(g.note):`${g.priced} of ${g.kalshi_rungs} Kalshi prop markets matched to a sportsbook price.`}</p>
-    ${g.injuries.length?`<table class="small"><tbody>${g.injuries.map(i=>`<tr><td>${esc(i.name)} <span class="mute">${esc(i.team)} ${esc(i.pos)}</span></td><td class="r ${i.status==='Out'?'neg':'warn'}">${esc(i.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="small mute">No injuries listed.</p>'}
-  </div>`).join('')+'</div>';
+/* ---------- DraftKings parlays and single legs (bot/ledger.py) ---------- */
+function ledgerCard(r,status){
+  const one=r.legs.length===1,done=status==='won'||status==='lost';
+  return `<div class="card parlay"><div class="top">
+      <div><b class="num">${pct(r.fair)}</b> <span>chance ${one?'it hits':'all hit'} (DraftKings)</span></div>
+      <div><b class="num">${cents(r.price)}</b> <span>${one?'Kalshi ask':'price (leg asks multiplied)'}</span></div>
+      <div><b class="num ${cls(r.exp_roi)}">${sp(r.exp_roi)}</b> <span>expected return</span></div>
+      <div><b class="num">${money(r.stake)}</b> <span>paper stake</span></div>
+      ${done?`<div><b class="num ${cls(r.pnl)}">${smoney(r.pnl)}</b> <span>result</span></div>`:''}
+      <span style="flex:1"></span>${chip(status)}</div>
+    ${r.legs.map(l=>{const id=l.ticker+':'+l.side,full=S.legs[id],key=r.id+'|'+id;
+      return `<div class="pleg" ${full?`tabindex="0" data-open="${esc(key)}"`:''}><div><b>${esc(l.label)}</b> <span class="mute small">${esc(l.game)}</span> ${full?dots(full.hist,full.side,full.k):''}</div>
+      <div class="num small">${cents(l.price)} <span class="mute">fair</span> ${c1(l.fair)}</div>${full&&S.open[key]?legDetail(full):''}</div>`}).join('')}
+  </div>`;
 }
-
-/* ---------- Paper ---------- */
-function viewPaper(){
-  const L=S.ledger;if(!L)return '<p class="mute">Loading ledger…</p>';
-  const names={'edge-singles':'Single legs that pass the bet rule','edge-parlay':'Best-value parlays','hit-rate-parlay':'Most-likely-to-hit parlays (baseline)'};
-  const sum=Object.entries(L.summary);
-  return `${L.warning?`<div class="card warn small">${esc(L.warning)}</div>`:''}<div class="card banner"><p style="margin:0 0 10px">Paper test on a $${L.bankroll} bankroll. Each slate logs three sets of picks at the prices shown at that moment, then settles them from Kalshi's official results. The comparison that matters is best-value against the baseline over a few hundred picks, not any single night.</p>
-    <button id="log">Log tonight's picks now</button> <span class="small mute" id="logmsg"></span></div>
-  <div class="card scroll"><table><thead><tr><th>Strategy</th><th class="r">Picks</th><th class="r">Settled</th><th class="r">Hit rate</th><th class="r">Expected</th><th class="r">Staked</th><th class="r">Profit</th><th class="r">Return</th><th class="r">Expected</th></tr></thead><tbody>
-  ${sum.length?sum.map(([k,s])=>`<tr><td>${esc(names[k]||k)}</td><td class="r num">${s.n}</td><td class="r num">${s.settled}</td><td class="r num">${pct(s.hit_rate)}</td><td class="r num mute">${pct(s.exp_hit_rate)}</td><td class="r num">$${s.staked.toFixed(2)}</td><td class="r num ${cls(s.pnl)}">${money(s.pnl)}</td><td class="r num ${cls(s.roi)}">${sp(s.roi)}</td><td class="r num mute">${sp(s.exp_roi)}</td></tr>`).join(''):'<tr><td colspan="9" class="mute">No picks logged yet.</td></tr>'}
-  </tbody></table></div>
-  ${(()=>{const O=Object.entries(L.orders||{}).filter(([k])=>k==='take'||k==='rest');if(!O.length)return '';
-    const nm={take:'Bought at the ask',rest:'Resting bids (only count if a seller came down to the bid)'};
-    return `<h2>Practice orders</h2><p class="sub">What the order system would have done with real orders: same rules, same limits ($5 per order, $50 per day), simulated fills. Scored from Kalshi's results.</p>
-    <div class="card scroll"><table><thead><tr><th>Order type</th><th class="r">Sent</th><th class="r">Filled</th><th class="r">Still open</th><th class="r">Settled</th><th class="r">Won</th><th class="r">Cost</th><th class="r">Profit</th><th class="r">Return</th></tr></thead><tbody>
-    ${O.map(([k,s])=>`<tr><td>${nm[k]}</td><td class="r num">${s.sent}</td><td class="r num">${s.filled} <span class="mute">(${pct(s.fill_rate)})</span></td><td class="r num">${s.open}</td><td class="r num">${s.settled}</td><td class="r num">${s.won}</td><td class="r num">$${s.cost.toFixed(2)}</td><td class="r num ${cls(s.pnl)}">${money(s.pnl)}</td><td class="r num ${cls(s.roi)}">${sp(s.roi)}</td></tr>`).join('')}
-    </tbody></table></div><h2>Practice picks, one by one</h2>`})()}
-  ${L.rows.slice().reverse().slice(0,80).map(r=>`<div class="card small"><div class="stats" style="gap:14px"><b>${esc(r.day)} · ${esc(names[r.strategy]||r.strategy)}</b><span class="chip ${r.status==='won'?'bet':''}">${esc(r.status)}</span><span class="num">stake $${r.stake.toFixed(2)} at ${cents(r.cost)}</span><span class="num mute">fair ${pct(r.fair)}</span>${r.status!=='open'?`<span class="num ${cls(r.pnl)}">${smoney(r.pnl)}</span>`:''}</div>
-    ${r.legs.map(l=>`<div>${esc(l.label)} <span class="mute">${esc(l.game)} · ${cents(l.price)} vs fair ${pct(l.fair,1)}</span></div>`).join('')}</div>`).join('')}`;
+function singlesTable(rs,preview){
+  const done=r=>r.status==='won'||r.status==='lost';
+  return `<div class="card scroll" style="padding:4px 18px"><table><thead><tr><th>Leg</th><th class="r">Chance (DK)</th><th class="r">Kalshi ask</th><th class="r">Exp. return</th><th class="r">Stake</th><th class="r">${preview?'':'Result'}</th></tr></thead><tbody>${rs.map(r=>{
+    const l=r.legs[0],id=l.ticker+':'+l.side,full=S.legs[id],key=r.id+'|'+id;
+    return `<tr ${full?`class="row" tabindex="0" data-open="${esc(key)}"`:''}><td><b>${esc(l.label)}</b> <span class="mute small">${esc(l.game)}</span> ${full?dots(full.hist,full.side,full.k):''}</td>
+      <td class="r num">${pct(r.fair)}</td><td class="r num">${cents(r.price)}</td><td class="r num ${cls(r.exp_roi)}">${sp(r.exp_roi)}</td><td class="r num">${money(r.stake)}</td>
+      <td class="r num">${preview?'':done(r)?`<span class="${cls(r.pnl)}">${smoney(r.pnl)}</span>`:chip(r.status)}</td></tr>${full&&S.open[key]?`<tr><td colspan="6" style="border:0">${legDetail(full)}</td></tr>`:''}`}).join('')}</tbody></table></div>`;
 }
-
-/* ---------- Research ---------- */
-function viewResearch(){
-  const R=S.research;if(!R)return '<p class="mute">Loading…</p>';
-  const c=R.calibration,rows=c.rows.filter(r=>r.lo>=0.65);
-  const tbl=side=>`<table class="small"><thead><tr><th>Price paid</th><th class="r">Markets</th><th class="r">Won</th><th class="r">Return</th><th class="r">95% range</th></tr></thead><tbody>${rows.filter(r=>r.side===side).map(r=>`<tr><td class="num">${cents(r.lo)}–${cents(r.hi)}</td><td class="r num">${r.n}</td><td class="r num">${pct(r.win_rate,1)}</td><td class="r num ${cls(r.roi)}">${sp(r.roi)}</td><td class="r num mute">${sp(r.ci_lo)} to ${sp(r.ci_hi)}</td></tr>`).join('')}</tbody></table>`;
-  return `<div class="card banner"><h3>What the evidence says</h3>
-    <p style="margin-bottom:0">High-probability prop lines on Kalshi are priced about right. Picking likely legs wins often and still loses slightly, because the price already reflects the probability and the fee comes on top. Profit has to come from buying legs for less than they are worth, which means comparing every price with a sharper reference and passing when there is no gap.</p></div>
-  <h2>1. High-probability lines, bought blind, lose about a fee's worth</h2>
-  <p class="sub">${esc(c.title)}: ${c.markets.toLocaleString()} markets over ${c.days} game days (${esc(c.period)}).</p>
-  <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(430px,1fr))"><div class="card"><h3>Buying YES at the ask (pays the fee)</h3>${tbl('YES taker')}</div>
-  <div class="card"><h3>Buying YES with a resting bid (best case: always filled)</h3>${tbl('YES maker@bid')}</div>
-  <div class="card"><h3>Buying NO at the ask (pays the fee)</h3>${tbl('NO taker')}</div>
-  <div class="card"><h3>Buying NO with a resting bid (best case)</h3>${tbl('NO maker@1-ask')}</div></div>
-  <p class="small mute">${esc(c.method)}</p>
-  <h2>2. Parlays on Kalshi are priced close to the product of their legs</h2>
-  <div class="card"><p style="margin:0">In ${esc(R.combos.sample)}, the price paid was a median ${((R.combos.median_vs_mids-1)*100).toFixed(1)}% above the product of the legs' mid prices and ${((1-R.combos.median_vs_asks)*100).toFixed(1)}% below the product of their asks. A 2–3 leg parlay therefore neither adds nor removes much: it multiplies whatever edge the legs have, positive or negative. Longer parlays are different — published analyses put the markup at several percent by seven legs and far higher on longshots.</p></div>
-  <h2>3. The rule this tool applies</h2>
-  <div class="card"><ul>
-    <li><b>Fair value</b> for each "N or more" line comes from DraftKings' ladder with the bookmaker margin removed (measured at about ${R.vig.rows[3][1]} points per line; ${esc(R.vig.sample)}).</li>
-    <li><b>Bet</b>: Kalshi's ask is at least 2¢ below fair value after the 7%·p·(1−p) fee, the quote is two-sided and at least 25 contracts deep.</li>
-    <li><b>Post a bid</b>: a resting bid 2¢ below fair value would be the best bid. Prop markets charge no fee on resting orders, and that is where the backtest shows a positive return.</li>
-    <li><b>Parlay</b>: only from legs in different games, and only when the combined price is below the combined fair value.</li>
-    <li><b>Stake</b>: a quarter of the Kelly fraction, capped at 3% of bankroll.</li>
-  </ul></div>
-  <h2>4. What still has to be proven</h2>
-  <div class="card"><ul>
-    <li>The flagged legs are places where DraftKings and Kalshi disagree. Either Kalshi is slow (an edge) or the sportsbook feed is stale (no edge). Only logged results and closing prices can tell them apart.</li>
-    <li>One sportsbook is a thin reference. A second source (Pinnacle, or a multi-book feed) should confirm a gap before real money is used.</li>
-    <li>A few hundred settled picks are needed before a 2–3% edge can be told apart from luck.</li>
-  </ul></div>`;
+function viewLedger(strategy,intro,empty){
+  const L=S.ledger;if(!L)return loading('the paper ledger');
+  const rows=L.rows.filter(r=>r.strategy===strategy),s=L.summary[strategy]||{},logged=L.rows.some(r=>r.day===today());
+  const todays=rows.filter(r=>r.day===today());
+  const group=strategy==='edge-singles'?singlesTable:(rs,preview)=>rs.map(r=>ledgerCard(r,preview?'preview':r.status)).join('');
+  const tonight=logged?todays:S.ledgerPrev?.preview?S.ledgerPrev.preview.filter(r=>r.strategy===strategy):null;
+  const record=s.settled?`<div class="card">${tiles([[`${s.won}–${s.settled-s.won}`,'won–lost'],[pct(s.hit_rate),`win rate · DraftKings expected ${pct(s.exp_hit_rate)}`],
+    [money(s.pnl),`profit on ${money(s.staked)} staked`,cls(s.pnl)],[sp(s.roi),`return · expected ${sp(s.exp_roi)}`,cls(s.roi)]])}</div>`:'<p class="mute small">Nothing settled yet.</p>';
+  return `${L.warning?`<div class="card warn small">${esc(L.warning)}</div>`:''}
+  <div class="card banner"><p style="margin:0">${intro}</p></div>
+  <h2>Tonight</h2>${tonightNote(logged,todays[0]?.logged_at)}
+  ${tonight?(tonight.length?group(tonight,!logged):`<div class="card mute small">${empty}</div>`)
+    :S.ledgerPrev?.error?`<div class="card err small">Could not build tonight's picks: ${esc(S.ledgerPrev.error)}</div>`:loading("tonight's picks")}
+  <h2>Record</h2>${record}
+  ${history(rows.filter(r=>r.day!==today()),group)}`;
 }
+const viewDK=()=>viewLedger('edge-parlay',
+  'Cross-game parlays of 2–3 legs that Kalshi sells for less than DraftKings\' fair value (the sportsbook price with its margin removed). Each leg has a fair value of 60% or more and the player has a two-sided DraftKings line; no player twice. Up to 3 a night, $5 paper each.',
+  'No parlay is worth more than it costs tonight.');
+const viewSingles=()=>viewLedger('edge-singles',
+  `Single legs priced ${cents(S.slate?.config?.min_bet_price??0.45)} or more where Kalshi's ask is at least 2¢ below DraftKings' fair value after the fee, with a two-sided quote and 25+ contracts. Cheaper legs lost more at the ask across the season.`+' Quarter-Kelly stakes on a $500 paper bankroll, one leg per player, at most 3 per game and 12 a night.',
+  'No leg passes the rule tonight. That is normal on many slates.');
 
+/* ---------- frame ---------- */
+function chrome(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${S.tab===k}" data-tab="${k}">${l}</button>`).join('')}
 function render(){
-  chrome();const m=$('#main');
-  if(S.tab==='paper'){m.innerHTML=viewPaper();return}
-  if(S.tab==='research'){m.innerHTML=viewResearch();return}
-  if(!S.slate){m.innerHTML=S.err?`<div class="card err">Could not build the slate: ${esc(S.err)}</div>`:'<p class="mute">Loading tonight\'s markets…</p>';return}
-  if(!S.slate.legs.length){m.innerHTML=`<div class="card">No pre-game prop markets to price for ${esc(S.slate.label)} right now. Games may have started, or the markets are not listed yet.${S.slate.warnings.map(w=>`<p class="warn small">${esc(w)}</p>`).join('')}</div>`+(S.tab==='games'?viewGames():'');return}
-  m.innerHTML={top:viewTop,parlays:viewParlays,legs:viewLegs,games:viewGames}[S.tab]();
-}
-async function tabData(){
-  if(S.tab==='paper')await loadLedger();
-  if(S.tab==='research'&&!S.research){try{S.research=await api('/api/research')}catch(e){}render()}
+  chrome();
+  const m=$('#main');
+  const html={disciplined:viewDisciplined,matchup:viewMatchup,dk:viewDK,singles:viewSingles}[S.tab]();
+  m.innerHTML=(S.err&&S.tab!=='disciplined'?`<div class="card err small">Could not load tonight's Kalshi prices: ${esc(S.err)}</div>`:'')+html;
 }
 function toggle(k){S.open[k]=!S.open[k];render();document.querySelector(`[data-open="${CSS.escape(k)}"]`)?.focus()}
-document.addEventListener('click',async e=>{
-  if(e.target.closest('.detail'))return;      // clicking inside an open panel should not close it
-  const t=e.target.closest('button,a[data-tab],[data-open],th[data-k]');if(!t)return;const d=t.dataset;
-  if(d.tab){e.preventDefault();S.tab=d.tab;location.hash=d.tab;render();tabData();scrollTo(0,0)}
-  else if(d.betsort){S.betSort=d.betsort;render()}
-  else if(d.rank){S.rank=d.rank;render()}
-  else if(d.n!==undefined&&t.tagName==='BUTTON'){S.n=+d.n;render()}
-  else if(d.verdict){S.verdict=d.verdict;render()}
-  else if(d.k){S.legDir=S.legSort===d.k?-S.legDir:-1;S.legSort=d.k;render()}
-  else if(t.id==='allrest'){S.allRest=!S.allRest;render()}
-  else if(t.id==='refresh'){load(true)}
-  else if(t.id==='log'){
-    const tips=(S.slate?.games||[]).filter(g=>g.state==='pre').map(g=>new Date(g.start)).sort((a,b)=>a-b),mins=tips.length?(tips[0]-Date.now())/60000:0;
-    if(mins>60&&!confirm(`The first game starts in ${Math.round(mins/6)/10} hours. Picks logged now use early prices, and only one set can be logged per day. Log anyway?`))return;
-    $('#logmsg').textContent='Logging…';try{const r=await api(`/api/log?sport=${S.sport}`,{method:'POST'});await loadLedger();const m=$('#logmsg');if(m)m.textContent=r.added?`Added ${r.added} picks.`:'Already logged for today.'}catch(err){$('#logmsg').textContent=err.message}}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.detail'))return;
+  const t=e.target.closest('button,[data-open]');if(!t)return;const d=t.dataset;
+  if(d.tab){S.tab=d.tab;location.hash=d.tab;render();scrollTo(0,0)}
+  else if(t.id==='refresh'){S.safePrev=null;S.ledgerPrev=null;S.muPrev=null;loadSlate(true).then(()=>{loadSafe();loadLedger();loadMatchup()})}
   else if(d.open){toggle(d.open)}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.open){e.preventDefault();toggle(e.target.dataset.open)}});
-document.addEventListener('input',e=>{if(e.target.id==='minp'){S.minp=+e.target.value;render();$('#minp')?.focus()}});
-document.addEventListener('change',e=>{if(e.target.id==='same'){S.same=e.target.checked;render()}if(e.target.id==='stat'){S.stat=e.target.value;render()}});
 if(TABS.some(t=>t[0]===location.hash.slice(1)))S.tab=location.hash.slice(1);
-chrome();load();tabData();if(S.tab!=='paper')loadLedger();   // the ledger marks which bets are already in tonight's paper test
+chrome();loadSlate();loadSafe();loadLedger();loadMatchup();
 </script>
 </body>
 </html>

@@ -6,6 +6,8 @@
   python3 run.py log nba|nfl     build a slate and record its paper picks
   python3 run.py settle          settle open paper picks and print results
   python3 run.py trade ...       order execution: plan, paper, demo, live (see bot/trade/cli.py)
+  python3 run.py safe [log|settle]     disciplined 2-leg parlays (no argument: tonight's preview)
+  python3 run.py matchup [log|settle]  the owner's matchup parlays (no argument: tonight's check)
 """
 import json
 import os
@@ -58,6 +60,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(f.read(), "text/html; charset=utf-8")
             if u.path == "/api/slate" and method == "GET":
                 return self._send(get_slate(sport, "refresh" in q))
+            if u.path == "/api/ledger" and method == "GET" and "preview" in q:
+                return self._send({"preview": ledger.picks(get_slate(sport))})
             if u.path == "/api/ledger" and method == "GET":
                 from bot.trade import cli
                 warning, orders = None, {}
@@ -71,6 +75,30 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/research" and method == "GET":
                 with open(os.path.join(ROOT, "research", "findings.json"), "rb") as f:
                     return self._send(f.read())
+            if u.path == "/api/safe" and method == "GET":
+                from bot import safe
+                if "preview" in q:
+                    built, notes = safe.build()
+                    return self._send({"preview": built, "notes": notes})
+                warning = None
+                try:
+                    rows = safe.settle()
+                except Exception as e:              # ESPN unreachable: still show what is logged
+                    rows, warning = safe.load(), f"Could not check ESPN for results ({type(e).__name__})."
+                return self._send({"rows": rows, "summary": safe.summary(rows), "config": config.SAFE, "warning": warning})
+            if u.path == "/api/matchup" and method == "GET":
+                from bot import matchup
+                if "preview" in q:
+                    return self._send({"preview": matchup.build()})
+                warning = None
+                try:
+                    rows = matchup.settle()
+                except Exception as e:
+                    rows, warning = matchup.safe.load(matchup.PATH), f"Could not check ESPN for results ({type(e).__name__})."
+                return self._send({"rows": rows, "summary": matchup.summary(rows), "config": config.MATCHUP, "warning": warning})
+            if u.path == "/api/safe/log" and method == "POST":
+                from bot import safe
+                return self._send({"added": safe.log()})
             if u.path == "/api/log" and method == "POST":
                 return self._send({"added": len(ledger.log_slate(get_slate(sport)))})
             self._send({"error": "not found"}, code=404)
@@ -96,6 +124,44 @@ def show(slate):
                 print(f"      {l['label']:<42} {l['price']:.2f} (fair {l['fair']:.2f})  {l['game']}")
 
 
+def _group(entries):
+    out = {}
+    for e in entries:
+        if e["legs"]:
+            out.setdefault(e["venue"], []).append(e)
+    return out
+
+
+def show_safe(built):
+    for venue, entries in built.items():
+        print(f"\n{venue}: {len(entries)} parlays")
+        for e in entries:
+            print(f"  price {e['price']:.3f} + fee {e['fee_per_contract'] * 100:.1f}c   pays {1 / (e['price'] + e['fee_per_contract']):.3f}x")
+            for l in e["legs"]:
+                q = f" (best ask {l['quoted']:.2f})" if l.get("quoted") and l["quoted"] != l["price"] else ""
+                print(f"      {l['label']:<38} {l['price']:.3f}{q}  {l['game']}")
+
+
+def show_matchup(b):
+    for r in b["checked"]:
+        who = f"{r.get('player', '-')} ({r['team']} vs {r['opp']})"
+        facts = f"usage {r['usage']}%, {r.get('pos') or '?'}, opp. defence #{r.get('def_rank') or '?'} worst" if r.get("player") else ""
+        verdict = (f"LEG {r['line']}+ PRA at {r['price']:.2f} (season {r['season_hit']:.0%}"
+                   + (f", h2h {r['h2h_hit']:.0%}" if r.get("h2h_hit") is not None else ", no h2h games") + ")") if r.get("leg") else r.get("why")
+        print(f"  {who:40s} {facts:44s} {verdict}")
+    for n in b["notes"]:
+        print("  note:", n)
+    if b["parlay"]:
+        price = 1
+        for l in b["parlay"]:
+            price *= l["price"]
+        print(f"\nParlay ({len(b['parlay'])} legs, price {price:.3f}):")
+        for l in b["parlay"]:
+            print(f"      {l['label']:<38} {l['price']:.3f}  {l['game']}")
+    else:
+        print(f"\nNo parlay: {len(b['legs'])} leg(s) qualified, 2 needed.")
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "serve"
     sport = sys.argv[2] if len(sys.argv) > 2 else "nba"
@@ -111,6 +177,45 @@ def main():
         print(json.dumps(ledger.summary(ledger.settle()), indent=1))
         print("Practice orders:")
         print(json.dumps(cli.settle_all(), indent=1))
+        from bot import safe
+        print("Disciplined parlays:")
+        print(json.dumps(safe.summary(safe.settle()), indent=1))
+        from bot import matchup
+        print("Matchup parlays:")
+        print(json.dumps(matchup.summary(matchup.settle()), indent=1))
+    elif cmd == "safe":
+        from bot import safe
+        sub = sys.argv[2] if len(sys.argv) > 2 else "show"
+        if sub == "log":
+            added = safe.log()
+            print(f"logged {len(added)} rows")
+            show_safe(_group(added))
+        elif sub == "settle":
+            print(json.dumps(safe.summary(safe.settle()), indent=1))
+        else:
+            built, notes = safe.build()
+            print(f"{notes.get('eligible_players', 0)} players meet the recipe in {notes.get('games', 0)} games; "
+                  f"left out: {', '.join(notes.get('skipped_games', [])) or 'none'}")
+            for e in notes.get("errors", []):
+                print("  error:", e)
+            show_safe(built)
+    elif cmd == "matchup":
+        from bot import matchup
+        sub = sys.argv[2] if len(sys.argv) > 2 else "show"
+        if sub == "settle":
+            print(json.dumps(matchup.summary(matchup.settle()), indent=1))
+            return
+        if sub == "log":
+            rows = matchup.log()
+            if not rows:
+                print("already logged today")
+                return
+            b = {"checked": rows[0]["checked"], "notes": rows[0]["notes"],
+                 "parlay": next((r["legs"] for r in rows if r["kind"] == "parlay"), []),
+                 "legs": [r["legs"][0] for r in rows if r["kind"] == "leg"]}
+        else:
+            b = matchup.build()
+        show_matchup(b)
     elif cmd == "trade":
         from bot.trade import cli
         cli.main(sys.argv[2:])

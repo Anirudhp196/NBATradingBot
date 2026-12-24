@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from cryptography.hazmat.primitives import hashes, serialization                # noqa: E402
 from cryptography.hazmat.primitives.asymmetric import ed25519, padding, rsa     # noqa: E402
 
-from bot import polymarket_us as pm                                             # noqa: E402
+from bot import config as C, polymarket_us as pm                                # noqa: E402
 from bot.trade import auth, plan as P                                           # noqa: E402
 from bot.trade.kalshi import KalshiBroker                                       # noqa: E402
 from bot.trade.model import Order                                               # noqa: E402
@@ -245,6 +245,12 @@ class Routing(unittest.TestCase):
         self.assertEqual(P.route(l, ("kalshi", "polymarket_us"))[0], "polymarket_us")
         self.assertEqual(P.route(l, ("kalshi",))[0], "kalshi")
         self.assertEqual(P.route(self.leg(0.63, 0.61), ("kalshi", "polymarket_us"))[0], "kalshi")
+
+    def test_no_take_below_min_bet_price(self):
+        # A cheap Polymarket ask with a big edge is still not taken (owner's price floor, 2026-12-23).
+        l = dict(self.leg(0.20, 0.18), fair=0.60, maker_bid=0.58)
+        self.assertIsNone(P.assess(l, "polymarket_us", l["alt"]["polymarket_us"]))
+        self.assertEqual(P.assess(l, "polymarket_us", dict(l["alt"]["polymarket_us"], price=C.MIN_BET_PRICE))[0], "take")
 
     def test_plan_builds_order_for_routed_venue(self):
         now = dt.datetime(2026, 12, 22, 21, tzinfo=dt.timezone.utc).timestamp()

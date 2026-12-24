@@ -406,5 +406,509 @@
   "stake": 5.0,
   "status": "lost",
   "pnl": -5.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBAPTS-26DEC23OKCNOP-OKCIHARTENSTEIN55-10:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPTS-26DEC23OKCNOP-OKCIHARTENSTEIN55-10",
+    "side": "yes",
+    "label": "Isaiah Hartenstein 10+ points",
+    "game": "OKC @ NO",
+    "price": 0.53,
+    "fair": 0.5941
+   }
+  ],
+  "fair": 0.5941,
+  "price": 0.53,
+  "cost": 0.5474,
+  "exp_roi": 0.0852,
+  "stake": 12.9,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBAPRA-26DEC23SASBKN-BKNDWOLF2-15:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC23SASBKN-BKNDWOLF2-15",
+    "side": "yes",
+    "label": "Danny Wolf 15+ pts+reb+ast",
+    "game": "SA @ BKN",
+    "price": 0.51,
+    "fair": 0.5668
+   }
+  ],
+  "fair": 0.5668,
+  "price": 0.51,
+  "cost": 0.5275,
+  "exp_roi": 0.0745,
+  "stake": 10.4,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBA3PT-26DEC23MINMIL-MILODIENG21-1:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC23MINMIL-MILODIENG21-1",
+    "side": "yes",
+    "label": "Ousmane Dieng 1+ threes",
+    "game": "MIN @ MIL",
+    "price": 0.65,
+    "fair": 0.7141
+   }
+  ],
+  "fair": 0.7141,
+  "price": 0.65,
+  "cost": 0.6659,
+  "exp_roi": 0.0723,
+  "stake": 15.0,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBAAST-26DEC23PORBOS-BOSPPRITCHARD11-4:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAAST-26DEC23PORBOS-BOSPPRITCHARD11-4",
+    "side": "yes",
+    "label": "Payton Pritchard 4+ assists",
+    "game": "POR @ BOS",
+    "price": 0.56,
+    "fair": 0.6151
+   }
+  ],
+  "fair": 0.6151,
+  "price": 0.56,
+  "cost": 0.5772,
+  "exp_roi": 0.0656,
+  "stake": 11.21,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBA3PT-26DEC23SASBKN-BKNEDEMIN8-2:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC23SASBKN-BKNEDEMIN8-2",
+    "side": "yes",
+    "label": "Egor D\u00ebmin 2+ threes",
+    "game": "SA @ BKN",
+    "price": 0.54,
+    "fair": 0.5931
+   }
+  ],
+  "fair": 0.5931,
+  "price": 0.54,
+  "cost": 0.5574,
+  "exp_roi": 0.0641,
+  "stake": 10.08,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBAPRA-26DEC23MINMIL-MINADOSUNMU13-25:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC23MINMIL-MINADOSUNMU13-25",
+    "side": "yes",
+    "label": "Ayo Dosunmu 25+ pts+reb+ast",
+    "game": "MIN @ MIL",
+    "price": 0.59,
+    "fair": 0.6447
+   }
+  ],
+  "fair": 0.6447,
+  "price": 0.59,
+  "cost": 0.6069,
+  "exp_roi": 0.0622,
+  "stake": 12.02,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBAREB-26DEC23MINMIL-MILRROLLINS13-4:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAREB-26DEC23MINMIL-MILRROLLINS13-4",
+    "side": "yes",
+    "label": "Ryan Rollins 4+ rebounds",
+    "game": "MIN @ MIL",
+    "price": 0.64,
+    "fair": 0.6964
+   }
+  ],
+  "fair": 0.6964,
+  "price": 0.64,
+  "cost": 0.6561,
+  "exp_roi": 0.0614,
+  "stake": 14.65,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBAPRA-26DEC23SASBKN-SASSCASTLE5-30:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC23SASBKN-SASSCASTLE5-30",
+    "side": "yes",
+    "label": "Stephon Castle 30+ pts+reb+ast",
+    "game": "SA @ BKN",
+    "price": 0.5,
+    "fair": 0.5481
+   }
+  ],
+  "fair": 0.5481,
+  "price": 0.5,
+  "cost": 0.5175,
+  "exp_roi": 0.0591,
+  "stake": 7.93,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBAREB-26DEC23PORBOS-PORDCLINGAN23-10:no",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAREB-26DEC23PORBOS-PORDCLINGAN23-10",
+    "side": "no",
+    "label": "Donovan Clingan under 10 rebounds",
+    "game": "POR @ BOS",
+    "price": 0.45,
+    "fair": 0.4949
+   }
+  ],
+  "fair": 0.4949,
+  "price": 0.45,
+  "cost": 0.4673,
+  "exp_roi": 0.059,
+  "stake": 6.48,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBAAST-26DEC23DALSAC-SACDSABONIS11-4:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAAST-26DEC23DALSAC-SACDSABONIS11-4",
+    "side": "yes",
+    "label": "Domantas Sabonis 4+ assists",
+    "game": "DAL @ SAC",
+    "price": 0.57,
+    "fair": 0.6211
+   }
+  ],
+  "fair": 0.6211,
+  "price": 0.57,
+  "cost": 0.5872,
+  "exp_roi": 0.0578,
+  "stake": 10.27,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBAREB-26DEC23CLEWAS-CLECPORTER9-4:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAREB-26DEC23CLEWAS-CLECPORTER9-4",
+    "side": "yes",
+    "label": "Craig Porter Jr. 4+ rebounds",
+    "game": "CLE @ WSH",
+    "price": 0.49,
+    "fair": 0.5343
+   }
+  ],
+  "fair": 0.5343,
+  "price": 0.49,
+  "cost": 0.5075,
+  "exp_roi": 0.0528,
+  "stake": 6.8,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-singles-KXNBA3PT-26DEC23CHAORL-CHAGALLEN8-3:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC23CHAORL-CHAGALLEN8-3",
+    "side": "yes",
+    "label": "Grayson Allen 3+ threes",
+    "game": "CHA @ ORL",
+    "price": 0.53,
+    "fair": 0.5746
+   }
+  ],
+  "fair": 0.5746,
+  "price": 0.53,
+  "cost": 0.5474,
+  "exp_roi": 0.0496,
+  "stake": 7.51,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-parlay-KXNBA3PT-26DEC23MINMIL-MILODIENG21-1:yes+KXNBAAST-26DEC23PORBOS-BOSPPRITCHARD11-4:yes+KXNBAAST-26DEC23DALSAC-SACDSABONIS11-4:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-parlay",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC23MINMIL-MILODIENG21-1",
+    "side": "yes",
+    "label": "Ousmane Dieng 1+ threes",
+    "game": "MIN @ MIL",
+    "price": 0.65,
+    "fair": 0.7141
+   },
+   {
+    "ticker": "KXNBAAST-26DEC23PORBOS-BOSPPRITCHARD11-4",
+    "side": "yes",
+    "label": "Payton Pritchard 4+ assists",
+    "game": "POR @ BOS",
+    "price": 0.56,
+    "fair": 0.6151
+   },
+   {
+    "ticker": "KXNBAAST-26DEC23DALSAC-SACDSABONIS11-4",
+    "side": "yes",
+    "label": "Domantas Sabonis 4+ assists",
+    "game": "DAL @ SAC",
+    "price": 0.57,
+    "fair": 0.6211
+   }
+  ],
+  "fair": 0.2728,
+  "price": 0.2075,
+  "cost": 0.219,
+  "exp_roi": 0.2456,
+  "stake": 5.0,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-parlay-KXNBAPRA-26DEC23MINMIL-MINADOSUNMU13-25:yes+KXNBAREB-26DEC23OKCNOP-OKCSGILGEOUSALEXANDER2-4:yes+KXNBAAST-26DEC23CLEWAS-WASKGEORGE18-4:yes",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-parlay",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC23MINMIL-MINADOSUNMU13-25",
+    "side": "yes",
+    "label": "Ayo Dosunmu 25+ pts+reb+ast",
+    "game": "MIN @ MIL",
+    "price": 0.59,
+    "fair": 0.6447
+   },
+   {
+    "ticker": "KXNBAREB-26DEC23OKCNOP-OKCSGILGEOUSALEXANDER2-4",
+    "side": "yes",
+    "label": "Shai Gilgeous-Alexander 4+ rebounds",
+    "game": "OKC @ NO",
+    "price": 0.59,
+    "fair": 0.6371
+   },
+   {
+    "ticker": "KXNBAAST-26DEC23CLEWAS-WASKGEORGE18-4",
+    "side": "yes",
+    "label": "Kyshawn George 4+ assists",
+    "game": "CLE @ WSH",
+    "price": 0.58,
+    "fair": 0.6254
+   }
+  ],
+  "fair": 0.2569,
+  "price": 0.2019,
+  "cost": 0.2132,
+  "exp_roi": 0.2051,
+  "stake": 5.0,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-edge-parlay-KXNBAREB-26DEC23PORBOS-PORDCLINGAN23-14:no+KXNBAAST-26DEC23UTANYK-UTAJNURKIC30-4:yes+KXNBAREB-26DEC23DETATL-ATLZEJIOFOR20-6:no",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "edge-parlay",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAREB-26DEC23PORBOS-PORDCLINGAN23-14",
+    "side": "no",
+    "label": "Donovan Clingan under 14 rebounds",
+    "game": "POR @ BOS",
+    "price": 0.79,
+    "fair": 0.841
+   },
+   {
+    "ticker": "KXNBAAST-26DEC23UTANYK-UTAJNURKIC30-4",
+    "side": "yes",
+    "label": "Jusuf Nurki\u0107 4+ assists",
+    "game": "UTAH @ NY",
+    "price": 0.73,
+    "fair": 0.7779
+   },
+   {
+    "ticker": "KXNBAREB-26DEC23DETATL-ATLZEJIOFOR20-6",
+    "side": "no",
+    "label": "Zuby Ejiofor under 6 rebounds",
+    "game": "DET @ ATL",
+    "price": 0.71,
+    "fair": 0.7522
+   }
+  ],
+  "fair": 0.4921,
+  "price": 0.4095,
+  "cost": 0.4264,
+  "exp_roi": 0.154,
+  "stake": 5.0,
+  "status": "lost",
+  "pnl": -5.0
+ },
+ {
+  "id": "nba-2026-12-23-hit-rate-parlay-KXNBA3PT-26DEC23CHAORL-ORLKPORTER7-3:no+KXNBA3PT-26DEC23DETATL-DETKHUERTERSF-4:no",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC23CHAORL-ORLKPORTER7-3",
+    "side": "no",
+    "label": "Kevin Porter Jr. under 3 threes",
+    "game": "CHA @ ORL",
+    "price": 0.93,
+    "fair": 0.9536
+   },
+   {
+    "ticker": "KXNBA3PT-26DEC23DETATL-DETKHUERTERSF-4",
+    "side": "no",
+    "label": "Kevin Huerter under 4 threes",
+    "game": "DET @ ATL",
+    "price": 0.93,
+    "fair": 0.9435
+   }
+  ],
+  "fair": 0.8997,
+  "price": 0.8649,
+  "cost": 0.8731,
+  "exp_roi": 0.0305,
+  "stake": 5.0,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-hit-rate-parlay-KXNBAAST-26DEC23PORBOS-PORSHENDERSON00-6:no+KXNBAAST-26DEC23TORMEM-TORCMURRAYBOYLES30-6:no",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAAST-26DEC23PORBOS-PORSHENDERSON00-6",
+    "side": "no",
+    "label": "Scoot Henderson under 6 assists",
+    "game": "POR @ BOS",
+    "price": 0.93,
+    "fair": 0.941
+   },
+   {
+    "ticker": "KXNBAAST-26DEC23TORMEM-TORCMURRAYBOYLES30-6",
+    "side": "no",
+    "label": "Collin Murray-Boyles under 6 assists",
+    "game": "TOR @ MEM",
+    "price": 0.93,
+    "fair": 0.9387
+   }
+  ],
+  "fair": 0.8833,
+  "price": 0.8649,
+  "cost": 0.8731,
+  "exp_roi": 0.0117,
+  "stake": 5.0,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-23-hit-rate-parlay-KXNBAPTS-26DEC23DETATL-DETIJOESF-25:no+KXNBA3PT-26DEC23MINMIL-MINADOSUNMU13-5:no",
+  "day": "2026-12-23",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-23T23:24:15+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPTS-26DEC23DETATL-DETIJOESF-25",
+    "side": "no",
+    "label": "Isaiah Joe under 25 points",
+    "game": "DET @ ATL",
+    "price": 0.93,
+    "fair": 0.9364
+   },
+   {
+    "ticker": "KXNBA3PT-26DEC23MINMIL-MINADOSUNMU13-5",
+    "side": "no",
+    "label": "Ayo Dosunmu under 5 threes",
+    "game": "MIN @ MIL",
+    "price": 0.93,
+    "fair": 0.9361
+   }
+  ],
+  "fair": 0.8766,
+  "price": 0.8649,
+  "cost": 0.8731,
+  "exp_roi": 0.004,
+  "stake": 5.0,
+  "status": "open",
+  "pnl": 0.0
  }
 ]

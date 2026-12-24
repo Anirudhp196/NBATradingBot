@@ -1,7 +1,7 @@
 """Turn a priced slate into the orders one cycle would like to send.
 
 For each leg and each enabled venue, the slate's rule decides between:
-  take  buy at the ask now, immediate-or-cancel, when fair - ask - fee >= MIN_EDGE
+  take  buy at the ask now, immediate-or-cancel, when fair - ask - fee >= MIN_EDGE (no take or rest below MIN_BET_PRICE)
   rest  post a bid at fair - MAKER_MARGIN that waits for a seller and expires before tip
 A take beats a rest; among venues the best expected return per dollar wins.
 Kalshi uses the verdict the pipeline computed; other venues apply the same rule to their
@@ -46,6 +46,8 @@ def assess(leg, venue, q):
         return None
     if leg.get("book", {}).get("line") is None or not (0 < q["best_bid"] and q["price"] < 1):
         return None                                   # same anchoring and two-sided tests as the slate
+    if q["price"] < C.MIN_BET_PRICE:
+        return None                                   # owner's price floor, for takes and resting bids alike
     cost = q["price"] + edge.fee(q["price"], C.VENUE_FEES[venue]["taker"])
     if f - cost >= C.MIN_EDGE and q["spread"] <= C.MAX_SPREAD:
         return "take", q["price"], (f - cost) / cost

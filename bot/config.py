@@ -6,6 +6,10 @@ MAKER_FEE = 0.0       # player-prop series are "quadratic" (taker-only); game li
 
 MIN_EDGE = 0.02       # minimum expected profit per contract (after fees) to call a leg a bet;
                       # fair values carry roughly +/-2 points of error, so anything smaller is noise
+MIN_BET_PRICE = 0.45  # no buys (taken or resting) when the ask is below this (owner's rule, 2026-12-23; 30c first, then 45c). Over the
+                      # season, legs bought at the Kalshi ask lost 7-18% under 30c, 13% at 30-35c and 5-12% at
+                      # 35-45c; above 45c the floor stops mattering (all legs 45-99c -2.6%, 50-99c -2.7%).
+                      # Pricier legs also swing less, so the paper test needs fewer picks to read.
 MAKER_MARGIN = 0.02   # resting bids are placed this far below fair value
 MIN_SIZE = 25         # contracts available at the quoted price for a leg to be usable
 MAX_SPREAD = 0.05     # skip rungs whose bid/ask spread is wider than this
@@ -20,6 +24,52 @@ MAX_STAKE_PCT = 0.03
 PAPER_MAX_SINGLES = 12
 PAPER_MAX_SINGLES_PER_GAME = 3
 PAPER_LOG_BEFORE_MIN = 45        # `trade loop` logs the day's picks this long before the first tip
+
+# Disciplined high-probability parlays (owner's recipe, 2026-12-23; bot/safe.py). The filters are
+# the least-bad cut of research/high_prob.py: overs priced 90-98c on starters, no blowout
+# spread, not a back-to-back. That cut came out about break-even on Kalshi history, so this
+# is a forward test of whether it can pay, not a known edge.
+SAFE = {
+    "stats": ("PTS", "REB", "AST", "3PM", "PRA"),
+    "min_price": 0.90, "max_price": 0.98,   # each leg's ask; overs (YES) only, unders were reliably overpriced
+    "max_spread_c": 0.06,                   # leg's bid-ask spread
+    "min_games": 8, "min_start_share": 0.8, "min_mpg": 28.0,
+    "max_game_spread": 10.0,                # sportsbook spread; bigger games risk starters sitting late
+    "skip_back_to_back": True, "skip_injury_tag": True,
+    "legs": 2, "parlays_per_night": 3,      # per venue; each player used once, legs from different games
+    # "cheapest": legs nearest 90c first. On 47 nights of Kalshi history this filter's legs at
+    # 90-92c were the only band not below zero (+0.9%, range -3% to +4%), and the parlays pay
+    # ~1.2x, so Polymarket's combo fee takes a smaller share. "likeliest" (97-98c legs) paid
+    # 1.02-1.06x and came out -0.8% (Kalshi fee) / -3.3% (Polymarket fee).
+    "pick": "cheapest",
+    "stake": 10.0,                          # paper dollars per parlay
+    "min_minutes_to_tip": 15,
+    "venues": ("kalshi", "polymarket_us"),
+    "kalshi_combo_fee": 0.07,               # taker coefficient on the parlay price
+    "pm_app_fee": 0.11,                     # Polymarket US app/web taker tier under $10k 30-day volume
+}
+
+# The owner's matchup parlays (second disciplined track, 2026-12-23; bot/matchup.py), his rule as
+# stated in the first session. research/backtest_matchup.py found 0 such legs on Kalshi (its PRA
+# ladder starts too high), no edge in the season or head-to-head hit-rate tests, and a top-usage x
+# weak-defence pattern that was not stable. A forward test on Polymarket US lines, not a known edge.
+MATCHUP = {
+    "stat": "PRA",
+    "min_games": 8, "min_mpg": 25.0,        # who can be a team's top-usage player (as in the backtest)
+    "worst_defences": 5,                    # opponent among the 5 teams allowing most PRA to his position
+    "min_team_games": 8,                    # team games before a defence is ranked
+    "hit": 0.90,                            # share of season games, and of head-to-head games, over the line
+    "last_season": 2026,                    # ESPN season id for last season's head-to-head games
+    "max_price": 0.98,                      # a dearer leg adds almost nothing to the payout
+    "legs_min": 2, "legs_max": 3,           # one parlay a night
+    "one_per_game": False,                  # the owner's rule allows same-game legs and Polymarket combos do too;
+                                            # same-game pairs of 85-98c legs won together as often as independent
+                                            # ones (research/high_prob.py), so nothing to avoid
+    "stake": 10.0,
+    "single_fee": 0.11,                     # Polymarket US app taker tier, for each leg's as-a-single record
+    "min_minutes_to_tip": 15,
+    "skip_injury_tag": True,
+}
 
 # Order execution (bot/trade). Nothing here can send a real order on its own: live
 # trading also needs LIVE_ENABLED = True *and* the --live flag on the command line.

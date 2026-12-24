@@ -1,0 +1,67 @@
+stats used: ['PTS', 'REB', 'AST', '3PM', 'PRA']; 101924 legs (both sides), 52 nights 2026-10-29 to 2026-12-22; players need 5+ played games before the date
+
+1) Current streak on the exact line, by price band (buying the side that has the streak)
+ price <70c
+     streak 0                              n=45935 nights=52  won  27.3%  price  28.9%  won-price  -1.6  ROI  -9.2% [-11.0%, -7.5%]
+     streak 1-2                            n=17579 nights=52  won  43.3%  price  43.4%  won-price  -0.1  ROI  -3.6% [-5.9%, -1.1%]
+     streak 3-4                            n= 3702 nights=52  won  52.7%  price  54.2%  won-price  -1.5  ROI  -5.6% [-8.7%, -2.5%]
+     streak 5-6                            n= 1082 nights=52  won  58.5%  price  58.6%  won-price  -0.1  ROI  -2.9% [-8.4%, +2.2%]
+     streak 7-9                            n=  440 nights=46  won  60.2%  price  60.9%  won-price  -0.7  ROI  -3.7% [-9.8%, +2.8%]
+     streak 10+                            n=  129 nights=38  won  58.1%  price  61.0%  won-price  -2.9  ROI  -7.1% [-20.7%, +6.6%]
+ price 70-85c
+     streak 0                              n= 3521 nights=52  won  75.1%  price  76.5%  won-price  -1.4  ROI  -3.5% [-5.5%, -1.6%]
+     streak 1-2                            n= 4741 nights=52  won  76.6%  price  76.7%  won-price  -0.1  ROI  -1.7% [-3.2%, -0.1%]
+     streak 3-4                            n= 2841 nights=52  won  76.9%  price  77.3%  won-price  -0.4  ROI  -2.1% [-4.4%, -0.1%]
+     streak 5-6                            n= 1811 nights=52  won  78.6%  price  77.9%  won-price  +0.7  ROI  -0.6% [-3.1%, +1.8%]
+     streak 7-9                            n= 1398 nights=48  won  79.3%  price  78.5%  won-price  +0.8  ROI  -0.5% [-3.2%, +2.0%]
+     streak 10+                            n= 1065 nights=44  won  79.2%  price  79.6%  won-price  -0.3  ROI  -1.8% [-4.9%, +1.7%]
+ price 85-98c
+     streak 0                              n= 1443 nights=51  won  87.7%  price  89.9%  won-price  -2.2  ROI  -3.1% [-5.4%, -0.7%]
+     streak 1-2                            n= 2516 nights=52  won  88.4%  price  90.1%  won-price  -1.7  ROI  -2.5% [-3.7%, -1.2%]
+     streak 3-4                            n= 2003 nights=52  won  89.3%  price  90.3%  won-price  -1.0  ROI  -1.8% [-3.3%, -0.3%]
+     streak 5-6                            n= 2096 nights=52  won  89.3%  price  90.9%  won-price  -1.6  ROI  -2.4% [-3.9%, -0.9%]
+     streak 7-9                            n= 2438 nights=48  won  89.9%  price  91.5%  won-price  -1.7  ROI  -2.4% [-4.0%, -0.9%]
+     streak 10+                            n= 5455 nights=44  won  92.0%  price  93.1%  won-price  -1.1  ROI  -1.6% [-2.7%, -0.6%]
+
+2) 'X of last N' (needs N played games), all prices and 85-98c
+     5/5 all prices                        n=17413 nights=52  won  85.5%  price  86.3%  won-price  -0.8  ROI  -1.8% [-2.6%, -1.0%]
+     5/5 priced 85-98c                     n= 9989 nights=52  won  90.9%  price  92.2%  won-price  -1.3  ROI  -2.0% [-2.9%, -1.2%]
+     4/5 all prices                        n=17087 nights=52  won  72.2%  price  73.3%  won-price  -1.1  ROI  -3.1% [-4.0%, -2.2%]
+     4/5 priced 85-98c                     n= 4683 nights=52  won  88.9%  price  90.4%  won-price  -1.5  ROI  -2.3% [-3.2%, -1.3%]
+     3/5 all prices                        n=16462 nights=52  won  57.5%  price  58.4%  won-price  -0.9  ROI  -3.9% [-5.2%, -2.8%]
+     3/5 priced 85-98c                     n= 1083 nights=51  won  86.9%  price  89.2%  won-price  -2.3  ROI  -3.3% [-5.6%, -1.2%]
+     10/10 all prices                      n= 7766 nights=44  won  90.5%  price  91.5%  won-price  -1.0  ROI  -1.7% [-2.7%, -0.7%]
+     10/10 priced 85-98c                   n= 5455 nights=44  won  92.0%  price  93.1%  won-price  -1.1  ROI  -1.6% [-2.7%, -0.6%]
+     9/10 all prices                       n= 8697 nights=44  won  84.1%  price  84.6%  won-price  -0.6  ROI  -1.6% [-2.6%, -0.7%]
+     9/10 priced 85-98c                    n= 4817 nights=44  won  89.8%  price  91.1%  won-price  -1.2  ROI  -2.0% [-2.9%, -1.0%]
+     8/10 all prices                       n= 7900 nights=44  won  75.5%  price  76.6%  won-price  -1.1  ROI  -2.9% [-4.3%, -1.6%]
+     8/10 priced 85-98c                    n= 2250 nights=44  won  87.6%  price  89.5%  won-price  -1.9  ROI  -2.8% [-4.3%, -1.5%]
+     7/10 all prices                       n= 7669 nights=44  won  67.8%  price  68.4%  won-price  -0.6  ROI  -2.8% [-4.5%, -1.0%]
+     7/10 priced 85-98c                    n=  822 nights=43  won  87.1%  price  88.5%  won-price  -1.4  ROI  -2.3% [-4.6%, -0.3%]
+
+3) Fading: buy the side AGAINST a streak of 5+ (e.g. NO after 5 straight overs)
+     against 5+ streak, <70c               n=17384 nights=52  won  14.4%  price  15.9%  won-price  -1.5  ROI -14.2% [-18.2%, -9.7%]
+     against 5+ streak, 70-85c             n=    9  (too few)
+     against 5+ streak, 85-98c             n=    8  (too few)
+
+4) By side: YES streak legs vs NO streak legs (streak 5+)
+     YES streak 5+, <70c                   n=  879 nights=52  won  60.3%  price  59.4%  won-price  +0.9  ROI  -1.2% [-6.4%, +4.6%]
+     YES streak 5+, 70-85c                 n= 2026 nights=52  won  79.8%  price  78.2%  won-price  +1.6  ROI  +0.5% [-2.0%, +2.7%]
+     YES streak 5+, 85-98c                 n= 2683 nights=52  won  90.6%  price  90.6%  won-price  +0.1  ROI  -0.6% [-1.9%, +0.7%]
+     NO streak 5+, <70c                    n=  772 nights=51  won  57.4%  price  59.4%  won-price  -2.1  ROI  -6.0% [-12.3%, -0.3%]
+     NO streak 5+, 70-85c                  n= 2248 nights=52  won  78.2%  price  78.7%  won-price  -0.5  ROI  -2.1% [-4.2%, -0.1%]
+     NO streak 5+, 85-98c                  n= 7306 nights=52  won  91.0%  price  92.9%  won-price  -1.8  ROI  -2.4% [-3.5%, -1.5%]
+
+5) Parlays from streak legs: every cross-game pair/triple each night (one leg per player, likeliest first)
+  streak 5+, 85-98c        2-leg n=  3620 nights=50  won 94.3%  priced 95.6%  ROI -1.7% [-4.4%, +0.6%]
+  streak 5+, 85-98c        3-leg n=  9054 nights=45  won 91.5%  priced 93.6%  ROI -2.7% [-7.4%, +1.2%]
+  streak 5+, 70-98c        2-leg n=  3611 nights=50  won 94.4%  priced 95.6%  ROI -1.6% [-4.1%, +0.5%]
+  streak 5+, 70-98c        3-leg n=  9018 nights=45  won 92.2%  priced 93.6%  ROI -1.9% [-6.4%, +1.6%]
+  streak 10+, any price    2-leg n=  2984 nights=42  won 94.1%  priced 97.7%  ROI -3.8% [-6.9%, -0.8%]
+  streak 10+, any price    3-leg n=  7482 nights=38  won 91.2%  priced 96.8%  ROI -5.9% [-11.2%, -0.8%]
+
+6) Same-game pairs of streak legs (streak 5+, 70-98c, different players)
+  teammates  pairs=22759  both won 83.6%  if independent 83.6%  product of prices 85.4%
+  opponents  pairs=24067  both won 84.3%  if independent 84.3%  product of prices 85.6%
+
+49 buckets/cuts examined; at 95% ranges, about 1 in 20 would look 'significant' by chance.

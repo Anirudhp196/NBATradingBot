@@ -19,21 +19,38 @@ def get_json(url, ttl=0, tries=4):
     if ttl and os.path.exists(path) and time.time() - os.path.getmtime(path) < ttl:
         with open(path) as f:
             return json.load(f)
+    data = json.loads(_fetch(url, "application/json", tries))
+    if ttl:
+        os.makedirs(CACHE, exist_ok=True)
+        with open(path, "w") as f:
+            json.dump(data, f)
+    return data
+
+
+def get_text(url, ttl=0, tries=4):
+    """GET a text page (HTML), cached like get_json."""
+    path = os.path.join(CACHE, hashlib.sha1(url.encode()).hexdigest() + ".txt")
+    if ttl and os.path.exists(path) and time.time() - os.path.getmtime(path) < ttl:
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    text = _fetch(url, "text/html", tries).decode("utf-8", "replace")
+    if ttl:
+        os.makedirs(CACHE, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+    return text
+
+
+def _fetch(url, accept, tries):
     err = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={
-                "User-Agent": UA, "Accept": "application/json", "Accept-Encoding": "gzip"})
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept, "Accept-Encoding": "gzip"})
             with urllib.request.urlopen(req, timeout=30, context=_CTX) as r:
                 raw = r.read()
                 if r.headers.get("Content-Encoding") == "gzip":
                     raw = gzip.decompress(raw)
-            data = json.loads(raw)
-            if ttl:
-                os.makedirs(CACHE, exist_ok=True)
-                with open(path, "w") as f:
-                    json.dump(data, f)
-            return data
+            return raw
         except urllib.error.HTTPError as e:
             err = e
             if e.code in (429, 500, 502, 503, 504):

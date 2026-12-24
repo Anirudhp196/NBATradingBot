@@ -80,9 +80,11 @@ def props(sport_cfg, event_id):
         page += 1
 
 
-def gamelog(sport_cfg, athlete_id):
-    """This season's regular-season games, newest first: [{date, opp, stats{name: float}}]."""
-    d = get_json(f"{WEB}{sport_cfg['espn']}/athletes/{athlete_id}/gamelog", ttl=3600)
+def gamelog(sport_cfg, athlete_id, season=None):
+    """Regular-season games, newest first: [{date, opp, stats{name: float}}]. This season unless
+    `season` (ESPN's id: the year the season ends) is given; past seasons are cached a week."""
+    url = f"{WEB}{sport_cfg['espn']}/athletes/{athlete_id}/gamelog" + (f"?season={season}" if season else "")
+    d = get_json(url, ttl=7 * 86400 if season else 3600)
     names, meta, games = d.get("names", []), d.get("events", {}), []
     for st in d.get("seasonTypes", []):
         if "Regular" not in st.get("displayName", ""):

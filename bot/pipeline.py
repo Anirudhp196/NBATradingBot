@@ -144,7 +144,8 @@ def build(sport="nba", date=None):
                 if pq:
                     leg["alt"]["polymarket_us"] = pq
                 anchored = lad["line"] is not None       # two-sided main line exists for this player
-                leg["verdict"] = ("bet" if leg["usable"] and anchored and leg["ev"] >= C.MIN_EDGE
+                cheap = price < C.MIN_BET_PRICE          # owner's floor: no buys, taken or resting, below it
+                leg["verdict"] = ("pass" if cheap else "bet" if leg["usable"] and anchored and leg["ev"] >= C.MIN_EDGE
                                   else "rest" if two_sided and anchored and mk > best_bid and f >= 0.5 else "pass")
                 legs.append(leg)
                 logs_needed.add(aid)
@@ -177,7 +178,7 @@ def build(sport="nba", date=None):
                          "avg_roi_usable": round(sum(l["roi"] for l in usable) / len(usable), 4) if usable else None,
                          "pm_matched": sum(bool(l["alt"]) for l in legs),
                          "parlay_bets": n_value},
-             "config": {"taker_fee": C.TAKER_FEE, "min_edge": C.MIN_EDGE, "maker_margin": C.MAKER_MARGIN,
+             "config": {"taker_fee": C.TAKER_FEE, "min_edge": C.MIN_EDGE, "min_bet_price": C.MIN_BET_PRICE, "maker_margin": C.MAKER_MARGIN,
                         "min_size": C.MIN_SIZE, "parlay_min_p": C.PARLAY_MIN_P,
                         "bankroll": C.PAPER_BANKROLL, "kelly_fraction": C.KELLY_FRACTION,
                         "max_stake_pct": C.MAX_STAKE_PCT, "log_before_min": C.PAPER_LOG_BEFORE_MIN}}
