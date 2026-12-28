@@ -256,6 +256,10 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
   traces (fills 16 of them: 10 of the 11 real fills and 6 that did not fill; 0.15 s would fill 29, 0.25 s 15). A 3-minute
   trial in a scratch folder before that saw one gap, which the plan skipped (best offer above the cap), as the real test
   would have. Paper trades split by chance and time left, and the venue comparison, are in §3.
+  To 13:50 ET 12-28 (`crypto fast sim`): 581 tries, 144 filled (24.8%, against 5% for the 215 real orders, so the rule
+  probably fills too easily), 143 settled, won 67 where Kalshi's prices expected 77.6 and Polymarket's 68.8: −$1.53,
+  −6.2% at $0.20 a bet (+7.4% valued at Kalshi's chance, −5.0% for $10 at the same limit). The results followed
+  Polymarket's price, not Kalshi's; some of those signals came from a Kalshi book running behind (below, three venues).
 - **Three venues: Gemini next to Kalshi and Polymarket** (owner's request ~16:40 ET 2026-12-25: arbitrage, following the
   leader with Gemini, and "is there enough liquidity"; ~16:50: "Do in depth research ... don't stop running"; told: no
   Gemini account is needed to research, its market data is public; trading there would need one and the owner's go).
@@ -268,6 +272,18 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
   are the real test's sub-second gaps again, and would also need Kalshi orders (the owner keeps Kalshi to price reads).
   The fast tab shows it (the owner's UI server, process 92367 since 17:13 ET, has the section; a crash on a gap whose
   Gemini book had one side empty was fixed ~20:40 ET 12-25 and needs that server restarted).
+  **Our Kalshi book falls behind at busy moments (found 2026-12-28 ~14:00 ET).** By 13:57 ET 12-28 `arbs.jsonl` held
+  22,136 stretches (12-25 16:49 on), 1,182 of them Kalshi–Polymarket lasting 1 s+, worth $8,916 at their best: far more
+  than the first 16 minutes. 119 of the 1,182 ($2,916) came while the recorder's Polymarket feed was over 1 s behind its
+  `transactTime` (up to 24 s). For the 12 largest with Gemini nearer Polymarket, Kalshi's public trade prints during the
+  stretch (`/markets/trades`, paged) sat at Polymarket's and Gemini's price in 11, while our Kalshi book was 5–20 pts
+  off (e.g. 12-27 11:40:21 BTC: our Kalshi mid 0.555, Kalshi printed 465 trades at a median 0.36, Polymarket 0.415,
+  Gemini 0.48); the fast recorder's own Kalshi connection showed the same stale 0.555 and 0.565 at two of them. So the
+  long "arbitrage" stretches are mostly our Kalshi feed (or Polymarket's) running behind, not prices one could trade,
+  and the same can make fast-recorder gaps (paper trades, simulated and real orders) that were not there. The old
+  checks (feed spoke within 2 s, book changed within 2 s) pass during a backlog, because late messages keep arriving.
+  Kalshi also closed this recorder's feed twice at 13:46 ET 12-28, just after the Mac woke ("WebSocket server delivery
+  exceeded 15 seconds"). The fix (each feed's delay against the venue's own timestamps) is in §4.
 - **Sweep of every Kalshi category, and copying Polymarket's top traders** (owner's request 2026-12-25 evening: "run the
   sweep across all Kalshi categories and do in depth research with specific sub agents tackling each individual thing",
   and "a subagent that simply just copies the top traders on Polymarket and follows their trades"; done as a paper test,
@@ -276,9 +292,13 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
   against their output files, outside sources not re-read. No edge a taker can trade now; the leads are in §3. Two
   recorders came from it: `research/sweep/pinnacle_lag/record.py` (Christmas NBA/NFL games; finished 01:08 ET 12-26 and
   analysed, `analysis_full.txt`) and, still running detached, the copy follower
-  `research/sweep/copy_traders/forward.py` (process 253, paper, 20 wallets polled every 90 s; `forward.py report`; stop
-  with `touch research/sweep/copy_traders/forward/STOP`). The owner had every recorder caffeinated (~19:00 ET 12-25) and took that off at ~21:35 ET. Some
-  data files there are large (mentions `candles.jsonl` 46 MB, sports_other `data/` 155 MB); there is no `.gitignore`.
+  `research/sweep/copy_traders/forward.py` (process 253, paper, 20 wallets polled every 90 s; `forward.py report`, slow:
+  it fetches prices for every open copy; `forward/summary.json` is rewritten as it runs; stop with `touch
+  research/sweep/copy_traders/forward/STOP`). To 13:57 ET 12-28: 9,360 copies, 8,691 closed, −$9,279 on $88,873
+  (−10.4%), copies a median 248 s after the leader's fill; the 2,171 closed copies of markets also on Polymarket US
+  +$420. The owner had every recorder caffeinated (~19:00 ET 12-25) and took that off at ~21:35 ET. Some data files
+  there are large (mentions `candles.jsonl` 46 MB, sports_other `data/` 155 MB); `.gitignore` keeps the caches and raw
+  downloads out of git (they stay on disk).
 - **Paper tests of the sweep's top three leads** (owner's request ~21:15 ET 2026-12-25: "set up paper tests on the top
   leads"; `bot/leads.py`, rule in §4): `run.py leads start|stop|status|run`, detached since 21:28 ET (process 18002;
   not caffeinated since ~21:35 ET, so it pauses while the Mac sleeps and an entry it reaches 20+ min late is missed). Kalshi public reads only, no key, nothing can send an order. First listing: 13 Rotten
@@ -288,6 +308,8 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
   today's listing rates: Rotten Tomatoes ~2 films a week, so 30–40 films in about 4 months; Trump events ~20 a month,
   50 in 2–3 months; college basketball ~30 qualifying games a week to the season's end in early April (~400), which
   still cannot separate a 2% edge on 1% losses from luck.
+  At 13:50 ET 12-28: Rotten Tomatoes 1 film entered (2 NO buys), 4 missed, 12 waiting (next entry 01-04 10:00 ET);
+  college basketball 8 games entered, 1 buy, 172 waiting; Trump mentions 0 events; nothing settled.
 - **Sports lines, Kalshi against Polymarket US** (owner's request 2026-12-28 ~00:00 ET, after a video on "steam
   chasing" (Corbie, "Automated Ai Sports Betting", 2026-12-18; he sells the odds feed it recommends, says plain
   Pinnacle-following is crowded, shows no numbers for his own bot); `bot/linelag.py`, rule in §4): `run.py lines
@@ -302,8 +324,11 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
   record (paper buys, how many still had the cheap price 0.5 s later, won–lost against Kalshi's expectation, return
   valued at Kalshi's price a minute later and at the result), the same by delay and by kind of signal ("steam", pre /
   live, time of day, edge, league and line type), the latest 40 paper buys and every watched line's prices now. Checked
-  by headless screenshots on the live files (no paper buy yet) and on made-up trades; the owner's UI server must be
-  restarted to show it.
+  by headless screenshots on the live files (no paper buy yet) and on made-up trades; the owner restarted the UI server
+  at 00:45 ET 12-28 (process 96292), which serves it.
+  To 13:53 ET 12-28: 0 paper buys. Of 8,640 best-price changes the two venues' mids sat a median 0.5 pts apart (90th
+  percentile 1.5, 99th 2.0); the best moment, after Polymarket's fee, was +0.8 pts for 1 share, against the 2 the rule
+  needs. The Mac was asleep about 8.3 of the 13.4 h since 00:29 (127 pauses in `loop.log`), so overnight is thin.
   Expectation told to the owner: probably not profitable (prices usually agree within 1–3¢, Polymarket's books are thin,
   the crypto lags were out of reach), but quiet hours could leave a lag of seconds, which an order could reach.
 - **Other markets researched 2026-12-24** (three sub-agents; scripts and results in `research/tennis/`,
@@ -794,8 +819,8 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
 | `tests/` | `python3 -m unittest discover -s tests` (174 tests). `test_linelag.py` covers the sports-lines recorder. `test_leads.py` covers the sweep's paper tests. `test_crossgem.py` covers the three-venue recorder and its report (a gap whose venue has no mid) (Gemini feed, quotes, the arbitrage walk, a loop with fake feeds, no order code). `test_fastsim.py` covers the simulated orders. `test_fastlive.py` covers the real-order test. `test_crossfollow.py` covers the crypto paper test, `test_crossfast.py` the fast recorder and `bot/ws.py`, `test_crosslive.py` its real-order step (fake broker), `test_crosslate.py` the late-window track. `test_safe.py` covers the disciplined parlays, `test_matchup.py` the matchup parlays. `test_trade.py` and `test_paper.py` (pick limits, order settlement) are stdlib only; `test_venues.py` needs `cryptography`. |
 | `web/index.html` | Single-file UI, vanilla JS, no build step. Seven tabs (both crypto tabs use `viewCrypto(fast)`; the fast tab adds `simCard` and `gemCard`, and folds the real-order list; `viewLines` is the sports-lines test); reads `/api/safe`, `/api/matchup`, `/api/crypto`, `/api/crypto_fast`, `/api/crypto_gem`, `/api/lines`, `/api/ledger` (and their `?preview=1`), `/api/slate` for leg detail and the first tip. |
 | `research/sweep/` | The 2026-12-25 category sweep (§3): `common.py` (cached Kalshi reads paced across processes by a lock file, settled markets from both `/markets` and `/historical/markets`, quote and return tables), `series.json` (all 18,356 series with lifetime volume and fees), one folder per sub-agent (`sports_lines`, `sports_other`, `finance`, `long_dated`, `entertainment`, `mentions`, `weather`, `venue_rules`, `pinnacle_lag`, `copy_traders`), each with `RESULTS.md`. Kalshi's `/markets?status=settled` keeps only ~55 days; older markets are at `/historical/markets?series_ticker=` with candles at `/historical/markets/{ticker}/candlesticks` (field `close`, one market a call). |
-| `research/` | `kget.py`, `download_settled.py`, `pull_pregame.py`, `calib2.py`, `findings.json`. Run from inside the folder: download → pull → calib2, each with a series ticker. `score_slate.py YYYYMMDD` (run from anywhere) scores one night's snapshots against results. `pull_box.py` saves every ESPN box score this season to `nba_box.json` (re-run adds new nights; `--odds` backfills the DraftKings spread/total ESPN keeps on each game page); `streaks.py` tests hit streaks the same way; `high_prob.py` tests near-certain legs and parlays across all five stats (needs `{series}_settled.json`/`_pregame.json` for KXNBAPTS/REB/AST/3PT/PRA); `backtest_matchup.py` (needs `nba_box.json`, `KXNBAPRA_settled.json`/`_pregame.json`, `bref_advanced_2027.json`; caches last-season ESPN logs in `prev_logs/`) tests the usage × defence-vs-position × hit-rate rule. `compare_polymarket.py` (run from the project folder while the slate is fresh) compares tonight's Polymarket US ladders, prices and depth with Kalshi's. Downloaded data files there are large (settled file ~40 MB) and there is no `.gitignore`. |
-| `data/` (not code) | `ledger.json` (practice picks), `ledger.backup-2026-12-23.json`, `snapshots/{sport}_{YYYYMMDD}.jsonl` (every leg at every build; the input for closing-line value and vig refits), `slates/`, `cache/` (HTTP cache, safe to delete), `trade/{mode}.jsonl` (order journal; never edit by hand, it is how resends are prevented), `trade/KILL` (kill switch, if present), `safe_parlays.json` (disciplined parlays and results), `matchup_parlays.json` (matchup parlays, legs and nightly checks), `positions.json` (Basketball-Reference positions), `loop.log` and `server.log` (detached loop and UI server output), `nba_box.json` (season box scores the parlays use; started as a copy of `research/nba_box.json`). |
+| `research/` | `kget.py`, `download_settled.py`, `pull_pregame.py`, `calib2.py`, `findings.json`. Run from inside the folder: download → pull → calib2, each with a series ticker. `score_slate.py YYYYMMDD` (run from anywhere) scores one night's snapshots against results. `pull_box.py` saves every ESPN box score this season to `nba_box.json` (re-run adds new nights; `--odds` backfills the DraftKings spread/total ESPN keeps on each game page); `streaks.py` tests hit streaks the same way; `high_prob.py` tests near-certain legs and parlays across all five stats (needs `{series}_settled.json`/`_pregame.json` for KXNBAPTS/REB/AST/3PT/PRA); `backtest_matchup.py` (needs `nba_box.json`, `KXNBAPRA_settled.json`/`_pregame.json`, `bref_advanced_2027.json`; caches last-season ESPN logs in `prev_logs/`) tests the usage × defence-vs-position × hit-rate rule. `compare_polymarket.py` (run from the project folder while the slate is fresh) compares tonight's Polymarket US ladders, prices and depth with Kalshi's. Downloaded data files there are large (settled file ~40 MB); `.gitignore` keeps the sweep's caches and raw downloads out of git. |
+| `data/` (not code) | `ledger.json` (practice picks), `ledger.backup-2026-12-23.json`, `snapshots/{sport}_{YYYYMMDD}.jsonl` (every leg at every build; the input for closing-line value and vig refits), `slates/`, `cache/` (HTTP cache, safe to delete), `trade/{mode}.jsonl` (order journal; never edit by hand, it is how resends are prevented), `trade/KILL` (kill switch, if present), `safe_parlays.json` (disciplined parlays and results), `matchup_parlays.json` (matchup parlays, legs and nightly checks), `positions.json` (Basketball-Reference positions), `loop.log` and `server.log` (detached loop and UI server output), `nba_box.json` (season box scores the parlays use; started as a copy of `research/nba_box.json`). Not in git (`.gitignore`, kept on disk): `cache/`, `snapshots/`, every `snapshots_*` and `moves_*`, `crypto_gem/gaps.jsonl` and `arbs.jsonl`, logs, `PID` / `STOP` / `KILL` / `LIVE` files, `lines/latest.json`. |
 
 Slate leg fields: `id` (`ticker:side`), `ticker`, `side` (yes/no), `label`, `player`,
 `aid` (ESPN athlete id), `team`, `injury`, `game`, `game_id`, `start`, `stat`, `k`,
@@ -808,6 +833,14 @@ The NO side of a rung is priced as `1 − yes_bid` on both venues.
 Conventions: Python 3.11, standard library plus `certifi`; `cryptography` is imported
 only by `bot/trade/auth.py` for real venues. Keys never inside the project folder. Keep
 tunables in `config.py`; comments explain why, not what.
+
+Git: GitHub `origin` = `Anirudhp196/NBATradingBot`, branch `main` (the work of 12-24 to 12-28 was committed on
+`recorders-and-research` in 7 parts on 2026-12-28 and fast-forwarded into `main`). `.gitignore` (2026-12-28) keeps out
+caches (`data/cache/`, `research/sweep/cache/` 1.1 GB, the sweep's page caches), `__pycache__`, logs and run-time files,
+raw recorder readings and the sweep's raw downloads (one was 126 MB, over GitHub's 100 MB limit); those were untracked,
+not deleted. Small result records (ledgers, parlays, order journals, `follow.json`, `sim.json`, leads' state) are
+committed; running recorders keep changing them, so they show as modified between commits. Before committing, check
+that nothing large or secret is staged: `git add -A` once staged 2.2 GB here.
 
 ## 6. External endpoints and gotchas
 
