@@ -107866,7 +107866,7 @@
    "30": -0.07,
    "60": 0.05
   },
-  "status": "open",
+  "status": "won",
   "stake": 10.0,
   "plan": {
    "side": "up",
@@ -107876,6 +107876,39 @@
    "count": 6,
    "est_fee": 0.08,
    "est_cost": 4.52
+  },
+  "won": true,
+  "pnl": {
+   "0": {
+    "app": 3.3035,
+    "app_cost": 10.0,
+    "api": 3.4097,
+    "api_cost": 9.8938
+   },
+   "5": {
+    "app": 3.3035,
+    "app_cost": 10.0,
+    "api": 3.4097,
+    "api_cost": 9.8938
+   },
+   "10": {
+    "app": 3.3035,
+    "app_cost": 10.0,
+    "api": 3.4097,
+    "api_cost": 9.8938
+   },
+   "30": {
+    "app": 1.9583,
+    "app_cost": 10.0,
+    "api": 2.0298,
+    "api_cost": 9.9285
+   },
+   "60": {
+    "app": 2.9765,
+    "app_cost": 10.0,
+    "api": 3.075,
+    "api_cost": 9.9015
+   }
   }
  },
  {
@@ -107935,7 +107968,7 @@
    "30": -0.06,
    "60": 0.03
   },
-  "status": "open",
+  "status": "won",
   "stake": 10.0,
   "plan": {
    "side": "up",
@@ -107945,6 +107978,39 @@
    "count": 6,
    "est_fee": 0.07,
    "est_cost": 4.87
+  },
+  "won": true,
+  "pnl": {
+   "0": {
+    "app": 2.3724,
+    "app_cost": 10.0,
+    "api": 2.4555,
+    "api_cost": 9.9169
+   },
+   "5": {
+    "app": 2.3724,
+    "app_cost": 10.0,
+    "api": 2.4555,
+    "api_cost": 9.9169
+   },
+   "10": {
+    "app": 1.1016,
+    "app_cost": 10.0,
+    "api": 1.1456,
+    "api_cost": 9.956
+   },
+   "30": {
+    "app": 1.1016,
+    "app_cost": 10.0,
+    "api": 1.1456,
+    "api_cost": 9.956
+   },
+   "60": {
+    "app": 1.6989,
+    "app_cost": 10.0,
+    "api": 1.7625,
+    "api_cost": 9.9364
+   }
   }
  },
  {
@@ -108004,7 +108070,7 @@
    "30": 0.005,
    "60": 0.0
   },
-  "status": "open",
+  "status": "won",
   "stake": 10.0,
   "plan": {
    "side": "down",
@@ -108014,6 +108080,39 @@
    "count": 11,
    "est_fee": 0.18,
    "est_cost": 4.69
+  },
+  "won": true,
+  "pnl": {
+   "0": {
+    "app": 13.4522,
+    "app_cost": 10.0,
+    "api": 13.6801,
+    "api_cost": 9.7721
+   },
+   "5": {
+    "app": 13.4522,
+    "app_cost": 10.0,
+    "api": 13.6801,
+    "api_cost": 9.7721
+   },
+   "10": {
+    "app": 13.4522,
+    "app_cost": 10.0,
+    "api": 13.6801,
+    "api_cost": 9.7721
+   },
+   "30": {
+    "app": 10.0642,
+    "app_cost": 10.0044,
+    "api": 10.2668,
+    "api_cost": 9.8018
+   },
+   "60": {
+    "app": 11.293,
+    "app_cost": 9.707,
+    "api": 11.5021,
+    "api_cost": 9.4979
+   }
   }
  },
  {
@@ -108073,7 +108172,7 @@
    "30": -0.035,
    "60": 0.07
   },
-  "status": "open",
+  "status": "lost",
   "stake": 10.0,
   "plan": {
    "side": "down",
@@ -108083,6 +108182,307 @@
    "count": 17,
    "est_fee": 0.23,
    "est_cost": 4.82
+  },
+  "won": false,
+  "pnl": {
+   "0": {
+    "app": -10.0,
+    "app_cost": 10.0,
+    "api": -9.7229,
+    "api_cost": 9.7229
+   },
+   "5": {
+    "app": -10.0,
+    "app_cost": 10.0,
+    "api": -9.7229,
+    "api_cost": 9.7229
+   },
+   "10": {
+    "app": -10.0,
+    "app_cost": 10.0,
+    "api": -9.7229,
+    "api_cost": 9.7229
+   },
+   "30": {
+    "app": -9.9993,
+    "app_cost": 9.9993,
+    "api": -9.7842,
+    "api_cost": 9.7842
+   },
+   "60": {
+    "app": -10.0,
+    "app_cost": 10.0,
+    "api": -9.7792,
+    "api_cost": 9.7792
+   }
+  }
+ },
+ {
+  "id": "KXBTC15M-26DEC281430-30",
+  "tk": "KXBTC15M-26DEC281430-30",
+  "coin": "btc",
+  "slug": "cpc-btc-updown-15m-2026-12-28-1915z",
+  "close": 1798486200.0,
+  "strike": 48420.9,
+  "t_signal": 1798485360.9,
+  "side": "down",
+  "k_mid": 0.535,
+  "pm_mid": 0.635,
+  "gap": -0.1,
+  "left_s": 839,
+  "fills": {
+   "0": {
+    "price": 0.37,
+    "shares": 25.2754,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485360.9
+   },
+   "5": {
+    "price": 0.45,
+    "shares": 20.9545,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485365.9
+   },
+   "10": {
+    "price": 0.45,
+    "shares": 20.9545,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485370.9
+   },
+   "30": {
+    "price": 0.45,
+    "shares": 20.9545,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485390.9
+   },
+   "60": {
+    "price": 0.32,
+    "shares": 29.0752,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485420.9
+   }
+  },
+  "gap_after": {
+   "0": -0.1,
+   "5": 0.01,
+   "10": 0.08,
+   "30": 0.12,
+   "60": 0.01
+  },
+  "status": "open",
+  "stake": 10.0,
+  "plan": {
+   "side": "down",
+   "best": 0.37,
+   "kalshi_p": 0.465,
+   "limit": 0.38,
+   "count": 12,
+   "est_fee": 0.2,
+   "est_cost": 4.76
+  }
+ },
+ {
+  "id": "KXETH15M-26DEC281430-30",
+  "tk": "KXETH15M-26DEC281430-30",
+  "coin": "eth",
+  "slug": "cpceth-eth-updown-15m-2026-12-28-1915z",
+  "close": 1798486200.0,
+  "strike": 1540.33,
+  "t_signal": 1798485372.1,
+  "side": "up",
+  "k_mid": 0.675,
+  "pm_mid": 0.605,
+  "gap": 0.07,
+  "left_s": 828,
+  "fills": {
+   "0": {
+    "price": 0.61,
+    "shares": 15.7191,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485372.1
+   },
+   "5": {
+    "price": 0.61,
+    "shares": 15.7191,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485377.1
+   },
+   "10": {
+    "price": 0.69,
+    "shares": 14.0148,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485382.1
+   },
+   "30": {
+    "price": 0.69,
+    "shares": 14.0148,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485402.1
+   },
+   "60": {
+    "price": 0.8126,
+    "shares": 12.0581,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485432.2
+   }
+  },
+  "gap_after": {
+   "0": 0.07,
+   "5": 0.09,
+   "10": 0.02,
+   "30": 0.14,
+   "60": 0.09
+  },
+  "status": "open",
+  "stake": 10.0,
+  "plan": {
+   "side": "up",
+   "best": 0.61,
+   "kalshi_p": 0.675,
+   "limit": 0.62,
+   "count": 7,
+   "est_fee": 0.11,
+   "est_cost": 4.45
+  }
+ },
+ {
+  "id": "KXSOL15M-26DEC281430-30",
+  "tk": "KXSOL15M-26DEC281430-30",
+  "coin": "sol",
+  "slug": "cpcsol-sol-updown-15m-2026-12-28-1915z",
+  "close": 1798486200.0,
+  "strike": 58.9885,
+  "t_signal": 1798485428.45,
+  "side": "up",
+  "k_mid": 0.745,
+  "pm_mid": 0.69,
+  "gap": 0.055,
+  "left_s": 772,
+  "fills": {
+   "0": {
+    "price": 0.7,
+    "shares": 13.8293,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485428.5
+   },
+   "5": {
+    "price": 0.7,
+    "shares": 13.8293,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485433.4
+   },
+   "10": {
+    "price": 0.7,
+    "shares": 13.8293,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485438.4
+   },
+   "30": {
+    "price": 0.8233,
+    "shares": 11.9149,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485458.4
+   },
+   "60": {
+    "price": 0.8674,
+    "shares": 11.3635,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485488.5
+   }
+  },
+  "gap_after": {
+   "0": 0.055,
+   "5": 0.105,
+   "10": 0.125,
+   "30": 0.01,
+   "60": -0.02
+  },
+  "status": "open",
+  "stake": 10.0,
+  "plan": {
+   "side": "up",
+   "best": 0.7,
+   "kalshi_p": 0.745,
+   "limit": 0.71,
+   "count": 6,
+   "est_fee": 0.09,
+   "est_cost": 4.35
+  }
+ },
+ {
+  "id": "KXXRP15M-26DEC281430-30",
+  "tk": "KXXRP15M-26DEC281430-30",
+  "coin": "xrp",
+  "slug": "cpcxrp-xrp-updown-15m-2026-12-28-1915z",
+  "close": 1798486200.0,
+  "strike": 0.7612,
+  "t_signal": 1798485464.7,
+  "side": "up",
+  "k_mid": 0.745,
+  "pm_mid": 0.645,
+  "gap": 0.1,
+  "left_s": 735,
+  "fills": {
+   "0": {
+    "price": 0.66,
+    "shares": 14.6053,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485464.7
+   },
+   "5": {
+    "price": 0.66,
+    "shares": 14.6053,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485469.7
+   },
+   "10": {
+    "price": 0.66,
+    "shares": 14.6053,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485474.7
+   },
+   "30": {
+    "price": 0.6777,
+    "shares": 14.2511,
+    "cost": 10.0,
+    "full": true,
+    "t": 1798485494.7
+   }
+  },
+  "gap_after": {
+   "0": 0.1,
+   "5": 0.07,
+   "10": 0.02,
+   "30": -0.16
+  },
+  "status": "open",
+  "stake": 10.0,
+  "plan": {
+   "side": "up",
+   "best": 0.66,
+   "kalshi_p": 0.745,
+   "limit": 0.67,
+   "count": 7,
+   "est_fee": 0.11,
+   "est_cost": 4.8
   }
  }
 ]
