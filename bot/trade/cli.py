@@ -100,6 +100,14 @@ def _tips():
                               for g in espn.slate(C.SPORTS["nba"]) if g["state"] == "pre") if t > now)
 
 
+def _sleep(seconds):
+    """Wait by the wall clock in steps of at most 60 s: one long time.sleep stops counting while the Mac
+    sleeps, so a 30-minute wait could end hours late and miss the logging time."""
+    end = time.time() + seconds
+    while (left := end - time.time()) > 0:
+        time.sleep(min(60, left))
+
+
 def _loop(mode, argv):
     every = float(argv[argv.index("--every") + 1]) if "--every" in argv else 10
     start_before = float(argv[argv.index("--start-before") + 1]) if "--start-before" in argv else 180
@@ -113,7 +121,7 @@ def _loop(mode, argv):
         if wait > 0:                      # nothing worth recording yet; re-check the schedule every 30 min
             print(f"{dt.datetime.now():%H:%M} first tip {dt.datetime.fromtimestamp(tips[0]):%H:%M}; "
                   f"cycles start {start_before:.0f} min before it")
-            time.sleep(min(wait, 1800))
+            _sleep(min(wait, 1800))
             continue
         slate = _cycle(mode, argv)
         if time.time() >= tips[0] - log_before * 60:
@@ -136,7 +144,7 @@ def _loop(mode, argv):
             except Exception as e:
                 print(f"matchup parlays not logged: {type(e).__name__}: {e}")
         sys.stdout.flush()
-        time.sleep(every * 60)
+        _sleep(every * 60)
 
 
 def _status(mode):
