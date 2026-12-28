@@ -1,0 +1,155 @@
+Kalshi-history base rate alone, all settled markets with 3+ earlier listings of the word by the same speaker
+  briefings     n   1107  Brier 0.2073  YES rate 0.379  | 0-20%: 8% (n 283)  20-40%: 29% (n 170)  40-60%: 43% (n 244)  60-80%: 48% (n 209)  80-100%: 70% (n 201)
+  earnings      n    962  Brier 0.2132  YES rate 0.497  | 0-20%: 12% (n 169)  20-40%: 37% (n 191)  40-60%: 35% (n 77)  60-80%: 53% (n 220)  80-100%: 80% (n 305)
+  entertainment n   1502  Brier 0.2063  YES rate 0.367  | 0-20%: 17% (n 411)  20-40%: 32% (n 432)  40-60%: 37% (n 282)  60-80%: 52% (n 187)  80-100%: 76% (n 190)
+  politicians   n   6555  Brier 0.2193  YES rate 0.423  | 0-20%: 14% (n 1314)  20-40%: 34% (n 1405)  40-60%: 48% (n 1788)  60-80%: 58% (n 1407)  80-100%: 71% (n 641)
+  sports        n  17886  Brier 0.1848  YES rate 0.484  | 0-20%: 10% (n 3452)  20-40%: 33% (n 3380)  40-60%: 51% (n 4493)  60-80%: 67% (n 3935)  80-100%: 87% (n 2626)
+  trump_live    n   8411  Brier 0.2246  YES rate 0.428  | 0-20%: 12% (n 1208)  20-40%: 34% (n 2052)  40-60%: 49% (n 2691)  60-80%: 58% (n 2079)  80-100%: 64% (n 381)
+  tv_news       n   2442  Brier 0.2332  YES rate 0.429  | 0-20%: 16% (n 529)  20-40%: 37% (n 528)  40-60%: 49% (n 568)  60-80%: 59% (n 597)  80-100%: 61% (n 220)
+
+Kalshi-history base rate vs Kalshi's price, same markets (candle sample), spread <= 6c
+ horizon S-1h
+  ALL: 1334 markets, 399 events, YES rate 0.453, mean mid 0.498, mean base 0.477
+    Brier, all: Kalshi mid 0.1606   base rate 0.2081
+    second half (n 667): Kalshi mid 0.1634   base 0.2121   blend fitted on first half 0.1639   (weights: const -0.31, logit mid +1.12, logit base +0.11)
+    NO taker when base < bid - 0.10        n   398 events  203  avg px 0.321  won 0.382  return  +14.6% [+3.3, +26.8]  halves +12.2% / +17.1%
+    YES taker when base > ask + 0.10       n   315 events  181  avg px 0.328  won 0.289  return  -15.1% [-26.8, -4.0]  halves -18.0% / -12.4%
+    NO taker, all (reference)              n  1334 events  399  avg px 0.514  won 0.547  return   +4.1% [+0.1, +8.3]  halves +5.3% / +2.9%
+    YES taker, all (reference)             n  1334 events  399  avg px 0.511  won 0.453  return  -13.3% [-17.5, -9.3]  halves -14.2% / -12.5%
+  briefings: 89 markets, 35 events, YES rate 0.404, mean mid 0.470, mean base 0.486
+    Brier, all: Kalshi mid 0.1406   base rate 0.2134
+    second half (n 47): Kalshi mid 0.1338   base 0.2367   blend fitted on first half 0.1366   (weights: const -0.40, logit mid +0.90, logit base +0.16)
+    NO taker when base < bid - 0.10        n    21 events   14  avg px 0.258  won 0.238  return  -11.0% [-56.9, +57.3]  halves +15.7% / -53.7%
+    YES taker when base > ask + 0.10       n    26 events   17  avg px 0.420  won 0.308  return  -29.2% [-59.7, +5.3]  halves -11.5% / -36.7%
+    NO taker, all (reference)              n    89 events   35  avg px 0.539  won 0.596  return   +8.3% [-1.6, +18.3]  halves +7.6% / +9.0%
+    YES taker, all (reference)             n    89 events   35  avg px 0.479  won 0.404  return  -17.3% [-31.8, -6.4]  halves -16.0% / -18.5%
+  earnings: 220 markets, 48 events, YES rate 0.477, mean mid 0.505, mean base 0.546
+    Brier, all: Kalshi mid 0.1631   base rate 0.1937
+    second half (n 111): Kalshi mid 0.1181   base 0.1796   blend fitted on first half 0.1609   (weights: const -0.41, logit mid +0.22, logit base +0.33)
+    NO taker when base < bid - 0.10        n    31 events   21  avg px 0.422  won 0.581  return  +34.0% [-0.9, +72.1]  halves +71.9% / -24.4%
+    YES taker when base > ask + 0.10       n    57 events   35  avg px 0.429  won 0.421  return   -4.7% [-28.4, +21.6]  halves +13.6% / -24.8%
+    NO taker, all (reference)              n   220 events   48  avg px 0.511  won 0.523  return   +0.3% [-8.8, +9.6]  halves +5.1% / -5.0%
+    YES taker, all (reference)             n   220 events   48  avg px 0.521  won 0.477  return  -10.1% [-19.5, -1.3]  halves -15.9% / -5.0%
+  entertainment: 43 markets, 22 events, YES rate 0.372, mean mid 0.415, mean base 0.398
+    Brier, all: Kalshi mid 0.1160   base rate 0.2322
+    NO taker when base < bid - 0.10        n    12 events    8  avg px 0.386  won 0.250  return  -37.1% [-100.0, +5.7]  halves -15.8% / -100.0%
+    YES taker when base > ask + 0.10       n    11 events   10  avg px 0.261  won 0.182  return  -33.1% [-100.0, +30.9]  halves -22.3% / -41.3%
+    NO taker, all (reference)              n    43 events   22  avg px 0.597  won 0.628  return   +3.3% [-12.2, +18.9]  halves +2.0% / +4.2%
+    YES taker, all (reference)             n    43 events   22  avg px 0.427  won 0.372  return  -15.1% [-38.6, +5.9]  halves -15.3% / -15.0%
+  politicians: 159 markets, 43 events, YES rate 0.415, mean mid 0.480, mean base 0.442
+    Brier, all: Kalshi mid 0.1584   base rate 0.2110
+    second half (n 97): Kalshi mid 0.1718   base 0.2190   blend fitted on first half 0.1843   (weights: const -0.65, logit mid +1.55, logit base +0.24)
+    NO taker when base < bid - 0.10        n    57 events   22  avg px 0.318  won 0.421  return  +27.5% [-17.8, +80.9]  halves +22.1% / +29.4%
+    YES taker when base > ask + 0.10       n    40 events   20  avg px 0.268  won 0.225  return  -19.3% [-55.9, +14.9]  halves -44.0% / +3.5%
+    NO taker, all (reference)              n   159 events   43  avg px 0.534  won 0.585  return   +7.1% [-9.2, +28.1]  halves +10.9% / +4.9%
+    YES taker, all (reference)             n   159 events   43  avg px 0.494  won 0.415  return  -17.9% [-39.7, -0.4]  halves -20.9% / -15.8%
+  sports: 213 markets, 84 events, YES rate 0.512, mean mid 0.543, mean base 0.509
+    Brier, all: Kalshi mid 0.1672   base rate 0.1755
+    second half (n 107): Kalshi mid 0.1552   base 0.1711   blend fitted on first half 0.1625   (weights: const -0.30, logit mid +0.64, logit base +0.37)
+    NO taker when base < bid - 0.10        n    43 events   33  avg px 0.361  won 0.465  return  +25.0% [-6.5, +54.1]  halves +44.8% / -0.4%
+    YES taker when base > ask + 0.10       n    22 events   19  avg px 0.397  won 0.364  return  -11.5% [-48.1, +27.7]  halves +2.9% / -22.4%
+    NO taker, all (reference)              n   213 events   84  avg px 0.468  won 0.488  return   +1.8% [-7.9, +11.2]  halves +9.5% / -4.9%
+    YES taker, all (reference)             n   213 events   84  avg px 0.554  won 0.512  return   -9.6% [-17.6, -1.5]  halves -14.6% / -4.0%
+  trump_live: 410 markets, 121 events, YES rate 0.420, mean mid 0.479, mean base 0.443
+    Brier, all: Kalshi mid 0.1605   base rate 0.2068
+    second half (n 205): Kalshi mid 0.1357   base 0.1886   blend fitted on first half 0.1314   (weights: const -0.40, logit mid +0.94, logit base +0.35)
+    NO taker when base < bid - 0.10        n   156 events   68  avg px 0.279  won 0.333  return  +14.6% [-2.4, +32.9]  halves +26.2% / +1.7%
+    YES taker when base > ask + 0.10       n   113 events   60  avg px 0.280  won 0.239  return  -18.3% [-39.4, +4.4]  halves -14.2% / -26.6%
+    NO taker, all (reference)              n   410 events  121  avg px 0.532  won 0.580  return   +6.7% [+0.9, +13.9]  halves +8.7% / +4.9%
+    YES taker, all (reference)             n   410 events  121  avg px 0.490  won 0.420  return  -16.4% [-24.1, -10.0]  halves -18.0% / -14.7%
+  tv_news: 200 markets, 46 events, YES rate 0.500, mean mid 0.528, mean base 0.482
+    Brier, all: Kalshi mid 0.1711   base rate 0.2516
+    second half (n 102): Kalshi mid 0.1744   base 0.2630   blend fitted on first half 0.1736   (weights: const -0.12, logit mid +1.02, logit base +0.05)
+    NO taker when base < bid - 0.10        n    78 events   37  avg px 0.354  won 0.385  return   +5.0% [-18.9, +31.2]  halves +9.0% / -0.4%
+    YES taker when base > ask + 0.10       n    46 events   20  avg px 0.304  won 0.283  return  -10.5% [-42.7, +27.7]  halves +21.0% / -43.5%
+    NO taker, all (reference)              n   200 events   46  avg px 0.486  won 0.500  return   +0.4% [-12.1, +10.6]  halves -1.1% / +1.8%
+    YES taker, all (reference)             n   200 events   46  avg px 0.543  won 0.500  return   -9.9% [-19.2, +1.0]  halves -8.4% / -11.3%
+ horizon S-5min
+  ALL: 1269 markets, 410 events, YES rate 0.455, mean mid 0.491, mean base 0.481
+    Brier, all: Kalshi mid 0.1580   base rate 0.2096
+    second half (n 635): Kalshi mid 0.1544   base 0.2113   blend fitted on first half 0.1546   (weights: const -0.28, logit mid +1.06, logit base +0.12)
+    NO taker when base < bid - 0.10        n   353 events  198  avg px 0.310  won 0.368  return  +14.3% [+2.0, +26.2]  halves +19.9% / +8.2%
+    YES taker when base > ask + 0.10       n   324 events  180  avg px 0.317  won 0.299  return   -9.1% [-20.7, +2.9]  halves -10.1% / -8.2%
+    NO taker, all (reference)              n  1269 events  410  avg px 0.523  won 0.545  return   +2.0% [-2.0, +6.2]  halves +4.2% / -0.1%
+    YES taker, all (reference)             n  1269 events  410  avg px 0.504  won 0.455  return  -11.5% [-15.9, -7.3]  halves -13.2% / -9.8%
+  briefings: 91 markets, 36 events, YES rate 0.396, mean mid 0.456, mean base 0.480
+    Brier, all: Kalshi mid 0.1336   base rate 0.2105
+    second half (n 47): Kalshi mid 0.1299   base 0.2367   blend fitted on first half 0.1285   (weights: const -0.37, logit mid +1.03, logit base +0.09)
+    NO taker when base < bid - 0.10        n    21 events   14  avg px 0.300  won 0.238  return  -23.1% [-60.0, +48.1]  halves +1.5% / -61.0%
+    YES taker when base > ask + 0.10       n    26 events   18  avg px 0.380  won 0.269  return  -31.5% [-63.8, +3.7]  halves +2.1% / -52.4%
+    NO taker, all (reference)              n    91 events   36  avg px 0.554  won 0.604  return   +7.2% [-2.0, +17.8]  halves +6.1% / +8.1%
+    YES taker, all (reference)             n    91 events   36  avg px 0.466  won 0.396  return  -16.9% [-31.8, -5.9]  halves -15.3% / -18.5%
+  earnings: 165 markets, 48 events, YES rate 0.479, mean mid 0.504, mean base 0.537
+    Brier, all: Kalshi mid 0.1503   base rate 0.1904
+    second half (n 94): Kalshi mid 0.1280   base 0.1747   blend fitted on first half 0.1415   (weights: const -0.54, logit mid +0.56, logit base +0.15)
+    NO taker when base < bid - 0.10        n    25 events   19  avg px 0.390  won 0.480  return  +19.6% [-14.9, +57.1]  halves +61.6% / -12.3%
+    YES taker when base > ask + 0.10       n    43 events   28  avg px 0.419  won 0.395  return   -8.1% [-32.1, +19.8]  halves -19.0% / +1.4%
+    NO taker, all (reference)              n   165 events   48  avg px 0.513  won 0.521  return   -0.2% [-10.6, +9.2]  halves +10.8% / -8.9%
+    YES taker, all (reference)             n   165 events   48  avg px 0.520  won 0.479  return   -9.6% [-19.4, +0.2]  halves -21.5% / -0.8%
+  entertainment: only 29 markets, skipped
+  politicians: 166 markets, 48 events, YES rate 0.422, mean mid 0.473, mean base 0.456
+    Brier, all: Kalshi mid 0.1795   base rate 0.2152
+    second half (n 100): Kalshi mid 0.1953   base 0.2172   blend fitted on first half 0.2064   (weights: const -0.65, logit mid +1.23, logit base +0.21)
+    NO taker when base < bid - 0.10        n    50 events   25  avg px 0.321  won 0.420  return  +26.1% [-16.7, +76.7]  halves +34.8% / +20.3%
+    YES taker when base > ask + 0.10       n    44 events   23  avg px 0.284  won 0.295  return   -0.1% [-29.3, +30.1]  halves -35.7% / +32.6%
+    NO taker, all (reference)              n   166 events   48  avg px 0.542  won 0.578  return   +4.4% [-13.3, +25.5]  halves +13.8% / -1.2%
+    YES taker, all (reference)             n   166 events   48  avg px 0.488  won 0.422  return  -15.6% [-38.0, +3.7]  halves -23.2% / -10.1%
+  sports: 198 markets, 84 events, YES rate 0.525, mean mid 0.549, mean base 0.518
+    Brier, all: Kalshi mid 0.1641   base rate 0.1810
+    second half (n 100): Kalshi mid 0.1521   base 0.1786   blend fitted on first half 0.1594   (weights: const -0.25, logit mid +0.75, logit base +0.22)
+    NO taker when base < bid - 0.10        n    36 events   29  avg px 0.315  won 0.417  return  +27.6% [-13.6, +67.8]  halves +63.3% / -11.3%
+    YES taker when base > ask + 0.10       n    21 events   19  avg px 0.417  won 0.381  return  -11.6% [-50.8, +36.4]  halves +8.6% / -25.4%
+    NO taker, all (reference)              n   198 events   84  avg px 0.462  won 0.475  return   +0.2% [-11.2, +10.9]  halves +6.4% / -5.4%
+    YES taker, all (reference)             n   198 events   84  avg px 0.560  won 0.525  return   -8.1% [-17.0, +1.1]  halves -12.1% / -4.0%
+  trump_live: 431 markets, 127 events, YES rate 0.422, mean mid 0.467, mean base 0.445
+    Brier, all: Kalshi mid 0.1508   base rate 0.2068
+    second half (n 216): Kalshi mid 0.1259   base 0.1909   blend fitted on first half 0.1220   (weights: const -0.29, logit mid +1.00, logit base +0.34)
+    NO taker when base < bid - 0.10        n   150 events   69  avg px 0.274  won 0.333  return  +16.5% [-1.5, +34.4]  halves +26.0% / +4.6%
+    YES taker when base > ask + 0.10       n   129 events   63  avg px 0.273  won 0.248  return  -13.0% [-34.2, +5.6]  halves -5.8% / -22.8%
+    NO taker, all (reference)              n   431 events  127  avg px 0.544  won 0.578  return   +4.0% [-1.4, +9.8]  halves +4.7% / +3.3%
+    YES taker, all (reference)             n   431 events  127  avg px 0.479  won 0.422  return  -13.9% [-20.5, -7.6]  halves -14.3% / -13.5%
+  tv_news: 189 markets, 48 events, YES rate 0.508, mean mid 0.512, mean base 0.498
+    Brier, all: Kalshi mid 0.1725   base rate 0.2543
+    second half (n 95): Kalshi mid 0.1777   base 0.2724   blend fitted on first half 0.1799   (weights: const -0.12, logit mid +1.10, logit base +0.03)
+    NO taker when base < bid - 0.10        n    64 events   35  avg px 0.343  won 0.375  return   +5.5% [-14.6, +23.8]  halves +10.9% / -3.9%
+    YES taker when base > ask + 0.10       n    53 events   22  avg px 0.315  won 0.358  return   +9.5% [-24.6, +46.5]  halves +19.3% / +2.0%
+    NO taker, all (reference)              n   189 events   48  avg px 0.504  won 0.492  return   -4.5% [-18.0, +6.0]  halves -1.8% / -7.1%
+    YES taker, all (reference)             n   189 events   48  avg px 0.527  won 0.508  return   -5.7% [-16.4, +6.5]  halves -8.0% / -3.3%
+
+Transcript base rate (govinfo DCPD, 496 spoken documents of 1,500+ words of Trump's speech, 2025-01-20 to 2026-10-26)
+ variant: every spoken document, 60 days before
+  alone, every Trump live market: n 10929  Brier 0.2626  | 0-20%: 31% (n 4931)  20-40%: 44% (n 2698)  40-60%: 53% (n 1686)  60-80%: 63% (n 1317)  80-100%: 68% (n 297)
+  horizon S-1h
+  trump_live, transcript base: 480 markets, 127 events, YES rate 0.421, mean mid 0.481, mean base 0.279
+    Brier, all: Kalshi mid 0.1615   base rate 0.2635
+    second half (n 241): Kalshi mid 0.1374   base 0.2779   blend fitted on first half 0.1396   (weights: const -0.25, logit mid +0.97, logit base +0.18)
+    NO taker when base < bid - 0.10        n   264 events  102  avg px 0.373  won 0.432  return  +11.9% [+2.1, +22.1]  halves +16.0% / +7.0%
+    YES taker when base > ask + 0.10       n    50 events   36  avg px 0.329  won 0.280  return  -18.3% [-46.6, +9.3]  halves -5.8% / -45.1%
+    NO taker, all (reference)              n   480 events  127  avg px 0.531  won 0.579  return   +6.8% [+0.9, +13.4]  halves +10.3% / +3.6%
+    YES taker, all (reference)             n   480 events  127  avg px 0.492  won 0.421  return  -16.5% [-23.5, -10.2]  halves -19.3% / -13.5%
+  horizon S-5min
+  trump_live, transcript base: 506 markets, 131 events, YES rate 0.419, mean mid 0.471, mean base 0.278
+    Brier, all: Kalshi mid 0.1555   base rate 0.2574
+    second half (n 254): Kalshi mid 0.1344   base 0.2636   blend fitted on first half 0.1313   (weights: const -0.15, logit mid +0.99, logit base +0.19)
+    NO taker when base < bid - 0.10        n   272 events   98  avg px 0.378  won 0.438  return  +11.9% [+1.9, +22.4]  halves +12.0% / +11.8%
+    YES taker when base > ask + 0.10       n    56 events   40  avg px 0.278  won 0.268  return   -7.9% [-34.0, +22.8]  halves +4.4% / -37.4%
+    NO taker, all (reference)              n   506 events  131  avg px 0.540  won 0.581  return   +5.3% [+0.4, +10.8]  halves +6.5% / +4.1%
+    YES taker, all (reference)             n   506 events  131  avg px 0.483  won 0.419  return  -15.3% [-21.3, -9.8]  halves -16.4% / -14.2%
+ variant: same kind of event (rally, interview, press, address, roundtable, remarks), 120 days before; else every document, 60 days
+  alone, every Trump live market: n 10929  Brier 0.2601  | 0-20%: 30% (n 4914)  20-40%: 45% (n 2674)  40-60%: 54% (n 1738)  60-80%: 64% (n 1321)  80-100%: 70% (n 282)
+  horizon S-1h
+  trump_live, transcript base: 480 markets, 127 events, YES rate 0.421, mean mid 0.481, mean base 0.285
+    Brier, all: Kalshi mid 0.1615   base rate 0.2632
+    second half (n 241): Kalshi mid 0.1374   base 0.2743   blend fitted on first half 0.1403   (weights: const -0.26, logit mid +0.98, logit base +0.17)
+    NO taker when base < bid - 0.10        n   253 events   98  avg px 0.360  won 0.407  return   +9.1% [-2.7, +20.9]  halves +17.1% / -1.4%
+    YES taker when base > ask + 0.10       n    54 events   37  avg px 0.314  won 0.259  return  -20.7% [-48.6, +4.9]  halves -5.8% / -49.8%
+    NO taker, all (reference)              n   480 events  127  avg px 0.531  won 0.579  return   +6.8% [+0.9, +13.4]  halves +10.3% / +3.6%
+    YES taker, all (reference)             n   480 events  127  avg px 0.492  won 0.421  return  -16.5% [-23.5, -10.2]  halves -19.3% / -13.5%
+  horizon S-5min
+  trump_live, transcript base: 506 markets, 131 events, YES rate 0.419, mean mid 0.471, mean base 0.283
+    Brier, all: Kalshi mid 0.1555   base rate 0.2575
+    second half (n 254): Kalshi mid 0.1344   base 0.2606   blend fitted on first half 0.1315   (weights: const -0.17, logit mid +0.99, logit base +0.17)
+    NO taker when base < bid - 0.10        n   273 events   96  avg px 0.371  won 0.425  return  +10.9% [-0.6, +22.2]  halves +13.6% / +7.6%
+    YES taker when base > ask + 0.10       n    60 events   41  avg px 0.276  won 0.250  return  -13.2% [-39.8, +15.6]  halves +5.9% / -49.6%
+    NO taker, all (reference)              n   506 events  131  avg px 0.540  won 0.581  return   +5.3% [+0.4, +10.8]  halves +6.5% / +4.1%
+    YES taker, all (reference)             n   506 events  131  avg px 0.483  won 0.419  return  -15.3% [-21.3, -9.8]  halves -16.4% / -14.2%

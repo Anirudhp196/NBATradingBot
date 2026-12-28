@@ -1,0 +1,3984 @@
+{
+ "series": "KXBTC",
+ "mode": "strike",
+ "underlying": "BTC:1m",
+ "markets": 1939,
+ "events": 54,
+ "days": 54,
+ "first": "2026-11-02",
+ "last": "2026-12-25",
+ "horizons": {
+  "60": {
+   "quotes": 365,
+   "no_quote": 144,
+   "wide": 1430,
+   "cells": [
+    {
+     "side": "YES taker",
+     "band": "0.02-0.10",
+     "n": 186,
+     "groups": 54,
+     "avg_price": 0.0412,
+     "win_rate": 0.0323,
+     "roi": -0.2654,
+     "ci90": [
+      -0.6479,
+      0.2459
+     ],
+     "half1": -0.4944,
+     "half2": -0.0504,
+     "events": 54
+    },
+    {
+     "side": "YES taker",
+     "band": "0.10-0.20",
+     "n": 70,
+     "groups": 41,
+     "avg_price": 0.1411,
+     "win_rate": 0.1,
+     "roi": -0.3314,
+     "ci90": [
+      -0.6537,
+      0.0388
+     ],
+     "half1": 0.0079,
+     "half2": -0.637,
+     "events": 41
+    },
+    {
+     "side": "YES taker",
+     "band": "0.20-0.30",
+     "n": 48,
+     "groups": 30,
+     "avg_price": 0.2475,
+     "win_rate": 0.2292,
+     "roi": -0.1202,
+     "ci90": [
+      -0.4686,
+      0.272
+     ],
+     "half1": -0.1988,
+     "half2": -0.0418,
+     "events": 30
+    },
+    {
+     "side": "YES taker",
+     "band": "0.30-0.45",
+     "n": 43,
+     "groups": 32,
+     "avg_price": 0.3542,
+     "win_rate": 0.4419,
+     "roi": 0.1939,
+     "ci90": [
+      -0.1213,
+      0.5168
+     ],
+     "half1": -0.0996,
+     "half2": 0.4742,
+     "events": 32
+    },
+    {
+     "side": "YES taker",
+     "band": "0.45-0.55",
+     "n": 9,
+     "groups": 8,
+     "avg_price": 0.4778,
+     "win_rate": 0.1111,
+     "roi": -0.7756,
+     "ci90": [
+      -1.0,
+      -0.4527
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 8
+    },
+    {
+     "side": "YES taker",
+     "band": "0.55-0.70",
+     "n": 3,
+     "groups": 3,
+     "avg_price": 0.5867,
+     "win_rate": 0.6667,
+     "roi": 0.1046,
+     "ci90": [
+      -0.4708,
+      0.7324
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 3
+    },
+    {
+     "side": "YES taker",
+     "band": "0.70-0.80",
+     "n": 5,
+     "groups": 5,
+     "avg_price": 0.74,
+     "win_rate": 0.6,
+     "roi": -0.2036,
+     "ci90": [
+      -0.7318,
+      0.3072
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "YES taker",
+     "band": "0.80-0.90",
+     "n": 1,
+     "groups": 1,
+     "avg_price": 0.84,
+     "win_rate": 1.0,
+     "roi": 0.1773,
+     "ci90": [
+      0.1773,
+      0.1773
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 1
+    },
+    {
+     "side": "NO taker",
+     "band": "0.10-0.20",
+     "n": 1,
+     "groups": 1,
+     "avg_price": 0.2,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 1
+    },
+    {
+     "side": "NO taker",
+     "band": "0.20-0.30",
+     "n": 3,
+     "groups": 3,
+     "avg_price": 0.2633,
+     "win_rate": 0.3333,
+     "roi": 0.2038,
+     "ci90": [
+      -1.0,
+      1.4378
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 3
+    },
+    {
+     "side": "NO taker",
+     "band": "0.30-0.45",
+     "n": 3,
+     "groups": 3,
+     "avg_price": 0.33,
+     "win_rate": 0.6667,
+     "roi": 0.93,
+     "ci90": [
+      -0.035,
+      1.895
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 3
+    },
+    {
+     "side": "NO taker",
+     "band": "0.45-0.55",
+     "n": 7,
+     "groups": 7,
+     "avg_price": 0.5071,
+     "win_rate": 0.5714,
+     "roi": 0.0893,
+     "ci90": [
+      -0.4478,
+      0.6034
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 7
+    },
+    {
+     "side": "NO taker",
+     "band": "0.55-0.70",
+     "n": 30,
+     "groups": 27,
+     "avg_price": 0.6337,
+     "win_rate": 0.5,
+     "roi": -0.2305,
+     "ci90": [
+      -0.445,
+      -0.0035
+     ],
+     "half1": -0.3921,
+     "half2": -0.0648,
+     "events": 27
+    },
+    {
+     "side": "NO taker",
+     "band": "0.70-0.80",
+     "n": 47,
+     "groups": 37,
+     "avg_price": 0.7404,
+     "win_rate": 0.7447,
+     "roi": -0.0121,
+     "ci90": [
+      -0.1437,
+      0.1135
+     ],
+     "half1": 0.037,
+     "half2": -0.0593,
+     "events": 37
+    },
+    {
+     "side": "NO taker",
+     "band": "0.80-0.90",
+     "n": 60,
+     "groups": 46,
+     "avg_price": 0.85,
+     "win_rate": 0.8833,
+     "roi": 0.0285,
+     "ci90": [
+      -0.0435,
+      0.1003
+     ],
+     "half1": 0.0871,
+     "half2": -0.0301,
+     "events": 46
+    },
+    {
+     "side": "NO taker",
+     "band": "0.90-0.95",
+     "n": 48,
+     "groups": 39,
+     "avg_price": 0.9227,
+     "win_rate": 0.9167,
+     "roi": -0.0119,
+     "ci90": [
+      -0.085,
+      0.0546
+     ],
+     "half1": -0.1023,
+     "half2": 0.0786,
+     "events": 39
+    },
+    {
+     "side": "NO taker",
+     "band": "0.95-0.99",
+     "n": 83,
+     "groups": 46,
+     "avg_price": 0.969,
+     "win_rate": 0.9518,
+     "roi": -0.0199,
+     "ci90": [
+      -0.0573,
+      0.0169
+     ],
+     "half1": -0.0209,
+     "half2": -0.0189,
+     "events": 46
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.02-0.10",
+     "n": 186,
+     "groups": 54,
+     "avg_price": 0.0412,
+     "win_rate": 0.0323,
+     "roi": -0.2654,
+     "ci90": [
+      -0.6479,
+      0.2459
+     ],
+     "half1": -0.4944,
+     "half2": -0.0504,
+     "events": 54
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.10-0.20",
+     "n": 71,
+     "groups": 41,
+     "avg_price": 0.142,
+     "win_rate": 0.0986,
+     "roi": -0.3447,
+     "ci90": [
+      -0.6635,
+      0.0246
+     ],
+     "half1": 0.0079,
+     "half2": -0.6504,
+     "events": 41
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.20-0.30",
+     "n": 51,
+     "groups": 32,
+     "avg_price": 0.2484,
+     "win_rate": 0.2353,
+     "roi": -0.1,
+     "ci90": [
+      -0.4622,
+      0.2844
+     ],
+     "half1": -0.2325,
+     "half2": 0.0266,
+     "events": 32
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.30-0.45",
+     "n": 46,
+     "groups": 35,
+     "avg_price": 0.3526,
+     "win_rate": 0.4565,
+     "roi": 0.2389,
+     "ci90": [
+      -0.0561,
+      0.5572
+     ],
+     "half1": 0.0606,
+     "half2": 0.4176,
+     "events": 35
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.45-0.55",
+     "n": 16,
+     "groups": 10,
+     "avg_price": 0.4906,
+     "win_rate": 0.3125,
+     "roi": -0.3849,
+     "ci90": [
+      -0.599,
+      -0.2024
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 10
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.55-0.70",
+     "n": 33,
+     "groups": 30,
+     "avg_price": 0.6294,
+     "win_rate": 0.5152,
+     "roi": -0.2021,
+     "ci90": [
+      -0.4286,
+      -0.0
+     ],
+     "half1": -0.43,
+     "half2": 0.0206,
+     "events": 30
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.70-0.80",
+     "n": 52,
+     "groups": 41,
+     "avg_price": 0.7404,
+     "win_rate": 0.7308,
+     "roi": -0.0305,
+     "ci90": [
+      -0.1551,
+      0.0898
+     ],
+     "half1": -0.031,
+     "half2": -0.0301,
+     "events": 41
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.80-0.90",
+     "n": 61,
+     "groups": 47,
+     "avg_price": 0.8498,
+     "win_rate": 0.8852,
+     "roi": 0.0309,
+     "ci90": [
+      -0.0423,
+      0.1008
+     ],
+     "half1": 0.0871,
+     "half2": -0.0235,
+     "events": 47
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.90-0.95",
+     "n": 48,
+     "groups": 39,
+     "avg_price": 0.9227,
+     "win_rate": 0.9167,
+     "roi": -0.0119,
+     "ci90": [
+      -0.0842,
+      0.055
+     ],
+     "half1": -0.1023,
+     "half2": 0.0786,
+     "events": 39
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.95-0.99",
+     "n": 83,
+     "groups": 46,
+     "avg_price": 0.969,
+     "win_rate": 0.9518,
+     "roi": -0.0199,
+     "ci90": [
+      -0.0578,
+      0.0165
+     ],
+     "half1": -0.0209,
+     "half2": -0.0189,
+     "events": 46
+    },
+    {
+     "side": "YES maker",
+     "band": "0.02-0.10",
+     "n": 120,
+     "groups": 51,
+     "avg_price": 0.0432,
+     "win_rate": 0.05,
+     "roi": 0.1583,
+     "ci90": [
+      -0.5485,
+      0.964
+     ],
+     "half1": 0.1494,
+     "half2": 0.1673,
+     "events": 51
+    },
+    {
+     "side": "YES maker",
+     "band": "0.10-0.20",
+     "n": 67,
+     "groups": 46,
+     "avg_price": 0.1388,
+     "win_rate": 0.1194,
+     "roi": -0.1398,
+     "ci90": [
+      -0.568,
+      0.291
+     ],
+     "half1": -0.1398,
+     "half2": -0.1398,
+     "events": 46
+    },
+    {
+     "side": "YES maker",
+     "band": "0.20-0.30",
+     "n": 45,
+     "groups": 35,
+     "avg_price": 0.2489,
+     "win_rate": 0.2889,
+     "roi": 0.1607,
+     "ci90": [
+      -0.2431,
+      0.6304
+     ],
+     "half1": 0.0889,
+     "half2": 0.2302,
+     "events": 35
+    },
+    {
+     "side": "YES maker",
+     "band": "0.30-0.45",
+     "n": 35,
+     "groups": 30,
+     "avg_price": 0.3526,
+     "win_rate": 0.4286,
+     "roi": 0.2156,
+     "ci90": [
+      -0.1504,
+      0.5686
+     ],
+     "half1": 0.3841,
+     "half2": 0.0671,
+     "events": 30
+    },
+    {
+     "side": "YES maker",
+     "band": "0.45-0.55",
+     "n": 8,
+     "groups": 8,
+     "avg_price": 0.4875,
+     "win_rate": 0.375,
+     "roi": -0.2308,
+     "ci90": [
+      -0.7389,
+      0.2723
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 8
+    },
+    {
+     "side": "YES maker",
+     "band": "0.55-0.70",
+     "n": 3,
+     "groups": 3,
+     "avg_price": 0.67,
+     "win_rate": 0.3333,
+     "roi": -0.5025,
+     "ci90": [
+      -1.0,
+      -0.005
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 3
+    },
+    {
+     "side": "YES maker",
+     "band": "0.70-0.80",
+     "n": 3,
+     "groups": 3,
+     "avg_price": 0.7367,
+     "win_rate": 0.6667,
+     "roi": -0.095,
+     "ci90": [
+      -0.5495,
+      0.3636
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 3
+    },
+    {
+     "side": "YES maker",
+     "band": "0.80-0.90",
+     "n": 1,
+     "groups": 1,
+     "avg_price": 0.8,
+     "win_rate": 1.0,
+     "roi": 0.25,
+     "ci90": [
+      0.25,
+      0.25
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 1
+    },
+    {
+     "side": "NO maker",
+     "band": "0.10-0.20",
+     "n": 1,
+     "groups": 1,
+     "avg_price": 0.16,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 1
+    },
+    {
+     "side": "NO maker",
+     "band": "0.20-0.30",
+     "n": 5,
+     "groups": 5,
+     "avg_price": 0.26,
+     "win_rate": 0.4,
+     "roi": 0.5385,
+     "ci90": [
+      -1.0,
+      1.9851
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "NO maker",
+     "band": "0.30-0.45",
+     "n": 3,
+     "groups": 3,
+     "avg_price": 0.4133,
+     "win_rate": 0.3333,
+     "roi": -0.1935,
+     "ci90": [
+      -1.0,
+      0.7241
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 3
+    },
+    {
+     "side": "NO maker",
+     "band": "0.45-0.55",
+     "n": 7,
+     "groups": 7,
+     "avg_price": 0.5143,
+     "win_rate": 0.8571,
+     "roi": 0.6667,
+     "ci90": [
+      0.1331,
+      0.9499
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 7
+    },
+    {
+     "side": "NO maker",
+     "band": "0.55-0.70",
+     "n": 40,
+     "groups": 32,
+     "avg_price": 0.6342,
+     "win_rate": 0.55,
+     "roi": -0.1328,
+     "ci90": [
+      -0.3238,
+      0.0613
+     ],
+     "half1": -0.1406,
+     "half2": -0.1249,
+     "events": 32
+    },
+    {
+     "side": "NO maker",
+     "band": "0.70-0.80",
+     "n": 48,
+     "groups": 32,
+     "avg_price": 0.7421,
+     "win_rate": 0.7708,
+     "roi": 0.0387,
+     "ci90": [
+      -0.0855,
+      0.1595
+     ],
+     "half1": 0.0692,
+     "half2": 0.0084,
+     "events": 32
+    },
+    {
+     "side": "NO maker",
+     "band": "0.80-0.90",
+     "n": 71,
+     "groups": 42,
+     "avg_price": 0.8524,
+     "win_rate": 0.8873,
+     "roi": 0.041,
+     "ci90": [
+      -0.0246,
+      0.1009
+     ],
+     "half1": -0.001,
+     "half2": 0.0797,
+     "events": 42
+    },
+    {
+     "side": "NO maker",
+     "band": "0.90-0.95",
+     "n": 51,
+     "groups": 38,
+     "avg_price": 0.9245,
+     "win_rate": 0.9412,
+     "roi": 0.018,
+     "ci90": [
+      -0.0449,
+      0.0653
+     ],
+     "half1": -0.003,
+     "half2": 0.0382,
+     "events": 38
+    },
+    {
+     "side": "NO maker",
+     "band": "0.95-0.99",
+     "n": 139,
+     "groups": 54,
+     "avg_price": 0.9697,
+     "win_rate": 0.9784,
+     "roi": 0.009,
+     "ci90": [
+      -0.0127,
+      0.0299
+     ],
+     "half1": 0.0302,
+     "half2": -0.0119,
+     "events": 54
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.02-0.10",
+     "n": 120,
+     "groups": 51,
+     "avg_price": 0.0432,
+     "win_rate": 0.05,
+     "roi": 0.1583,
+     "ci90": [
+      -0.5485,
+      0.964
+     ],
+     "half1": 0.1494,
+     "half2": 0.1673,
+     "events": 51
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.10-0.20",
+     "n": 68,
+     "groups": 47,
+     "avg_price": 0.1391,
+     "win_rate": 0.1176,
+     "roi": -0.1543,
+     "ci90": [
+      -0.5713,
+      0.2745
+     ],
+     "half1": -0.1667,
+     "half2": -0.1416,
+     "events": 47
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.20-0.30",
+     "n": 50,
+     "groups": 38,
+     "avg_price": 0.25,
+     "win_rate": 0.3,
+     "roi": 0.2,
+     "ci90": [
+      -0.185,
+      0.6407
+     ],
+     "half1": 0.1146,
+     "half2": 0.2862,
+     "events": 38
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.30-0.45",
+     "n": 38,
+     "groups": 32,
+     "avg_price": 0.3574,
+     "win_rate": 0.4211,
+     "roi": 0.1782,
+     "ci90": [
+      -0.1828,
+      0.5472
+     ],
+     "half1": 0.5385,
+     "half2": -0.1525,
+     "events": 32
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.45-0.55",
+     "n": 15,
+     "groups": 9,
+     "avg_price": 0.5,
+     "win_rate": 0.6,
+     "roi": 0.2,
+     "ci90": [
+      0.0689,
+      0.3699
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 9
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.55-0.70",
+     "n": 43,
+     "groups": 35,
+     "avg_price": 0.6367,
+     "win_rate": 0.5349,
+     "roi": -0.16,
+     "ci90": [
+      -0.364,
+      0.0271
+     ],
+     "half1": -0.1815,
+     "half2": -0.1392,
+     "events": 35
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.70-0.80",
+     "n": 51,
+     "groups": 34,
+     "avg_price": 0.7418,
+     "win_rate": 0.7647,
+     "roi": 0.0309,
+     "ci90": [
+      -0.1027,
+      0.1628
+     ],
+     "half1": 0.0805,
+     "half2": -0.0166,
+     "events": 34
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.80-0.90",
+     "n": 72,
+     "groups": 42,
+     "avg_price": 0.8517,
+     "win_rate": 0.8889,
+     "roi": 0.0437,
+     "ci90": [
+      -0.0204,
+      0.1078
+     ],
+     "half1": 0.0068,
+     "half2": 0.0809,
+     "events": 42
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.90-0.95",
+     "n": 51,
+     "groups": 38,
+     "avg_price": 0.9245,
+     "win_rate": 0.9412,
+     "roi": 0.018,
+     "ci90": [
+      -0.0499,
+      0.0622
+     ],
+     "half1": -0.003,
+     "half2": 0.0382,
+     "events": 38
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.95-0.99",
+     "n": 139,
+     "groups": 54,
+     "avg_price": 0.9697,
+     "win_rate": 0.9784,
+     "roi": 0.009,
+     "ci90": [
+      -0.0146,
+      0.0263
+     ],
+     "half1": 0.0302,
+     "half2": -0.0119,
+     "events": 54
+    }
+   ],
+   "yes_rate": 0.136986301369863,
+   "near_certain": {
+    "n": 166,
+    "won": 0.9698795180722891,
+    "avg_price": 0.9795180722891561,
+    "roi": -0.011245892693941084,
+    "ci": [
+     -0.03225139641607122,
+     0.0077058637585481395
+    ],
+    "groups": 54
+   },
+   "maker_real_YES": {
+    "n": 264,
+    "groups": 54,
+    "roi": -0.1818606825619446,
+    "ci": [
+     -0.29311969839773805,
+     -0.06728847435043321
+    ]
+   },
+   "maker_real_NO": {
+    "n": 251,
+    "groups": 54,
+    "roi": -0.011167412800707637,
+    "ci": [
+     -0.025751751013744585,
+     0.005867560771166053
+    ]
+   },
+   "maker_real": {
+    "n": 515,
+    "groups": 54,
+    "roi": -0.04084535663483014,
+    "ci": [
+     -0.06139129653747741,
+     -0.021063189568705225
+    ]
+   },
+   "maker_real_close": {
+    "n": 501,
+    "groups": 54,
+    "roi": -0.061826480158897724,
+    "ci": [
+     -0.08728137204958332,
+     -0.03842348937517337
+    ]
+   },
+   "brier": {
+    "n": 344,
+    "days": 51,
+    "kalshi": 0.0981007267441862,
+    "model": 0.09836535889487476,
+    "diff": 0.0002646321506885596,
+    "ci": [
+     -0.0019755836161522568,
+     0.0026243948894150333
+    ],
+    "differ5": 41,
+    "kalshi_nearer": 14
+   },
+   "model_trade": {
+    "n": 41,
+    "groups": 21,
+    "roi": 0.02009458827069727,
+    "ci": [
+     -0.11076619618114479,
+     0.15156673311501967
+    ]
+   }
+  },
+  "30": {
+   "quotes": 283,
+   "no_quote": 0,
+   "wide": 1656,
+   "cells": [
+    {
+     "side": "YES taker",
+     "band": "0.02-0.10",
+     "n": 128,
+     "groups": 52,
+     "avg_price": 0.0405,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": -1.0,
+     "half2": -1.0,
+     "events": 52
+    },
+    {
+     "side": "YES taker",
+     "band": "0.10-0.20",
+     "n": 51,
+     "groups": 32,
+     "avg_price": 0.138,
+     "win_rate": 0.098,
+     "roi": -0.3298,
+     "ci90": [
+      -0.7296,
+      0.1021
+     ],
+     "half1": -0.7208,
+     "half2": 0.031,
+     "events": 32
+    },
+    {
+     "side": "YES taker",
+     "band": "0.20-0.30",
+     "n": 37,
+     "groups": 25,
+     "avg_price": 0.24,
+     "win_rate": 0.2162,
+     "roi": -0.1444,
+     "ci90": [
+      -0.5305,
+      0.1798
+     ],
+     "half1": -0.3552,
+     "half2": 0.0642,
+     "events": 25
+    },
+    {
+     "side": "YES taker",
+     "band": "0.30-0.45",
+     "n": 25,
+     "groups": 23,
+     "avg_price": 0.3748,
+     "win_rate": 0.32,
+     "roi": -0.1817,
+     "ci90": [
+      -0.5439,
+      0.2093
+     ],
+     "half1": -0.028,
+     "half2": -0.2934,
+     "events": 23
+    },
+    {
+     "side": "YES taker",
+     "band": "0.45-0.55",
+     "n": 18,
+     "groups": 18,
+     "avg_price": 0.5006,
+     "win_rate": 0.7222,
+     "roi": 0.3942,
+     "ci90": [
+      0.069,
+      0.716
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 18
+    },
+    {
+     "side": "YES taker",
+     "band": "0.55-0.70",
+     "n": 14,
+     "groups": 14,
+     "avg_price": 0.6043,
+     "win_rate": 0.7857,
+     "roi": 0.2655,
+     "ci90": [
+      -0.0616,
+      0.532
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 14
+    },
+    {
+     "side": "YES taker",
+     "band": "0.70-0.80",
+     "n": 5,
+     "groups": 5,
+     "avg_price": 0.728,
+     "win_rate": 0.6,
+     "roi": -0.1912,
+     "ci90": [
+      -0.7318,
+      0.355
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "YES taker",
+     "band": "0.80-0.90",
+     "n": 4,
+     "groups": 4,
+     "avg_price": 0.855,
+     "win_rate": 1.0,
+     "roi": 0.158,
+     "ci90": [
+      0.1239,
+      0.1975
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 4
+    },
+    {
+     "side": "NO taker",
+     "band": "0.02-0.10",
+     "n": 1,
+     "groups": 1,
+     "avg_price": 0.03,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 1
+    },
+    {
+     "side": "NO taker",
+     "band": "0.10-0.20",
+     "n": 3,
+     "groups": 3,
+     "avg_price": 0.1367,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 3
+    },
+    {
+     "side": "NO taker",
+     "band": "0.20-0.30",
+     "n": 5,
+     "groups": 5,
+     "avg_price": 0.262,
+     "win_rate": 0.2,
+     "roi": -0.274,
+     "ci90": [
+      -1.0,
+      1.1944
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "NO taker",
+     "band": "0.30-0.45",
+     "n": 12,
+     "groups": 12,
+     "avg_price": 0.3925,
+     "win_rate": 0.25,
+     "roi": -0.3888,
+     "ci90": [
+      -0.8044,
+      0.1669
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 12
+    },
+    {
+     "side": "NO taker",
+     "band": "0.45-0.55",
+     "n": 17,
+     "groups": 17,
+     "avg_price": 0.4965,
+     "win_rate": 0.2941,
+     "roi": -0.4277,
+     "ci90": [
+      -0.77,
+      -0.0854
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 17
+    },
+    {
+     "side": "NO taker",
+     "band": "0.55-0.70",
+     "n": 23,
+     "groups": 19,
+     "avg_price": 0.6117,
+     "win_rate": 0.6087,
+     "roi": -0.0312,
+     "ci90": [
+      -0.2411,
+      0.1845
+     ],
+     "half1": -0.1905,
+     "half2": 0.0878,
+     "events": 19
+    },
+    {
+     "side": "NO taker",
+     "band": "0.70-0.80",
+     "n": 34,
+     "groups": 27,
+     "avg_price": 0.7574,
+     "win_rate": 0.7353,
+     "roi": -0.0453,
+     "ci90": [
+      -0.1651,
+      0.092
+     ],
+     "half1": -0.0756,
+     "half2": -0.0154,
+     "events": 27
+    },
+    {
+     "side": "NO taker",
+     "band": "0.80-0.90",
+     "n": 39,
+     "groups": 31,
+     "avg_price": 0.8462,
+     "win_rate": 0.8718,
+     "roi": 0.0194,
+     "ci90": [
+      -0.0853,
+      0.1102
+     ],
+     "half1": 0.0509,
+     "half2": -0.0103,
+     "events": 31
+    },
+    {
+     "side": "NO taker",
+     "band": "0.90-0.95",
+     "n": 32,
+     "groups": 25,
+     "avg_price": 0.9225,
+     "win_rate": 0.9688,
+     "roi": 0.0445,
+     "ci90": [
+      -0.0004,
+      0.0813
+     ],
+     "half1": 0.0768,
+     "half2": 0.0121,
+     "events": 25
+    },
+    {
+     "side": "NO taker",
+     "band": "0.95-0.99",
+     "n": 57,
+     "groups": 38,
+     "avg_price": 0.9677,
+     "win_rate": 1.0,
+     "roi": 0.031,
+     "ci90": [
+      0.0288,
+      0.0334
+     ],
+     "half1": 0.0302,
+     "half2": 0.0318,
+     "events": 38
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.02-0.10",
+     "n": 129,
+     "groups": 52,
+     "avg_price": 0.0404,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": -1.0,
+     "half2": -1.0,
+     "events": 52
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.10-0.20",
+     "n": 54,
+     "groups": 33,
+     "avg_price": 0.138,
+     "win_rate": 0.0926,
+     "roi": -0.3667,
+     "ci90": [
+      -0.7383,
+      0.0496
+     ],
+     "half1": -0.74,
+     "half2": -0.0121,
+     "events": 33
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.20-0.30",
+     "n": 42,
+     "groups": 29,
+     "avg_price": 0.2426,
+     "win_rate": 0.2143,
+     "roi": -0.1611,
+     "ci90": [
+      -0.5062,
+      0.167
+     ],
+     "half1": -0.0706,
+     "half2": -0.2521,
+     "events": 29
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.30-0.45",
+     "n": 37,
+     "groups": 33,
+     "avg_price": 0.3805,
+     "win_rate": 0.2973,
+     "roi": -0.2509,
+     "ci90": [
+      -0.5414,
+      0.0574
+     ],
+     "half1": -0.1318,
+     "half2": -0.3569,
+     "events": 33
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.45-0.55",
+     "n": 35,
+     "groups": 21,
+     "avg_price": 0.4986,
+     "win_rate": 0.5143,
+     "roi": -0.0034,
+     "ci90": [
+      -0.1158,
+      0.1232
+     ],
+     "half1": 0.0231,
+     "half2": -0.0285,
+     "events": 21
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.55-0.70",
+     "n": 37,
+     "groups": 29,
+     "avg_price": 0.6089,
+     "win_rate": 0.6757,
+     "roi": 0.0802,
+     "ci90": [
+      -0.1266,
+      0.2948
+     ],
+     "half1": -0.0289,
+     "half2": 0.1848,
+     "events": 29
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.70-0.80",
+     "n": 39,
+     "groups": 31,
+     "avg_price": 0.7536,
+     "win_rate": 0.7179,
+     "roi": -0.0634,
+     "ci90": [
+      -0.1888,
+      0.0716
+     ],
+     "half1": -0.1039,
+     "half2": -0.0251,
+     "events": 31
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.80-0.90",
+     "n": 43,
+     "groups": 33,
+     "avg_price": 0.847,
+     "win_rate": 0.8837,
+     "roi": 0.0324,
+     "ci90": [
+      -0.0708,
+      0.1167
+     ],
+     "half1": 0.0579,
+     "half2": 0.0081,
+     "events": 33
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.90-0.95",
+     "n": 32,
+     "groups": 25,
+     "avg_price": 0.9225,
+     "win_rate": 0.9688,
+     "roi": 0.0445,
+     "ci90": [
+      -0.0037,
+      0.0809
+     ],
+     "half1": 0.0768,
+     "half2": 0.0121,
+     "events": 25
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.95-0.99",
+     "n": 57,
+     "groups": 38,
+     "avg_price": 0.9677,
+     "win_rate": 1.0,
+     "roi": 0.031,
+     "ci90": [
+      0.0286,
+      0.0333
+     ],
+     "half1": 0.0302,
+     "half2": 0.0318,
+     "events": 38
+    },
+    {
+     "side": "YES maker",
+     "band": "0.02-0.10",
+     "n": 85,
+     "groups": 42,
+     "avg_price": 0.0461,
+     "win_rate": 0.0118,
+     "roi": -0.7449,
+     "ci90": [
+      -1.0,
+      -0.3724
+     ],
+     "half1": -1.0,
+     "half2": -0.4949,
+     "events": 42
+    },
+    {
+     "side": "YES maker",
+     "band": "0.10-0.20",
+     "n": 40,
+     "groups": 29,
+     "avg_price": 0.145,
+     "win_rate": 0.125,
+     "roi": -0.1379,
+     "ci90": [
+      -0.6528,
+      0.4851
+     ],
+     "half1": -0.0291,
+     "half2": -0.262,
+     "events": 29
+    },
+    {
+     "side": "YES maker",
+     "band": "0.20-0.30",
+     "n": 36,
+     "groups": 26,
+     "avg_price": 0.2375,
+     "win_rate": 0.25,
+     "roi": 0.0526,
+     "ci90": [
+      -0.3695,
+      0.4607
+     ],
+     "half1": 0.1338,
+     "half2": -0.0338,
+     "events": 26
+    },
+    {
+     "side": "YES maker",
+     "band": "0.30-0.45",
+     "n": 23,
+     "groups": 20,
+     "avg_price": 0.3817,
+     "win_rate": 0.3913,
+     "roi": 0.0251,
+     "ci90": [
+      -0.3281,
+      0.4019
+     ],
+     "half1": 0.3021,
+     "half2": -0.1903,
+     "events": 20
+    },
+    {
+     "side": "YES maker",
+     "band": "0.45-0.55",
+     "n": 18,
+     "groups": 18,
+     "avg_price": 0.5006,
+     "win_rate": 0.6667,
+     "roi": 0.3319,
+     "ci90": [
+      -0.0022,
+      0.6704
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 18
+    },
+    {
+     "side": "YES maker",
+     "band": "0.55-0.70",
+     "n": 12,
+     "groups": 12,
+     "avg_price": 0.6075,
+     "win_rate": 0.75,
+     "roi": 0.2346,
+     "ci90": [
+      -0.1441,
+      0.5537
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 12
+    },
+    {
+     "side": "YES maker",
+     "band": "0.70-0.80",
+     "n": 5,
+     "groups": 5,
+     "avg_price": 0.738,
+     "win_rate": 0.8,
+     "roi": 0.084,
+     "ci90": [
+      -0.4595,
+      0.4006
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "YES maker",
+     "band": "0.80-0.90",
+     "n": 3,
+     "groups": 3,
+     "avg_price": 0.8633,
+     "win_rate": 1.0,
+     "roi": 0.1583,
+     "ci90": [
+      0.1407,
+      0.1765
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 3
+    },
+    {
+     "side": "YES maker",
+     "band": "0.95-0.99",
+     "n": 1,
+     "groups": 1,
+     "avg_price": 0.97,
+     "win_rate": 1.0,
+     "roi": 0.0309,
+     "ci90": [
+      0.0309,
+      0.0309
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 1
+    },
+    {
+     "side": "NO maker",
+     "band": "0.10-0.20",
+     "n": 4,
+     "groups": 4,
+     "avg_price": 0.145,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 4
+    },
+    {
+     "side": "NO maker",
+     "band": "0.20-0.30",
+     "n": 4,
+     "groups": 4,
+     "avg_price": 0.265,
+     "win_rate": 0.25,
+     "roi": -0.0566,
+     "ci90": [
+      -1.0,
+      2.0928
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 4
+    },
+    {
+     "side": "NO maker",
+     "band": "0.30-0.45",
+     "n": 15,
+     "groups": 15,
+     "avg_price": 0.3893,
+     "win_rate": 0.2667,
+     "roi": -0.3151,
+     "ci90": [
+      -0.8279,
+      0.1824
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 15
+    },
+    {
+     "side": "NO maker",
+     "band": "0.45-0.55",
+     "n": 16,
+     "groups": 16,
+     "avg_price": 0.4931,
+     "win_rate": 0.3125,
+     "roi": -0.3663,
+     "ci90": [
+      -0.7446,
+      0.0101
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 16
+    },
+    {
+     "side": "NO maker",
+     "band": "0.55-0.70",
+     "n": 25,
+     "groups": 23,
+     "avg_price": 0.6132,
+     "win_rate": 0.64,
+     "roi": 0.0437,
+     "ci90": [
+      -0.1839,
+      0.2625
+     ],
+     "half1": -0.0617,
+     "half2": 0.1436,
+     "events": 23
+    },
+    {
+     "side": "NO maker",
+     "band": "0.70-0.80",
+     "n": 36,
+     "groups": 25,
+     "avg_price": 0.7533,
+     "win_rate": 0.7778,
+     "roi": 0.0324,
+     "ci90": [
+      -0.0843,
+      0.1618
+     ],
+     "half1": 0.0386,
+     "half2": 0.0264,
+     "events": 25
+    },
+    {
+     "side": "NO maker",
+     "band": "0.80-0.90",
+     "n": 44,
+     "groups": 30,
+     "avg_price": 0.8491,
+     "win_rate": 0.8636,
+     "roi": 0.0171,
+     "ci90": [
+      -0.0691,
+      0.1038
+     ],
+     "half1": 0.0259,
+     "half2": 0.0085,
+     "events": 30
+    },
+    {
+     "side": "NO maker",
+     "band": "0.90-0.95",
+     "n": 41,
+     "groups": 26,
+     "avg_price": 0.9227,
+     "win_rate": 1.0,
+     "roi": 0.0838,
+     "ci90": [
+      0.0795,
+      0.0882
+     ],
+     "half1": 0.0832,
+     "half2": 0.0843,
+     "events": 26
+    },
+    {
+     "side": "NO maker",
+     "band": "0.95-0.99",
+     "n": 97,
+     "groups": 46,
+     "avg_price": 0.969,
+     "win_rate": 1.0,
+     "roi": 0.032,
+     "ci90": [
+      0.0299,
+      0.0342
+     ],
+     "half1": 0.0332,
+     "half2": 0.0309,
+     "events": 46
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.02-0.10",
+     "n": 85,
+     "groups": 42,
+     "avg_price": 0.0461,
+     "win_rate": 0.0118,
+     "roi": -0.7449,
+     "ci90": [
+      -1.0,
+      -0.3724
+     ],
+     "half1": -1.0,
+     "half2": -0.4949,
+     "events": 42
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.10-0.20",
+     "n": 44,
+     "groups": 31,
+     "avg_price": 0.145,
+     "win_rate": 0.1136,
+     "roi": -0.2163,
+     "ci90": [
+      -0.6928,
+      0.3678
+     ],
+     "half1": -0.0964,
+     "half2": -0.3464,
+     "events": 31
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.20-0.30",
+     "n": 40,
+     "groups": 29,
+     "avg_price": 0.2403,
+     "win_rate": 0.25,
+     "roi": 0.0406,
+     "ci90": [
+      -0.3631,
+      0.4271
+     ],
+     "half1": 0.2295,
+     "half2": -0.1543,
+     "events": 29
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.30-0.45",
+     "n": 38,
+     "groups": 31,
+     "avg_price": 0.3847,
+     "win_rate": 0.3421,
+     "roi": -0.1108,
+     "ci90": [
+      -0.4513,
+      0.2331
+     ],
+     "half1": 0.0264,
+     "half2": -0.2308,
+     "events": 31
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.45-0.55",
+     "n": 34,
+     "groups": 19,
+     "avg_price": 0.4971,
+     "win_rate": 0.5,
+     "roi": 0.0059,
+     "ci90": [
+      -0.0887,
+      0.0949
+     ],
+     "half1": -0.0476,
+     "half2": 0.0588,
+     "events": 19
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.55-0.70",
+     "n": 37,
+     "groups": 33,
+     "avg_price": 0.6114,
+     "win_rate": 0.6757,
+     "roi": 0.1052,
+     "ci90": [
+      -0.0957,
+      0.2941
+     ],
+     "half1": 0.0407,
+     "half2": 0.1618,
+     "events": 33
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.70-0.80",
+     "n": 41,
+     "groups": 29,
+     "avg_price": 0.7515,
+     "win_rate": 0.7805,
+     "roi": 0.0386,
+     "ci90": [
+      -0.0775,
+      0.1589
+     ],
+     "half1": 0.0007,
+     "half2": 0.0746,
+     "events": 29
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.80-0.90",
+     "n": 47,
+     "groups": 32,
+     "avg_price": 0.85,
+     "win_rate": 0.8723,
+     "roi": 0.0263,
+     "ci90": [
+      -0.0597,
+      0.1073
+     ],
+     "half1": 0.0786,
+     "half2": -0.0234,
+     "events": 32
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.90-0.95",
+     "n": 41,
+     "groups": 26,
+     "avg_price": 0.9227,
+     "win_rate": 1.0,
+     "roi": 0.0838,
+     "ci90": [
+      0.0795,
+      0.0883
+     ],
+     "half1": 0.0832,
+     "half2": 0.0843,
+     "events": 26
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.95-0.99",
+     "n": 98,
+     "groups": 46,
+     "avg_price": 0.969,
+     "win_rate": 1.0,
+     "roi": 0.032,
+     "ci90": [
+      0.03,
+      0.0342
+     ],
+     "half1": 0.0329,
+     "half2": 0.0311,
+     "events": 46
+    }
+   ],
+   "yes_rate": 0.1872791519434629,
+   "near_certain": {
+    "n": 118,
+    "won": 1.0,
+    "avg_price": 0.9792372881355921,
+    "roi": 0.01973361706125124,
+    "ci": [
+     0.018129242757506527,
+     0.021349425701664915
+    ],
+    "groups": 51
+   },
+   "maker_real_YES": {
+    "n": 210,
+    "groups": 54,
+    "roi": -0.054423198150872244,
+    "ci": [
+     -0.12411877803888062,
+     0.008023040526640325
+    ]
+   },
+   "maker_real_NO": {
+    "n": 197,
+    "groups": 54,
+    "roi": -0.02383196445401888,
+    "ci": [
+     -0.040438656614120105,
+     -0.005777240360070145
+    ]
+   },
+   "maker_real": {
+    "n": 407,
+    "groups": 54,
+    "roi": -0.0312547799928613,
+    "ci": [
+     -0.05434999004579025,
+     -0.01042493517489548
+    ]
+   },
+   "maker_real_close": {
+    "n": 394,
+    "groups": 54,
+    "roi": -0.05128340273019478,
+    "ci": [
+     -0.07980888338347289,
+     -0.024390243902438675
+    ]
+   },
+   "brier": {
+    "n": 268,
+    "days": 51,
+    "kalshi": 0.08966977611940304,
+    "model": 0.0956161252086208,
+    "diff": 0.005946349089217762,
+    "ci": [
+     0.002314935677324221,
+     0.009768159921151279
+    ],
+    "differ5": 50,
+    "kalshi_nearer": 34
+   },
+   "model_trade": {
+    "n": 62,
+    "groups": 30,
+    "roi": -0.28576997865047443,
+    "ci": [
+     -0.5046671703926361,
+     -0.09555973704067877
+    ]
+   }
+  },
+  "15": {
+   "quotes": 220,
+   "no_quote": 0,
+   "wide": 1719,
+   "cells": [
+    {
+     "side": "YES taker",
+     "band": "0.02-0.10",
+     "n": 101,
+     "groups": 51,
+     "avg_price": 0.0407,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": -1.0,
+     "half2": -1.0,
+     "events": 51
+    },
+    {
+     "side": "YES taker",
+     "band": "0.10-0.20",
+     "n": 25,
+     "groups": 17,
+     "avg_price": 0.136,
+     "win_rate": 0.12,
+     "roi": -0.1675,
+     "ci90": [
+      -0.7257,
+      0.4002
+     ],
+     "half1": 0.429,
+     "half2": -0.5463,
+     "events": 17
+    },
+    {
+     "side": "YES taker",
+     "band": "0.20-0.30",
+     "n": 17,
+     "groups": 14,
+     "avg_price": 0.2388,
+     "win_rate": 0.3529,
+     "roi": 0.4034,
+     "ci90": [
+      -0.3235,
+      1.154
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 14
+    },
+    {
+     "side": "YES taker",
+     "band": "0.30-0.45",
+     "n": 21,
+     "groups": 20,
+     "avg_price": 0.3614,
+     "win_rate": 0.3333,
+     "roi": -0.1169,
+     "ci90": [
+      -0.5562,
+      0.3599
+     ],
+     "half1": -0.1955,
+     "half2": -0.047,
+     "events": 20
+    },
+    {
+     "side": "YES taker",
+     "band": "0.45-0.55",
+     "n": 23,
+     "groups": 17,
+     "avg_price": 0.4878,
+     "win_rate": 0.3478,
+     "roi": -0.3116,
+     "ci90": [
+      -0.5854,
+      -0.0615
+     ],
+     "half1": -0.2885,
+     "half2": -0.3332,
+     "events": 17
+    },
+    {
+     "side": "YES taker",
+     "band": "0.55-0.70",
+     "n": 15,
+     "groups": 15,
+     "avg_price": 0.6147,
+     "win_rate": 0.8,
+     "roi": 0.2676,
+     "ci90": [
+      -0.0473,
+      0.5151
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 15
+    },
+    {
+     "side": "YES taker",
+     "band": "0.70-0.80",
+     "n": 7,
+     "groups": 7,
+     "avg_price": 0.7243,
+     "win_rate": 0.7143,
+     "roi": -0.0324,
+     "ci90": [
+      -0.4206,
+      0.3546
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 7
+    },
+    {
+     "side": "YES taker",
+     "band": "0.80-0.90",
+     "n": 6,
+     "groups": 6,
+     "avg_price": 0.8533,
+     "win_rate": 1.0,
+     "roi": 0.1601,
+     "ci90": [
+      0.135,
+      0.1884
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 6
+    },
+    {
+     "side": "YES taker",
+     "band": "0.90-0.95",
+     "n": 3,
+     "groups": 3,
+     "avg_price": 0.92,
+     "win_rate": 1.0,
+     "roi": 0.0809,
+     "ci90": [
+      0.0665,
+      0.0958
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 3
+    },
+    {
+     "side": "YES taker",
+     "band": "0.95-0.99",
+     "n": 2,
+     "groups": 2,
+     "avg_price": 0.95,
+     "win_rate": 1.0,
+     "roi": 0.049,
+     "ci90": [
+      0.049,
+      0.049
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 2
+    },
+    {
+     "side": "NO taker",
+     "band": "0.02-0.10",
+     "n": 4,
+     "groups": 4,
+     "avg_price": 0.075,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 4
+    },
+    {
+     "side": "NO taker",
+     "band": "0.10-0.20",
+     "n": 7,
+     "groups": 7,
+     "avg_price": 0.1514,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 7
+    },
+    {
+     "side": "NO taker",
+     "band": "0.20-0.30",
+     "n": 4,
+     "groups": 4,
+     "avg_price": 0.2725,
+     "win_rate": 0.25,
+     "roi": -0.127,
+     "ci90": [
+      -1.0,
+      0.762
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 4
+    },
+    {
+     "side": "NO taker",
+     "band": "0.30-0.45",
+     "n": 15,
+     "groups": 15,
+     "avg_price": 0.3693,
+     "win_rate": 0.2667,
+     "roi": -0.3083,
+     "ci90": [
+      -0.8198,
+      0.2149
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 15
+    },
+    {
+     "side": "NO taker",
+     "band": "0.45-0.55",
+     "n": 18,
+     "groups": 17,
+     "avg_price": 0.5089,
+     "win_rate": 0.5,
+     "roi": -0.0501,
+     "ci90": [
+      -0.4257,
+      0.2933
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 17
+    },
+    {
+     "side": "NO taker",
+     "band": "0.55-0.70",
+     "n": 25,
+     "groups": 23,
+     "avg_price": 0.618,
+     "win_rate": 0.68,
+     "roi": 0.072,
+     "ci90": [
+      -0.1689,
+      0.3017
+     ],
+     "half1": 0.0572,
+     "half2": 0.0854,
+     "events": 23
+    },
+    {
+     "side": "NO taker",
+     "band": "0.70-0.80",
+     "n": 13,
+     "groups": 13,
+     "avg_price": 0.74,
+     "win_rate": 0.5385,
+     "roi": -0.2853,
+     "ci90": [
+      -0.5936,
+      0.024
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 13
+    },
+    {
+     "side": "NO taker",
+     "band": "0.80-0.90",
+     "n": 21,
+     "groups": 15,
+     "avg_price": 0.8343,
+     "win_rate": 0.8571,
+     "roi": 0.0157,
+     "ci90": [
+      -0.0946,
+      0.1291
+     ],
+     "half1": -0.0831,
+     "half2": 0.0905,
+     "events": 15
+    },
+    {
+     "side": "NO taker",
+     "band": "0.90-0.95",
+     "n": 22,
+     "groups": 18,
+     "avg_price": 0.9232,
+     "win_rate": 0.9545,
+     "roi": 0.0285,
+     "ci90": [
+      -0.0708,
+      0.0809
+     ],
+     "half1": -0.0341,
+     "half2": 0.0809,
+     "events": 18
+    },
+    {
+     "side": "NO taker",
+     "band": "0.95-0.99",
+     "n": 53,
+     "groups": 38,
+     "avg_price": 0.9708,
+     "win_rate": 1.0,
+     "roi": 0.028,
+     "ci90": [
+      0.0259,
+      0.0303
+     ],
+     "half1": 0.0269,
+     "half2": 0.0291,
+     "events": 38
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.02-0.10",
+     "n": 105,
+     "groups": 51,
+     "avg_price": 0.042,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": -1.0,
+     "half2": -1.0,
+     "events": 51
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.10-0.20",
+     "n": 32,
+     "groups": 20,
+     "avg_price": 0.1394,
+     "win_rate": 0.0938,
+     "roi": -0.3652,
+     "ci90": [
+      -0.793,
+      0.1466
+     ],
+     "half1": 0.3102,
+     "half2": -1.0,
+     "events": 20
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.20-0.30",
+     "n": 21,
+     "groups": 16,
+     "avg_price": 0.2452,
+     "win_rate": 0.3333,
+     "roi": 0.2913,
+     "ci90": [
+      -0.4223,
+      1.0228
+     ],
+     "half1": -0.1712,
+     "half2": 0.6624,
+     "events": 16
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.30-0.45",
+     "n": 36,
+     "groups": 27,
+     "avg_price": 0.3647,
+     "win_rate": 0.3056,
+     "roi": -0.1976,
+     "ci90": [
+      -0.5681,
+      0.2019
+     ],
+     "half1": -0.259,
+     "half2": -0.138,
+     "events": 27
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.45-0.55",
+     "n": 41,
+     "groups": 19,
+     "avg_price": 0.4971,
+     "win_rate": 0.4146,
+     "roi": -0.1941,
+     "ci90": [
+      -0.3167,
+      -0.0772
+     ],
+     "half1": -0.0911,
+     "half2": -0.2853,
+     "events": 19
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.55-0.70",
+     "n": 40,
+     "groups": 32,
+     "avg_price": 0.6168,
+     "win_rate": 0.725,
+     "roi": 0.1451,
+     "ci90": [
+      -0.0611,
+      0.3322
+     ],
+     "half1": 0.0199,
+     "half2": 0.272,
+     "events": 32
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.70-0.80",
+     "n": 20,
+     "groups": 17,
+     "avg_price": 0.7345,
+     "win_rate": 0.6,
+     "roi": -0.198,
+     "ci90": [
+      -0.4916,
+      0.0911
+     ],
+     "half1": 0.0728,
+     "half2": -0.4671,
+     "events": 17
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.80-0.90",
+     "n": 27,
+     "groups": 20,
+     "avg_price": 0.8385,
+     "win_rate": 0.8889,
+     "roi": 0.0483,
+     "ci90": [
+      -0.0444,
+      0.1426
+     ],
+     "half1": -0.0152,
+     "half2": 0.0989,
+     "events": 20
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.90-0.95",
+     "n": 25,
+     "groups": 20,
+     "avg_price": 0.9228,
+     "win_rate": 0.96,
+     "roi": 0.0347,
+     "ci90": [
+      -0.0526,
+      0.0809
+     ],
+     "half1": -0.0237,
+     "half2": 0.0809,
+     "events": 20
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.95-0.99",
+     "n": 55,
+     "groups": 39,
+     "avg_price": 0.97,
+     "win_rate": 1.0,
+     "roi": 0.0288,
+     "ci90": [
+      0.0264,
+      0.0313
+     ],
+     "half1": 0.028,
+     "half2": 0.0295,
+     "events": 39
+    },
+    {
+     "side": "YES maker",
+     "band": "0.02-0.10",
+     "n": 73,
+     "groups": 45,
+     "avg_price": 0.0416,
+     "win_rate": 0.0137,
+     "roi": -0.6711,
+     "ci90": [
+      -1.0,
+      -0.0446
+     ],
+     "half1": -0.2754,
+     "half2": -1.0,
+     "events": 45
+    },
+    {
+     "side": "YES maker",
+     "band": "0.10-0.20",
+     "n": 19,
+     "groups": 15,
+     "avg_price": 0.1516,
+     "win_rate": 0.1579,
+     "roi": 0.0417,
+     "ci90": [
+      -0.6479,
+      0.7647
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 15
+    },
+    {
+     "side": "YES maker",
+     "band": "0.20-0.30",
+     "n": 16,
+     "groups": 15,
+     "avg_price": 0.2425,
+     "win_rate": 0.3125,
+     "roi": 0.2887,
+     "ci90": [
+      -0.4898,
+      1.1505
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 15
+    },
+    {
+     "side": "YES maker",
+     "band": "0.30-0.45",
+     "n": 23,
+     "groups": 21,
+     "avg_price": 0.3696,
+     "win_rate": 0.3478,
+     "roi": -0.0588,
+     "ci90": [
+      -0.5043,
+      0.4121
+     ],
+     "half1": -0.0074,
+     "half2": -0.1051,
+     "events": 21
+    },
+    {
+     "side": "YES maker",
+     "band": "0.45-0.55",
+     "n": 21,
+     "groups": 17,
+     "avg_price": 0.4852,
+     "win_rate": 0.4762,
+     "roi": -0.0186,
+     "ci90": [
+      -0.3346,
+      0.2848
+     ],
+     "half1": -0.1597,
+     "half2": 0.105,
+     "events": 17
+    },
+    {
+     "side": "YES maker",
+     "band": "0.55-0.70",
+     "n": 14,
+     "groups": 14,
+     "avg_price": 0.6257,
+     "win_rate": 0.7857,
+     "roi": 0.2557,
+     "ci90": [
+      0.0022,
+      0.5081
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 14
+    },
+    {
+     "side": "YES maker",
+     "band": "0.70-0.80",
+     "n": 5,
+     "groups": 5,
+     "avg_price": 0.722,
+     "win_rate": 0.6,
+     "roi": -0.169,
+     "ci90": [
+      -0.7191,
+      0.3405
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "YES maker",
+     "band": "0.80-0.90",
+     "n": 7,
+     "groups": 7,
+     "avg_price": 0.8486,
+     "win_rate": 1.0,
+     "roi": 0.1785,
+     "ci90": [
+      0.1513,
+      0.2048
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 7
+    },
+    {
+     "side": "YES maker",
+     "band": "0.90-0.95",
+     "n": 4,
+     "groups": 4,
+     "avg_price": 0.925,
+     "win_rate": 1.0,
+     "roi": 0.0811,
+     "ci90": [
+      0.0695,
+      0.0929
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 4
+    },
+    {
+     "side": "NO maker",
+     "band": "0.02-0.10",
+     "n": 5,
+     "groups": 5,
+     "avg_price": 0.068,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "NO maker",
+     "band": "0.10-0.20",
+     "n": 6,
+     "groups": 6,
+     "avg_price": 0.1467,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 6
+    },
+    {
+     "side": "NO maker",
+     "band": "0.20-0.30",
+     "n": 5,
+     "groups": 5,
+     "avg_price": 0.266,
+     "win_rate": 0.4,
+     "roi": 0.5038,
+     "ci90": [
+      -1.0,
+      1.9197
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "NO maker",
+     "band": "0.30-0.45",
+     "n": 17,
+     "groups": 17,
+     "avg_price": 0.3753,
+     "win_rate": 0.1765,
+     "roi": -0.5298,
+     "ci90": [
+      -0.8498,
+      -0.0536
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 17
+    },
+    {
+     "side": "NO maker",
+     "band": "0.45-0.55",
+     "n": 20,
+     "groups": 15,
+     "avg_price": 0.5065,
+     "win_rate": 0.6,
+     "roi": 0.1846,
+     "ci90": [
+      -0.108,
+      0.4911
+     ],
+     "half1": 0.1858,
+     "half2": 0.1834,
+     "events": 15
+    },
+    {
+     "side": "NO maker",
+     "band": "0.55-0.70",
+     "n": 23,
+     "groups": 22,
+     "avg_price": 0.6243,
+     "win_rate": 0.6957,
+     "roi": 0.1142,
+     "ci90": [
+      -0.162,
+      0.3571
+     ],
+     "half1": 0.0014,
+     "half2": 0.2212,
+     "events": 22
+    },
+    {
+     "side": "NO maker",
+     "band": "0.70-0.80",
+     "n": 17,
+     "groups": 15,
+     "avg_price": 0.7553,
+     "win_rate": 0.6471,
+     "roi": -0.1433,
+     "ci90": [
+      -0.4109,
+      0.0877
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 15
+    },
+    {
+     "side": "NO maker",
+     "band": "0.80-0.90",
+     "n": 18,
+     "groups": 12,
+     "avg_price": 0.8444,
+     "win_rate": 0.8333,
+     "roi": -0.0132,
+     "ci90": [
+      -0.1374,
+      0.1136
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 12
+    },
+    {
+     "side": "NO maker",
+     "band": "0.90-0.95",
+     "n": 30,
+     "groups": 23,
+     "avg_price": 0.921,
+     "win_rate": 1.0,
+     "roi": 0.0858,
+     "ci90": [
+      0.0796,
+      0.092
+     ],
+     "half1": 0.0885,
+     "half2": 0.083,
+     "events": 23
+    },
+    {
+     "side": "NO maker",
+     "band": "0.95-0.99",
+     "n": 79,
+     "groups": 45,
+     "avg_price": 0.9678,
+     "win_rate": 1.0,
+     "roi": 0.0332,
+     "ci90": [
+      0.0311,
+      0.0354
+     ],
+     "half1": 0.0342,
+     "half2": 0.0323,
+     "events": 45
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.02-0.10",
+     "n": 78,
+     "groups": 46,
+     "avg_price": 0.0433,
+     "win_rate": 0.0128,
+     "roi": -0.7041,
+     "ci90": [
+      -1.0,
+      -0.1202
+     ],
+     "half1": -0.359,
+     "half2": -1.0,
+     "events": 46
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.10-0.20",
+     "n": 25,
+     "groups": 19,
+     "avg_price": 0.1504,
+     "win_rate": 0.12,
+     "roi": -0.2021,
+     "ci90": [
+      -0.7368,
+      0.4327
+     ],
+     "half1": 0.2048,
+     "half2": -0.5238,
+     "events": 19
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.20-0.30",
+     "n": 21,
+     "groups": 18,
+     "avg_price": 0.2481,
+     "win_rate": 0.3333,
+     "roi": 0.3436,
+     "ci90": [
+      -0.4505,
+      1.1053
+     ],
+     "half1": -0.5885,
+     "half2": 1.1583,
+     "events": 18
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.30-0.45",
+     "n": 40,
+     "groups": 31,
+     "avg_price": 0.372,
+     "win_rate": 0.275,
+     "roi": -0.2608,
+     "ci90": [
+      -0.5957,
+      0.0761
+     ],
+     "half1": -0.0385,
+     "half2": -0.4737,
+     "events": 31
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.45-0.55",
+     "n": 41,
+     "groups": 18,
+     "avg_price": 0.4956,
+     "win_rate": 0.5366,
+     "roi": 0.0827,
+     "ci90": [
+      -0.0076,
+      0.1699
+     ],
+     "half1": 0.0695,
+     "half2": 0.0939,
+     "events": 18
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.55-0.70",
+     "n": 37,
+     "groups": 29,
+     "avg_price": 0.6249,
+     "win_rate": 0.7297,
+     "roi": 0.1678,
+     "ci90": [
+      -0.0584,
+      0.3793
+     ],
+     "half1": 0.107,
+     "half2": 0.2215,
+     "events": 29
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.70-0.80",
+     "n": 22,
+     "groups": 17,
+     "avg_price": 0.7477,
+     "win_rate": 0.6364,
+     "roi": -0.1489,
+     "ci90": [
+      -0.4145,
+      0.0964
+     ],
+     "half1": 0.0714,
+     "half2": -0.3789,
+     "events": 17
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.80-0.90",
+     "n": 25,
+     "groups": 17,
+     "avg_price": 0.8456,
+     "win_rate": 0.88,
+     "roi": 0.0407,
+     "ci90": [
+      -0.0631,
+      0.1419
+     ],
+     "half1": -0.1124,
+     "half2": 0.1818,
+     "events": 17
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.90-0.95",
+     "n": 34,
+     "groups": 26,
+     "avg_price": 0.9215,
+     "win_rate": 1.0,
+     "roi": 0.0852,
+     "ci90": [
+      0.0795,
+      0.091
+     ],
+     "half1": 0.0855,
+     "half2": 0.085,
+     "events": 26
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.95-0.99",
+     "n": 79,
+     "groups": 45,
+     "avg_price": 0.9678,
+     "win_rate": 1.0,
+     "roi": 0.0332,
+     "ci90": [
+      0.0312,
+      0.0354
+     ],
+     "half1": 0.0342,
+     "half2": 0.0323,
+     "events": 45
+    }
+   ],
+   "yes_rate": 0.23636363636363636,
+   "near_certain": {
+    "n": 93,
+    "won": 1.0,
+    "avg_price": 0.9781720430107528,
+    "roi": 0.02076760472611971,
+    "ci": [
+     0.018795678302000577,
+     0.022905379312421453
+    ],
+    "groups": 48
+   },
+   "maker_real_YES": {
+    "n": 159,
+    "groups": 52,
+    "roi": -0.16070106146630503,
+    "ci": [
+     -0.2557677995534606,
+     -0.08193711269221927
+    ]
+   },
+   "maker_real_NO": {
+    "n": 149,
+    "groups": 53,
+    "roi": -0.025419471516125943,
+    "ci": [
+     -0.04722018636791964,
+     -0.0012886597938146342
+    ]
+   },
+   "maker_real": {
+    "n": 308,
+    "groups": 53,
+    "roi": -0.0645529848614679,
+    "ci": [
+     -0.0971853425385026,
+     -0.03740551715227077
+    ]
+   },
+   "maker_real_close": {
+    "n": 290,
+    "groups": 53,
+    "roi": -0.10721217296793709,
+    "ci": [
+     -0.1500078702974968,
+     -0.0702032578924604
+    ]
+   },
+   "brier": {
+    "n": 211,
+    "days": 51,
+    "kalshi": 0.09417109004739342,
+    "model": 0.09925533199009122,
+    "diff": 0.005084241942697798,
+    "ci": [
+     -0.0003166733800634911,
+     0.010926242403817727
+    ],
+    "differ5": 51,
+    "kalshi_nearer": 30
+   },
+   "model_trade": {
+    "n": 53,
+    "groups": 30,
+    "roi": -0.08889103857785886,
+    "ci": [
+     -0.28477363532574534,
+     0.09951605460566192
+    ]
+   }
+  },
+  "5": {
+   "quotes": 136,
+   "no_quote": 0,
+   "wide": 1803,
+   "cells": [
+    {
+     "side": "YES taker",
+     "band": "0.02-0.10",
+     "n": 50,
+     "groups": 31,
+     "avg_price": 0.038,
+     "win_rate": 0.02,
+     "roi": -0.5065,
+     "ci90": [
+      -1.0,
+      0.3998
+     ],
+     "half1": -0.0979,
+     "half2": -1.0,
+     "events": 31
+    },
+    {
+     "side": "YES taker",
+     "band": "0.10-0.20",
+     "n": 12,
+     "groups": 10,
+     "avg_price": 0.1325,
+     "win_rate": 0.1667,
+     "roi": 0.1862,
+     "ci90": [
+      -1.0,
+      1.5012
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 10
+    },
+    {
+     "side": "YES taker",
+     "band": "0.20-0.30",
+     "n": 13,
+     "groups": 13,
+     "avg_price": 0.24,
+     "win_rate": 0.0769,
+     "roi": -0.6956,
+     "ci90": [
+      -1.0,
+      -0.087
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 13
+    },
+    {
+     "side": "YES taker",
+     "band": "0.30-0.45",
+     "n": 9,
+     "groups": 8,
+     "avg_price": 0.3767,
+     "win_rate": 0.2222,
+     "roi": -0.4346,
+     "ci90": [
+      -1.0,
+      0.0321
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 8
+    },
+    {
+     "side": "YES taker",
+     "band": "0.45-0.55",
+     "n": 7,
+     "groups": 4,
+     "avg_price": 0.5057,
+     "win_rate": 0.5714,
+     "roi": 0.0923,
+     "ci90": [
+      -0.052,
+      0.546
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 4
+    },
+    {
+     "side": "YES taker",
+     "band": "0.55-0.70",
+     "n": 9,
+     "groups": 9,
+     "avg_price": 0.6222,
+     "win_rate": 0.6667,
+     "roi": 0.044,
+     "ci90": [
+      -0.3123,
+      0.3824
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 9
+    },
+    {
+     "side": "YES taker",
+     "band": "0.70-0.80",
+     "n": 9,
+     "groups": 9,
+     "avg_price": 0.7567,
+     "win_rate": 0.8889,
+     "roi": 0.1551,
+     "ci90": [
+      -0.1385,
+      0.3141
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 9
+    },
+    {
+     "side": "YES taker",
+     "band": "0.80-0.90",
+     "n": 10,
+     "groups": 10,
+     "avg_price": 0.835,
+     "win_rate": 0.7,
+     "roi": -0.1712,
+     "ci90": [
+      -0.5171,
+      0.0704
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 10
+    },
+    {
+     "side": "YES taker",
+     "band": "0.90-0.95",
+     "n": 7,
+     "groups": 7,
+     "avg_price": 0.9286,
+     "win_rate": 1.0,
+     "roi": 0.0716,
+     "ci90": [
+      0.0624,
+      0.0841
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 7
+    },
+    {
+     "side": "YES taker",
+     "band": "0.95-0.99",
+     "n": 6,
+     "groups": 6,
+     "avg_price": 0.965,
+     "win_rate": 1.0,
+     "roi": 0.0337,
+     "ci90": [
+      0.0255,
+      0.0405
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 6
+    },
+    {
+     "side": "NO taker",
+     "band": "0.02-0.10",
+     "n": 15,
+     "groups": 15,
+     "avg_price": 0.0553,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 15
+    },
+    {
+     "side": "NO taker",
+     "band": "0.10-0.20",
+     "n": 8,
+     "groups": 8,
+     "avg_price": 0.16,
+     "win_rate": 0.125,
+     "roi": -0.2619,
+     "ci90": [
+      -1.0,
+      1.2312
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 8
+    },
+    {
+     "side": "NO taker",
+     "band": "0.20-0.30",
+     "n": 13,
+     "groups": 13,
+     "avg_price": 0.2446,
+     "win_rate": 0.2308,
+     "roi": -0.1038,
+     "ci90": [
+      -0.717,
+      0.8148
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 13
+    },
+    {
+     "side": "NO taker",
+     "band": "0.30-0.45",
+     "n": 8,
+     "groups": 8,
+     "avg_price": 0.3925,
+     "win_rate": 0.25,
+     "roi": -0.3889,
+     "ci90": [
+      -1.0,
+      0.2336
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 8
+    },
+    {
+     "side": "NO taker",
+     "band": "0.45-0.55",
+     "n": 7,
+     "groups": 5,
+     "avg_price": 0.5071,
+     "win_rate": 0.4286,
+     "roi": -0.183,
+     "ci90": [
+      -0.682,
+      0.2062
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "NO taker",
+     "band": "0.55-0.70",
+     "n": 9,
+     "groups": 8,
+     "avg_price": 0.6344,
+     "win_rate": 0.7778,
+     "roi": 0.1955,
+     "ci90": [
+      -0.0976,
+      0.5506
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 8
+    },
+    {
+     "side": "NO taker",
+     "band": "0.70-0.80",
+     "n": 11,
+     "groups": 11,
+     "avg_price": 0.7664,
+     "win_rate": 0.9091,
+     "roi": 0.1672,
+     "ci90": [
+      -0.0683,
+      0.3
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 11
+    },
+    {
+     "side": "NO taker",
+     "band": "0.80-0.90",
+     "n": 11,
+     "groups": 10,
+     "avg_price": 0.8573,
+     "win_rate": 0.8182,
+     "roi": -0.055,
+     "ci90": [
+      -0.2928,
+      0.1562
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 10
+    },
+    {
+     "side": "NO taker",
+     "band": "0.90-0.95",
+     "n": 8,
+     "groups": 7,
+     "avg_price": 0.9225,
+     "win_rate": 0.875,
+     "roi": -0.0566,
+     "ci90": [
+      -0.327,
+      0.0837
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 7
+    },
+    {
+     "side": "NO taker",
+     "band": "0.95-0.99",
+     "n": 15,
+     "groups": 14,
+     "avg_price": 0.966,
+     "win_rate": 1.0,
+     "roi": 0.0327,
+     "ci90": [
+      0.0276,
+      0.0381
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 14
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.02-0.10",
+     "n": 65,
+     "groups": 34,
+     "avg_price": 0.042,
+     "win_rate": 0.0154,
+     "roi": -0.6564,
+     "ci90": [
+      -1.0,
+      -0.0195
+     ],
+     "half1": -0.3618,
+     "half2": -1.0,
+     "events": 34
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.10-0.20",
+     "n": 20,
+     "groups": 14,
+     "avg_price": 0.1435,
+     "win_rate": 0.15,
+     "roi": -0.0135,
+     "ci90": [
+      -0.7078,
+      1.0155
+     ],
+     "half1": -0.3014,
+     "half2": 0.2426,
+     "events": 14
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.20-0.30",
+     "n": 26,
+     "groups": 17,
+     "avg_price": 0.2423,
+     "win_rate": 0.1538,
+     "roi": -0.397,
+     "ci90": [
+      -0.8597,
+      0.282
+     ],
+     "half1": -0.6898,
+     "half2": -0.1202,
+     "events": 17
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.30-0.45",
+     "n": 17,
+     "groups": 11,
+     "avg_price": 0.3841,
+     "win_rate": 0.2353,
+     "roi": -0.4126,
+     "ci90": [
+      -0.8523,
+      0.1117
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 11
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.45-0.55",
+     "n": 14,
+     "groups": 5,
+     "avg_price": 0.5064,
+     "win_rate": 0.5,
+     "roi": -0.0456,
+     "ci90": [
+      -0.1841,
+      0.1778
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.55-0.70",
+     "n": 18,
+     "groups": 12,
+     "avg_price": 0.6283,
+     "win_rate": 0.7222,
+     "roi": 0.1205,
+     "ci90": [
+      -0.2192,
+      0.3915
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 12
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.70-0.80",
+     "n": 20,
+     "groups": 14,
+     "avg_price": 0.762,
+     "win_rate": 0.9,
+     "roi": 0.1618,
+     "ci90": [
+      -0.0683,
+      0.3027
+     ],
+     "half1": 0.2909,
+     "half2": 0.0327,
+     "events": 14
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.80-0.90",
+     "n": 21,
+     "groups": 13,
+     "avg_price": 0.8467,
+     "win_rate": 0.7619,
+     "roi": -0.1096,
+     "ci90": [
+      -0.3623,
+      0.1036
+     ],
+     "half1": -0.2304,
+     "half2": -0.017,
+     "events": 13
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.90-0.95",
+     "n": 15,
+     "groups": 11,
+     "avg_price": 0.9253,
+     "win_rate": 0.9333,
+     "roi": 0.0034,
+     "ci90": [
+      -0.155,
+      0.0802
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 11
+    },
+    {
+     "side": "YES+NO taker",
+     "band": "0.95-0.99",
+     "n": 21,
+     "groups": 18,
+     "avg_price": 0.9657,
+     "win_rate": 1.0,
+     "roi": 0.033,
+     "ci90": [
+      0.0288,
+      0.0373
+     ],
+     "half1": 0.0357,
+     "half2": 0.0306,
+     "events": 18
+    },
+    {
+     "side": "YES maker",
+     "band": "0.02-0.10",
+     "n": 22,
+     "groups": 19,
+     "avg_price": 0.0468,
+     "win_rate": 0.0455,
+     "roi": -0.0291,
+     "ci90": [
+      -1.0,
+      1.6316
+     ],
+     "half1": 0.8519,
+     "half2": -1.0,
+     "events": 19
+    },
+    {
+     "side": "YES maker",
+     "band": "0.10-0.20",
+     "n": 12,
+     "groups": 11,
+     "avg_price": 0.1392,
+     "win_rate": 0.1667,
+     "roi": 0.1976,
+     "ci90": [
+      -1.0,
+      1.5478
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 11
+    },
+    {
+     "side": "YES maker",
+     "band": "0.20-0.30",
+     "n": 11,
+     "groups": 11,
+     "avg_price": 0.2336,
+     "win_rate": 0.0909,
+     "roi": -0.6109,
+     "ci90": [
+      -1.0,
+      0.1765
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 11
+    },
+    {
+     "side": "YES maker",
+     "band": "0.30-0.45",
+     "n": 8,
+     "groups": 7,
+     "avg_price": 0.355,
+     "win_rate": 0.25,
+     "roi": -0.2958,
+     "ci90": [
+      -1.0,
+      0.2862
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 7
+    },
+    {
+     "side": "YES maker",
+     "band": "0.45-0.55",
+     "n": 8,
+     "groups": 5,
+     "avg_price": 0.4875,
+     "win_rate": 0.5,
+     "roi": 0.0256,
+     "ci90": [
+      -0.3443,
+      0.3089
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "YES maker",
+     "band": "0.55-0.70",
+     "n": 8,
+     "groups": 8,
+     "avg_price": 0.6075,
+     "win_rate": 0.75,
+     "roi": 0.2346,
+     "ci90": [
+      -0.1786,
+      0.6327
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 8
+    },
+    {
+     "side": "YES maker",
+     "band": "0.70-0.80",
+     "n": 13,
+     "groups": 13,
+     "avg_price": 0.7554,
+     "win_rate": 0.7692,
+     "roi": 0.0183,
+     "ci90": [
+      -0.2886,
+      0.241
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 13
+    },
+    {
+     "side": "YES maker",
+     "band": "0.80-0.90",
+     "n": 8,
+     "groups": 8,
+     "avg_price": 0.84,
+     "win_rate": 0.875,
+     "roi": 0.0417,
+     "ci90": [
+      -0.2515,
+      0.2066
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 8
+    },
+    {
+     "side": "YES maker",
+     "band": "0.90-0.95",
+     "n": 6,
+     "groups": 6,
+     "avg_price": 0.9183,
+     "win_rate": 1.0,
+     "roi": 0.0889,
+     "ci90": [
+      0.0811,
+      0.0989
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 6
+    },
+    {
+     "side": "YES maker",
+     "band": "0.95-0.99",
+     "n": 9,
+     "groups": 9,
+     "avg_price": 0.9622,
+     "win_rate": 1.0,
+     "roi": 0.0393,
+     "ci90": [
+      0.0333,
+      0.0441
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 9
+    },
+    {
+     "side": "NO maker",
+     "band": "0.02-0.10",
+     "n": 13,
+     "groups": 13,
+     "avg_price": 0.0546,
+     "win_rate": 0.0,
+     "roi": -1.0,
+     "ci90": [
+      -1.0,
+      -1.0
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 13
+    },
+    {
+     "side": "NO maker",
+     "band": "0.10-0.20",
+     "n": 10,
+     "groups": 10,
+     "avg_price": 0.165,
+     "win_rate": 0.3,
+     "roi": 0.8182,
+     "ci90": [
+      -0.4048,
+      2.2787
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 10
+    },
+    {
+     "side": "NO maker",
+     "band": "0.20-0.30",
+     "n": 9,
+     "groups": 9,
+     "avg_price": 0.2433,
+     "win_rate": 0.1111,
+     "roi": -0.5434,
+     "ci90": [
+      -1.0,
+      0.3889
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 9
+    },
+    {
+     "side": "NO maker",
+     "band": "0.30-0.45",
+     "n": 9,
+     "groups": 9,
+     "avg_price": 0.3778,
+     "win_rate": 0.3333,
+     "roi": -0.1176,
+     "ci90": [
+      -0.7024,
+      0.6529
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 9
+    },
+    {
+     "side": "NO maker",
+     "band": "0.45-0.55",
+     "n": 7,
+     "groups": 4,
+     "avg_price": 0.4943,
+     "win_rate": 0.4286,
+     "roi": -0.1329,
+     "ci90": [
+      -0.6,
+      0.0204
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 4
+    },
+    {
+     "side": "NO maker",
+     "band": "0.55-0.70",
+     "n": 9,
+     "groups": 8,
+     "avg_price": 0.6233,
+     "win_rate": 0.7778,
+     "roi": 0.2478,
+     "ci90": [
+      -0.0859,
+      0.5968
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 8
+    },
+    {
+     "side": "NO maker",
+     "band": "0.70-0.80",
+     "n": 11,
+     "groups": 11,
+     "avg_price": 0.7527,
+     "win_rate": 0.9091,
+     "roi": 0.2077,
+     "ci90": [
+      -0.0385,
+      0.3447
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 11
+    },
+    {
+     "side": "NO maker",
+     "band": "0.80-0.90",
+     "n": 12,
+     "groups": 11,
+     "avg_price": 0.8508,
+     "win_rate": 0.8333,
+     "roi": -0.0206,
+     "ci90": [
+      -0.2465,
+      0.1719
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 11
+    },
+    {
+     "side": "NO maker",
+     "band": "0.90-0.95",
+     "n": 14,
+     "groups": 12,
+     "avg_price": 0.9236,
+     "win_rate": 0.9286,
+     "roi": 0.0054,
+     "ci90": [
+      -0.118,
+      0.0897
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 12
+    },
+    {
+     "side": "NO maker",
+     "band": "0.95-0.99",
+     "n": 38,
+     "groups": 26,
+     "avg_price": 0.9729,
+     "win_rate": 1.0,
+     "roi": 0.0279,
+     "ci90": [
+      0.0255,
+      0.0302
+     ],
+     "half1": 0.0287,
+     "half2": 0.027,
+     "events": 26
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.02-0.10",
+     "n": 35,
+     "groups": 23,
+     "avg_price": 0.0497,
+     "win_rate": 0.0286,
+     "roi": -0.4253,
+     "ci90": [
+      -1.0,
+      0.6393
+     ],
+     "half1": 0.0526,
+     "half2": -1.0,
+     "events": 23
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.10-0.20",
+     "n": 22,
+     "groups": 14,
+     "avg_price": 0.1509,
+     "win_rate": 0.2273,
+     "roi": 0.506,
+     "ci90": [
+      -0.6933,
+      1.8213
+     ],
+     "half1": 0.8182,
+     "half2": 0.1976,
+     "events": 14
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.20-0.30",
+     "n": 20,
+     "groups": 14,
+     "avg_price": 0.238,
+     "win_rate": 0.1,
+     "roi": -0.5798,
+     "ci90": [
+      -1.0,
+      0.1429
+     ],
+     "half1": -1.0,
+     "half2": -0.1597,
+     "events": 14
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.30-0.45",
+     "n": 17,
+     "groups": 11,
+     "avg_price": 0.3671,
+     "win_rate": 0.2941,
+     "roi": -0.1987,
+     "ci90": [
+      -0.6899,
+      0.4134
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 11
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.45-0.55",
+     "n": 15,
+     "groups": 5,
+     "avg_price": 0.4907,
+     "win_rate": 0.4667,
+     "roi": -0.0489,
+     "ci90": [
+      -0.274,
+      0.0297
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 5
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.55-0.70",
+     "n": 17,
+     "groups": 11,
+     "avg_price": 0.6159,
+     "win_rate": 0.7647,
+     "roi": 0.2416,
+     "ci90": [
+      -0.1031,
+      0.5311
+     ],
+     "half1": null,
+     "half2": null,
+     "events": 11
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.70-0.80",
+     "n": 24,
+     "groups": 17,
+     "avg_price": 0.7542,
+     "win_rate": 0.8333,
+     "roi": 0.105,
+     "ci90": [
+      -0.1201,
+      0.2884
+     ],
+     "half1": 0.2115,
+     "half2": -0.0022,
+     "events": 17
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.80-0.90",
+     "n": 20,
+     "groups": 16,
+     "avg_price": 0.8465,
+     "win_rate": 0.85,
+     "roi": 0.0041,
+     "ci90": [
+      -0.1755,
+      0.1323
+     ],
+     "half1": -0.0654,
+     "half2": 0.0753,
+     "events": 16
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.90-0.95",
+     "n": 20,
+     "groups": 14,
+     "avg_price": 0.922,
+     "win_rate": 0.95,
+     "roi": 0.0304,
+     "ci90": [
+      -0.0698,
+      0.0898
+     ],
+     "half1": -0.0239,
+     "half2": 0.0846,
+     "events": 14
+    },
+    {
+     "side": "YES+NO maker",
+     "band": "0.95-0.99",
+     "n": 47,
+     "groups": 29,
+     "avg_price": 0.9709,
+     "win_rate": 1.0,
+     "roi": 0.03,
+     "ci90": [
+      0.0272,
+      0.0328
+     ],
+     "half1": 0.0304,
+     "half2": 0.0297,
+     "events": 29
+    }
+   ],
+   "yes_rate": 0.35294117647058826,
+   "near_certain": {
+    "n": 56,
+    "won": 1.0,
+    "avg_price": 0.9808928571428571,
+    "roi": 0.018131411421212537,
+    "ci": [
+     0.015613861307872436,
+     0.020670836963460462
+    ],
+    "groups": 32
+   },
+   "maker_real_YES": {
+    "n": 88,
+    "groups": 47,
+    "roi": -0.07300115874855145,
+    "ci": [
+     -0.14675767918088747,
+     -0.008840075006696604
+    ]
+   },
+   "maker_real_NO": {
+    "n": 88,
+    "groups": 47,
+    "roi": -0.008338967771016396,
+    "ci": [
+     -0.06191369606003794,
+     0.040910191236988025
+    ]
+   },
+   "maker_real": {
+    "n": 176,
+    "groups": 50,
+    "roi": -0.0366332868551149,
+    "ci": [
+     -0.07063197026022291,
+     -0.008854235496233296
+    ]
+   },
+   "maker_real_close": {
+    "n": 145,
+    "groups": 50,
+    "roi": -0.2063492063492061,
+    "ci": [
+     -0.30220966938029553,
+     -0.12325941206807635
+    ]
+   },
+   "brier": {
+    "n": 129,
+    "days": 50,
+    "kalshi": 0.09396860465116282,
+    "model": 0.11559694962564752,
+    "diff": 0.02162834497448471,
+    "ci": [
+     0.01314208755591455,
+     0.030157094302007085
+    ],
+    "differ5": 58,
+    "kalshi_nearer": 50
+   },
+   "model_trade": {
+    "n": 56,
+    "groups": 28,
+    "roi": -0.5898769323204661,
+    "ci": [
+     -0.8445164005266852,
+     -0.3005455185391811
+    ]
+   }
+  }
+ }
+}

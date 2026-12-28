@@ -1,0 +1,90 @@
+order-book depth 2026-12-25 19:28 EST
+== KXFEDDECISION: 45 open, showing the 12 busiest
+  KXFEDDECISION-27JAN-H25                close 2027-01-27  YES ask 0.89 x 93,784 ($83,467); within 2c 113,709 | NO ask 0.12 x 166,520 ($19,982); within 2c 206,924
+  KXFEDDECISION-27JAN-H0                 close 2027-01-27  YES ask 0.12 x 165,964 ($19,916); within 2c 259,346 | NO ask 0.89 x 3,510 ($3,124); within 2c 14,589
+  KXFEDDECISION-27JAN-C25                close 2027-01-27  YES ask 0.01 x 129,585 ($1,296); within 2c 236,000 | NO no ask
+  KXFEDDECISION-27JAN-H26                close 2027-01-27  YES ask 0.02 x 776,742 ($15,535); within 2c 984,243 | NO ask 0.99 x 499,410 ($494,416); within 2c 499,410
+  KXFEDDECISION-27JAN-C26                close 2027-01-27  YES ask 0.01 x 713,151 ($7,132); within 2c 759,895 | NO no ask
+  KXFEDDECISION-27APR-H25                close 2027-04-28  YES ask 0.24 x 399 ($96); within 2c 799 | NO ask 0.77 x 1,705 ($1,313); within 2c 1,805
+  KXFEDDECISION-27JUL-H0                 close 2027-07-28  YES ask 0.82 x 422 ($346); within 2c 656 | NO ask 0.19 x 870 ($165); within 2c 1,118
+  KXFEDDECISION-27APR-C25                close 2027-04-28  YES ask 0.08 x 618 ($49); within 2c 788 | NO ask 0.93 x 1,800 ($1,674); within 2c 2,200
+  KXFEDDECISION-27OCT-C25                close 2027-10-27  YES ask 0.10 x 33 ($3); within 2c 192 | NO ask 0.93 x 100 ($93); within 2c 474
+  KXFEDDECISION-27OCT-C26                close 2027-10-27  YES ask 0.02 x 70 ($1); within 2c 670 | NO no ask
+  KXFEDDECISION-27MAR-H25                close 2027-03-17  YES ask 0.62 x 70 ($44); within 2c 159 | NO ask 0.39 x 588 ($229); within 2c 736
+  KXFEDDECISION-27APR-H0                 close 2027-04-28  YES ask 0.63 x 1,242 ($782); within 2c 1,336 | NO ask 0.38 x 630 ($239); within 2c 2,097
+== KXPAYROLLS: 13 open, showing the 12 busiest
+  KXPAYROLLS-26DEC-T0                    close 2027-01-08  YES ask 0.88 x 713 ($627); within 2c 10,761 | NO ask 0.13 x 5,702 ($741); within 2c 5,702
+  KXPAYROLLS-26DEC-T-50000               close 2027-01-08  YES ask 0.94 x 1,096 ($1,030); within 2c 12,096 | NO ask 0.07 x 10,113 ($708); within 2c 10,363
+  KXPAYROLLS-26DEC-T-25000               close 2027-01-08  YES ask 0.92 x 358 ($329); within 2c 1,276 | NO ask 0.12 x 1,008 ($121); within 2c 1,558
+  KXPAYROLLS-26DEC-T100000               close 2027-01-08  YES ask 0.35 x 0 ($0); within 2c 132 | NO ask 0.70 x 0 ($0); within 2c 4
+  KXPAYROLLS-26DEC-T150000               close 2027-01-08  YES ask 0.20 x 107 ($21); within 2c 1,272 | NO ask 0.86 x 5,965 ($5,130); within 2c 16,065
+  KXPAYROLLS-26DEC-T25000                close 2027-01-08  YES ask 0.72 x 66 ($48); within 2c 106 | NO ask 0.31 x 1,129 ($350); within 2c 1,129
+  KXPAYROLLS-26DEC-T75000                close 2027-01-08  YES ask 0.54 x 5 ($3); within 2c 63 | NO ask 0.52 x 135 ($70); within 2c 1,472
+  KXPAYROLLS-26DEC-T-75000               close 2027-01-08  YES ask 0.99 x 20,100 ($19,899); within 2c 20,100 | NO ask 0.03 x 500 ($15); within 2c 11,000
+  KXPAYROLLS-26DEC-T200000               close 2027-01-08  YES ask 0.09 x 283 ($25); within 2c 2,283 | NO ask 0.97 x 100 ($97); within 2c 41,054
+  KXPAYROLLS-26DEC-T50000                close 2027-01-08  YES ask 0.65 x 5 ($3); within 2c 309 | NO ask 0.41 x 7 ($3); within 2c 1,024
+  KXPAYROLLS-26DEC-T-100000              close 2027-01-08  YES ask 0.99 x 700 ($693); within 2c 700 | NO ask 0.02 x 374 ($7); within 2c 10,374
+  KXPAYROLLS-26DEC-T125000               close 2027-01-08  YES ask 0.29 x 115 ($33); within 2c 339 | NO ask 0.75 x 250 ($188); within 2c 876
+== KXU3: 16 open, showing the 12 busiest
+  KXU3-26DEC-T4.1                        close 2027-01-08  YES ask 0.06 x 7,730 ($464); within 2c 8,027 | NO ask 0.95 x 4,272 ($4,059); within 2c 4,959
+  KXU3-26DEC-T3.8                        close 2027-01-08  YES ask 0.99 x 100 ($99); within 2c 100 | NO ask 0.04 x 872 ($35); within 2c 2,162
+  KXU3-26DEC-T3.9                        close 2027-01-08  YES ask 0.81 x 0 ($0); within 2c 703 | NO ask 0.23 x 5 ($1); within 2c 640
+  KXU3-26DEC-T3.7                        close 2027-01-08  YES ask 0.99 x 100 ($99); within 2c 100 | NO ask 0.03 x 793 ($24); within 2c 1,797
+  KXU3-26DEC-T4.3                        close 2027-01-08  YES ask 0.02 x 900 ($18); within 2c 900 | NO no ask
+  KXU3-26DEC-T4.2                        close 2027-01-08  YES ask 0.03 x 482 ($14); within 2c 1,472 | NO ask 0.99 x 100 ($99); within 2c 100
+  KXU3-26DEC-T4.0                        close 2027-01-08  YES ask 0.43 x 2 ($1); within 2c 87 | NO ask 0.61 x 132 ($81); within 2c 132
+  KXU3-26DEC-T5.0                        close 2027-01-08  YES ask 0.09 x 5 ($0); within 2c 105 | NO no ask
+  KXU3-26DEC-T4.9                        close 2027-01-08  YES ask 0.09 x 10 ($1); within 2c 110 | NO no ask
+  KXU3-26DEC-T4.8                        close 2027-01-08  YES ask 0.09 x 10 ($1); within 2c 110 | NO no ask
+  KXU3-26DEC-T4.7                        close 2027-01-08  YES ask 0.09 x 10 ($1); within 2c 110 | NO no ask
+  KXU3-26DEC-T4.6                        close 2027-01-08  YES ask 0.09 x 10 ($1); within 2c 110 | NO no ask
+== KXCPIYOY: 186 open, showing the 12 busiest
+  KXCPIYOY-26DEC-T3.3                    close 2027-01-13  YES ask 0.36 x 13,065 ($4,703); within 2c 13,070 | NO ask 0.66 x 2,537 ($1,674); within 2c 2,783
+  KXCPIYOY-26DEC-T3.4                    close 2027-01-13  YES ask 0.07 x 16,731 ($1,171); within 2c 26,030 | NO ask 0.94 x 4,272 ($4,015); within 2c 6,119
+  KXCPIYOY-26DEC-T3.0                    close 2027-01-13  YES no ask | NO ask 0.01 x 3,853 ($39); within 2c 4,857
+  KXCPIYOY-26DEC-T3.8                    close 2027-01-13  YES ask 0.01 x 4,048 ($40); within 2c 6,205 | NO no ask
+  KXCPIYOY-26DEC-T3.6                    close 2027-01-13  YES ask 0.02 x 13,741 ($275); within 2c 31,627 | NO ask 0.99 x 154,212 ($152,670); within 2c 154,212
+  KXCPIYOY-26DEC-T3.2                    close 2027-01-13  YES ask 0.82 x 10,064 ($8,252); within 2c 11,256 | NO ask 0.19 x 4,063 ($772); within 2c 4,294
+  KXCPIYOY-26DEC-T3.9                    close 2027-01-13  YES ask 0.02 x 73,423 ($1,468); within 2c 75,134 | NO ask 0.99 x 37,092 ($36,721); within 2c 37,092
+  KXCPIYOY-26DEC-T3.5                    close 2027-01-13  YES ask 0.04 x 7,353 ($294); within 2c 22,573 | NO ask 0.97 x 47,919 ($46,481); within 2c 49,191
+  KXCPIYOY-26DEC-T3.1                    close 2027-01-13  YES ask 0.96 x 25,266 ($24,256); within 2c 32,200 | NO ask 0.06 x 9,152 ($549); within 2c 9,634
+  KXCPIYOY-26DEC-T3.7                    close 2027-01-13  YES ask 0.02 x 11,163 ($223); within 2c 12,775 | NO ask 0.99 x 166,711 ($165,044); within 2c 166,711
+  KXCPIYOY-26DEC-T4.0                    close 2027-01-13  YES ask 0.02 x 62,833 ($1,257); within 2c 64,488 | NO ask 0.99 x 34,170 ($33,828); within 2c 34,170
+  KXCPIYOY-26DEC-T4.1                    close 2027-01-13  YES ask 0.02 x 79,199 ($1,584); within 2c 81,399 | NO ask 0.99 x 3,100 ($3,069); within 2c 3,100
+== KXHOUSERACE: 200 open, showing the 12 busiest
+  KXHOUSERACE-WA04-28-R                  close 2029-11-07  YES ask 0.92 x 19 ($18); within 2c 265 | NO ask 0.14 x 521 ($73); within 2c 521
+  KXHOUSERACE-WI05-28-R                  close 2029-11-07  YES ask 0.87 x 4 ($3); within 2c 514 | NO ask 0.19 x 679 ($129); within 2c 679
+  KXHOUSERACE-WI08-28-D                  close 2029-11-07  YES ask 0.07 x 15 ($1); within 2c 656 | NO ask 0.94 x 200 ($188); within 2c 200
+  KXHOUSERACE-TX05-28-D                  close 2029-11-07  YES ask 0.16 x 8 ($1); within 2c 35 | NO ask 0.88 x 1 ($1); within 2c 1,701
+  KXHOUSERACE-TX17-28-D                  close 2029-11-07  YES ask 0.11 x 5 ($1); within 2c 305 | NO ask 0.96 x 300 ($288); within 2c 300
+  KXHOUSERACE-VA06-28-D                  close 2029-11-07  YES ask 0.20 x 1,002 ($200); within 2c 1,211 | NO ask 0.85 x 2 ($2); within 2c 548
+  KXHOUSERACE-WI07-28-D                  close 2029-11-07  YES ask 0.10 x 3 ($0); within 2c 15 | NO ask 0.95 x 5 ($4); within 2c 1,940
+  KXHOUSERACE-WI06-28-D                  close 2029-11-07  YES ask 0.16 x 5 ($1); within 2c 19 | NO ask 0.89 x 300 ($267); within 2c 300
+  KXHOUSERACE-WA06-28-D                  close 2029-11-07  YES ask 0.95 x 367 ($349); within 2c 367 | NO ask 0.07 x 200 ($15); within 2c 200
+  KXHOUSERACE-WA07-28-D                  close 2029-11-07  YES ask 0.95 x 367 ($349); within 2c 367 | NO ask 0.07 x 200 ($14); within 2c 200
+  KXHOUSERACE-TX06-28-R                  close 2029-11-07  YES ask 0.94 x 31 ($29); within 2c 714 | NO ask 0.12 x 335 ($40); within 2c 335
+  KXHOUSERACE-WA04-28-D                  close 2029-11-07  YES ask 0.13 x 5 ($1); within 2c 505 | NO ask 0.93 x 5 ($5); within 2c 716
+== KXAAAGASD: 17 open, showing the 12 busiest
+  KXAAAGASD-26DEC26-3.3500               close 2026-12-26  YES ask 0.93 x 1,054 ($980); within 2c 2,289 | NO ask 0.08 x 1,153 ($92); within 2c 2,171
+  KXAAAGASD-26DEC26-3.3450               close 2026-12-26  YES no ask | NO ask 0.01 x 8,659 ($87); within 2c 24,309
+  KXAAAGASD-26DEC26-3.3550               close 2026-12-26  YES ask 0.06 x 7,885 ($473); within 2c 8,943 | NO ask 0.95 x 1,058 ($1,005); within 2c 4,062
+  KXAAAGASD-26DEC26-3.3400               close 2026-12-26  YES no ask | NO ask 0.01 x 6,263 ($63); within 2c 21,621
+  KXAAAGASD-26DEC26-3.3350               close 2026-12-26  YES no ask | NO ask 0.01 x 2,361 ($24); within 2c 8,086
+  KXAAAGASD-26DEC26-3.3600               close 2026-12-26  YES ask 0.01 x 9,851 ($99); within 2c 13,909 | NO no ask
+  KXAAAGASD-26DEC26-3.3900               close 2026-12-26  YES ask 0.01 x 6,078 ($61); within 2c 10,166 | NO no ask
+  KXAAAGASD-26DEC26-3.3100               close 2026-12-26  YES no ask | NO ask 0.01 x 5,914 ($59); within 2c 9,939
+  KXAAAGASD-26DEC26-3.3250               close 2026-12-26  YES no ask | NO ask 0.01 x 4,830 ($48); within 2c 8,841
+  KXAAAGASD-26DEC26-3.3150               close 2026-12-26  YES no ask | NO ask 0.01 x 5,905 ($59); within 2c 10,168
+  KXAAAGASD-26DEC26-3.3300               close 2026-12-26  YES no ask | NO ask 0.01 x 3,040 ($30); within 2c 7,066
+  KXAAAGASD-26DEC26-3.3200               close 2026-12-26  YES no ask | NO ask 0.01 x 5,722 ($57); within 2c 9,782
+== KXTRUMPAPPROVE: 9 open, showing the 9 busiest
+  KXTRUMPAPPROVE-26DEC26-E37.6           close 2026-12-26  YES ask 0.09 x 6 ($0); within 2c 50 | NO ask 0.95 x 15 ($14); within 2c 139
+  KXTRUMPAPPROVE-26DEC26-E37.7           close 2026-12-26  YES ask 0.95 x 109 ($103); within 2c 139 | NO ask 0.10 x 12 ($1); within 2c 72
+  KXTRUMPAPPROVE-26DEC26-E37.8           close 2026-12-26  YES ask 0.02 x 4 ($0); within 2c 4 | NO ask 0.99 x 7 ($7); within 2c 7
+  KXTRUMPAPPROVE-26DEC26-E37.5           close 2026-12-26  YES ask 0.02 x 4 ($0); within 2c 4 | NO ask 0.99 x 6 ($6); within 2c 6
+  KXTRUMPAPPROVE-26DEC26-E37.4           close 2026-12-26  YES ask 0.02 x 16 ($0); within 2c 16 | NO no ask
+  KXTRUMPAPPROVE-26DEC26-U37.4           close 2026-12-26  YES ask 0.02 x 16 ($0); within 2c 16 | NO no ask
+  KXTRUMPAPPROVE-26DEC26-E38.0           close 2026-12-26  YES ask 0.02 x 46 ($1); within 2c 46 | NO no ask
+  KXTRUMPAPPROVE-26DEC26-E37.9           close 2026-12-26  YES ask 0.02 x 88 ($2); within 2c 88 | NO no ask
+  KXTRUMPAPPROVE-26DEC26-A38.0           close 2026-12-26  YES ask 0.02 x 58 ($1); within 2c 58 | NO no ask
+

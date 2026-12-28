@@ -1,0 +1,54 @@
+8021 active programs in 594 series; sampling 1110
+  100 books, 320 s
+  200 books, 710 s
+  300 books, 1202 s
+  400 books, 1581 s
+  500 books, 1922 s
+  600 books, 2230 s
+  700 books, 2447 s
+  800 books, 2666 s
+  900 books, 2939 s
+  1000 books, 3145 s
+  1100 books, 3321 s
+
+1110 books read; both sides at target size (snapshot counts): 1002 (90%)
+  one side only: 100; neither: 8
+  better side, reward per $ of collateral per day for a $10 order at the reference price:
+    median 1.01%  p25 0.46%  p75 2.45%  p90 6.83%
+    YES side: median 0.55%/day, ref price median 0.22
+    NO side: median 0.40%/day, ref price median 0.70
+  by the reference price of the side (both sides counted separately):
+    ref 0.00-0.05: n  421  median   0.76%/day  p90   8.63%
+    ref 0.05-0.15: n  242  median   0.92%/day  p90   5.79%
+    ref 0.15-0.35: n  258  median   1.06%/day  p90   6.19%
+    ref 0.35-0.65: n  246  median   0.61%/day  p90   3.23%
+    ref 0.65-0.85: n  255  median   0.51%/day  p90   2.17%
+    ref 0.85-0.96: n  305  median   0.21%/day  p90   1.03%
+    ref 0.96-1.00: n  277  median   0.05%/day  p90   0.29%
+  weighted qualifying size D on the thinner side: median 3,975 contracts (target sizes [(1000.0, 1110)])
+  highest-rate markets (better side), with reward per day and the side's reference price:
+    KXTRUMPACT-26DEC20-T5                    R $ 100.0/day  YES ref 0.150  D       370   76.36%/day  vol 49,338
+    KXTRUMPACT-26DEC20-T8                    R $ 100.0/day  YES ref 0.010  D     6,828   63.87%/day  vol 10,734
+    KXALBUMRELEASEDATE-NEWFRA-26DEC26        R $  60.9/day  YES ref 0.010  D     3,806   63.35%/day  vol 26,065
+    KXHORMUZWEEKLY-26DEC27-T25               R $ 100.0/day  YES ref 0.040  D     2,105   53.08%/day  vol 8,460
+    KXOPENSHARE-26DEC28-15.9                 R $  29.2/day  NO ref 0.010  D     2,848   37.94%/day  vol 26,651
+    KXTOKENUSE-26DEC28-T257                  R $  31.9/day  NO ref 0.030  D     1,081   37.53%/day  vol 4,189
+    KXGPT-SOL63-27MAR31                      R $  28.6/day  NO ref 0.010  D     2,836   37.24%/day  vol 61,513
+    KXTRUMPADMINLEAVE-26DEC31-MOZ            R $  14.3/day  YES ref 0.005  D     2,156   34.37%/day  vol 47,530
+    KXCCAPR-28JAN01-18                       R $  57.1/day  YES ref 0.190  D       424   31.56%/day  vol 2,851
+    KXPERFORM-NFLXMAS26-MIC                  R $  21.6/day  YES ref 0.010  D     2,449   31.28%/day  vol 296
+    KXCHIPBILLOUTCOME-27-SIGN                R $  47.4/day  NO ref 0.072  D       962   29.90%/day  vol 35,280
+    KXSNOWDAYS-01DEC26-01APR27-BOS           R $  28.6/day  YES ref 0.077  D       492   29.85%/day  vol 14,883
+    KXHORMUZMAX-26DEC27-DEC26                R $ 100.0/day  YES ref 0.067  D     2,352   29.84%/day  vol 4,928
+    KXLLM1-26DEC31-GOOG                      R $  28.8/day  YES ref 0.058  D       715   28.02%/day  vol 6,457,004
+    KXLUTNICKOUT-26SEP-27JAN01               R $  28.2/day  YES ref 0.010  D     4,662   24.87%/day  vol 737,371
+    KXGOOGSHARE-26DEC28-11.6                 R $  29.2/day  NO ref 0.010  D     5,107   23.91%/day  vol 19,440
+    KXNEWTAYLOR-R-27                         R $  21.4/day  YES ref 0.010  D     3,534   23.63%/day  vol 117,159
+    KXRAINNYE-31DEC26-LAX                    R $  14.3/day  NO ref 0.020  D     1,059   22.92%/day  vol 62,864
+    KXPCSALAW-26DEC-27JAN02                  R $  36.6/day  NO ref 0.120  D       598   22.37%/day  vol 2,516
+    KXHOWMANYSPEAKERHOUSE-27JAN-SPE-2        R $  14.3/day  YES ref 0.001  D    23,457   21.35%/day  vol 22,858
+    KXTRUMPMCENTEE-27DEC-27JUN               R $  38.0/day  NO ref 0.120  D       661   21.28%/day  vol 8,831
+    KXOPENSHARE-26DEC28-17.6                 R $  29.2/day  YES ref 0.030  D     1,982   21.02%/day  vol 6,120
+    KXQUAKEMEXMONTH-31JAN27-6.0              R $  45.3/day  YES ref 0.110  D       897   20.83%/day  vol 78,010
+    KXTRUMPADMINLEAVE-26DEC31-JGEB           R $  14.3/day  YES ref 0.010  D     2,500   20.41%/day  vol 17,597
+    KXCBDTHAILAND-27MAR03-H25P               R $  34.7/day  YES ref 0.030  D     2,587   19.81%/day  vol 2,990

@@ -1,0 +1,2 @@
+record.py PID 98471 (started 2026-12-25 18:08 ET; the first run, 97504, 18:02-18:08 ET, was replaced)
+No caffeinate: the owner asked for it off (~18:13 ET). If the Mac sleeps the recorder pauses and the gap shows as missing readings.

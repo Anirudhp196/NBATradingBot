@@ -1,0 +1,995 @@
+[
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-CHI-45",
+"title": "Children of Blood and Bone Rotten Tomatoes score?",
+"sub": "Above 45",
+"bid": 0.72,
+"ask": 0.73,
+"volume": 93939.81,
+"yes": {
+"ask": 0.73,
+"top": 10860.78,
+"within2": 10860.78,
+"top_usd": 7928.37,
+"within2_usd": 7928.37
+},
+"no": {
+"ask": 0.28,
+"top": 32361.29,
+"within2": 32361.29,
+"top_usd": 9061.16,
+"within2_usd": 9061.16
+}
+},
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-COM-55",
+"title": "The Comeback King Rotten Tomatoes score?",
+"sub": "Above 55",
+"bid": 0.51,
+"ask": 0.53,
+"volume": 77540.24,
+"yes": {
+"ask": 0.53,
+"top": 2051.03,
+"within2": 4790.0,
+"top_usd": 1087.05,
+"within2_usd": 2566.09
+},
+"no": {
+"ask": 0.49,
+"top": 3826.0,
+"within2": 3956.0,
+"top_usd": 1874.74,
+"within2_usd": 1940.04
+}
+},
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-NAR-45",
+"title": "Narnia: The Magician's Nephew Rotten Tomatoes score?",
+"sub": "Above 45",
+"bid": 0.85,
+"ask": 0.86,
+"volume": 70593.69,
+"yes": {
+"ask": 0.86,
+"top": 78235.0,
+"within2": 78276.83,
+"top_usd": 67282.1,
+"within2_usd": 67318.91
+},
+"no": {
+"ask": 0.15,
+"top": 34824.54,
+"within2": 34957.04,
+"top_usd": 5223.68,
+"within2_usd": 5245.38
+}
+},
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-BEE-50",
+"title": "The Beekeeper 2 Rotten Tomatoes score?",
+"sub": "Above 50",
+"bid": 0.73,
+"ask": 0.74,
+"volume": 68152.96,
+"yes": {
+"ask": 0.74,
+"top": 18180.0,
+"within2": 18180.0,
+"top_usd": 13453.2,
+"within2_usd": 13453.2
+},
+"no": {
+"ask": 0.27,
+"top": 4404.0,
+"within2": 4404.0,
+"top_usd": 1189.08,
+"within2_usd": 1189.08
+}
+},
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-MRI-90",
+"title": "Mr. Irrelevant Rotten Tomatoes score?",
+"sub": "Above 90",
+"bid": 0.32,
+"ask": 0.37,
+"volume": 68043.04,
+"yes": {
+"ask": 0.37,
+"top": 10.31,
+"within2": 53.31,
+"top_usd": 3.81,
+"within2_usd": 20.31
+},
+"no": {
+"ask": 0.68,
+"top": 6.69,
+"within2": 173.69,
+"top_usd": 4.55,
+"within2_usd": 120.78
+}
+},
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-CHI-50",
+"title": "Children of Blood and Bone Rotten Tomatoes score?",
+"sub": "Above 50",
+"bid": 0.59,
+"ask": 0.6,
+"volume": 67055.0,
+"yes": {
+"ask": 0.6,
+"top": 3350.03,
+"within2": 5947.110000000001,
+"top_usd": 2010.02,
+"within2_usd": 3619.24
+},
+"no": {
+"ask": 0.41,
+"top": 24636.0,
+"within2": 34866.29,
+"top_usd": 10100.76,
+"within2_usd": 14399.78
+}
+},
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-CHI-60",
+"title": "Children of Blood and Bone Rotten Tomatoes score?",
+"sub": "Above 60",
+"bid": 0.37,
+"ask": 0.38,
+"volume": 55155.59,
+"yes": {
+"ask": 0.38,
+"top": 41722.5,
+"within2": 41722.5,
+"top_usd": 15854.55,
+"within2_usd": 15854.55
+},
+"no": {
+"ask": 0.63,
+"top": 50525.22,
+"within2": 51176.22,
+"top_usd": 31830.89,
+"within2_usd": 32254.03
+}
+},
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-CHI-55",
+"title": "Children of Blood and Bone Rotten Tomatoes score?",
+"sub": "Above 55",
+"bid": 0.54,
+"ask": 0.55,
+"volume": 54034.24,
+"yes": {
+"ask": 0.55,
+"top": 8805.4,
+"within2": 10305.4,
+"top_usd": 4842.97,
+"within2_usd": 5682.97
+},
+"no": {
+"ask": 0.46,
+"top": 33111.0,
+"within2": 40354.0,
+"top_usd": 15231.06,
+"within2_usd": 18635.27
+}
+},
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-ART-87",
+"title": "Artificial Rotten Tomatoes score?",
+"sub": "Above 87",
+"bid": 0.52,
+"ask": 0.55,
+"volume": 53384.51,
+"yes": {
+"ask": 0.55,
+"top": 25.0,
+"within2": 1949.56,
+"top_usd": 13.75,
+"within2_usd": 1091.86
+},
+"no": {
+"ask": 0.48,
+"top": 31.0,
+"within2": 56.0,
+"top_usd": 14.88,
+"within2_usd": 27.33
+}
+},
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-BEE-75",
+"title": "The Beekeeper 2 Rotten Tomatoes score?",
+"sub": "Above 75",
+"bid": 0.26,
+"ask": 0.27,
+"volume": 43168.64,
+"yes": {
+"ask": 0.27,
+"top": 2233.03,
+"within2": 3058.03,
+"top_usd": 602.92,
+"within2_usd": 842.17
+},
+"no": {
+"ask": 0.74,
+"top": 10.0,
+"within2": 805.81,
+"top_usd": 7.4,
+"within2_usd": 605.36
+}
+},
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-BEE-65",
+"title": "The Beekeeper 2 Rotten Tomatoes score?",
+"sub": "Above 65",
+"bid": 0.36,
+"ask": 0.38,
+"volume": 33058.55,
+"yes": {
+"ask": 0.38,
+"top": 35.0,
+"within2": 537.5,
+"top_usd": 13.3,
+"within2_usd": 214.19
+},
+"no": {
+"ask": 0.64,
+"top": 60.0,
+"within2": 6805.39,
+"top_usd": 38.4,
+"within2_usd": 4489.85
+}
+},
+{
+"type": "Rotten Tomatoes",
+"ticker": "KXRT-BEE-70",
+"title": "The Beekeeper 2 Rotten Tomatoes score?",
+"sub": "Above 70",
+"bid": 0.36,
+"ask": 0.39,
+"volume": 32594.67,
+"yes": {
+"ask": 0.39,
+"top": 25.0,
+"within2": 566.94,
+"top_usd": 9.75,
+"within2_usd": 228.74
+},
+"no": {
+"ask": 0.64,
+"top": 146.92,
+"within2": 458.6,
+"top_usd": 94.03,
+"within2_usd": 296.94
+}
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN02-LAS",
+"title": "Will Last Christmas be #1 on the Billboard Hot 100 during th",
+"sub": "Last Christmas",
+"bid": 0.0,
+"ask": 0.67,
+"volume": 0.02,
+"yes": {
+"ask": 0.67,
+"top": 1.0,
+"within2": 1.0,
+"top_usd": 0.67,
+"within2_usd": 0.67
+},
+"no": null
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN02-JIN",
+"title": "Will Jingle Bell Rock be #1 on the Billboard Hot 100 during ",
+"sub": "Jingle Bell Rock",
+"bid": 0.0,
+"ask": 0.45,
+"volume": 0.02,
+"yes": {
+"ask": 0.22,
+"top": 100.0,
+"within2": 300.0,
+"top_usd": 22.0,
+"within2_usd": 69.0
+},
+"no": null
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN09-WHI",
+"title": "Will White Christmas be #1 on the Billboard Hot 100 during t",
+"sub": "White Christmas",
+"bid": 0.01,
+"ask": 0.66,
+"volume": 0.0,
+"yes": {
+"ask": 0.66,
+"top": 5.0,
+"within2": 6.0,
+"top_usd": 3.3,
+"within2_usd": 3.97
+},
+"no": {
+"ask": 0.99,
+"top": 0.01,
+"within2": 0.01,
+"top_usd": 0.01,
+"within2_usd": 0.01
+}
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN09-THE",
+"title": "Will The Christmas Song be #1 on the Billboard Hot 100 durin",
+"sub": "The Christmas Song",
+"bid": 0.01,
+"ask": 0.66,
+"volume": 0.0,
+"yes": {
+"ask": 0.66,
+"top": 5.0,
+"within2": 6.0,
+"top_usd": 3.3,
+"within2_usd": 3.97
+},
+"no": {
+"ask": 0.99,
+"top": 0.01,
+"within2": 0.01,
+"top_usd": 0.01,
+"within2_usd": 0.01
+}
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN09-SLE",
+"title": "Will Sleigh Ride be #1 on the Billboard Hot 100 during the w",
+"sub": "Sleigh Ride",
+"bid": 0.01,
+"ask": 0.66,
+"volume": 0.0,
+"yes": {
+"ask": 0.66,
+"top": 1.47,
+"within2": 2.4699999999999998,
+"top_usd": 0.97,
+"within2_usd": 1.64
+},
+"no": {
+"ask": 0.99,
+"top": 0.01,
+"within2": 0.01,
+"top_usd": 0.01,
+"within2_usd": 0.01
+}
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN09-RUN",
+"title": "Will Run Rudolph Run be #1 on the Billboard Hot 100 during t",
+"sub": "Run Rudolph Run",
+"bid": 0.01,
+"ask": 0.66,
+"volume": 0.0,
+"yes": {
+"ask": 0.66,
+"top": 5.0,
+"within2": 6.0,
+"top_usd": 3.3,
+"within2_usd": 3.97
+},
+"no": {
+"ask": 0.99,
+"top": 0.01,
+"within2": 0.01,
+"top_usd": 0.01,
+"within2_usd": 0.01
+}
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN09-ROC",
+"title": "Will Rockin' Around The Christmas Tree be #1 on the Billboar",
+"sub": "Rockin' Around The Christmas Tree",
+"bid": 0.01,
+"ask": 0.66,
+"volume": 0.0,
+"yes": {
+"ask": 0.66,
+"top": 5.0,
+"within2": 6.0,
+"top_usd": 3.3,
+"within2_usd": 3.97
+},
+"no": {
+"ask": 0.99,
+"top": 0.01,
+"within2": 0.01,
+"top_usd": 0.01,
+"within2_usd": 0.01
+}
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN09-LET",
+"title": "Will Let It Snow! Let It Snow! Let It Snow! be #1 on the Bil",
+"sub": "Let It Snow! Let It Snow! Let It Snow!",
+"bid": 0.01,
+"ask": 0.66,
+"volume": 0.0,
+"yes": {
+"ask": 0.66,
+"top": 5.0,
+"within2": 6.0,
+"top_usd": 3.3,
+"within2_usd": 3.97
+},
+"no": {
+"ask": 0.99,
+"top": 0.01,
+"within2": 0.01,
+"top_usd": 0.01,
+"within2_usd": 0.01
+}
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN09-LAS",
+"title": "Will Last Christmas be #1 on the Billboard Hot 100 during th",
+"sub": "Last Christmas",
+"bid": 0.01,
+"ask": 0.66,
+"volume": 0.0,
+"yes": {
+"ask": 0.66,
+"top": 5.0,
+"within2": 6.0,
+"top_usd": 3.3,
+"within2_usd": 3.97
+},
+"no": {
+"ask": 0.99,
+"top": 0.01,
+"within2": 0.01,
+"top_usd": 0.01,
+"within2_usd": 0.01
+}
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN09-JING",
+"title": "Will Jingle Bells be #1 on the Billboard Hot 100 during the ",
+"sub": "Jingle Bells",
+"bid": 0.01,
+"ask": 0.66,
+"volume": 0.0,
+"yes": {
+"ask": 0.66,
+"top": 5.0,
+"within2": 6.0,
+"top_usd": 3.3,
+"within2_usd": 3.97
+},
+"no": {
+"ask": 0.99,
+"top": 0.01,
+"within2": 0.01,
+"top_usd": 0.01,
+"within2_usd": 0.01
+}
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN09-JIN",
+"title": "Will Jingle Bell Rock be #1 on the Billboard Hot 100 during ",
+"sub": "Jingle Bell Rock",
+"bid": 0.01,
+"ask": 0.66,
+"volume": 0.0,
+"yes": {
+"ask": 0.66,
+"top": 5.0,
+"within2": 6.0,
+"top_usd": 3.3,
+"within2_usd": 3.97
+},
+"no": {
+"ask": 0.99,
+"top": 0.01,
+"within2": 0.01,
+"top_usd": 0.01,
+"within2_usd": 0.01
+}
+},
+{
+"type": "Billboard charts",
+"ticker": "KXTOPSONG-27JAN09-ITSBE",
+"title": "Will It's Beginning To Look A Lot Like Christmas be #1 on th",
+"sub": "It's Beginning To Look A Lot Like Christmas",
+"bid": 0.01,
+"ask": 0.66,
+"volume": 0.0,
+"yes": {
+"ask": 0.66,
+"top": 5.0,
+"within2": 6.0,
+"top_usd": 3.3,
+"within2_usd": 3.97
+},
+"no": {
+"ask": 0.99,
+"top": 0.01,
+"within2": 0.01,
+"top_usd": 0.01,
+"within2_usd": 0.01
+}
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-KAT26DEC27-22.0M",
+"title": "Will KATSEYE have above 22M daily views at any point during ",
+"sub": "Above 22M",
+"bid": 0.11,
+"ask": 0.16,
+"volume": 2276.45,
+"yes": {
+"ask": 0.16,
+"top": 1.0,
+"within2": 4.5,
+"top_usd": 0.16,
+"within2_usd": 0.76
+},
+"no": {
+"ask": 0.89,
+"top": 0.14,
+"within2": 335.14,
+"top_usd": 0.12,
+"within2_usd": 301.62
+}
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-WEE26DEC27-23.0M",
+"title": "Will The Weeknd have above 23M daily views at any point duri",
+"sub": "Above 23M",
+"bid": 0.0,
+"ask": 0.34,
+"volume": 1932.82,
+"yes": {
+"ask": 0.34,
+"top": 1.0,
+"within2": 1.0,
+"top_usd": 0.34,
+"within2_usd": 0.34
+},
+"no": null
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-ARI26DEC27-18.5M",
+"title": "Will Ariana Grande have above 18.5M daily views at any point",
+"sub": "Above 18.5M",
+"bid": 0.71,
+"ask": 1.0,
+"volume": 1223.2,
+"yes": null,
+"no": {
+"ask": 0.29,
+"top": 5.0,
+"within2": 8.0,
+"top_usd": 1.45,
+"within2_usd": 2.35
+}
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-WEE26DEC27-24.0M",
+"title": "Will The Weeknd have above 24M daily views at any point duri",
+"sub": "Above 24M",
+"bid": 0.0,
+"ask": 0.41,
+"volume": 1020.95,
+"yes": {
+"ask": 0.41,
+"top": 5.0,
+"within2": 5.0,
+"top_usd": 2.05,
+"within2_usd": 2.05
+},
+"no": null
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-POS26DEC27-7.0M",
+"title": "Will Post Malone have above 7M daily views at any point duri",
+"sub": "Above 7M",
+"bid": 0.8,
+"ask": 1.0,
+"volume": 823.57,
+"yes": null,
+"no": {
+"ask": 0.2,
+"top": 4.9,
+"within2": 5.9,
+"top_usd": 0.98,
+"within2_usd": 1.19
+}
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-FUT26DEC27-7.0M",
+"title": "Will Future have above 7M daily views at any point during De",
+"sub": "Above 7M",
+"bid": 0.04,
+"ask": 0.16,
+"volume": 761.68,
+"yes": {
+"ask": 0.16,
+"top": 3.95,
+"within2": 6.95,
+"top_usd": 0.63,
+"within2_usd": 1.14
+},
+"no": {
+"ask": 0.96,
+"top": 0.01,
+"within2": 236.01,
+"top_usd": 0.01,
+"within2_usd": 230.28
+}
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-YOU26DEC27-10.0M",
+"title": "Will NBA YoungBoy have above 10M daily views at any point du",
+"sub": "Above 10M",
+"bid": 0.01,
+"ask": 0.3,
+"volume": 686.58,
+"yes": {
+"ask": 0.3,
+"top": 4.0,
+"within2": 4.8,
+"top_usd": 1.2,
+"within2_usd": 1.46
+},
+"no": {
+"ask": 0.99,
+"top": 0.19,
+"within2": 0.19,
+"top_usd": 0.19,
+"within2_usd": 0.19
+}
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-YOU26DEC27-9.0M",
+"title": "Will NBA YoungBoy have above 9M daily views at any point dur",
+"sub": "Above 9M",
+"bid": 0.02,
+"ask": 0.27,
+"volume": 580.0,
+"yes": {
+"ask": 0.27,
+"top": 6.0,
+"within2": 10.0,
+"top_usd": 1.62,
+"within2_usd": 2.78
+},
+"no": {
+"ask": 0.98,
+"top": 5.0,
+"within2": 393.0,
+"top_usd": 4.9,
+"within2_usd": 389.02
+}
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-MOR26DEC27-4.75M",
+"title": "Will Morgan Wallen have above 4.75M daily views at any point",
+"sub": "Above 4.75M",
+"bid": 0.03,
+"ask": 0.22,
+"volume": 393.68,
+"yes": {
+"ask": 0.22,
+"top": 1.0,
+"within2": 6.0,
+"top_usd": 0.22,
+"within2_usd": 1.37
+},
+"no": {
+"ask": 0.97,
+"top": 5.0,
+"within2": 20698.03,
+"top_usd": 4.85,
+"within2_usd": 20490.15
+}
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-TAY26DEC27-14.1M",
+"title": "Will Taylor Swift have above 14.1M daily views at any point ",
+"sub": "Above 14.1M",
+"bid": 0.03,
+"ask": 0.23,
+"volume": 328.7,
+"yes": {
+"ask": 0.23,
+"top": 1.0,
+"within2": 181.0,
+"top_usd": 0.23,
+"within2_usd": 43.43
+},
+"no": {
+"ask": 0.97,
+"top": 3005.0,
+"within2": 3120.01,
+"top_usd": 2914.85,
+"within2_usd": 3027.7
+}
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-FUT26DEC27-6.5M",
+"title": "Will Future have above 6.5M daily views at any point during ",
+"sub": "Above 6.5M",
+"bid": 0.6,
+"ask": 1.0,
+"volume": 297.21,
+"yes": null,
+"no": {
+"ask": 0.4,
+"top": 1.0,
+"within2": 1.0,
+"top_usd": 0.4,
+"within2_usd": 0.4
+}
+},
+{
+"type": "YouTube views",
+"ticker": "KXYTVIEWSW-KAT26DEC27-25.0M",
+"title": "Will KATSEYE have above 25M daily views at any point during ",
+"sub": "Above 25M",
+"bid": 0.01,
+"ask": 0.2,
+"volume": 240.02,
+"yes": {
+"ask": 0.2,
+"top": 0.8,
+"within2": 1.8,
+"top_usd": 0.16,
+"within2_usd": 0.37
+},
+"no": {
+"ask": 0.99,
+"top": 0.01,
+"within2": 0.01,
+"top_usd": 0.01,
+"within2_usd": 0.01
+}
+},
+{
+"type": "Oscars",
+"ticker": "KXOSCARPIC-27-ODY",
+"title": "Will The Odyssey win Best Picture at the Oscars?",
+"sub": "The Odyssey",
+"bid": 0.55,
+"ask": 0.56,
+"volume": 3838518.2,
+"yes": {
+"ask": 0.56,
+"top": 67584.17,
+"within2": 112651.3,
+"top_usd": 37847.14,
+"within2_usd": 63710.53
+},
+"no": {
+"ask": 0.45,
+"top": 10864.65,
+"within2": 13505.76,
+"top_usd": 4889.09,
+"within2_usd": 6125.82
+}
+},
+{
+"type": "Oscars",
+"ticker": "KXOSCARPIC-27-YOU",
+"title": "Will You Can See Everything win Best Picture at the Oscars?",
+"sub": "You Can See Everything",
+"bid": 0.34,
+"ask": 0.35,
+"volume": 3119874.45,
+"yes": {
+"ask": 0.35,
+"top": 8228.47,
+"within2": 31321.42,
+"top_usd": 2879.96,
+"within2_usd": 11318.74
+},
+"no": {
+"ask": 0.66,
+"top": 59133.43,
+"within2": 60367.59,
+"top_usd": 39028.06,
+"within2_usd": 39860.21
+}
+},
+{
+"type": "Oscars",
+"ticker": "KXOSCARACTO-27-JOH",
+"title": "Will John Malkovich win Best Actor at the Oscars?",
+"sub": "John Malkovich",
+"bid": 0.59,
+"ask": 0.6,
+"volume": 457670.41,
+"yes": {
+"ask": 0.6,
+"top": 9424.19,
+"within2": 9466.66,
+"top_usd": 5654.51,
+"within2_usd": 5680.52
+},
+"no": {
+"ask": 0.41,
+"top": 221.45,
+"within2": 583.5999999999999,
+"top_usd": 90.79,
+"within2_usd": 245.29
+}
+},
+{
+"type": "Oscars",
+"ticker": "KXOSCARACTO-27-AND",
+"title": "Will Andrew Scott win Best Actor at the Oscars?",
+"sub": "Andrew Scott",
+"bid": 0.26,
+"ask": 0.27,
+"volume": 370677.87,
+"yes": {
+"ask": 0.27,
+"top": 7868.94,
+"within2": 12930.11,
+"top_usd": 2124.61,
+"within2_usd": 3541.83
+},
+"no": {
+"ask": 0.74,
+"top": 25172.4,
+"within2": 30476.72,
+"top_usd": 18627.58,
+"within2_usd": 22608.02
+}
+},
+{
+"type": "Oscars",
+"ticker": "KXOSCARACTR-27-JUL",
+"title": "Will Julianne Moore win Best Actress at the Oscars?",
+"sub": "Julianne Moore",
+"bid": 0.87,
+"ask": 0.88,
+"volume": 193360.72,
+"yes": {
+"ask": 0.88,
+"top": 2551.45,
+"within2": 4813.96,
+"top_usd": 2245.28,
+"within2_usd": 4263.34
+},
+"no": {
+"ask": 0.13,
+"top": 9716.58,
+"within2": 9993.56,
+"top_usd": 1263.16,
+"within2_usd": 1303.67
+}
+},
+{
+"type": "Grammys",
+"ticker": "KXGRAMAOTY-69-YOU",
+"title": "Will you seem pretty sad for a girl so in love win Album of ",
+"sub": "you seem pretty sad for a girl so in love",
+"bid": 0.29,
+"ask": 0.3,
+"volume": 88209.11,
+"yes": {
+"ask": 0.3,
+"top": 3449.05,
+"within2": 4245.08,
+"top_usd": 1034.72,
+"within2_usd": 1287.71
+},
+"no": {
+"ask": 0.71,
+"top": 38.71,
+"within2": 8775.369999999999,
+"top_usd": 27.48,
+"within2_usd": 6328.81
+}
+},
+{
+"type": "Grammys",
+"ticker": "KXGRAMAOTY-69-LUX",
+"title": "Will Lux win Album of the Year at the Grammys?",
+"sub": "Lux",
+"bid": 0.41,
+"ask": 0.42,
+"volume": 73016.28,
+"yes": {
+"ask": 0.42,
+"top": 7269.39,
+"within2": 8229.380000000001,
+"top_usd": 3053.14,
+"within2_usd": 3470.12
+},
+"no": {
+"ask": 0.59,
+"top": 29.39,
+"within2": 4134.650000000001,
+"top_usd": 17.34,
+"within2_usd": 2482.24
+}
+},
+{
+"type": "Grammys",
+"ticker": "KXGRAMAOTY-69-MUS",
+"title": "Will This Music May Contain Hope win Album of the Year at th",
+"sub": "This Music May Contain Hope",
+"bid": 0.1,
+"ask": 0.11,
+"volume": 55437.82,
+"yes": {
+"ask": 0.11,
+"top": 8766.58,
+"within2": 9218.61,
+"top_usd": 964.32,
+"within2_usd": 1021.21
+},
+"no": {
+"ask": 0.9,
+"top": 24436.38,
+"within2": 25194.010000000002,
+"top_usd": 21992.74,
+"within2_usd": 22687.19
+}
+},
+{
+"type": "Super Bowl / halftime",
+"ticker": "KXFIRSTSUPERBOWLSONG-JAYZ27FEB15-PUB",
+"title": "Will Public Service Announcement (interlude) be the first so",
+"sub": "Public Service Announcement (interlude)",
+"bid": 0.29,
+"ask": 0.3,
+"volume": 74223.28,
+"yes": {
+"ask": 0.3,
+"top": 16218.65,
+"within2": 16218.65,
+"top_usd": 4865.6,
+"within2_usd": 4865.6
+},
+"no": {
+"ask": 0.71,
+"top": 13.02,
+"within2": 1166.42,
+"top_usd": 9.24,
+"within2_usd": 839.69
+}
+}
+]

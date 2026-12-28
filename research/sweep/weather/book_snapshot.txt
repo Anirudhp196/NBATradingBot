@@ -1,0 +1,122 @@
+== 2026-12-25 23:15 UTC
+  KXHIGHLAX-26DEC25-B67.5      bid none         ask 0.01 x 6448  YES offered within 5c of the ask    7453  volume 11014.06
+  KXHIGHLAX-26DEC25-B69.5      bid none         ask 0.01 x 17882 YES offered within 5c of the ask   18693  volume 3782.49
+  KXHIGHLAX-26DEC25-B71.5      bid none         ask 0.01 x 17096 YES offered within 5c of the ask   19051  volume 1163.00
+  KXHIGHLAX-26DEC25-B73.5      bid none         ask 0.01 x 47541 YES offered within 5c of the ask   48607  volume 409.00
+  KXHIGHLAX-26DEC25-T67        bid 0.99 x 5677  ask none         YES offered within 5c of the ask       0  volume 10660.76
+  KXHIGHLAX-26DEC25-T74        bid none         ask 0.01 x 57981 YES offered within 5c of the ask   59005  volume 622.00
+  KXHIGHLAX-26DEC26-B67.5      bid 0.05 x 35    ask 0.06 x 118   YES offered within 5c of the ask     885  volume 335.48
+  KXHIGHLAX-26DEC26-B69.5      bid 0.52 x 13    ask 0.53 x 92    YES offered within 5c of the ask     522  volume 1484.89
+  KXHIGHLAX-26DEC26-B71.5      bid 0.40 x 25    ask 0.41 x 46    YES offered within 5c of the ask     737  volume 2321.35
+  KXHIGHLAX-26DEC26-B73.5      bid 0.02 x 96    ask 0.03 x 38    YES offered within 5c of the ask     621  volume 2775.92
+  KXHIGHLAX-26DEC26-T67        bid none         ask 0.01 x 688   YES offered within 5c of the ask    1586  volume 331.00
+  KXHIGHLAX-26DEC26-T74        bid none         ask 0.01 x 2401  YES offered within 5c of the ask    3245  volume 61.00
+== 2026-12-25 23:49 UTC
+  KXRAIN-26DEC25-ABQ           bid none         ask 0.01 x 19216 YES offered within 5c of the ask   24064  volume 197.95
+  KXRAIN-26DEC25-ATL           bid none         ask 0.01 x 14976 YES offered within 5c of the ask   20653  volume 1759.56
+  KXRAIN-26DEC25-AUS           bid none         ask 0.01 x 15580 YES offered within 5c of the ask   20353  volume 244.95
+  KXRAIN-26DEC25-BOS           bid 0.99 x 50296 ask none         YES offered within 5c of the ask       0  volume 3033.35
+  KXRAIN-26DEC25-CHI           bid none         ask 0.01 x 4652  YES offered within 5c of the ask    9079  volume 2756.40
+  KXRAIN-26DEC25-CLE           bid none         ask 0.01 x 20    YES offered within 5c of the ask     670  volume 10013.64
+  KXRAIN-26DEC25-CLL           bid none         ask 0.01 x 5017  YES offered within 5c of the ask    9725  volume 197.95
+  KXRAIN-26DEC25-CLT           bid none         ask 0.01 x 10398 YES offered within 5c of the ask   13003  volume 13978.30
+  KXRAIN-26DEC25-CMH           bid none         ask 0.01 x 1646  YES offered within 5c of the ask    1940  volume 5856.04
+  KXRAIN-26DEC25-DAL           bid none         ask 0.01 x 15684 YES offered within 5c of the ask   20467  volume 15.60
+  KXRAIN-26DEC25-DC            bid 0.99 x 33377 ask none         YES offered within 5c of the ask       0  volume 5667.06
+  KXRAIN-26DEC25-DEN           bid none         ask 0.01 x 3688  YES offered within 5c of the ask    8285  volume 757.75
+  KXRAIN-26DEC25-DTW           bid 0.01 x 659   ask 0.02 x 529   YES offered within 5c of the ask     956  volume 23828.53
+  KXRAIN-26DEC25-EWR           bid 0.99 x 41212 ask none         YES offered within 5c of the ask       0  volume 7666.37
+  KXRAIN-26DEC25-HOU           bid none         ask 0.01 x 7946  YES offered within 5c of the ask   11657  volume 836.96
+  KXRAIN-26DEC25-IND           bid none         ask 0.01 x 4075  YES offered within 5c of the ask    6081  volume 1934.22
+  KXRAIN-26DEC25-LAX           bid none         ask 0.01 x 9167  YES offered within 5c of the ask   14839  volume 3032.53
+  KXRAIN-26DEC25-LEX           bid none         ask 0.01 x 5155  YES offered within 5c of the ask   11557  volume 2744.95
+  KXRAIN-26DEC25-LV            bid none         ask 0.01 x 12077 YES offered within 5c of the ask   16776  volume 1247.87
+  KXRAIN-26DEC25-MCI           bid none         ask 0.02 x 505   YES offered within 5c of the ask     835  volume 9279.37
+  KXRAIN-26DEC25-MIA           bid 0.99 x 33895 ask none         YES offered within 5c of the ask       0  volume 57951.57
+  KXRAIN-26DEC25-MIN           bid none         ask 0.01 x 864   YES offered within 5c of the ask    4196  volume 7847.15
+  KXRAIN-26DEC25-MKE           bid none         ask 0.01 x 2204  YES offered within 5c of the ask    2810  volume 4057.01
+  KXRAIN-26DEC25-NOLA          bid none         ask 0.01 x 3196  YES offered within 5c of the ask    8212  volume 2632.93
+  KXRAIN-26DEC25-NYC           bid 0.99 x 52524 ask none         YES offered within 5c of the ask       0  volume 5965.98
+  KXRAIN-26DEC25-OKC           bid none         ask 0.01 x 8730  YES offered within 5c of the ask   14077  volume 678.44
+  KXRAIN-26DEC25-ORL           bid none         ask 0.01 x 5812  YES offered within 5c of the ask    9549  volume 15562.11
+  KXRAIN-26DEC25-PHIL          bid 0.99 x 44584 ask none         YES offered within 5c of the ask       0  volume 7435.69
+  KXRAIN-26DEC25-PHX           bid none         ask 0.01 x 19156 YES offered within 5c of the ask   23793  volume 168.44
+  KXRAIN-26DEC25-PIT           bid 0.97 x 2     ask 0.98 x 909   YES offered within 5c of the ask    2463  volume 81676.95
+  KXRAIN-26DEC25-PVD           bid 0.99 x 37482 ask none         YES offered within 5c of the ask       0  volume 2083.11
+  KXRAIN-26DEC25-SAN           bid none         ask 0.01 x 8705  YES offered within 5c of the ask   12489  volume 8327.40
+  KXRAIN-26DEC25-SATX          bid none         ask 0.01 x 8612  YES offered within 5c of the ask   13638  volume 5227.34
+  KXRAIN-26DEC25-SDF           bid none         ask 0.01 x 11371 YES offered within 5c of the ask   17262  volume 4393.21
+  KXRAIN-26DEC25-SEA           bid 0.99 x 37738 ask none         YES offered within 5c of the ask       0  volume 4474.09
+  KXRAIN-26DEC25-SFO           bid 0.99 x 27285 ask none         YES offered within 5c of the ask       0  volume 6737.48
+  KXRAIN-26DEC25-SGF           bid none         ask 0.01 x 5865  YES offered within 5c of the ask   11919  volume 3773.67
+  KXRAIN-26DEC25-SLC           bid 0.12 x 26    ask 0.13 x 1     YES offered within 5c of the ask     227  volume 33172.90
+  KXRAIN-26DEC25-STL           bid none         ask 0.01 x 7252  YES offered within 5c of the ask   14458  volume 3401.56
+  KXRAIN-26DEC25-TPA           bid none         ask 0.01 x 6569  YES offered within 5c of the ask    8677  volume 26272.16
+  KXRAIN-26DEC25-TTN           bid 0.99 x 27413 ask none         YES offered within 5c of the ask       0  volume 1265.57
+  KXRAIN-26DEC25-WPB           bid 0.99 x 56177 ask none         YES offered within 5c of the ask       0  volume 45289.13
+  KXRAIN-26DEC26-ABQ           bid none         ask 0.01 x 11075 YES offered within 5c of the ask   11872  volume 0.00
+  KXRAIN-26DEC26-ATL           bid none         ask 0.01 x 678   YES offered within 5c of the ask    4092  volume 599.33
+  KXRAIN-26DEC26-AUS           bid none         ask 0.01 x 11093 YES offered within 5c of the ask   11847  volume 0.00
+  KXRAIN-26DEC26-BOS           bid none         ask 0.01 x 550   YES offered within 5c of the ask    1216  volume 0.00
+  KXRAIN-26DEC26-CHI           bid 0.30 x 10    ask 0.32 x 159   YES offered within 5c of the ask     233  volume 2763.65
+  KXRAIN-26DEC26-CLE           bid none         ask 0.02 x 500   YES offered within 5c of the ask    1267  volume 573.40
+  KXRAIN-26DEC26-CLL           bid none         ask 0.01 x 4013  YES offered within 5c of the ask    4138  volume 128.75
+  KXRAIN-26DEC26-CLT           bid none         ask 0.01 x 2017  YES offered within 5c of the ask    5043  volume 1121.37
+  KXRAIN-26DEC26-CMH           bid none         ask 0.01 x 123   YES offered within 5c of the ask    1293  volume 64.40
+  KXRAIN-26DEC26-DAL           bid none         ask 0.01 x 11093 YES offered within 5c of the ask   11840  volume 0.00
+  KXRAIN-26DEC26-DC            bid none         ask 0.01 x 1065  YES offered within 5c of the ask    1773  volume 0.00
+  KXRAIN-26DEC26-DEN           bid none         ask 0.01 x 545   YES offered within 5c of the ask    3282  volume 82.39
+  KXRAIN-26DEC26-DTW           bid 0.04 x 60    ask 0.05 x 643   YES offered within 5c of the ask     914  volume 2820.49
+  KXRAIN-26DEC26-EWR           bid none         ask 0.01 x 947   YES offered within 5c of the ask    1639  volume 685.37
+  KXRAIN-26DEC26-HOU           bid 0.07 x 111   ask 0.08 x 513   YES offered within 5c of the ask     709  volume 306.93
+  KXRAIN-26DEC26-IND           bid 0.11 x 1     ask 0.12 x 57    YES offered within 5c of the ask     731  volume 6058.08
+  KXRAIN-26DEC26-LAX           bid none         ask 0.01 x 8504  YES offered within 5c of the ask    9249  volume 170.88
+  KXRAIN-26DEC26-LEX           bid none         ask 0.01 x 545   YES offered within 5c of the ask    3293  volume 1634.79
+  KXRAIN-26DEC26-LV            bid none         ask 0.01 x 12075 YES offered within 5c of the ask   12876  volume 0.00
+  KXRAIN-26DEC26-MCI           bid 0.12 x 20    ask 0.32 x 20    YES offered within 5c of the ask     100  volume 279.09
+  KXRAIN-26DEC26-MIA           bid none         ask 0.01 x 3530  YES offered within 5c of the ask    4645  volume 339.36
+  KXRAIN-26DEC26-MIN           bid none         ask 0.01 x 1075  YES offered within 5c of the ask    1835  volume 0.00
+  KXRAIN-26DEC26-MKE           bid 0.01 x 732   ask 0.02 x 533   YES offered within 5c of the ask    1820  volume 477.71
+  KXRAIN-26DEC26-NOLA          bid 0.19 x 129   ask 0.22 x 308   YES offered within 5c of the ask     504  volume 1150.88
+  KXRAIN-26DEC26-NYC           bid none         ask 0.01 x 550   YES offered within 5c of the ask    1234  volume 0.00
+  KXRAIN-26DEC26-OKC           bid none         ask 0.01 x 10093 YES offered within 5c of the ask   10756  volume 0.00
+  KXRAIN-26DEC26-ORL           bid none         ask 0.01 x 141   YES offered within 5c of the ask     724  volume 110.74
+  KXRAIN-26DEC26-PHIL          bid none         ask 0.01 x 1065  YES offered within 5c of the ask    1770  volume 0.00
+  KXRAIN-26DEC26-PHX           bid none         ask 0.01 x 12103 YES offered within 5c of the ask   12886  volume 0.00
+  KXRAIN-26DEC26-PIT           bid none         ask 0.01 x 563   YES offered within 5c of the ask    1210  volume 0.00
+  KXRAIN-26DEC26-PVD           bid none         ask 0.02 x 564   YES offered within 5c of the ask     837  volume 0.00
+  KXRAIN-26DEC26-SAN           bid none         ask 0.02 x 1077  YES offered within 5c of the ask    1349  volume 0.00
+  KXRAIN-26DEC26-SATX          bid none         ask 0.01 x 8093  YES offered within 5c of the ask    8754  volume 0.00
+  KXRAIN-26DEC26-SDF           bid 0.03 x 118   ask 0.04 x 1066  YES offered within 5c of the ask    1610  volume 438.78
+  KXRAIN-26DEC26-SEA           bid 0.98 x 3203  ask 0.99 x 1421  YES offered within 5c of the ask    1421  volume 440.70
+  KXRAIN-26DEC26-SFO           bid 0.99 x 10537 ask none         YES offered within 5c of the ask       0  volume 375.38
+  KXRAIN-26DEC26-SGF           bid 0.57 x 14    ask 0.58 x 397   YES offered within 5c of the ask     526  volume 19744.43
+  KXRAIN-26DEC26-SLC           bid none         ask 0.24 x 21    YES offered within 5c of the ask      46  volume 268.29
+  KXRAIN-26DEC26-STL           bid 0.37 x 88    ask 0.38 x 300   YES offered within 5c of the ask     828  volume 1717.27
+  KXRAIN-26DEC26-TPA           bid none         ask 0.01 x 5313  YES offered within 5c of the ask    6485  volume 0.00
+  KXRAIN-26DEC26-TTN           bid none         ask 0.01 x 663   YES offered within 5c of the ask    1318  volume 0.00
+  KXRAIN-26DEC26-WPB           bid none         ask 0.01 x 534   YES offered within 5c of the ask    1151  volume 79.87
+  KXHIGHNY-26DEC25-B51.5       bid none         ask 0.01 x 357183 YES offered within 5c of the ask  358026  volume 27186.30
+  KXHIGHNY-26DEC25-B53.5       bid none         ask 0.01 x 84139 YES offered within 5c of the ask   85550  volume 53313.28
+  KXHIGHNY-26DEC25-B55.5       bid 0.99 x 50013 ask none         YES offered within 5c of the ask       0  volume 49939.61
+  KXHIGHNY-26DEC25-B57.5       bid none         ask 0.01 x 69307 YES offered within 5c of the ask   69859  volume 39718.87
+  KXHIGHNY-26DEC25-T51         bid none         ask 0.01 x 317132 YES offered within 5c of the ask  323090  volume 90132.97
+  KXHIGHNY-26DEC25-T58         bid none         ask 0.01 x 56006 YES offered within 5c of the ask   57252  volume 32962.34
+  KXHIGHNY-26DEC26-B44.5       bid 0.05 x 144   ask 0.06 x 18    YES offered within 5c of the ask     488  volume 1166.29
+  KXHIGHNY-26DEC26-B46.5       bid 0.51 x 55    ask 0.52 x 1     YES offered within 5c of the ask     187  volume 2332.91
+  KXHIGHNY-26DEC26-B48.5       bid 0.40 x 15    ask 0.42 x 93    YES offered within 5c of the ask     392  volume 2348.64
+  KXHIGHNY-26DEC26-B50.5       bid 0.01 x 508   ask 0.02 x 405   YES offered within 5c of the ask    1167  volume 409.00
+  KXHIGHNY-26DEC26-T44         bid none         ask 0.01 x 1026  YES offered within 5c of the ask    1344  volume 538.85
+  KXHIGHNY-26DEC26-T51         bid none         ask 0.01 x 3075  YES offered within 5c of the ask    3753  volume 367.00
+  KXHIGHTDAL-26DEC25-B59.5     bid none         ask 0.01 x 25054 YES offered within 5c of the ask   25186  volume 4662.61
+  KXHIGHTDAL-26DEC25-B61.5     bid 0.99 x 4601  ask none         YES offered within 5c of the ask       0  volume 3607.38
+  KXHIGHTDAL-26DEC25-B63.5     bid none         ask 0.01 x 4722  YES offered within 5c of the ask    5652  volume 2507.81
+  KXHIGHTDAL-26DEC25-B65.5     bid none         ask 0.01 x 3802  YES offered within 5c of the ask    4329  volume 682.12
+  KXHIGHTDAL-26DEC25-T59       bid none         ask 0.01 x 19010 YES offered within 5c of the ask   19534  volume 5894.03
+  KXHIGHTDAL-26DEC25-T66       bid none         ask 0.01 x 3428  YES offered within 5c of the ask    4173  volume 1357.05
+  KXHIGHTDAL-26DEC26-B63.5     bid 0.01 x 141   ask 0.02 x 219   YES offered within 5c of the ask     408  volume 452.00
+  KXHIGHTDAL-26DEC26-B65.5     bid 0.01 x 618   ask 0.02 x 11    YES offered within 5c of the ask     272  volume 108.00
+  KXHIGHTDAL-26DEC26-B67.5     bid 0.20 x 35    ask 0.21 x 9     YES offered within 5c of the ask      76  volume 399.63
+  KXHIGHTDAL-26DEC26-B69.5     bid 0.56 x 4     ask 0.62 x 40    YES offered within 5c of the ask     891  volume 1119.43
+  KXHIGHTDAL-26DEC26-T63       bid none         ask 0.01 x 379   YES offered within 5c of the ask     886  volume 13.00
+  KXHIGHTDAL-26DEC26-T70       bid 0.18 x 24    ask 0.23 x 1     YES offered within 5c of the ask     120  volume 2021.45

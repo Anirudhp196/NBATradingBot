@@ -1,0 +1,10 @@
+6353 active wallets; Spearman(PnL before, PnL after) = +0.075
+among the 5119 that traded after T0, Spearman(PnL before, PnL after per $ traded) = +0.102
+| Wallets ranked by PnL in the 30 days before T0 | Wallets | Their PnL before (sum) | Their PnL T0-T1 (sum) | Median T0-T1 | Up in T0-T1 | T0-T1 PnL per $ traded | 90% range |
+|---|---|---|---|---|---|---|---|
+| top 20 | 20 | $20,618,525 | $-1,402,570 | $0 | 8 of 20 (40%) | -0.69% | -3.43% to +1.17% |
+| 21-100 | 80 | $24,048,160 | $-2,121,869 | $-1,012 | 32 of 80 (40%) | -0.35% | -2.60% to +0.80% |
+| 101-500 | 400 | $26,063,862 | $-1,321,361 | $0 | 194 of 400 (48%) | -0.25% | -0.84% to +0.30% |
+| top 10% | 635 | $74,126,958 | $-5,007,678 | $0 | 300 of 635 (47%) | -0.34% | -1.16% to +0.32% |
+| middle 80% | 5083 | $-3,332,646 | $-9,207,030 | $-9 | 1737 of 5083 (34%) | -0.95% | -1.25% to -0.67% |
+| bottom 10% | 635 | $-89,260,960 | $-9,198,261 | $0 | 205 of 635 (32%) | -1.16% | -2.24% to -0.05% |

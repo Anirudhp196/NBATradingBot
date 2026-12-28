@@ -1,0 +1,41 @@
+Polled 2026-12-25 22:54 to 00:17 UTC, every 60 s (MADIS 120 s, IEM 300 s), nine stations. Delay = first seen - observation time, minutes; first-seen is late by up to one poll interval.
+  feed                  n    min   p25  median   p75   max
+  awc                  17    2.6   3.8     3.8   4.6   4.6
+  iem:5min             92   12.7  22.6    27.6  32.6 133.1
+  iem:metar             9   14.1  15.1    15.1  15.1  17.1
+  madis:ASOS           15   19.9  20.8    23.9  24.6  25.0
+  madis:ASOS-HFM      132    6.9   9.3    12.1  14.2  19.1
+  nws:ASOS              9   26.3  29.3    30.5  39.4  42.5
+  nws:ASOS-HFM         61   12.9  15.7    18.6  22.6  32.6
+  tgftp                17    2.7   2.9     3.0   3.7   4.0
+  aviationweather.gov's own receiptTime - obs: n=28 median 3.6 min, max 4.5
+
+Resolution of the values each feed carried while polled:
+  awc                n=   28 degC; with a non-zero tenths digit: 25 (89%)
+  iem:metar          n=  254 values in degF; non-whole degF 2
+  madis:ASOS         n=   15 degC; with a non-zero tenths digit: 13 (87%)
+  madis:ASOS-HFM     n=  217 degC; with a non-zero tenths digit: 0 (0%)
+  nws:ASOS           n=   14 degC; with a non-zero tenths digit: 12 (86%)
+  nws:ASOS-HFM       n=   92 degC; with a non-zero tenths digit: 0 (0%)
+  tgftp              n=   26 degC; with a non-zero tenths digit: 23 (88%)
+
+DSM/CLI products first seen while polling (IEM AFOS list, api.weather.gov for NYC): 3
+  iem  202612252316-KZDV-CDUS27-DSMDEN          issued 23:16 seen +6.7 min
+  iem  202612252327-KBOU-CDUS45-CLIDEN          issued 23:27 seen +9.7 min
+  iem  202612260006-KZFW-CDUS27-DSMDFW          issued 00:06 seen +7.5 min
+10-second polls of IEM's AFOS list (poll_dsm_fast.py): 1 new products
+  DSMDFW  202612260006-KZFW-CDUS27-DSMDFW          issued 00:06 UTC, first seen +429 s (poll every 10 s)
+
+Archive checks (IEM asos.py, Aug 31 - Dec 25):
+  KNYC: METAR/SPECI with T-group 3469, 100.00% convert to within 0.1 F of a whole degF (ASOS works in whole degF); 5-minute obs 0: {}
+  KMDW: METAR/SPECI with T-group 3134, 100.00% convert to within 0.1 F of a whole degF (ASOS works in whole degF); 5-minute obs 33481: {'tenths 0': 33478, 'no T-group': 3}
+  KMIA: METAR/SPECI with T-group 3135, 99.97% convert to within 0.1 F of a whole degF (ASOS works in whole degF); 5-minute obs 33528: {'tenths 0': 33402, 'no T-group': 126}
+  KAUS: METAR/SPECI with T-group 3108, 100.00% convert to within 0.1 F of a whole degF (ASOS works in whole degF); 5-minute obs 33599: {'tenths 0': 33519, 'no T-group': 80}
+  KLAX: METAR/SPECI with T-group 3065, 100.00% convert to within 0.1 F of a whole degF (ASOS works in whole degF); 5-minute obs 33515: {'tenths 0': 33370, 'no T-group': 145}
+  KDEN: METAR/SPECI with T-group 3067, 99.93% convert to within 0.1 F of a whole degF (ASOS works in whole degF); 5-minute obs 29082: {'tenths 0': 28776, 'no T-group': 306}
+  KPHL: METAR/SPECI with T-group 3498, 100.00% convert to within 0.1 F of a whole degF (ASOS works in whole degF); 5-minute obs 33429: {'tenths 0': 33392, 'no T-group': 37}
+  KHOU: METAR/SPECI with T-group 3073, 100.00% convert to within 0.1 F of a whole degF (ASOS works in whole degF); 5-minute obs 33590: {'tenths 0': 33531, 'no T-group': 59}
+  KDFW: METAR/SPECI with T-group 2971, 100.00% convert to within 0.1 F of a whole degF (ASOS works in whole degF); 5-minute obs 33477: {'tenths 0': 33451, 'no T-group': 26}
+  IEM ASOS 1-minute archive: latest minute 2026-12-22 21:07 UTC when fetched (2026-12-25 ~22:55 UTC): published about 3 days late, so not a real-time feed
+
+Whole degC -> whole degF: 52 of 65 values (-20..44 C) map to two degF values, the rest to one; e.g. 16 C -> [60, 61], 20 C -> [68]

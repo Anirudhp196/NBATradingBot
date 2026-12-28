@@ -1,0 +1,106 @@
+Pinnacle vs Kalshi lag, 2026-12-26 01:09 local; 4933 lines; games 5; Kalshi markets 282
+1. Coverage
+  KXNBAGAME-26DEC25DENGSW (DEN@GSW): Kalshi ML readings 855 (median gap 34 s, live 12 s)
+      Pinnacle snapshots 48 (live 21), median gap between them 6.6 min ; received with Age <= 15 s: 36 of 48; markets matched: 24
+      gaps over 2 min in Kalshi readings (e.g. the Mac asleep): 11, 60 min in all, longest 11 min at 00:22
+  KXNBAGAME-26DEC25OKCMIN (OKC@MIN): Kalshi ML readings 902 (median gap 12 s, live 12 s)
+      Pinnacle snapshots 40 (live 20), median gap between them 6.9 min ; received with Age <= 15 s: 34 of 40; markets matched: 28
+      gaps over 2 min in Kalshi readings (e.g. the Mac asleep): 2, 4 min in all, longest 2 min at 22:28
+  KXNBAGAME-26DEC25PHILAL (PHI@LAL): Kalshi ML readings 336 (median gap 13 s, live 13 s)
+      Pinnacle snapshots 17 (live 17), median gap between them 6.0 min ; received with Age <= 15 s: 12 of 17; markets matched: 26
+  KXNFLGAME-26DEC25LARSEA (LAR@SEA): Kalshi ML readings 1067 (median gap 12 s, live 12 s)
+      Pinnacle snapshots 40 (live 19), median gap between them 9.4 min ; received with Age <= 15 s: 36 of 40; markets matched: 21
+      gaps over 2 min in Kalshi readings (e.g. the Mac asleep): 1, 2 min in all, longest 2 min at 18:07
+  KXNFLGAME-26DEC25BUFDEN (BUF@DEN): Kalshi ML readings 457 (median gap 13 s, live 13 s)
+      Pinnacle snapshots 15 (live 15), median gap between them 5.7 min ; received with Age <= 15 s: 13 of 15; markets matched: 16
+
+2. Level gap at Pinnacle's snapshot times (P - Kalshi mid, points; Kalshi reading within 45/90 s)
+  ML     pre : n   62  mean -0.31  mean |gap| 0.69  median |gap| 0.84  |gap| >= 2: 0  >= 4: 0  (Kalshi spread median 1.0)
+  ML     live: n   81  mean -0.27  mean |gap| 1.49  median |gap| 1.26  |gap| >= 2: 19  >= 4: 3  (Kalshi spread median 1.0)
+  spread pre : n  342  mean -0.02  mean |gap| 0.64  median |gap| 0.57  |gap| >= 2: 1  >= 4: 0  (Kalshi spread median 1.0)
+  spread live: n  321  mean +0.32  mean |gap| 2.05  median |gap| 1.28  |gap| >= 2: 105  >= 4: 39  (Kalshi spread median 1.0)
+  total  pre : n  216  mean -0.76  mean |gap| 0.86  median |gap| 0.62  |gap| >= 2: 11  >= 4: 0  (Kalshi spread median 1.0)
+  total  live: n  204  mean +0.44  mean |gap| 2.16  median |gap| 1.63  |gap| >= 2: 79  >= 4: 31  (Kalshi spread median 1.0)
+
+2b. Lag curve: mean |P(gen) - Kalshi mid(gen + L)| for shifts L (s). If Kalshi follows Pinnacle L s late, the minimum sits at L > 0;
+    at L < 0 if Kalshi leads. Kalshi interpolated between readings <= 45 s (ML) / 120 s (lists) apart; the same snapshots at every L.
+  ML           pre : n   36  -120s 0.59  -60s 0.59  -30s 0.61  -15s 0.62  +0s 0.61  +15s 0.61  +30s 0.61  +60s 0.60  +120s 0.63  +180s 0.63  +300s 0.67   min at -60 s
+  ML           live: n   68  -120s 4.36  -60s 2.73  -30s 2.11  -15s 1.82  +0s 1.46  +15s 1.57  +30s 1.80  +60s 2.44  +120s 3.53  +180s 4.49  +300s 5.95   min at +0 s
+  spread+total pre : n  532  -120s 0.72  -60s 0.71  -30s 0.71  -15s 0.71  +0s 0.71  +15s 0.70  +30s 0.70  +60s 0.70  +120s 0.69  +180s 0.69  +300s 0.71   min at +180 s
+  spread+total live: n  451  -120s 4.70  -60s 3.26  -30s 2.69  -15s 2.34  +0s 1.94  +15s 1.57  +30s 1.40  +60s 1.83  +120s 3.02  +180s 3.75  +300s 5.74   min at +30 s
+
+2c. Staleness of Kalshi's series list (spread/total prices) vs the order book, on the winner markets: mean |list mid(t) - book mid(t - L)| (pts)
+  pre : n  320  0s 0.08  5s 0.07  10s 0.07  15s 0.06  20s 0.06  30s 0.05  45s 0.05  60s 0.06  90s 0.09   best match 30 s behind the book
+  live: n  451  0s 1.22  5s 1.00  10s 0.82  15s 0.70  20s 0.62  30s 0.61  45s 0.98  60s 1.39  90s 2.22   best match 30 s behind the book
+
+3. Who closes the gap. Slope of each venue's move toward the other on the gap G = P - K at a Pinnacle snapshot
+   (1 = that venue closed the whole gap, 0 = no move toward the other). Clusters: game x 30 min.
+  ML           live:   27 of 73 pairs with |G| >= 1.5 pts (median 5.7 min apart)  Kalshi closes +17% [-35%, +94%]  Pinnacle closes +67% [+5%, +114%]
+      Kalshi's share of the gap closed after the snapshot: +1 min -17% [-61%, +30%] n 26; +5 min -25% [-136%, +83%] n 27; +15 min +28% [-26%, +106%] n 25
+  ML           all :   28 of 135 pairs with |G| >= 1.5 pts (median 5.7 min apart)  Kalshi closes +16% [-33%, +96%]  Pinnacle closes +67% [+3%, +112%]
+      Kalshi's share of the gap closed after the snapshot: +1 min -16% [-61%, +30%] n 27; +5 min -25% [-130%, +85%] n 28; +15 min +28% [-26%, +109%] n 26
+  spread+total pre :   61 of 527 pairs with |G| >= 1.5 pts (median 13.8 min apart)  Kalshi closes +9% [+2%, +22%]  Pinnacle closes +6% [+2%, +12%]
+      Kalshi's share of the gap closed after the snapshot: +1 min +4% [+0%, +9%] n 61; +5 min +6% [+1%, +14%] n 61; +15 min +19% [+5%, +46%] n 61
+  spread+total live:  179 of 379 pairs with |G| >= 1.5 pts (median 5.7 min apart)  Kalshi closes +75% [+54%, +97%]  Pinnacle closes +10% [-14%, +29%]
+      Kalshi's share of the gap closed after the snapshot: +1 min +78% [+63%, +90%] n 167; +5 min +122% [+60%, +210%] n 171; +15 min +59% [+10%, +101%] n 166
+  spread+total all :  240 of 925 pairs with |G| >= 1.5 pts (median 6.5 min apart)  Kalshi closes +70% [+49%, +91%]  Pinnacle closes +9% [-11%, +28%]
+      Kalshi's share of the gap closed after the snapshot: +1 min +72% [+55%, +84%] n 228; +5 min +113% [+54%, +200%] n 232; +15 min +56% [+15%, +93%] n 227
+
+4. Pinnacle-move events (|change| >= 2 pts between consecutive snapshots, same phase, <= 20 min apart)
+  ML           pre : 1 events, median |move| 2.9 pts; Kalshi had already moved a median 69% of it by the snapshot (mean 69%); gap left in Pinnacle's direction: median +0.7 pts
+      Kalshi's later move in Pinnacle's direction (pts): +1 min: mean +0.00, toward 0/1, away 0; +5 min: mean +1.00, toward 1/1, away 0; +15 min: mean +1.00, toward 1/1, away 0
+  ML           live: 51 events, median |move| 6.6 pts; Kalshi had already moved a median 98% of it by the snapshot (mean 92%); gap left in Pinnacle's direction: median -0.0 pts
+      Kalshi's later move in Pinnacle's direction (pts): +1 min: mean +0.23, toward 16/50, away 16; +5 min: mean -0.38, toward 19/49, away 27; +15 min: mean -0.88, toward 21/46, away 23
+  spread+total pre : 6 events, median |move| 2.9 pts; Kalshi had already moved a median 71% of it by the snapshot (mean 70%); gap left in Pinnacle's direction: median +0.7 pts
+      Kalshi's later move in Pinnacle's direction (pts): +1 min: mean +0.33, toward 2/6, away 0; +5 min: mean +0.67, toward 4/6, away 0; +15 min: mean +0.67, toward 4/6, away 1
+  spread+total live: 230 events, median |move| 4.7 pts; Kalshi had already moved a median 86% of it by the snapshot (mean 78%); gap left in Pinnacle's direction: median +0.3 pts
+      Kalshi's later move in Pinnacle's direction (pts): +1 min: mean +0.19, toward 84/221, away 70; +5 min: mean +0.90, toward 92/215, away 104; +15 min: mean +2.91, toward 116/206, away 83
+  Reverse (Kalshi's ML mid moves >= 2 pts between readings <= 60 s apart; Pinnacle's last snapshot before vs its first one after, <= 15 min):
+    pre : 1 Kalshi moves; Pinnacle then moved the same way 1, the other way 0, < 0.5 pt 0; median ratio of Pinnacle's move to Kalshi's +1.45
+    live: 374 Kalshi moves; Pinnacle then moved the same way 233, the other way 122, < 0.5 pt 19; median ratio of Pinnacle's move to Kalshi's +1.08
+
+5. Trades: buy on Kalshi the side Pinnacle moved toward (>= 2 pts), at the ask + taker fee; per contract
+  settled markets known: 84 of 84 traded
+  ML           pre  | move, any price                        | fresh feed (at gen)       | n   1, avg px 0.40, median ask size 56717
+  ML           live | move, any price                        | fresh feed (at gen)       | n  51, avg px 0.57, median ask size 108970
+        return on cost: mid+1m -3.3% [-5%,-2%] n50; mid+5m -4.9% [-7%,-2%] n49; mid+15m -4.8% [-12%,+3%] n46; sell+5m -8.3% [-11%,-5%] n49; settle +11.2% [-5%,+31%] n51
+  ML           pre  | move, any price                        | keyless feed (at receipt) | n   1, avg px 0.40, median ask size 56717
+  ML           live | move, any price                        | keyless feed (at receipt) | n  55, avg px 0.57, median ask size 93082
+        return on cost: mid+1m -3.2% [-4%,-2%] n54; mid+5m -4.1% [-7%,-1%] n53; mid+15m -4.7% [-12%,+3%] n48; sell+5m -7.5% [-10%,-4%] n53; settle +12.0% [-5%,+30%] n55
+  ML           live | move, edge vs Pinnacle >= 0 after fee  | fresh feed (at gen)       | n   7, avg px 0.43, median ask size 21426
+        return on cost: mid+1m -5.5% [-12%,+1%] n7; mid+5m -0.4% [-6%,+7%] n7; mid+15m -2.6% [-13%,+5%] n6; sell+5m -5.2% [-11%,+2%] n7; settle +90.7% [+38%,+160%] n7
+  ML           live | move, edge vs Pinnacle >= 0 after fee  | keyless feed (at receipt) | n   8, avg px 0.45, median ask size 22511
+        return on cost: mid+1m -4.1% [-9%,+1%] n8; mid+5m +3.1% [-4%,+13%] n8; mid+15m -3.0% [-14%,+5%] n6; sell+5m -1.5% [-9%,+8%] n8; settle +88.5% [+47%,+145%] n8
+  ML           live | move, edge >= 2 pts                    | keyless feed (at receipt) | n   2, avg px 0.49, median ask size 185671
+        return on cost: mid+1m -3.4% [-5%,-2%] n2; mid+5m +13.5% [-0%,+24%] n2; sell+5m +9.3% [-6%,+21%] n2; settle +99.1% [+76%,+129%] n2
+  ML           live | gap rule: any snapshot, edge >= 2 pts  | fresh feed (at gen)       | n   4, avg px 0.26, median ask size 21818
+        return on cost: mid+1m -6.5% [-15%,-0%] n4; mid+5m -11.5% [-24%,-5%] n3; mid+15m +4.5% [-4%,+11%] n3; sell+5m -16.7% [-29%,-10%] n3; settle +82.5% [+12%,+131%] n4
+  ML           live | gap rule: any snapshot, edge >= 2 pts  | keyless feed (at receipt) | n   6, avg px 0.25, median ask size 121233
+        return on cost: mid+1m -6.4% [-15%,-2%] n6; mid+5m -8.2% [-17%,-2%] n4; mid+15m -6.8% [-24%,+9%] n4; sell+5m -13.3% [-23%,-7%] n4; settle +93.0% [+17%,+130%] n6
+  ML           live | gap rule: edge >= 4 pts                | keyless feed (at receipt) | n   1, avg px 0.02, median ask size 378556
+  spread+total pre  | move, any price                        | fresh feed (at gen)       | n   6, avg px 0.51, median ask size 20084
+        return on cost: mid+1m -3.9% [-4%,-4%] n6; mid+5m -3.3% [-3%,-3%] n6; mid+15m -3.3% [-3%,-3%] n6; sell+5m -7.5% [-8%,-8%] n6; settle -100.0% [-100%,-100%] n6
+  spread+total live | move, any price                        | fresh feed (at gen)       | n 231, avg px 0.54, median ask size 5058
+        return on cost: mid+1m -3.0% [-5%,-1%] n231; mid+5m -2.5% [-6%,+1%] n221; mid+15m +1.5% [-3%,+6%] n209; sell+5m -6.5% [-10%,-3%] n221; settle +13.8% [-1%,+29%] n231
+  spread+total pre  | move, any price                        | keyless feed (at receipt) | n   6, avg px 0.51, median ask size 20084
+        return on cost: mid+1m -3.9% [-4%,-4%] n6; mid+5m -3.3% [-3%,-3%] n6; mid+15m -3.3% [-3%,-3%] n6; sell+5m -7.5% [-8%,-8%] n6; settle -100.0% [-100%,-100%] n6
+  spread+total live | move, any price                        | keyless feed (at receipt) | n 248, avg px 0.54, median ask size 4567
+        return on cost: mid+1m -3.2% [-5%,-1%] n248; mid+5m -3.8% [-7%,+0%] n238; mid+15m +0.4% [-4%,+5%] n221; sell+5m -7.8% [-11%,-4%] n238; settle +12.1% [-2%,+27%] n248
+  spread+total live | move, edge vs Pinnacle >= 0 after fee  | fresh feed (at gen)       | n  26, avg px 0.48, median ask size 1160
+        return on cost: mid+1m +1.8% [-4%,+11%] n26; mid+5m +3.6% [-10%,+23%] n25; mid+15m -7.4% [-21%,+6%] n23; sell+5m -0.7% [-14%,+20%] n25; settle -0.1% [-24%,+35%] n26
+  spread+total live | move, edge vs Pinnacle >= 0 after fee  | keyless feed (at receipt) | n  27, avg px 0.49, median ask size 1435
+        return on cost: mid+1m +0.7% [-5%,+8%] n27; mid+5m +4.0% [-9%,+24%] n25; mid+15m -10.5% [-26%,+4%] n21; sell+5m -0.3% [-14%,+20%] n25; settle +3.0% [-24%,+40%] n27
+  spread+total live | move, edge >= 2 pts                    | fresh feed (at gen)       | n  10, avg px 0.47, median ask size 501
+        return on cost: mid+1m +10.2% [-2%,+21%] n10; mid+5m +15.0% [-15%,+45%] n10; mid+15m -12.5% [-40%,+11%] n10; sell+5m +10.5% [-20%,+41%] n10; settle +23.4% [-29%,+67%] n10
+  spread+total live | move, edge >= 2 pts                    | keyless feed (at receipt) | n  11, avg px 0.47, median ask size 503
+        return on cost: mid+1m +7.7% [-5%,+18%] n11; mid+5m +17.0% [-13%,+46%] n10; mid+15m -16.5% [-47%,+11%] n9; sell+5m +12.6% [-19%,+42%] n10; settle +30.6% [-21%,+79%] n11
+  spread+total live | gap rule: any snapshot, edge >= 2 pts  | fresh feed (at gen)       | n  29, avg px 0.42, median ask size 503
+        return on cost: mid+1m +8.7% [-0%,+19%] n29; mid+5m +12.5% [-9%,+36%] n27; mid+15m +4.1% [-14%,+19%] n26; sell+5m +7.7% [-15%,+32%] n27; settle +28.3% [-35%,+72%] n26
+  spread+total live | gap rule: any snapshot, edge >= 2 pts  | keyless feed (at receipt) | n  34, avg px 0.42, median ask size 501
+        return on cost: mid+1m +4.6% [-3%,+15%] n34; mid+5m +3.9% [-16%,+29%] n33; mid+15m +2.0% [-15%,+15%] n27; sell+5m -0.8% [-21%,+24%] n33; settle +1.4% [-64%,+61%] n31
+  spread+total live | gap rule: edge >= 4 pts                | fresh feed (at gen)       | n   9, avg px 0.40, median ask size 500
+        return on cost: mid+1m +11.1% [-2%,+32%] n9; mid+5m +7.6% [-14%,+45%] n9; mid+15m +1.7% [-26%,+62%] n8; sell+5m +2.3% [-19%,+39%] n9; settle +15.4% [-30%,+71%] n6
+  spread+total live | gap rule: edge >= 4 pts                | keyless feed (at receipt) | n  16, avg px 0.40, median ask size 500
+        return on cost: mid+1m +2.8% [-5%,+17%] n16; mid+5m -8.0% [-24%,+20%] n15; mid+15m +0.1% [-26%,+55%] n9; sell+5m -13.0% [-28%,+15%] n15; settle -45.1% [-86%,+26%] n13
+
+Caveats: one night, five games; spread/total markets of one game move together (one Pinnacle move counts on many lines), so their n overstates independent evidence; Pinnacle's own price can lag its origin by the CDN refresh, and gen is only accurate to ~1 s; Kalshi's spread/total prices come from the series list, which lags the book; marks at the mid ignore the cost of getting out (see sell+5m).

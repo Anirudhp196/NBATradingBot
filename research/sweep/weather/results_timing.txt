@@ -1,0 +1,138 @@
+Kalshi reaction to the free feeds (Nov 2 - Dec 24 2026). Delays (s): {'metar': 300, '5min': 720, 'dsm': 120, 'cli': 120}
+
+A. Bracket deaths during 10:00-21:00 local: 919
+   with a free-feed proof and a Kalshi death time: 910
+   t_k - t_pub (min): p10 -168 p25 -114 median -52 p75 -12 p90 -4; Kalshi first in 99%
+   first proof came from: {'metar': 269, 'max6': 98, 'DSM': 58, '5min': 485}
+   t_k - t_true (min): p10 -122 p25 -71 median -10 p75 18 p90 59 (n=746)
+   t_pub - t_true (min): p10 17 p25 21 median 36 p75 58 p90 88
+   proof by metar n=269: t_k - t_pub median -56 min, p25 -116, p75 -8
+   proof by max6  n= 98: t_k - t_pub median -79 min, p25 -119, p75 -12
+   proof by 5min  n=485: t_k - t_pub median -52 min, p25 -108, p75 -14
+   proof by DSM   n= 58: t_k - t_pub median -2 min, p25 -38, p75 -1
+   median YES mid of the dying bracket at minutes from t_pub:
+      -30: 0.015  (p75 0.070, n=886)
+      -15: 0.005  (p75 0.050, n=902)
+      -10: 0.005  (p75 0.015, n=906)
+       -5: 0.005  (p75 0.005, n=908)
+       -2: 0.005  (p75 0.005, n=909)
+       +0: 0.005  (p75 0.005, n=909)
+       +2: 0.005  (p75 0.005, n=910)
+       +5: 0.005  (p75 0.005, n=910)
+      +10: 0.005  (p75 0.005, n=910)
+      +15: 0.005  (p75 0.005, n=910)
+      +30: 0.005  (p75 0.005, n=910)
+
+A2. Contested deaths (YES mid >= 0.15 fifteen minutes before the 1-minute archive shows the crossing): n=169
+   median YES mid at minutes from the true crossing (t_true):
+      -30: 0.385  (p25 0.255, p75 0.605)
+      -15: 0.360  (p25 0.240, p75 0.670)
+      -10: 0.355  (p25 0.220, p75 0.645)
+       -5: 0.330  (p25 0.200, p75 0.585)
+       -3: 0.320  (p25 0.185, p75 0.575)
+       -1: 0.315  (p25 0.175, p75 0.565)
+       +0: 0.315  (p25 0.175, p75 0.550)
+       +1: 0.305  (p25 0.170, p75 0.550)
+       +2: 0.310  (p25 0.165, p75 0.530)
+       +3: 0.300  (p25 0.160, p75 0.520)
+       +5: 0.240  (p25 0.135, p75 0.485)
+      +10: 0.160  (p25 0.045, p75 0.305)
+      +15: 0.095  (p25 0.005, p75 0.255)
+      +20: 0.060  (p25 0.005, p75 0.240)
+      +30: 0.015  (p25 0.005, p75 0.160)
+      +45: 0.005  (p25 0.005, p75 0.080)
+      +60: 0.005  (p25 0.005, p75 0.040)
+   t_k - t_true (min): p25 11 median 27 p75 67; t_pub - t_true: p25 22 median 43 p75 82; Kalshi dead before the first free proof in 97%
+   first proof came from: {'metar': 53, 'max6': 12, 'DSM': 40, '5min': 64}
+   first reading that made it possible (upper degF candidate above the bracket): obs time - t_true p25 -4 median 6 p75 22; t_k - that obs time p25 -1 median 2 p75 56 (n=169)
+   median YES mid at minutes from that reading's observation time (its free publication: 5-min obs ~+11 min on MADIS, ~+18 on api.weather.gov; METAR ~+3 to +4):
+   - first possible from 5min (n=134):
+      -10: 0.380  (p25 0.215, p75 0.605, n=134)
+       -5: 0.365  (p25 0.195, p75 0.600, n=134)
+       -4: 0.370  (p25 0.185, p75 0.615, n=134)
+       -3: 0.365  (p25 0.175, p75 0.605, n=134)
+       -2: 0.335  (p25 0.165, p75 0.575, n=134)
+       -1: 0.320  (p25 0.145, p75 0.565, n=134)
+       +0: 0.300  (p25 0.110, p75 0.560, n=134)
+       +1: 0.195  (p25 0.005, p75 0.485, n=134)
+       +2: 0.155  (p25 0.005, p75 0.425, n=134)
+       +4: 0.105  (p25 0.005, p75 0.360, n=134)
+       +6: 0.095  (p25 0.005, p75 0.330, n=134)
+      +10: 0.055  (p25 0.005, p75 0.305, n=134)
+      +15: 0.035  (p25 0.005, p75 0.230, n=134)
+      +20: 0.025  (p25 0.005, p75 0.195, n=134)
+      +30: 0.005  (p25 0.005, p75 0.130, n=134)
+   - first possible from metar (n=19):
+      -10: 0.245  (p25 0.055, p75 0.495, n=19)
+       -5: 0.190  (p25 0.060, p75 0.500, n=19)
+       -4: 0.105  (p25 0.005, p75 0.495, n=19)
+       -3: 0.105  (p25 0.005, p75 0.495, n=19)
+       -2: 0.055  (p25 0.005, p75 0.195, n=19)
+       -1: 0.045  (p25 0.005, p75 0.195, n=19)
+       +0: 0.025  (p25 0.005, p75 0.190, n=19)
+       +1: 0.005  (p25 0.005, p75 0.095, n=19)
+       +2: 0.005  (p25 0.005, p75 0.045, n=19)
+       +4: 0.005  (p25 0.005, p75 0.005, n=19)
+       +6: 0.005  (p25 0.005, p75 0.005, n=19)
+      +10: 0.005  (p25 0.005, p75 0.005, n=19)
+      +15: 0.005  (p25 0.005, p75 0.005, n=19)
+      +20: 0.005  (p25 0.005, p75 0.005, n=19)
+      +30: 0.005  (p25 0.005, p75 0.005, n=19)
+   - first possible from all (n=169):
+      -10: 0.340  (p25 0.180, p75 0.595, n=169)
+       -5: 0.320  (p25 0.160, p75 0.595, n=169)
+       -4: 0.330  (p25 0.135, p75 0.590, n=169)
+       -3: 0.320  (p25 0.105, p75 0.565, n=169)
+       -2: 0.265  (p25 0.090, p75 0.540, n=169)
+       -1: 0.245  (p25 0.055, p75 0.525, n=169)
+       +0: 0.190  (p25 0.015, p75 0.495, n=169)
+       +1: 0.140  (p25 0.005, p75 0.430, n=169)
+       +2: 0.085  (p25 0.005, p75 0.350, n=169)
+       +4: 0.005  (p25 0.005, p75 0.275, n=169)
+       +6: 0.005  (p25 0.005, p75 0.260, n=169)
+      +10: 0.005  (p25 0.005, p75 0.200, n=169)
+      +15: 0.005  (p25 0.005, p75 0.155, n=169)
+      +20: 0.005  (p25 0.005, p75 0.115, n=169)
+      +30: 0.005  (p25 0.005, p75 0.090, n=169)
+
+B. Afternoon DSM/CLI publications (13:00-21:00 local) with a quote: 1502; told something new: 122
+   new information (n=122, bracket won 98%): median YES mid at minutes from publication
+      -15: 0.960  mean 0.834
+       -5: 0.965  mean 0.839
+       -2: 0.970  mean 0.864
+       -1: 0.970  mean 0.876
+       +0: 0.985  mean 0.956
+       +1: 0.990  mean 0.965
+       +2: 0.985  mean 0.963
+       +5: 0.990  mean 0.963
+      +15: 0.995  mean 0.962
+      +30: 0.995  mean 0.963
+     buy YES at the ask -15 min: n=  80 days= 44 won   96% cost 0.78 ROI  +23.4% [+15.8, +32.1]
+     buy YES at the ask  -5 min: n=  77 days= 43 won   96% cost 0.78 ROI  +23.6% [+15.9, +31.4]
+     buy YES at the ask  -2 min (issue min): n=  69 days= 42 won   96% cost 0.79 ROI  +20.8% [+12.9, +28.3]
+     buy YES at the ask  -1 min (issue +1 min): n=  65 days= 39 won   95% cost 0.81 ROI  +18.4% [+11.9, +25.8]
+     buy YES at the ask  +0 min (issue +2 min): n=  41 days= 33 won   93% cost 0.92 ROI   +1.1% [-5.8, +6.9]
+     buy YES at the ask  +1 min (issue +3 min): n=  31 days= 25 won   90% cost 0.91 ROI   -1.1% [-9.7, +5.4]
+     buy YES at the ask  +2 min (issue +4 min): n=  30 days= 25 won   90% cost 0.90 ROI   -0.4% [-8.7, +6.1]
+     buy YES at the ask  +5 min (issue +7 min): n=  33 days= 26 won   91% cost 0.91 ROI   +0.3% [-6.3, +5.8]
+     buy YES at the ask +15 min (issue +17 min): n=  24 days= 21 won   88% cost 0.87 ROI   +1.1% [-9.0, +9.9]
+   nothing new (n=1380, bracket won 97%): median YES mid at minutes from publication
+      -15: 0.995  mean 0.954
+       -5: 0.995  mean 0.960
+       -2: 0.995  mean 0.961
+       -1: 0.995  mean 0.962
+       +0: 0.995  mean 0.969
+       +1: 0.995  mean 0.970
+       +2: 0.995  mean 0.970
+       +5: 0.995  mean 0.972
+      +15: 0.995  mean 0.972
+      +30: 0.995  mean 0.974
+     buy YES at the ask -15 min: n= 292 days= 53 won   87% cost 0.84 ROI   +3.4% [-0.7, +7.4]
+     buy YES at the ask  -5 min: n= 264 days= 51 won   86% cost 0.85 ROI   +1.0% [-3.4, +5.3]
+     buy YES at the ask  -2 min (issue min): n= 260 days= 51 won   86% cost 0.85 ROI   +0.4% [-3.9, +4.8]
+     buy YES at the ask  -1 min (issue +1 min): n= 245 days= 51 won   85% cost 0.85 ROI   -0.6% [-4.8, +4.1]
+     buy YES at the ask  +0 min (issue +2 min): n= 215 days= 50 won   83% cost 0.87 ROI   -4.4% [-9.2, +0.4]
+     buy YES at the ask  +1 min (issue +3 min): n= 207 days= 50 won   83% cost 0.86 ROI   -3.5% [-8.2, +1.1]
+     buy YES at the ask  +2 min (issue +4 min): n= 202 days= 50 won   83% cost 0.86 ROI   -3.6% [-8.5, +1.1]
+     buy YES at the ask  +5 min (issue +7 min): n= 185 days= 49 won   82% cost 0.86 ROI   -5.0% [-10.1, -0.1]
+     buy YES at the ask +15 min (issue +17 min): n= 157 days= 47 won   80% cost 0.84 ROI   -5.8% [-11.9, -0.1]

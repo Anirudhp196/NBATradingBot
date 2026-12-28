@@ -1,0 +1,4625 @@
+[
+{
+"event": "KXRT-MER",
+"series": "KXRT",
+"title": "Mercy Rotten Tomatoes score?",
+"name": "Mercy",
+"close": 1769439600.0,
+"final": 21,
+"lo": 20.0,
+"hi": 22.0,
+"n": 20,
+"slug": "mercy_2026",
+"captures": 15,
+"check_ts": "20260126114902",
+"check_score": 21,
+"tried": [
+[
+"mercy_2026",
+15
+]
+]
+},
+{
+"event": "KXRT-SHE",
+"series": "KXRT",
+"title": "Shelter Rotten Tomatoes score?",
+"name": "Shelter",
+"close": 1770044400.0,
+"final": 65,
+"lo": 60.0,
+"hi": 65.0,
+"n": 10,
+"slug": "shelter_2026",
+"captures": 7,
+"check_ts": "20260202013948",
+"check_score": 64,
+"tried": [
+[
+"shelter_2026",
+7
+]
+]
+},
+{
+"event": "KXRT-SEN",
+"series": "KXRT",
+"title": "Send Help Rotten Tomatoes score?",
+"name": "Send Help",
+"close": 1770044400.0,
+"final": 93,
+"lo": 92.0,
+"hi": 95.0,
+"n": 12,
+"slug": "send_help",
+"captures": 16,
+"check_ts": "20260202013209",
+"check_score": 93,
+"tried": [
+[
+"send_help_2026",
+0
+],
+[
+"send_help",
+16
+]
+]
+},
+{
+"event": "KXRT-MEL",
+"series": "KXRT",
+"title": "Melania Rotten Tomatoes score?",
+"name": "Melania",
+"close": 1770044400.0,
+"final": 10,
+"lo": 5.0,
+"hi": 10.0,
+"n": 13,
+"slug": "melania",
+"captures": 15,
+"check_ts": "20260202054808",
+"check_score": 10,
+"tried": [
+[
+"melania_2026",
+0
+],
+[
+"melania",
+15
+]
+]
+},
+{
+"event": "KXRT-STR",
+"series": "KXRT",
+"title": "The Strangers \u2013 Chapter 3 Rotten Tomatoes score?",
+"name": "The Strangers \u2013 Chapter 3",
+"close": 1770649200.0,
+"final": 17,
+"lo": 15.0,
+"hi": 20.0,
+"n": 13,
+"slug": "the_strangers_chapter_3",
+"captures": 8,
+"check_ts": "20260208050538",
+"check_score": 19,
+"tried": [
+[
+"the_strangers_chapter_3_2026",
+0
+],
+[
+"the_strangers_chapter_3",
+8
+]
+]
+},
+{
+"event": "KXRT-WHI",
+"series": "KXRT",
+"title": "Whistle Rotten Tomatoes score?",
+"name": "Whistle",
+"close": 1770649200.0,
+"final": 61,
+"lo": 60.0,
+"hi": 65.0,
+"n": 8,
+"slug": "whistle_2025",
+"captures": 3,
+"check_ts": "20260209171912",
+"check_score": 61,
+"tried": [
+[
+"whistle_2026",
+0
+],
+[
+"whistle",
+0
+],
+[
+"whistle_2025",
+3
+]
+]
+},
+{
+"event": "KXRT-CRI",
+"series": "KXRT",
+"title": "Crime 101 Rotten Tomatoes score?",
+"name": "Crime 101",
+"close": 1771254000.0,
+"final": 86,
+"lo": 85.0,
+"hi": 87.0,
+"n": 11,
+"slug": "crime_101_2026",
+"captures": 14,
+"check_ts": "20260217093834",
+"check_score": 87,
+"tried": [
+[
+"crime_101_2026",
+14
+]
+]
+},
+{
+"event": "KXRT-WUT",
+"series": "KXRT",
+"title": "Wuthering Heights Rotten Tomatoes score?",
+"name": "Wuthering Heights",
+"close": 1771254000.0,
+"final": 61,
+"lo": 60.0,
+"hi": 62.0,
+"n": 11,
+"slug": "wuthering_heights_2026",
+"captures": 10,
+"check_ts": "20260215181129",
+"check_score": 63,
+"tried": [
+[
+"wuthering_heights_2026",
+10
+]
+]
+},
+{
+"event": "KXRT-HOW",
+"series": "KXRT",
+"title": "How to Make a Killing Rotten Tomatoes score?",
+"name": "How to Make a Killing",
+"close": 1771858800.0,
+"final": 49,
+"lo": 47.0,
+"hi": 50.0,
+"n": 15,
+"slug": "how_to_make_a_killing_2026",
+"captures": 7,
+"check_ts": "20260218225724",
+"check_score": 56,
+"check_gap_h": 112.0,
+"score_ok": false,
+"tried": [
+[
+"how_to_make_a_killing_2026",
+7
+]
+]
+},
+{
+"event": "KXRT-SCR",
+"series": "KXRT",
+"title": "Scream 7 Rotten Tomatoes score?",
+"name": "Scream 7",
+"close": 1772463600.0,
+"final": null,
+"lo": 32.0,
+"hi": 35.0,
+"n": 15,
+"slug": "scream_7",
+"captures": 17,
+"check_ts": "20260301185345",
+"check_score": 34,
+"tried": [
+[
+"scream_7_2026",
+0
+],
+[
+"scream_7",
+17
+]
+]
+},
+{
+"event": "KXRT-BRI",
+"series": "KXRT",
+"title": "The Bride! Rotten Tomatoes score?",
+"name": "The Bride!",
+"close": 1773064800.0,
+"final": 59,
+"lo": 57.0,
+"hi": 60.0,
+"n": 16,
+"slug": "the_bride_2026",
+"captures": 9,
+"check_ts": "20260309004245",
+"check_score": 59,
+"tried": [
+[
+"the_bride_2026",
+9
+]
+]
+},
+{
+"event": "KXRT-HOP",
+"series": "KXRT",
+"title": "Hoppers Rotten Tomatoes score?",
+"name": "Hoppers",
+"close": 1773064800.0,
+"final": 94,
+"lo": 93.0,
+"hi": 94.0,
+"n": 11,
+"slug": "hoppers",
+"captures": 13,
+"check_ts": "20260310170150",
+"check_score": 93,
+"check_gap_h": 27.0,
+"score_ok": true,
+"tried": [
+[
+"hoppers_2026",
+0
+],
+[
+"hoppers",
+13
+]
+]
+},
+{
+"event": "KXRT-REM",
+"series": "KXRT",
+"title": "Reminders of Him Rotten Tomatoes score?",
+"name": "Reminders of Him",
+"close": 1773669600.0,
+"final": 56,
+"lo": 55.0,
+"hi": 60.0,
+"n": 14,
+"slug": "reminders_of_him",
+"captures": 8,
+"check_ts": "20260317165937",
+"check_score": 56,
+"check_gap_h": 27.0,
+"score_ok": true,
+"tried": [
+[
+"reminders_of_him_2026",
+0
+],
+[
+"reminders_of_him",
+8
+]
+]
+},
+{
+"event": "KXRT-REA",
+"series": "KXRT",
+"title": "Ready or Not 2: Here I Come Rotten Tomatoes score?",
+"name": "Ready or Not 2: Here I Come",
+"close": 1774274400.0,
+"final": 75,
+"lo": 72.0,
+"hi": 75.0,
+"n": 13,
+"slug": "ready_or_not_2_here_i_come",
+"captures": 10,
+"check_ts": "20260322073011",
+"check_score": 75,
+"check_gap_h": 30.5,
+"score_ok": true,
+"tried": [
+[
+"ready_or_not_2_here_i_come_2026",
+0
+],
+[
+"ready_or_not_2_here_i_come",
+10
+]
+]
+},
+{
+"event": "KXRT-PRO",
+"series": "KXRT",
+"title": "Project Hail Mary Rotten Tomatoes score?",
+"name": "Project Hail Mary",
+"close": 1774274400.0,
+"final": 95,
+"lo": 94.0,
+"hi": 95.0,
+"n": 12,
+"slug": "project_hail_mary",
+"captures": 16,
+"check_ts": "20260323213518",
+"check_score": 95,
+"check_gap_h": 7.6,
+"score_ok": true,
+"tried": [
+[
+"project_hail_mary_2026",
+0
+],
+[
+"project_hail_mary",
+16
+]
+]
+},
+{
+"event": "KXRT-WIL",
+"series": "KXRT",
+"title": "They Will Kill You Rotten Tomatoes score?",
+"name": "They Will Kill You",
+"close": 1774879200.0,
+"final": 65,
+"lo": 60.0,
+"hi": 65.0,
+"n": 11,
+"slug": "they_will_kill_you",
+"captures": 13,
+"check_ts": "20260330125222",
+"check_score": 65,
+"check_gap_h": 1.1,
+"score_ok": true,
+"tried": [
+[
+"they_will_kill_you_2026",
+0
+],
+[
+"they_will_kill_you",
+13
+]
+]
+},
+{
+"event": "KXRT-FRO",
+"series": "KXRT",
+"title": "Forbidden Fruits Rotten Tomatoes score?",
+"name": "Forbidden Fruits",
+"close": 1774879200.0,
+"final": 79,
+"lo": 75.0,
+"hi": 80.0,
+"n": 11,
+"slug": "forbidden_fruits_2026",
+"captures": 11,
+"check_ts": "20260330125220",
+"check_score": 79,
+"check_gap_h": 1.1,
+"score_ok": true,
+"tried": [
+[
+"forbidden_fruits_2026",
+11
+]
+]
+},
+{
+"event": "KXRT-SUP",
+"series": "KXRT",
+"title": "The Super Mario Galaxy Movie Rotten Tomatoes score?",
+"name": "The Super Mario Galaxy Movie",
+"close": 1775484000.0,
+"final": 42,
+"lo": 40.0,
+"hi": 42.0,
+"n": 17,
+"slug": "the_super_mario_galaxy_movie",
+"captures": 29,
+"check_ts": "20260406122443",
+"check_score": 42,
+"check_gap_h": 1.6,
+"score_ok": true,
+"tried": [
+[
+"the_super_mario_galaxy_movie_2026",
+0
+],
+[
+"the_super_mario_galaxy_movie",
+29
+]
+]
+},
+{
+"event": "KXRT-DRA",
+"series": "KXRT",
+"title": "The Drama Rotten Tomatoes score?",
+"name": "The Drama",
+"close": 1775484000.0,
+"final": 77,
+"lo": 75.0,
+"hi": 77.0,
+"n": 14,
+"slug": "the_drama",
+"captures": 13,
+"check_ts": "20260407001219",
+"check_score": 77,
+"check_gap_h": 10.2,
+"score_ok": true,
+"tried": [
+[
+"the_drama_2026",
+0
+],
+[
+"the_drama",
+13
+]
+]
+},
+{
+"event": "KXRT-YOU",
+"series": "KXRT",
+"title": "You, Me & Tuscany Rotten Tomatoes score?",
+"name": "You, Me & Tuscany",
+"close": 1776088800.0,
+"final": 70,
+"lo": 65.0,
+"hi": 70.0,
+"n": 10,
+"slug": "you_me_and_tuscany",
+"captures": 13,
+"check_ts": "20260413232808",
+"check_score": 67,
+"check_gap_h": 9.5,
+"score_ok": true,
+"tried": [
+[
+"you_me_and_tuscany_2026",
+0
+],
+[
+"you_me_and_tuscany",
+13
+]
+]
+},
+{
+"event": "KXRT-LEE",
+"series": "KXRT",
+"title": "Lee Cronin's The Mummy Rotten Tomatoes score?",
+"name": "Lee Cronin's The Mummy",
+"close": 1776693600.0,
+"final": 46,
+"lo": 45.0,
+"hi": 50.0,
+"n": 14,
+"slug": "lee_cronins_the_mummy",
+"captures": 13,
+"check_ts": "20260419053618",
+"check_score": 45,
+"check_gap_h": 32.4,
+"score_ok": true,
+"tried": [
+[
+"lee_cronins_the_mummy_2026",
+0
+],
+[
+"lee_cronins_the_mummy",
+13
+]
+]
+},
+{
+"event": "KXRT-MIC",
+"series": "KXRT",
+"title": "Michael Rotten Tomatoes score?",
+"name": "Michael",
+"close": 1777298400.0,
+"final": 38,
+"lo": 37.0,
+"hi": 40.0,
+"n": 21,
+"slug": "michael",
+"captures": 20,
+"check_ts": "20260426174639",
+"check_score": 38,
+"check_gap_h": 20.2,
+"score_ok": true,
+"tried": [
+[
+"michael_2026",
+0
+],
+[
+"michael",
+20
+]
+]
+},
+{
+"event": "KXRT-MOT",
+"series": "KXRT",
+"title": "Mother Mary Rotten Tomatoes score?",
+"name": "Mother Mary",
+"close": 1777298400.0,
+"final": 68,
+"lo": 67.0,
+"hi": 70.0,
+"n": 13,
+"slug": "mother_mary",
+"captures": 13,
+"check_ts": "20260426212606",
+"check_score": 68,
+"check_gap_h": 16.6,
+"score_ok": true,
+"tried": [
+[
+"mother_mary_2026",
+0
+],
+[
+"mother_mary",
+13
+]
+]
+},
+{
+"event": "KXRT-ANI",
+"series": "KXRT",
+"title": "Animal Farm Rotten Tomatoes score?",
+"name": "Animal Farm",
+"close": 1777903200.0,
+"final": 24,
+"lo": 22.0,
+"hi": 25.0,
+"n": 21,
+"slug": "animal_farm",
+"captures": 1,
+"check_ts": "20260327102836",
+"check_score": 67,
+"check_gap_h": 915.5,
+"score_ok": false,
+"tried": [
+[
+"animal_farm_2026",
+0
+],
+[
+"animal_farm",
+1
+]
+]
+},
+{
+"event": "KXRT-DEV",
+"series": "KXRT",
+"title": "The Devil Wears Prada 2 Rotten Tomatoes score?",
+"name": "The Devil Wears Prada 2",
+"close": 1777903200.0,
+"final": 77,
+"lo": 75.0,
+"hi": 77.0,
+"n": 15,
+"slug": "the_devil_wears_prada_2",
+"captures": 17,
+"check_ts": "20260505024946",
+"check_score": 78,
+"check_gap_h": 12.8,
+"score_ok": true,
+"tried": [
+[
+"the_devil_wears_prada_2_2026",
+0
+],
+[
+"the_devil_wears_prada_2",
+17
+]
+]
+},
+{
+"event": "KXRT-MOR",
+"series": "KXRT",
+"title": "Mortal Kombat II Rotten Tomatoes score?",
+"name": "Mortal Kombat II",
+"close": 1778508000.0,
+"final": 66,
+"lo": 65.0,
+"hi": 66.0,
+"n": 23,
+"slug": "mortal_kombat_ii",
+"captures": 17,
+"check_ts": "20260512100058",
+"check_score": 65,
+"check_gap_h": 20.0,
+"score_ok": true,
+"tried": [
+[
+"mortal_kombat_ii_2026",
+0
+],
+[
+"mortal_kombat_ii",
+17
+]
+]
+},
+{
+"event": "KXRT-SHEE",
+"series": "KXRT",
+"title": "The Sheep Detectives Rotten Tomatoes score?",
+"name": "The Sheep Detectives",
+"close": 1778508000.0,
+"final": 93,
+"lo": 92.0,
+"hi": 93.0,
+"n": 21,
+"slug": "the_sheep_detectives",
+"captures": 13,
+"check_ts": "20260511095950",
+"check_score": 93,
+"check_gap_h": 4.0,
+"score_ok": true,
+"tried": [
+[
+"the_sheep_detectives_2026",
+0
+],
+[
+"the_sheep_detectives",
+13
+]
+]
+},
+{
+"event": "KXRT-BIL",
+"series": "KXRT",
+"title": "Billie Eilish - Hit Me Hard and Soft: The Tour (Live in 3D) Rotten Tomatoes score?",
+"name": "Billie Eilish - Hit Me Hard and Soft: The Tour (Live in 3D)",
+"close": 1778508000.0,
+"final": 93,
+"lo": 92.0,
+"hi": 95.0,
+"n": 18,
+"slug": "billie_eilish_hit_me_hard_and_soft_the_tour_live_in_3d",
+"captures": 9,
+"check_ts": "20260509130317",
+"check_score": 93,
+"check_gap_h": 48.9,
+"score_ok": true,
+"tried": [
+[
+"billie_eilish_hit_me_hard_and_soft_the_tour_live_in_3d_2026",
+0
+],
+[
+"billie_eilish_hit_me_hard_and_soft_the_tour_live_in_3d",
+9
+]
+]
+},
+{
+"event": "KXRT-INT",
+"series": "KXRT",
+"title": "In the Grey Rotten Tomatoes score?",
+"name": "In the Grey",
+"close": 1779112800.0,
+"final": 46,
+"lo": 45.0,
+"hi": 47.0,
+"n": 17,
+"slug": "in_the_grey",
+"captures": 23,
+"check_ts": "20260518172854",
+"check_score": 49,
+"check_gap_h": 3.5,
+"score_ok": true,
+"tried": [
+[
+"in_the_grey_2026",
+0
+],
+[
+"in_the_grey",
+23
+]
+]
+},
+{
+"event": "KXRT-OBS",
+"series": "KXRT",
+"title": "Obsession Rotten Tomatoes score?",
+"name": "Obsession",
+"close": 1779112800.0,
+"final": 94,
+"lo": 93.0,
+"hi": 94.0,
+"n": 12,
+"slug": "obsession_2025",
+"captures": 33,
+"check_ts": "20260518195944",
+"check_score": 95,
+"check_gap_h": 6.0,
+"score_ok": true,
+"tried": [
+[
+"obsession_2026",
+0
+],
+[
+"obsession",
+0
+],
+[
+"obsession_2025",
+33
+]
+]
+},
+{
+"event": "KXRT-STA",
+"series": "KXRT",
+"title": "Star Wars: The Mandalorian and Grogu Rotten Tomatoes score?",
+"name": "Star Wars: The Mandalorian and Grogu",
+"close": 1779717600.0,
+"final": 62,
+"lo": 61.0,
+"hi": 62.0,
+"n": 24,
+"slug": "star_wars_the_mandalorian_and_grogu",
+"captures": 21,
+"check_ts": "20260525054930",
+"check_score": 62,
+"check_gap_h": 8.2,
+"score_ok": true,
+"tried": [
+[
+"star_wars_the_mandalorian_and_grogu_2026",
+0
+],
+[
+"star_wars_the_mandalorian_and_grogu",
+21
+]
+]
+},
+{
+"event": "KXRT-BAC",
+"series": "KXRT",
+"title": "Backrooms Rotten Tomatoes score?",
+"name": "Backrooms",
+"close": 1780322400.0,
+"final": 89,
+"lo": 88.0,
+"hi": 89.0,
+"n": 19,
+"slug": "backrooms",
+"captures": 33,
+"check_ts": "20260601150904",
+"check_score": 90,
+"check_gap_h": 1.2,
+"score_ok": true,
+"tried": [
+[
+"backrooms_2026",
+0
+],
+[
+"backrooms",
+33
+]
+]
+},
+{
+"event": "KXRT-PRE",
+"series": "KXRT",
+"title": "Pressure Rotten Tomatoes score?",
+"name": "Pressure",
+"close": 1780322400.0,
+"final": 87,
+"lo": 86.0,
+"hi": 87.0,
+"n": 21,
+"slug": "pressure_2026",
+"captures": 14,
+"check_ts": "20260603173206",
+"check_score": 87,
+"check_gap_h": 51.5,
+"score_ok": true,
+"tried": [
+[
+"pressure_2026",
+14
+]
+]
+},
+{
+"event": "KXRT-MAS",
+"series": "KXRT",
+"title": "Masters of the Universe Rotten Tomatoes score?",
+"name": "Masters of the Universe",
+"close": 1780927200.0,
+"final": 66,
+"lo": 65.0,
+"hi": 67.0,
+"n": 18,
+"slug": "masters_of_the_universe_2026",
+"captures": 20,
+"check_ts": "20260608040653",
+"check_score": 67,
+"check_gap_h": 9.9,
+"score_ok": true,
+"tried": [
+[
+"masters_of_the_universe_2026",
+20
+]
+]
+},
+{
+"event": "KXRT-SCA",
+"series": "KXRT",
+"title": "Scary Movie Rotten Tomatoes score?",
+"name": "Scary Movie",
+"close": 1780927200.0,
+"final": 24,
+"lo": 22.0,
+"hi": 25.0,
+"n": 24,
+"slug": "scary_movie_2026",
+"captures": 15,
+"check_ts": "20260606053704",
+"check_score": 27,
+"check_gap_h": 56.4,
+"score_ok": true,
+"tried": [
+[
+"scary_movie_2026",
+15
+]
+]
+},
+{
+"event": "KXRT-POW",
+"series": "KXRT",
+"title": "Power Ballad Rotten Tomatoes score?",
+"name": "Power Ballad",
+"close": 1780927200.0,
+"final": 86,
+"lo": 85.0,
+"hi": 87.0,
+"n": 16,
+"slug": "power_ballad",
+"captures": 12,
+"check_ts": "20260608151738",
+"check_score": 86,
+"check_gap_h": 1.3,
+"score_ok": true,
+"tried": [
+[
+"power_ballad_2026",
+0
+],
+[
+"power_ballad",
+12
+]
+]
+},
+{
+"event": "KXRT-DIS",
+"series": "KXRT",
+"title": "Disclosure Day Rotten Tomatoes score?",
+"name": "Disclosure Day",
+"close": 1781532000.0,
+"final": 80,
+"lo": 79.0,
+"hi": 80.0,
+"n": 29,
+"slug": "disclosure_day",
+"captures": 19,
+"check_ts": "20260615160208",
+"check_score": 80,
+"check_gap_h": 2.0,
+"score_ok": true,
+"tried": [
+[
+"disclosure_day_2026",
+0
+],
+[
+"disclosure_day",
+19
+]
+]
+},
+{
+"event": "KXRT-STO",
+"series": "KXRT",
+"title": "Stop! That! Train! Rotten Tomatoes score?",
+"name": "Stop! That! Train!",
+"close": 1781532000.0,
+"final": 84,
+"lo": 82.0,
+"hi": 85.0,
+"n": 12,
+"slug": "stop_that_train",
+"captures": 9,
+"check_ts": "20260612163832",
+"check_score": 85,
+"check_gap_h": 69.4,
+"score_ok": true,
+"tried": [
+[
+"stop_that_train_2026",
+0
+],
+[
+"stop_that_train",
+9
+]
+]
+},
+{
+"event": "KXRT-TOY",
+"series": "KXRT",
+"title": "Toy Story 5 Rotten Tomatoes score?",
+"name": "Toy Story 5",
+"close": 1782136800.0,
+"final": 94,
+"lo": 93.0,
+"hi": 94.0,
+"n": 18,
+"slug": "toy_story_5",
+"captures": 25,
+"check_ts": "20260623065814",
+"check_score": 93,
+"check_gap_h": 17.0,
+"score_ok": true,
+"tried": [
+[
+"toy_story_5_2026",
+0
+],
+[
+"toy_story_5",
+25
+]
+]
+},
+{
+"event": "KXRT-DEA",
+"series": "KXRT",
+"title": "The Death of Robin Hood Rotten Tomatoes score?",
+"name": "The Death of Robin Hood",
+"close": 1782136800.0,
+"final": 70,
+"lo": 68.0,
+"hi": 70.0,
+"n": 15,
+"slug": "the_death_of_robin_hood",
+"captures": 15,
+"check_ts": "20260622140207",
+"check_score": 70,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"the_death_of_robin_hood_2026",
+0
+],
+[
+"the_death_of_robin_hood",
+15
+]
+]
+},
+{
+"event": "KXRT-GIR",
+"series": "KXRT",
+"title": "Girls Like Girls Rotten Tomatoes score?",
+"name": "Girls Like Girls",
+"close": 1782136800.0,
+"final": 89,
+"lo": 85.0,
+"hi": 90.0,
+"n": 12,
+"slug": "girls_like_girls",
+"captures": 9,
+"check_ts": "20260622163703",
+"check_score": 89,
+"check_gap_h": 2.6,
+"score_ok": true,
+"tried": [
+[
+"girls_like_girls_2026",
+0
+],
+[
+"girls_like_girls",
+9
+]
+]
+},
+{
+"event": "KXRT-JAC",
+"series": "KXRT",
+"title": "Jackass: Best and Last Rotten Tomatoes score?",
+"name": "Jackass: Best and Last",
+"close": 1782741600.0,
+"final": 88,
+"lo": 87.0,
+"hi": 90.0,
+"n": 13,
+"slug": "jackass_best_and_last",
+"captures": 10,
+"check_ts": "20260629202018",
+"check_score": 88,
+"check_gap_h": 6.3,
+"score_ok": true,
+"tried": [
+[
+"jackass_best_and_last_2026",
+0
+],
+[
+"jackass_best_and_last",
+10
+]
+]
+},
+{
+"event": "KXRT-SUPE",
+"series": "KXRT",
+"title": "Supergirl Rotten Tomatoes score?",
+"name": "Supergirl",
+"close": 1782741600.0,
+"final": 56,
+"lo": 55.0,
+"hi": 57.0,
+"n": 18,
+"slug": "supergirl_2026",
+"captures": 19,
+"check_ts": "20260630053130",
+"check_score": 54,
+"check_gap_h": 15.5,
+"score_ok": true,
+"tried": [
+[
+"supergirl_2026",
+19
+]
+]
+},
+{
+"event": "KXRT-MIN",
+"series": "KXRT",
+"title": "Minions & Monsters Rotten Tomatoes score?",
+"name": "Minions & Monsters",
+"close": 1783346400.0,
+"final": 91,
+"lo": 90.0,
+"hi": 92.0,
+"n": 13,
+"slug": "minions_and_monsters",
+"captures": 24,
+"check_ts": "20260707205042",
+"check_score": 90,
+"check_gap_h": 30.8,
+"score_ok": true,
+"tried": [
+[
+"minions_and_monsters_2026",
+0
+],
+[
+"minions_and_monsters",
+24
+]
+]
+},
+{
+"event": "KXRT-YOUN",
+"series": "KXRT",
+"title": "Young Washington Rotten Tomatoes score?",
+"name": "Young Washington",
+"close": 1783346400.0,
+"final": 60,
+"lo": 55.0,
+"hi": 60.0,
+"n": 10,
+"slug": "young_washington",
+"captures": 13,
+"check_ts": "20260706082519",
+"check_score": 60,
+"check_gap_h": 5.6,
+"score_ok": true,
+"tried": [
+[
+"young_washington_2026",
+0
+],
+[
+"young_washington",
+13
+]
+]
+},
+{
+"event": "KXRT-EVI",
+"series": "KXRT",
+"title": "Evil Dead Burn Rotten Tomatoes score?",
+"name": "Evil Dead Burn",
+"close": 1783951200.0,
+"final": 71,
+"lo": 70.0,
+"hi": 72.0,
+"n": 16,
+"slug": "evil_dead_burn",
+"captures": 16,
+"check_ts": "20260713205540",
+"check_score": 70,
+"check_gap_h": 6.9,
+"score_ok": true,
+"tried": [
+[
+"evil_dead_burn_2026",
+0
+],
+[
+"evil_dead_burn",
+16
+]
+]
+},
+{
+"event": "KXRT-MOA",
+"series": "KXRT",
+"title": "Moana Rotten Tomatoes score?",
+"name": "Moana",
+"close": 1783951200.0,
+"final": 33,
+"lo": 32.0,
+"hi": 33.0,
+"n": 21,
+"slug": "moana_2026",
+"captures": 19,
+"check_ts": "20260713202210",
+"check_score": 33,
+"check_gap_h": 6.4,
+"score_ok": true,
+"tried": [
+[
+"moana_2026",
+19
+]
+]
+},
+{
+"event": "KXRT-INV",
+"series": "KXRT",
+"title": "The Invite Rotten Tomatoes score?",
+"name": "The Invite",
+"close": 1783951200.0,
+"final": 96,
+"lo": 95.0,
+"hi": 96.0,
+"n": 20,
+"slug": "the_invite",
+"captures": 13,
+"check_ts": "20260714114905",
+"check_score": 96,
+"check_gap_h": 21.8,
+"score_ok": true,
+"tried": [
+[
+"the_invite_2026",
+0
+],
+[
+"the_invite",
+13
+]
+]
+},
+{
+"event": "KXRT-ODY",
+"series": "KXRT",
+"title": "The Odyssey Rotten Tomatoes score?",
+"name": "The Odyssey",
+"close": 1784556000.0,
+"final": 95,
+"lo": 94.0,
+"hi": 95.0,
+"n": 19,
+"slug": "the_odyssey_2026",
+"captures": 49,
+"check_ts": "20260720165633",
+"check_score": 95,
+"check_gap_h": 2.9,
+"score_ok": true,
+"tried": [
+[
+"the_odyssey_2026",
+49
+]
+]
+},
+{
+"event": "KXRT-PIN",
+"series": "KXRT",
+"title": "Pinocchio Unstrung Rotten Tomatoes score?",
+"name": "Pinocchio Unstrung",
+"close": 1785160800.0,
+"final": 75,
+"lo": 70.0,
+"hi": 75.0,
+"n": 18,
+"slug": "pinocchio_unstrung",
+"captures": 8,
+"check_ts": "20260728021835",
+"check_score": 77,
+"check_gap_h": 12.3,
+"score_ok": true,
+"tried": [
+[
+"pinocchio_unstrung_2026",
+0
+],
+[
+"pinocchio_unstrung",
+8
+]
+]
+},
+{
+"event": "KXRT-SPI",
+"series": "KXRT",
+"title": "Spider-Man: Brand New Day Rotten Tomatoes score?",
+"name": "Spider-Man: Brand New Day",
+"close": 1785765600.0,
+"final": 90,
+"lo": 89.0,
+"hi": 90.0,
+"n": 23,
+"slug": "spider_man_brand_new_day",
+"captures": 33,
+"check_ts": "20260803140057",
+"check_score": 90,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"spider_man_brand_new_day_2026",
+0
+],
+[
+"spider_man_brand_new_day",
+33
+]
+]
+},
+{
+"event": "KXRT-SUPER",
+"series": "KXRT",
+"title": "Super Troopers 3 Rotten Tomatoes score?",
+"name": "Super Troopers 3",
+"close": 1786370400.0,
+"final": 49,
+"lo": 45.0,
+"hi": 50.0,
+"n": 19,
+"slug": "super_troopers_3",
+"captures": 10,
+"check_ts": "20260810162108",
+"check_score": 49,
+"check_gap_h": 2.4,
+"score_ok": true,
+"tried": [
+[
+"super_troopers_3_2026",
+0
+],
+[
+"super_troopers_3",
+10
+]
+]
+},
+{
+"event": "KXRT-ONE",
+"series": "KXRT",
+"title": "One Night Only Rotten Tomatoes score?",
+"name": "One Night Only",
+"close": 1786370400.0,
+"final": 45,
+"lo": 44.0,
+"hi": 45.0,
+"n": 19,
+"slug": "one_night_only_2026",
+"captures": 14,
+"check_ts": "20260810135942",
+"check_score": 45,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"one_night_only_2026",
+14
+]
+]
+},
+{
+"event": "KXRT-TON",
+"series": "KXRT",
+"title": "Tony Rotten Tomatoes score?",
+"name": "Tony",
+"close": 1786370400.0,
+"final": 95,
+"lo": 94.0,
+"hi": 95.0,
+"n": 16,
+"slug": "tony_2026",
+"captures": 14,
+"check_ts": "20260810140227",
+"check_score": 95,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"tony_2026",
+14
+]
+]
+},
+{
+"event": "KXRT-ICE",
+"series": "KXRT",
+"title": "Ice Cream Man Rotten Tomatoes score?",
+"name": "Ice Cream Man",
+"close": 1786370400.0,
+"final": 28,
+"lo": 25.0,
+"hi": 30.0,
+"n": 18,
+"slug": "ice_cream_man_2026",
+"captures": 12,
+"check_ts": "20260810135944",
+"check_score": 28,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"ice_cream_man_2026",
+12
+]
+]
+},
+{
+"event": "KXRT-END",
+"series": "KXRT",
+"title": "The End of Oak Street Rotten Tomatoes score?",
+"name": "The End of Oak Street",
+"close": 1786975200.0,
+"final": 86,
+"lo": 85.0,
+"hi": 86.0,
+"n": 21,
+"slug": "the_end_of_oak_street",
+"captures": 20,
+"check_ts": "20260816192251",
+"check_score": 86,
+"check_gap_h": 18.6,
+"score_ok": true,
+"tried": [
+[
+"the_end_of_oak_street_2026",
+0
+],
+[
+"the_end_of_oak_street",
+20
+]
+]
+},
+{
+"event": "KXRT-NIM",
+"series": "KXRT",
+"title": "Nimrods Rotten Tomatoes score?",
+"name": "Nimrods",
+"close": 1786975200.0,
+"final": 75,
+"lo": 70.0,
+"hi": 75.0,
+"n": 12,
+"slug": "nimrods",
+"captures": 8,
+"check_ts": "20260816192251",
+"check_score": 74,
+"check_gap_h": 18.6,
+"score_ok": true,
+"tried": [
+[
+"nimrods_2026",
+0
+],
+[
+"nimrods",
+8
+]
+]
+},
+{
+"event": "KXRT-BRIN",
+"series": "KXRT",
+"title": "The Brink of War Rotten Tomatoes score?",
+"name": "The Brink of War",
+"close": 1786975200.0,
+"final": 72,
+"lo": 70.0,
+"hi": 75.0,
+"n": 10,
+"slug": "the_brink_of_war",
+"captures": 10,
+"check_ts": "20260816192251",
+"check_score": 72,
+"check_gap_h": 18.6,
+"score_ok": true,
+"tried": [
+[
+"the_brink_of_war_2026",
+0
+],
+[
+"the_brink_of_war",
+10
+]
+]
+},
+{
+"event": "KXRT-INS",
+"series": "KXRT",
+"title": "Insidious: Out of the Further Rotten Tomatoes score?",
+"name": "Insidious: Out of the Further",
+"close": 1787580000.0,
+"final": 57,
+"lo": 55.0,
+"hi": 60.0,
+"n": 12,
+"slug": "insidious_out_of_the_further",
+"captures": 14,
+"check_ts": "20260824161222",
+"check_score": 57,
+"check_gap_h": 2.2,
+"score_ok": true,
+"tried": [
+[
+"insidious_out_of_the_further_2026",
+0
+],
+[
+"insidious_out_of_the_further",
+14
+]
+]
+},
+{
+"event": "KXRT-MUT",
+"series": "KXRT",
+"title": "Mutiny Rotten Tomatoes score?",
+"name": "Mutiny",
+"close": 1787580000.0,
+"final": 50,
+"lo": 45.0,
+"hi": 50.0,
+"n": 10,
+"slug": "mutiny_2026",
+"captures": 17,
+"check_ts": "20260824140202",
+"check_score": 50,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"mutiny_2026",
+17
+]
+]
+},
+{
+"event": "KXRT-DOG",
+"series": "KXRT",
+"title": "The Dog Stars Rotten Tomatoes score?",
+"name": "The Dog Stars",
+"close": 1788184800.0,
+"final": 40,
+"lo": 37.0,
+"hi": 40.0,
+"n": 15,
+"slug": "the_dog_stars",
+"captures": 13,
+"check_ts": "20260831140141",
+"check_score": 40,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"the_dog_stars_2026",
+0
+],
+[
+"the_dog_stars",
+13
+]
+]
+},
+{
+"event": "KXRT-BUD",
+"series": "KXRT",
+"title": "Buddy Rotten Tomatoes score?",
+"name": "Buddy",
+"close": 1788184800.0,
+"final": 87,
+"lo": 85.0,
+"hi": 87.0,
+"n": 13,
+"slug": "buddy_2026",
+"captures": 12,
+"check_ts": "20260831140336",
+"check_score": 87,
+"check_gap_h": 0.1,
+"score_ok": true,
+"tried": [
+[
+"buddy_2026",
+12
+]
+]
+},
+{
+"event": "KXRT-ITE",
+"series": "KXRT",
+"title": "It Ends Rotten Tomatoes score?",
+"name": "It Ends",
+"close": 1788184800.0,
+"final": 93,
+"lo": 92.0,
+"hi": 93.0,
+"n": 16,
+"slug": "it_ends",
+"captures": 15,
+"check_ts": "20260831041029",
+"check_score": 93,
+"check_gap_h": 9.8,
+"score_ok": true,
+"tried": [
+[
+"it_ends_2026",
+0
+],
+[
+"it_ends",
+15
+]
+]
+},
+{
+"event": "KXRT-COY",
+"series": "KXRT",
+"title": "Coyote vs. Acme Rotten Tomatoes score?",
+"name": "Coyote vs. Acme",
+"close": 1788184800.0,
+"final": 96,
+"lo": 95.0,
+"hi": 96.0,
+"n": 16,
+"slug": "coyote_vs_acme",
+"captures": 24,
+"check_ts": "20260831140019",
+"check_score": 96,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"coyote_vs_acme_2026",
+0
+],
+[
+"coyote_vs_acme",
+24
+]
+]
+},
+{
+"event": "KXRT-ONS",
+"series": "KXRT",
+"title": "Onslaught Rotten Tomatoes score?",
+"name": "Onslaught",
+"close": 1788789600.0,
+"final": 56,
+"lo": 55.0,
+"hi": 57.0,
+"n": 17,
+"slug": "onslaught",
+"captures": 15,
+"check_ts": "20260907140040",
+"check_score": 56,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"onslaught_2026",
+0
+],
+[
+"onslaught",
+15
+]
+]
+},
+{
+"event": "KXRT-BYA",
+"series": "KXRT",
+"title": "By Any Means Rotten Tomatoes score?",
+"name": "By Any Means",
+"close": 1788789600.0,
+"final": 53,
+"lo": 50.0,
+"hi": 55.0,
+"n": 10,
+"slug": "by_any_means_2026",
+"captures": 13,
+"check_ts": "20260906185005",
+"check_score": 55,
+"check_gap_h": 19.2,
+"score_ok": true,
+"tried": [
+[
+"by_any_means_2026",
+13
+]
+]
+},
+{
+"event": "KXRT-UPR",
+"series": "KXRT",
+"title": "The Uprising Rotten Tomatoes score?",
+"name": "The Uprising",
+"close": 1789394400.0,
+"final": 52,
+"lo": 50.0,
+"hi": 54.0,
+"n": 16,
+"slug": "the_uprising_2026",
+"captures": 13,
+"check_ts": "20260914140053",
+"check_score": 52,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"the_uprising_2026",
+13
+]
+]
+},
+{
+"event": "KXRT-PRA",
+"series": "KXRT",
+"title": "Practical Magic 2 Rotten Tomatoes score?",
+"name": "Practical Magic 2",
+"close": 1789394400.0,
+"final": 39,
+"lo": 37.0,
+"hi": 40.0,
+"n": 17,
+"slug": "practical_magic_2",
+"captures": 12,
+"check_ts": "20260914140054",
+"check_score": 39,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"practical_magic_2_2026",
+0
+],
+[
+"practical_magic_2",
+12
+]
+]
+},
+{
+"event": "KXRT-RUN",
+"series": "KXRT",
+"title": "Runner Rotten Tomatoes score?",
+"name": "Runner",
+"close": 1789394400.0,
+"final": 71,
+"lo": 70.0,
+"hi": 75.0,
+"n": 10,
+"slug": "runner_2026",
+"captures": 15,
+"check_ts": "20260914140053",
+"check_score": 71,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"runner_2026",
+15
+]
+]
+},
+{
+"event": "KXRT-RES",
+"series": "KXRT",
+"title": "Resident Evil Rotten Tomatoes score?",
+"name": "Resident Evil",
+"close": 1789999200.0,
+"final": 95,
+"lo": 94.0,
+"hi": 95.0,
+"n": 19,
+"slug": "resident_evil_2026",
+"captures": 40,
+"check_ts": "20260921123419",
+"check_score": 96,
+"check_gap_h": 1.4,
+"score_ok": true,
+"tried": [
+[
+"resident_evil_2026",
+40
+]
+]
+},
+{
+"event": "KXRT-WEI",
+"series": "KXRT",
+"title": "The Weight Rotten Tomatoes score?",
+"name": "The Weight",
+"close": 1789999200.0,
+"final": 93,
+"lo": 92.0,
+"hi": 95.0,
+"n": 13,
+"slug": "the_weight_2026",
+"captures": 7,
+"check_ts": "20260910074913",
+"check_score": 95,
+"check_gap_h": 270.2,
+"score_ok": true,
+"tried": [
+[
+"the_weight_2026",
+7
+]
+]
+},
+{
+"event": "KXRT-HEA",
+"series": "KXRT",
+"title": "Heart of the Beast Rotten Tomatoes score?",
+"name": "Heart of the Beast",
+"close": 1790604000.0,
+"final": 88,
+"lo": 87.0,
+"hi": 90.0,
+"n": 17,
+"slug": "heart_of_the_beast",
+"captures": 15,
+"check_ts": "20260928130628",
+"check_score": 88,
+"check_gap_h": 0.9,
+"score_ok": true,
+"tried": [
+[
+"heart_of_the_beast_2026",
+0
+],
+[
+"heart_of_the_beast",
+15
+]
+]
+},
+{
+"event": "KXRT-PRI",
+"series": "KXRT",
+"title": "Primetime Rotten Tomatoes score?",
+"name": "Primetime",
+"close": 1790604000.0,
+"final": 87,
+"lo": 86.0,
+"hi": 87.0,
+"n": 17,
+"slug": "primetime",
+"captures": 62,
+"check_ts": "20260928140154",
+"check_score": 87,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"primetime_2026",
+0
+],
+[
+"primetime",
+62
+]
+]
+},
+{
+"event": "KXRT-FOR",
+"series": "KXRT",
+"title": "Forgotten Island Rotten Tomatoes score?",
+"name": "Forgotten Island",
+"close": 1790604000.0,
+"final": 95,
+"lo": 94.0,
+"hi": 95.0,
+"n": 20,
+"slug": "forgotten_island",
+"captures": 13,
+"check_ts": "20260928140146",
+"check_score": 95,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"forgotten_island_2026",
+0
+],
+[
+"forgotten_island",
+13
+]
+]
+},
+{
+"event": "KXRT-DIG",
+"series": "KXRT",
+"title": "Digger Rotten Tomatoes score?",
+"name": "Digger",
+"close": 1791208800.0,
+"final": 51,
+"lo": 50.0,
+"hi": 52.0,
+"n": 20,
+"slug": "digger_2026",
+"captures": 20,
+"check_ts": "20261005130647",
+"check_score": 51,
+"check_gap_h": 0.9,
+"score_ok": true,
+"tried": [
+[
+"digger_2026",
+20
+]
+]
+},
+{
+"event": "KXRT-VER",
+"series": "KXRT",
+"title": "Verity Rotten Tomatoes score?",
+"name": "Verity",
+"close": 1791208800.0,
+"final": 33,
+"lo": null,
+"hi": 35.0,
+"n": 12,
+"slug": "verity",
+"captures": 17,
+"check_ts": "20261005140027",
+"check_score": 33,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"verity_2026",
+0
+],
+[
+"verity",
+17
+]
+]
+},
+{
+"event": "KXRT-OTH",
+"series": "KXRT",
+"title": "Other Mommy Rotten Tomatoes score?",
+"name": "Other Mommy",
+"close": 1791813600.0,
+"final": 17,
+"lo": 15.0,
+"hi": 18.0,
+"n": 20,
+"slug": "other_mommy",
+"captures": 24,
+"check_ts": "20261012103927",
+"check_score": 17,
+"check_gap_h": 3.3,
+"score_ok": true,
+"tried": [
+[
+"other_mommy_2026",
+0
+],
+[
+"other_mommy",
+24
+]
+]
+},
+{
+"event": "KXRT-SOC",
+"series": "KXRT",
+"title": "The Social Reckoning Rotten Tomatoes score?",
+"name": "The Social Reckoning",
+"close": 1791813600.0,
+"final": 55,
+"lo": 52.0,
+"hi": 55.0,
+"n": 13,
+"slug": "the_social_reckoning",
+"captures": 18,
+"check_ts": "20261012090949",
+"check_score": 55,
+"check_gap_h": 4.8,
+"score_ok": true,
+"tried": [
+[
+"the_social_reckoning_2026",
+0
+],
+[
+"the_social_reckoning",
+18
+]
+]
+},
+{
+"event": "KXRT-STRA",
+"series": "KXRT",
+"title": "Street Fighter Rotten Tomatoes score?",
+"name": "Street Fighter",
+"close": 1792418400.0,
+"final": 42,
+"lo": 40.0,
+"hi": 42.0,
+"n": 20,
+"slug": "street_fighter_2026",
+"captures": 23,
+"check_ts": "20261019190018",
+"check_score": 41,
+"check_gap_h": 5.0,
+"score_ok": true,
+"tried": [
+[
+"street_fighter_2026",
+23
+]
+]
+},
+{
+"event": "KXRT-WHA",
+"series": "KXRT",
+"title": "Whalefall Rotten Tomatoes score?",
+"name": "Whalefall",
+"close": 1792418400.0,
+"final": 70,
+"lo": 65.0,
+"hi": 70.0,
+"n": 13,
+"slug": "whalefall",
+"captures": 30,
+"check_ts": "20261019140525",
+"check_score": 70,
+"check_gap_h": 0.1,
+"score_ok": true,
+"tried": [
+[
+"whalefall_2026",
+0
+],
+[
+"whalefall",
+30
+]
+]
+},
+{
+"event": "KXRT-YOUC",
+"series": "KXRT",
+"title": "You Can See Everything Rotten Tomatoes score?",
+"name": "You Can See Everything",
+"close": 1792418400.0,
+"final": 99,
+"lo": 98.0,
+"hi": 99.0,
+"n": 17,
+"slug": "you_can_see_everything",
+"captures": 33,
+"check_ts": "20261019140630",
+"check_score": 99,
+"check_gap_h": 0.1,
+"score_ok": true,
+"tried": [
+[
+"you_can_see_everything_2026",
+0
+],
+[
+"you_can_see_everything",
+33
+]
+]
+},
+{
+"event": "KXRT-SENS",
+"series": "KXRT",
+"title": "Sense and Sensibility Rotten Tomatoes score?",
+"name": "Sense and Sensibility",
+"close": 1792418400.0,
+"final": 76,
+"lo": 75.0,
+"hi": 77.0,
+"n": 12,
+"slug": "sense_and_sensibility_2026",
+"captures": 14,
+"check_ts": "20261019140340",
+"check_score": 76,
+"check_gap_h": 0.1,
+"score_ok": true,
+"tried": [
+[
+"sense_and_sensibility_2026",
+14
+]
+]
+},
+{
+"event": "KXRT-CLA",
+"series": "KXRT",
+"title": "Clayface Rotten Tomatoes score?",
+"name": "Clayface",
+"close": 1793023200.0,
+"final": 76,
+"lo": 75.0,
+"hi": 77.0,
+"n": 17,
+"slug": "clayface",
+"captures": 44,
+"check_ts": "20261026090320",
+"check_score": 75,
+"check_gap_h": 4.9,
+"score_ok": true,
+"tried": [
+[
+"clayface_2026",
+0
+],
+[
+"clayface",
+44
+]
+]
+},
+{
+"event": "KXRT-KLA",
+"series": "KXRT",
+"title": "Klara and the Sun Rotten Tomatoes score?",
+"name": "Klara and the Sun",
+"close": 1793023200.0,
+"final": 25,
+"lo": 22.0,
+"hi": 25.0,
+"n": 23,
+"slug": "klara_and_the_sun",
+"captures": 47,
+"check_ts": "20261026090338",
+"check_score": 25,
+"check_gap_h": 4.9,
+"score_ok": true,
+"tried": [
+[
+"klara_and_the_sun_2026",
+0
+],
+[
+"klara_and_the_sun",
+47
+]
+]
+},
+{
+"event": "KXRT-WILDW",
+"series": "KXRT",
+"title": "Wildwood Rotten Tomatoes score?",
+"name": "Wildwood",
+"close": 1793023200.0,
+"final": 100,
+"lo": 99.0,
+"hi": null,
+"n": 17,
+"slug": "wildwood",
+"captures": 49,
+"check_ts": "20261026064542",
+"check_score": 100,
+"check_gap_h": 7.2,
+"score_ok": true,
+"tried": [
+[
+"wildwood_2026",
+0
+],
+[
+"wildwood",
+49
+]
+]
+},
+{
+"event": "KXRT-MON",
+"series": "KXRT",
+"title": "The Mongoose Rotten Tomatoes score?",
+"name": "The Mongoose",
+"close": 1793631600.0,
+"final": 29,
+"lo": 25.0,
+"hi": 30.0,
+"n": 18,
+"slug": "the_mongoose",
+"captures": 54,
+"check_ts": "20261102132838",
+"check_score": 29,
+"check_gap_h": 1.5,
+"score_ok": true,
+"tried": [
+[
+"the_mongoose_2026",
+0
+],
+[
+"the_mongoose",
+54
+]
+]
+},
+{
+"event": "KXRT-ONL",
+"series": "KXRT",
+"title": "The Only Living Pickpocket in New York Rotten Tomatoes score?",
+"name": "The Only Living Pickpocket in New York",
+"close": 1793631600.0,
+"final": 97,
+"lo": 95.0,
+"hi": 97.0,
+"n": 14,
+"slug": "the_only_living_pickpocket_in_new_york",
+"captures": 58,
+"check_ts": "20261102132858",
+"check_score": 97,
+"check_gap_h": 1.5,
+"score_ok": true,
+"tried": [
+[
+"the_only_living_pickpocket_in_new_york_2026",
+0
+],
+[
+"the_only_living_pickpocket_in_new_york",
+58
+]
+]
+},
+{
+"event": "KXRT-WIC",
+"series": "KXRT",
+"title": "Wicker Rotten Tomatoes score?",
+"name": "Wicker",
+"close": 1793631600.0,
+"final": 94,
+"lo": 92.0,
+"hi": 94.0,
+"n": 15,
+"slug": "wicker",
+"captures": 78,
+"check_ts": "20261102092252",
+"check_score": 94,
+"check_gap_h": 5.6,
+"score_ok": true,
+"tried": [
+[
+"wicker_2026",
+0
+],
+[
+"wicker",
+78
+]
+]
+},
+{
+"event": "KXRT-WILD",
+"series": "KXRT",
+"title": "Wild Horse Nine Rotten Tomatoes score?",
+"name": "Wild Horse Nine",
+"close": 1794236400.0,
+"final": 94,
+"lo": 93.0,
+"hi": 94.0,
+"n": 17,
+"slug": "wild_horse_nine",
+"captures": 111,
+"check_ts": "20261109090121",
+"check_score": 94,
+"check_gap_h": 6.0,
+"score_ok": true,
+"tried": [
+[
+"wild_horse_nine_2026",
+0
+],
+[
+"wild_horse_nine",
+111
+]
+]
+},
+{
+"event": "KXRT-CAT",
+"series": "KXRT",
+"title": "The Cat in the Hat Rotten Tomatoes score?",
+"name": "The Cat in the Hat",
+"close": 1794236400.0,
+"final": 47,
+"lo": 45.0,
+"hi": 50.0,
+"n": 15,
+"slug": "the_cat_in_the_hat_2026",
+"captures": 2,
+"check_ts": "20261103165909",
+"check_score": null,
+"check_gap_h": 142.0,
+"score_ok": false,
+"tried": [
+[
+"the_cat_in_the_hat_2026",
+2
+]
+]
+},
+{
+"event": "KXRT-GOD",
+"series": "KXRT",
+"title": "Godzilla Minus Zero Rotten Tomatoes score?",
+"name": "Godzilla Minus Zero",
+"close": 1794236400.0,
+"final": 90,
+"lo": 89.0,
+"hi": 90.0,
+"n": 18,
+"slug": "godzilla_minus_zero",
+"captures": 118,
+"check_ts": "20261109090109",
+"check_score": 90,
+"check_gap_h": 6.0,
+"score_ok": true,
+"tried": [
+[
+"godzilla_minus_zero_2026",
+0
+],
+[
+"godzilla_minus_zero",
+118
+]
+]
+},
+{
+"event": "KXRT-HOWT",
+"series": "KXRT",
+"title": "How to Rob a Bank Rotten Tomatoes score?",
+"name": "How to Rob a Bank",
+"close": 1794841200.0,
+"final": 35,
+"lo": 30.0,
+"hi": 35.0,
+"n": 16,
+"slug": "how_to_rob_a_bank_2026",
+"captures": 49,
+"check_ts": "20261116150205",
+"check_score": 35,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"how_to_rob_a_bank_2026",
+49
+]
+]
+},
+{
+"event": "KXRT-EBE",
+"series": "KXRT",
+"title": "Ebenezer Rotten Tomatoes score?",
+"name": "Ebenezer",
+"close": 1794841200.0,
+"final": 54,
+"lo": 50.0,
+"hi": 55.0,
+"n": 19,
+"slug": "ebenezer",
+"captures": 2,
+"check_ts": "20261021120551",
+"check_score": null,
+"check_gap_h": 626.9,
+"score_ok": false,
+"tried": [
+[
+"ebenezer_2026",
+51,
+"Ebenezer (2026)",
+null
+],
+[
+"ebenezer",
+2
+]
+]
+},
+{
+"event": "KXRT-IPL",
+"series": "KXRT",
+"title": "I Play Rocky Rotten Tomatoes score?",
+"name": "I Play Rocky",
+"close": 1795446000.0,
+"final": 89,
+"lo": 88.0,
+"hi": 89.0,
+"n": 16,
+"slug": "i_play_rocky",
+"captures": 125,
+"check_ts": "20261124104049",
+"check_score": 90,
+"check_gap_h": 19.7,
+"score_ok": true,
+"tried": [
+[
+"i_play_rocky_2026",
+0
+],
+[
+"i_play_rocky",
+125
+]
+]
+},
+{
+"event": "KXRT-HUN",
+"series": "KXRT",
+"title": "The Hunger Games: Sunrise on the Reaping Rotten Tomatoes score?",
+"name": "The Hunger Games: Sunrise on the Reaping",
+"close": 1795446000.0,
+"final": 69,
+"lo": 67.0,
+"hi": 70.0,
+"n": 17,
+"slug": "the_hunger_games_sunrise_on_the_reaping",
+"captures": 32,
+"check_ts": "20261122205940",
+"check_score": 68,
+"check_gap_h": 18.0,
+"score_ok": true,
+"tried": [
+[
+"the_hunger_games_sunrise_on_the_reaping_2026",
+0
+],
+[
+"the_hunger_games_sunrise_on_the_reaping",
+32
+]
+]
+},
+{
+"event": "KXRT-HEX",
+"series": "KXRT",
+"title": "Hexed Rotten Tomatoes score?",
+"name": "Hexed",
+"close": 1796050800.0,
+"final": 65,
+"lo": 62.0,
+"hi": 65.0,
+"n": 15,
+"slug": "hexed_2026",
+"captures": 62,
+"check_ts": "20261130094332",
+"check_score": 65,
+"check_gap_h": 5.3,
+"score_ok": true,
+"tried": [
+[
+"hexed_2026",
+62
+]
+]
+},
+{
+"event": "KXRT-FOC",
+"series": "KXRT",
+"title": "Focker-In-Law Rotten Tomatoes score?",
+"name": "Focker-In-Law",
+"close": 1796050800.0,
+"final": 33,
+"lo": 30.0,
+"hi": 35.0,
+"n": 18,
+"slug": "focker_in_law",
+"captures": 57,
+"check_ts": "20261130094728",
+"check_score": 33,
+"check_gap_h": 5.2,
+"score_ok": true,
+"tried": [
+[
+"focker_in_law_2026",
+0
+],
+[
+"focker_in_law",
+57
+]
+]
+},
+{
+"event": "KXRT-FUR",
+"series": "KXRT",
+"title": "The Further Mis-Adventures of Cliff Booth Rotten Tomatoes score?",
+"name": "The Further Mis-Adventures of Cliff Booth",
+"close": 1796050800.0,
+"final": 77,
+"lo": 75.0,
+"hi": 77.0,
+"n": 16,
+"slug": null,
+"tried": [
+[
+"the_further_mis_adventures_of_cliff_booth_2026",
+0
+],
+[
+"the_further_mis_adventures_of_cliff_booth",
+0
+],
+[
+"the_further_mis_adventures_of_cliff_booth_2025",
+0
+],
+[
+"the_further_mis_adventures_of_cliff_booth_2027",
+0
+],
+[
+"further_mis_adventures_of_cliff_booth",
+0
+],
+[
+"further_mis_adventures_of_cliff_booth_2026",
+0
+],
+[
+"the_further_perils_of_laurel_and_hardy",
+0
+],
+[
+"the_further_adventures_of_the_wilderness_family",
+0
+],
+[
+"the_further_mis",
+0
+]
+]
+},
+{
+"event": "KXRT-VIO",
+"series": "KXRT",
+"title": "Violent Night 2 Rotten Tomatoes score?",
+"name": "Violent Night 2",
+"close": 1796655600.0,
+"final": 43,
+"lo": 42.0,
+"hi": 45.0,
+"n": 19,
+"slug": "violent_night_2",
+"captures": 55,
+"check_ts": "20261207090808",
+"check_score": 43,
+"check_gap_h": 5.9,
+"score_ok": true,
+"tried": [
+[
+"violent_night_2_2026",
+0
+],
+[
+"violent_night_2",
+55
+]
+]
+},
+{
+"event": "KXRT-ZER",
+"series": "KXRT",
+"title": "ZERO A.D.: The Birth of Christ Rotten Tomatoes score?",
+"name": "ZERO A.D.: The Birth of Christ",
+"close": 1797260400.0,
+"final": 44,
+"lo": 40.0,
+"hi": 45.0,
+"n": 18,
+"slug": "zero_ad_the_birth_of_christ",
+"captures": 22,
+"check_ts": "20261214120533",
+"check_score": 44,
+"check_gap_h": 2.9,
+"score_ok": true,
+"tried": [
+[
+"zero_ad_the_birth_of_christ_2026",
+0
+],
+[
+"zero_ad_the_birth_of_christ",
+22
+]
+]
+},
+{
+"event": "KXRT-AVE",
+"series": "KXRT",
+"title": "Avengers: Doomsday Rotten Tomatoes score?",
+"name": "Avengers: Doomsday",
+"close": 1797865200.0,
+"final": 40,
+"lo": 39.0,
+"hi": 40.0,
+"n": 34,
+"slug": "avengers_doomsday",
+"captures": 111,
+"check_ts": "20261221150111",
+"check_score": 40,
+"check_gap_h": 0.0,
+"score_ok": true,
+"tried": [
+[
+"avengers_doomsday_2026",
+0
+],
+[
+"avengers_doomsday",
+111
+]
+]
+},
+{
+"event": "KXRT-DUNE",
+"series": "KXRT",
+"title": "Dune: Part Three Rotten Tomatoes score?",
+"name": "Dune: Part Three",
+"close": 1797865200.0,
+"final": 77,
+"lo": 75.0,
+"hi": 77.0,
+"n": 19,
+"slug": "dune_part_three",
+"captures": 138,
+"check_ts": "20261221164738",
+"check_score": 78,
+"check_gap_h": 1.8,
+"score_ok": true,
+"tried": [
+[
+"dune_part_three_2026",
+0
+],
+[
+"dune_part_three",
+138
+]
+]
+},
+{
+"event": "RTGODZILLAXKONG",
+"series": "KXRTGODZILLAXKONG",
+"title": "Godzilla X Kong: The New Empire Rotten Tomatoes score?",
+"name": "Godzilla X Kong: The New Empire",
+"close": 1711980000.0,
+"final": 55,
+"lo": 50.0,
+"hi": 55.0,
+"n": 8,
+"slug": "godzilla_x_kong_the_new_empire",
+"captures": 41,
+"check_ts": "20240401162307",
+"check_score": 55,
+"check_gap_h": 2.4,
+"score_ok": true,
+"tried": [
+[
+"godzilla_x_kong_the_new_empire_2024",
+0
+],
+[
+"godzilla_x_kong_the_new_empire",
+41
+]
+]
+},
+{
+"event": "RTFIRSTOMEN",
+"series": "KXRTFIRSTOMEN",
+"title": "The First Omen Rotten Tomatoes score?",
+"name": "The First Omen",
+"close": 1712584800.0,
+"final": 79,
+"lo": 75.0,
+"hi": 80.0,
+"n": 9,
+"slug": "the_first_omen",
+"captures": 28,
+"check_ts": "20240408124033",
+"check_score": 78,
+"check_gap_h": 1.3,
+"score_ok": true,
+"tried": [
+[
+"the_first_omen_2024",
+0
+],
+[
+"the_first_omen",
+28
+]
+]
+},
+{
+"event": "RTCIVIL",
+"series": "KXRTCIVIL",
+"title": "Civil War Rotten Tomatoes score?",
+"name": "Civil War",
+"close": 1713189600.0,
+"final": 83,
+"lo": 80.0,
+"hi": 85.0,
+"n": 6,
+"slug": "civil_war_2024",
+"captures": 82,
+"check_ts": "20240415113907",
+"check_score": 83,
+"check_gap_h": 2.3,
+"score_ok": true,
+"tried": [
+[
+"civil_war_2024",
+82
+]
+]
+},
+{
+"event": "RTABIGAIL",
+"series": "KXRTABIGAIL",
+"title": "Abigail Rotten Tomatoes score?",
+"name": "Abigail",
+"close": 1713794400.0,
+"final": 84,
+"lo": 80.0,
+"hi": 85.0,
+"n": 8,
+"slug": "abigail_2024",
+"captures": 36,
+"check_ts": "20240422145313",
+"check_score": 85,
+"check_gap_h": 0.9,
+"score_ok": true,
+"tried": [
+[
+"abigail_2024",
+36
+]
+]
+},
+{
+"event": "RTCHALLENGERS",
+"series": "KXRTCHALLENGERS",
+"title": "Challengers Rotten Tomatoes score?",
+"name": "Challengers",
+"close": 1714399200.0,
+"final": 88,
+"lo": 85.0,
+"hi": 90.0,
+"n": 7,
+"slug": "challengers_2024",
+"captures": 46,
+"check_ts": "20240429134106",
+"check_score": 88,
+"check_gap_h": 0.3,
+"score_ok": true,
+"tried": [
+[
+"challengers_2024",
+46
+]
+]
+},
+{
+"event": "RTTHEFALLGUY",
+"series": "KXRTTHEFALLGUY",
+"title": "The Fall Guy Rotten Tomatoes score?",
+"name": "The Fall Guy",
+"close": 1715004000.0,
+"final": 83,
+"lo": 80.0,
+"hi": 85.0,
+"n": 6,
+"slug": "the_fall_guy_2024",
+"captures": 38,
+"check_ts": "20240506121514",
+"check_score": 84,
+"check_gap_h": 1.7,
+"score_ok": true,
+"tried": [
+[
+"the_fall_guy_2024",
+38
+]
+]
+},
+{
+"event": "RTAPES",
+"series": "KXRTAPES",
+"title": "Kingdom of the Planet of the Apes Rotten Tomatoes score?",
+"name": "Kingdom of the Planet of the Apes",
+"close": 1715608800.0,
+"final": 81,
+"lo": 80.0,
+"hi": 85.0,
+"n": 9,
+"slug": "kingdom_of_the_planet_of_the_apes",
+"captures": 61,
+"check_ts": "20240513184027",
+"check_score": 80,
+"check_gap_h": 4.7,
+"score_ok": true,
+"tried": [
+[
+"kingdom_of_the_planet_of_the_apes_2024",
+0
+],
+[
+"kingdom_of_the_planet_of_the_apes",
+61
+]
+]
+},
+{
+"event": "RTIF",
+"series": "KXRTIF",
+"title": "IF Rotten Tomatoes score?",
+"name": "IF",
+"close": 1716213600.0,
+"final": 49,
+"lo": 45.0,
+"hi": 50.0,
+"n": 10,
+"slug": "if_2024",
+"captures": 48,
+"check_ts": "20240520105312",
+"check_score": 49,
+"check_gap_h": 3.1,
+"score_ok": true,
+"tried": [
+[
+"if_2024",
+48
+]
+]
+},
+{
+"event": "RTFURIOSA",
+"series": "KXRTFURIOSA",
+"title": "Furiosa Rotten Tomatoes score?",
+"name": "Furiosa",
+"close": 1716818400.0,
+"final": 90,
+"lo": 87.0,
+"hi": 90.0,
+"n": 10,
+"slug": "furiosa_a_mad_max_saga",
+"captures": 101,
+"check_ts": "20240527133753",
+"check_score": 90,
+"check_gap_h": 0.4,
+"score_ok": true,
+"tried": [
+[
+"furiosa_2024",
+0
+],
+[
+"furiosa",
+0
+],
+[
+"furiosa_2023",
+0
+],
+[
+"furiosa_2025",
+0
+],
+[
+"furiosas_y_venenosas",
+0
+],
+[
+"furiosa_a_mad_max_saga",
+101
+]
+]
+},
+{
+"event": "RTEZRA",
+"series": "KXRTEZRA",
+"title": "Ezra Rotten Tomatoes score?",
+"name": "Ezra",
+"close": 1717423200.0,
+"final": 67,
+"lo": 65.0,
+"hi": 70.0,
+"n": 8,
+"slug": "ezra_2024",
+"captures": 7,
+"check_ts": "20240603224222",
+"check_score": 67,
+"check_gap_h": 8.7,
+"score_ok": true,
+"tried": [
+[
+"ezra_2024",
+7
+]
+]
+},
+{
+"event": "RTACOLYTE",
+"series": "KXRTACOLYTE",
+"title": "The Acolyte Rotten Tomatoes score?",
+"name": "The Acolyte",
+"close": 1717596000.0,
+"final": 88,
+"lo": 86.0,
+"hi": 90.0,
+"n": 8,
+"slug": null,
+"tried": [
+[
+"the_acolyte_2024",
+0
+],
+[
+"the_acolyte",
+0
+],
+[
+"the_acolyte_2023",
+0
+],
+[
+"the_acolyte_2025",
+0
+],
+[
+"acolyte",
+0
+],
+[
+"acolyte_2024",
+0
+]
+]
+},
+{
+"event": "RTWATCHERS",
+"series": "KXRTWATCHERS",
+"title": "The Watchers Rotten Tomatoes score?",
+"name": "The Watchers",
+"close": 1718028000.0,
+"final": 29,
+"lo": 25.0,
+"hi": 30.0,
+"n": 16,
+"slug": "the_watchers_2024",
+"captures": 29,
+"check_ts": "20240610232645",
+"check_score": 31,
+"check_gap_h": 9.4,
+"score_ok": true,
+"tried": [
+[
+"the_watchers_2024",
+29
+]
+]
+},
+{
+"event": "RTINSIDEOUT2",
+"series": "KXRTINSIDEOUT2",
+"title": "Inside Out 2 Rotten Tomatoes score?",
+"name": "Inside Out 2",
+"close": 1718632800.0,
+"final": 91,
+"lo": 90.0,
+"hi": 92.0,
+"n": 10,
+"slug": "inside_out_2",
+"captures": 58,
+"check_ts": "20240617105138",
+"check_score": 91,
+"check_gap_h": 3.1,
+"score_ok": true,
+"tried": [
+[
+"inside_out_2_2024",
+0
+],
+[
+"inside_out_2",
+58
+]
+]
+},
+{
+"event": "RTKINDS",
+"series": "KXRTKINDS",
+"title": "Kinds of Kindness Rotten Tomatoes score?",
+"name": "Kinds of Kindness",
+"close": 1719237784.291071,
+"final": 74,
+"lo": 70.0,
+"hi": 75.0,
+"n": 9,
+"slug": "kinds_of_kindness",
+"captures": 20,
+"check_ts": "20240624125156",
+"check_score": 73,
+"check_gap_h": 1.2,
+"score_ok": true,
+"tried": [
+[
+"kinds_of_kindness_2024",
+0
+],
+[
+"kinds_of_kindness",
+20
+]
+]
+},
+{
+"event": "RTQUIETPLACEDAYONE",
+"series": "KXRTQUIETPLACEDAYONE",
+"title": "A Quiet Place: Day One Rotten Tomatoes score?",
+"name": "A Quiet Place: Day One",
+"close": 1719842400.0,
+"final": 85,
+"lo": 80.0,
+"hi": 85.0,
+"n": 12,
+"slug": "a_quiet_place_day_one",
+"captures": 52,
+"check_ts": "20240701115516",
+"check_score": 84,
+"check_gap_h": 2.1,
+"score_ok": true,
+"tried": [
+[
+"a_quiet_place_day_one_2024",
+0
+],
+[
+"a_quiet_place_day_one",
+52
+]
+]
+},
+{
+"event": "RTDESPICABLEME4",
+"series": "KXRTDESPICABLEME4",
+"title": "Despicable Me 4 Rotten Tomatoes score?",
+"name": "Despicable Me 4",
+"close": 1720447200.0,
+"final": 53,
+"lo": 50.0,
+"hi": 55.0,
+"n": 13,
+"slug": "despicable_me_4",
+"captures": 32,
+"check_ts": "20240708192533",
+"check_score": 52,
+"check_gap_h": 5.4,
+"score_ok": true,
+"tried": [
+[
+"despicable_me_4_2024",
+0
+],
+[
+"despicable_me_4",
+32
+]
+]
+},
+{
+"event": "RTFLYMETOTHEMOON",
+"series": "KXRTFLYMETOTHEMOON",
+"title": "Fly Me to the Moon Rotten Tomatoes score?",
+"name": "Fly Me to the Moon",
+"close": 1721052000.0,
+"final": 67,
+"lo": 65.0,
+"hi": 70.0,
+"n": 10,
+"slug": "fly_me_to_the_moon_2024",
+"captures": 19,
+"check_ts": "20240715150645",
+"check_score": 66,
+"check_gap_h": 1.1,
+"score_ok": true,
+"tried": [
+[
+"fly_me_to_the_moon_2024",
+19
+]
+]
+},
+{
+"event": "RTTWISTERS",
+"series": "KXRTTWISTERS",
+"title": "Twisters Rotten Tomatoes score?",
+"name": "Twisters",
+"close": 1721656800.0,
+"final": 77,
+"lo": 75.0,
+"hi": 80.0,
+"n": 10,
+"slug": "twisters",
+"captures": 51,
+"check_ts": "20240722143701",
+"check_score": 77,
+"check_gap_h": 0.6,
+"score_ok": true,
+"tried": [
+[
+"twisters_2024",
+0
+],
+[
+"twisters",
+51
+]
+]
+},
+{
+"event": "RTDEADPOOL3",
+"series": "KXRTDEADPOOL3",
+"title": "Deadpool 3 Rotten Tomatoes score?",
+"name": "Deadpool 3",
+"close": 1722261600.0,
+"final": 79,
+"lo": 77.0,
+"hi": 80.0,
+"n": 11,
+"slug": null,
+"tried": [
+[
+"deadpool_3_2024",
+0
+],
+[
+"deadpool_3",
+0
+],
+[
+"deadpool_3_2023",
+0
+],
+[
+"deadpool_3_2025",
+0
+]
+]
+},
+{
+"event": "RTTRAP",
+"series": "KXRTTRAP",
+"title": "Trap Rotten Tomatoes score?",
+"name": "Trap",
+"close": 1722866400.0,
+"final": 50,
+"lo": 45.0,
+"hi": 50.0,
+"n": 13,
+"slug": "trap_2024",
+"captures": 32,
+"check_ts": "20240805175307",
+"check_score": 51,
+"check_gap_h": 3.9,
+"score_ok": true,
+"tried": [
+[
+"trap_2024",
+32
+]
+]
+},
+{
+"event": "RTBORDERLANDS",
+"series": "KXRTBORDERLANDS",
+"title": "Borderlands Rotten Tomatoes score?",
+"name": "Borderlands",
+"close": 1723471200.0,
+"final": 9,
+"lo": 8.0,
+"hi": 10.0,
+"n": 13,
+"slug": "borderlands",
+"captures": 110,
+"check_ts": "20240812135127",
+"check_score": 9,
+"check_gap_h": 0.1,
+"score_ok": true,
+"tried": [
+[
+"borderlands_2024",
+0
+],
+[
+"borderlands",
+110
+]
+]
+},
+{
+"event": "RTALIENROMULUS",
+"series": "KXRTALIENROMULUS",
+"title": "Alien: Romulus Rotten Tomatoes score?",
+"name": "Alien: Romulus",
+"close": 1724076000.0,
+"final": 82,
+"lo": 80.0,
+"hi": 82.0,
+"n": 9,
+"slug": "alien_romulus",
+"captures": 137,
+"check_ts": "20240819124052",
+"check_score": 82,
+"check_gap_h": 1.3,
+"score_ok": true,
+"tried": [
+[
+"alien_romulus_2024",
+0
+],
+[
+"alien_romulus",
+137
+]
+]
+},
+{
+"event": "RTBLINKTWICE",
+"series": "KXRTBLINKTWICE",
+"title": "Blink Twice Rotten Tomatoes score?",
+"name": "Blink Twice",
+"close": 1724680800.0,
+"final": 77,
+"lo": 75.0,
+"hi": 77.0,
+"n": 13,
+"slug": "blink_twice",
+"captures": 31,
+"check_ts": "20240826165735",
+"check_score": 77,
+"check_gap_h": 3.0,
+"score_ok": true,
+"tried": [
+[
+"blink_twice_2024",
+0
+],
+[
+"blink_twice",
+31
+]
+]
+},
+{
+"event": "RTBEETLEJUICE",
+"series": "KXRTBEETLEJUICE",
+"title": "Beetlejuice Beetlejuice Rotten Tomatoes score?",
+"name": "Beetlejuice Beetlejuice",
+"close": 1725890400.0,
+"final": 76,
+"lo": 75.0,
+"hi": 77.0,
+"n": 13,
+"slug": "beetlejuice_beetlejuice",
+"captures": 108,
+"check_ts": "20240909125251",
+"check_score": 76,
+"check_gap_h": 1.1,
+"score_ok": true,
+"tried": [
+[
+"beetlejuice_beetlejuice_2024",
+0
+],
+[
+"beetlejuice_beetlejuice",
+108
+]
+]
+},
+{
+"event": "RTSPEAKNOEVIL",
+"series": "KXRTSPEAKNOEVIL",
+"title": "Speak No Evil Rotten Tomatoes score?",
+"name": "Speak No Evil",
+"close": 1726495200.0,
+"final": 85,
+"lo": 82.0,
+"hi": 85.0,
+"n": 10,
+"slug": "speak_no_evil_2024",
+"captures": 48,
+"check_ts": "20240916153626",
+"check_score": 85,
+"check_gap_h": 1.6,
+"score_ok": true,
+"tried": [
+[
+"speak_no_evil_2024",
+48
+]
+]
+},
+{
+"event": "RTTRANSFORMERSONE",
+"series": "KXRTTRANSFORMERSONE",
+"title": "Transformers One Rotten Tomatoes score?",
+"name": "Transformers One",
+"close": 1727100000.0,
+"final": 88,
+"lo": 87.0,
+"hi": 90.0,
+"n": 9,
+"slug": "transformers_one",
+"captures": 93,
+"check_ts": "20240923130915",
+"check_score": 88,
+"check_gap_h": 0.8,
+"score_ok": true,
+"tried": [
+[
+"transformers_one_2024",
+0
+],
+[
+"transformers_one",
+93
+]
+]
+},
+{
+"event": "RTMEGALOPOLIS",
+"series": "KXRTMEGALOPOLIS",
+"title": "Megalopolis Rotten Tomatoes score?",
+"name": "Megalopolis",
+"close": 1727704814.838552,
+"final": 49,
+"lo": 47.0,
+"hi": 50.0,
+"n": 8,
+"slug": "megalopolis",
+"captures": 139,
+"check_ts": "20240930135404",
+"check_score": 49,
+"check_gap_h": 0.1,
+"score_ok": true,
+"tried": [
+[
+"megalopolis_2024",
+0
+],
+[
+"megalopolis",
+139
+]
+]
+},
+{
+"event": "RTJOKER2",
+"series": "KXRTJOKER2",
+"title": "Joker: Folie \u00e0 Deux Rotten Tomatoes score?",
+"name": "Joker: Folie \u00e0 Deux",
+"close": 1728309600.0,
+"final": 33,
+"lo": 30.0,
+"hi": 35.0,
+"n": 13,
+"slug": "joker_folie_a_deux",
+"captures": 203,
+"check_ts": "20241007125444",
+"check_score": 33,
+"check_gap_h": 1.1,
+"score_ok": true,
+"tried": [
+[
+"joker_folie_a_deux_2024",
+0
+],
+[
+"joker_folie_a_deux",
+203
+]
+]
+},
+{
+"event": "RTTERRIFIER3",
+"series": "KXRTTERRIFIER3",
+"title": "Terrifier 3 Rotten Tomatoes score?",
+"name": "Terrifier 3",
+"close": 1728914400.0,
+"final": 76,
+"lo": 75.0,
+"hi": 80.0,
+"n": 9,
+"slug": "terrifier_3",
+"captures": 24,
+"check_ts": "20241010020503",
+"check_score": 83,
+"check_gap_h": 107.9,
+"score_ok": false,
+"tried": [
+[
+"terrifier_3_2024",
+0
+],
+[
+"terrifier_3",
+24
+]
+]
+},
+{
+"event": "RTSMILE2",
+"series": "KXRTSMILE2",
+"title": "Smile 2 Rotten Tomatoes score?",
+"name": "Smile 2",
+"close": 1729519200.0,
+"final": 84,
+"lo": 82.0,
+"hi": 85.0,
+"n": 8,
+"slug": "smile_2",
+"captures": 9,
+"check_ts": "20241007145029",
+"check_score": null,
+"check_gap_h": 335.2,
+"score_ok": false,
+"tried": [
+[
+"smile_2_2024",
+0
+],
+[
+"smile_2",
+9
+]
+]
+},
+{
+"event": "KXRTREDONE",
+"series": "KXRTREDONE",
+"title": "Red One Rotten Tomatoes score?",
+"name": "Red One",
+"close": 1731942000.0,
+"final": 33,
+"lo": 30.0,
+"hi": 35.0,
+"n": 9,
+"slug": "red_one",
+"captures": 58,
+"check_ts": "20241118145355",
+"check_score": 33,
+"check_gap_h": 0.1,
+"score_ok": true,
+"tried": [
+[
+"red_one_2024",
+0
+],
+[
+"red_one",
+58
+]
+]
+},
+{
+"event": "KXRTWICKED",
+"series": "KXRTWICKED",
+"title": "Wicked Rotten Tomatoes score?",
+"name": "Wicked",
+"close": 1732546800.0,
+"final": 90,
+"lo": 87.0,
+"hi": 90.0,
+"n": 9,
+"slug": "wicked_2024",
+"captures": 132,
+"check_ts": "20241125151113",
+"check_score": 90,
+"check_gap_h": 0.2,
+"score_ok": true,
+"tried": [
+[
+"wicked_2024",
+132
+]
+]
+},
+{
+"event": "RTGLADIATOR2",
+"series": "KXRTGLADIATOR2",
+"title": "Gladiator 2 Rotten Tomatoes score?",
+"name": "Gladiator 2",
+"close": 1732546800.0,
+"final": 72,
+"lo": 70.0,
+"hi": 72.0,
+"n": 10,
+"slug": null,
+"tried": [
+[
+"gladiator_2_2024",
+0
+],
+[
+"gladiator_2",
+0
+],
+[
+"gladiator_2_2023",
+0
+],
+[
+"gladiator_2_2025",
+0
+]
+]
+},
+{
+"event": "KXRTMOANA2",
+"series": "KXRTMOANA2",
+"title": "Moana 2 Rotten Tomatoes score?",
+"name": "Moana 2",
+"close": 1733151600.0,
+"final": 65,
+"lo": 60.0,
+"hi": 65.0,
+"n": 9,
+"slug": "moana_2",
+"captures": 57,
+"check_ts": "20241202132525",
+"check_score": 65,
+"check_gap_h": 1.6,
+"score_ok": true,
+"tried": [
+[
+"moana_2_2024",
+0
+],
+[
+"moana_2",
+57
+]
+]
+},
+{
+"event": "KXRTNIGHTBITCH",
+"series": "KXRTNIGHTBITCH",
+"title": "Nightbitch Rotten Tomatoes score?",
+"name": "Nightbitch",
+"close": 1733756400.0,
+"final": 59,
+"lo": 57.0,
+"hi": 60.0,
+"n": 12,
+"slug": "nightbitch",
+"captures": 10,
+"check_ts": "20241210080414",
+"check_score": 59,
+"check_gap_h": 17.1,
+"score_ok": true,
+"tried": [
+[
+"nightbitch_2024",
+0
+],
+[
+"nightbitch",
+10
+]
+]
+},
+{
+"event": "KXRTWAROFTHEROHIRRIM",
+"series": "KXRTWAROFTHEROHIRRIM",
+"title": "Lord of the Rings: War of the Rohirrim Rotten Tomatoes score?",
+"name": "Lord of the Rings: War of the Rohirrim",
+"close": 1734361200.0,
+"final": 51,
+"lo": 50.0,
+"hi": 55.0,
+"n": 9,
+"slug": null,
+"tried": [
+[
+"lord_of_the_rings_war_of_the_rohirrim_2024",
+0
+],
+[
+"lord_of_the_rings_war_of_the_rohirrim",
+0
+],
+[
+"lord_of_the_rings_war_of_the_rohirrim_2023",
+0
+],
+[
+"lord_of_the_rings_war_of_the_rohirrim_2025",
+0
+],
+[
+"lord_of_the_rings_the_return_of_the_king",
+0
+],
+[
+"lord_of_the_rings_the_war_of_the_rohirrim",
+0
+],
+[
+"lord_of_the_rings_the_two_towers",
+0
+],
+[
+"lord_of_the_rings_the_fellowship_of_the_ring",
+0
+],
+[
+"lord_of_the_rings_the_motion_picture_trilogy",
+0
+],
+[
+"lord_of_the_rings_the_return_of_the_king_extended",
+0
+],
+[
+"lord_of_the_flies_1963",
+0
+],
+[
+"lord_of_the_dance_3d",
+0
+]
+]
+},
+{
+"event": "KXRTKRAVEN",
+"series": "KXRTKRAVEN",
+"title": "Kraven the Hunter Rotten Tomatoes score?",
+"name": "Kraven the Hunter",
+"close": 1734361200.0,
+"final": 15,
+"lo": 10.0,
+"hi": 15.0,
+"n": 12,
+"slug": "kraven_the_hunter",
+"captures": 17,
+"check_ts": "20241216040455",
+"check_score": 15,
+"check_gap_h": 10.9,
+"score_ok": true,
+"tried": [
+[
+"kraven_the_hunter_2024",
+0
+],
+[
+"kraven_the_hunter",
+17
+]
+]
+},
+{
+"event": "KXRTMUFASA",
+"series": "KXRTMUFASA",
+"title": "Mufasa Rotten Tomatoes score?",
+"name": "Mufasa",
+"close": 1734966000.0,
+"final": 56,
+"lo": 55.0,
+"hi": 57.0,
+"n": 11,
+"slug": "mufasa_the_lion_king",
+"captures": 8,
+"check_ts": "20241225000018",
+"check_score": 56,
+"check_gap_h": 33.0,
+"score_ok": true,
+"tried": [
+[
+"mufasa_2024",
+0
+],
+[
+"mufasa",
+11,
+"Mufasa: The Lion King",
+60
+],
+[
+"mufasa_2023",
+0
+],
+[
+"mufasa_2025",
+0
+],
+[
+"mufasa_the_lion_king",
+8
+]
+]
+},
+{
+"event": "KXRTSONIC3",
+"series": "KXRTSONIC3",
+"title": "Sonic The Hedgehog 3 Rotten Tomatoes score?",
+"name": "Sonic The Hedgehog 3",
+"close": 1734966000.0,
+"final": 87,
+"lo": 85.0,
+"hi": 87.0,
+"n": 10,
+"slug": "sonic_the_hedgehog_3",
+"captures": 23,
+"check_ts": "20241223141033",
+"check_score": 87,
+"check_gap_h": 0.8,
+"score_ok": true,
+"tried": [
+[
+"sonic_the_hedgehog_3_2024",
+0
+],
+[
+"sonic_the_hedgehog_3",
+23
+]
+]
+},
+{
+"event": "KXRTSQUIDGAMES2",
+"series": "KXRTSQUIDGAMES2",
+"title": "Squid Game: Season 2 Rotten Tomatoes score?",
+"name": "Squid Game: Season 2",
+"close": 1735311600.0,
+"final": 86,
+"lo": 85.0,
+"hi": 90.0,
+"n": 5,
+"slug": null,
+"tried": [
+[
+"squid_game_season_2_2024",
+0
+],
+[
+"squid_game_season_2",
+0
+],
+[
+"squid_game_season_2_2023",
+0
+],
+[
+"squid_game_season_2_2025",
+0
+]
+]
+},
+{
+"event": "KXRTNOSFERATU",
+"series": "KXRTNOSFERATU",
+"title": "Nosferatu Rotten Tomatoes score?",
+"name": "Nosferatu",
+"close": 1735570800.0,
+"final": 86,
+"lo": 85.0,
+"hi": 87.0,
+"n": 10,
+"slug": "nosferatu_2024",
+"captures": 37,
+"check_ts": "20250101084949",
+"check_score": 87,
+"check_gap_h": 41.8,
+"score_ok": true,
+"tried": [
+[
+"nosferatu_2024",
+37
+]
+]
+},
+{
+"event": "KXRTACOMPLETEUNKNOWN",
+"series": "KXRTACOMPLETEUNKNOWN",
+"title": "A Complete Unknown Rotten Tomatoes score?",
+"name": "A Complete Unknown",
+"close": 1735570800.0,
+"final": 77,
+"lo": 75.0,
+"hi": 77.0,
+"n": 9,
+"slug": "a_complete_unknown",
+"captures": 23,
+"check_ts": "20241227231620",
+"check_score": 79,
+"check_gap_h": 63.7,
+"score_ok": true,
+"tried": [
+[
+"a_complete_unknown_2024",
+0
+],
+[
+"a_complete_unknown",
+23
+]
+]
+},
+{
+"event": "KXRTTHEDAMNED",
+"series": "KXRTTHEDAMNED",
+"title": "The Damned Rotten Tomatoes score?",
+"name": "The Damned",
+"close": 1736175600.0,
+"final": 85,
+"lo": 82.0,
+"hi": 85.0,
+"n": 11,
+"slug": "the_damned_2024",
+"captures": 1,
+"check_ts": "20241202133039",
+"check_score": 65,
+"check_gap_h": 841.5,
+"score_ok": false,
+"tried": [
+[
+"the_damned_2025",
+0
+],
+[
+"the_damned",
+0
+],
+[
+"the_damned_2024",
+1
+]
+]
+},
+{
+"event": "KXRTDENOFTHIEVES",
+"series": "KXRTDENOFTHIEVES",
+"title": "Den of Thieves 2: Pantera Rotten Tomatoes score?",
+"name": "Den of Thieves 2: Pantera",
+"close": 1736780400.0,
+"final": 57,
+"lo": 55.0,
+"hi": 60.0,
+"n": 12,
+"slug": "den_of_thieves_2_pantera",
+"captures": 10,
+"check_ts": "20250112141919",
+"check_score": 58,
+"check_gap_h": 24.7,
+"score_ok": true,
+"tried": [
+[
+"den_of_thieves_2_pantera_2025",
+0
+],
+[
+"den_of_thieves_2_pantera",
+10
+]
+]
+},
+{
+"event": "KXRTSEVERANCES2",
+"series": "KXRTSEVERANCES2",
+"title": "Severance: Season 2 Rotten Tomatoes score?",
+"name": "Severance: Season 2",
+"close": 1737212400.0,
+"final": 95,
+"lo": null,
+"hi": null,
+"n": 8,
+"slug": null,
+"tried": [
+[
+"severance_season_2_2025",
+0
+],
+[
+"severance_season_2",
+0
+],
+[
+"severance_season_2_2024",
+0
+],
+[
+"severance_season_2_2026",
+0
+]
+]
+},
+{
+"event": "KXRTWOLFMAN",
+"series": "KXRTWOLFMAN",
+"title": "Wolf Man Rotten Tomatoes score?",
+"name": "Wolf Man",
+"close": 1737385200.0,
+"final": 52,
+"lo": null,
+"hi": null,
+"n": 11,
+"slug": "wolf_man_2025",
+"captures": 11,
+"check_ts": "20250120154625",
+"check_score": 52,
+"check_gap_h": 0.8,
+"score_ok": true,
+"tried": [
+[
+"wolf_man_2025",
+11
+]
+]
+},
+{
+"event": "KXRTFLIGHTRISK",
+"series": "KXRTFLIGHTRISK",
+"title": "Flight Risk Rotten Tomatoes score?",
+"name": "Flight Risk",
+"close": 1737990000.0,
+"final": 26,
+"lo": null,
+"hi": null,
+"n": 10,
+"slug": "flight_risk",
+"captures": 1,
+"check_ts": "20250127163638",
+"check_score": 86,
+"check_gap_h": 1.6,
+"score_ok": true,
+"tried": [
+[
+"flight_risk_2025",
+0
+],
+[
+"flight_risk",
+1
+]
+]
+},
+{
+"event": "KXRTDOGMAN",
+"series": "KXRTDOGMAN",
+"title": "Dog Man Rotten Tomatoes score?",
+"name": "Dog Man",
+"close": 1738594800.0,
+"final": 78,
+"lo": null,
+"hi": null,
+"n": 8,
+"slug": "dog_man",
+"captures": 12,
+"check_ts": "20250203133019",
+"check_score": 77,
+"check_gap_h": 1.5,
+"score_ok": true,
+"tried": [
+[
+"dog_man_2025",
+0
+],
+[
+"dog_man",
+12
+]
+]
+},
+{
+"event": "KXRTHEARTEYES",
+"series": "KXRTHEARTEYES",
+"title": "Heart Eyes Rotten Tomatoes score?",
+"name": "Heart Eyes",
+"close": 1739199600.0,
+"final": 80,
+"lo": 60.0,
+"hi": 80.0,
+"n": 9,
+"slug": "heart_eyes",
+"captures": 22,
+"check_ts": "20250210104543",
+"check_score": 80,
+"check_gap_h": 4.2,
+"score_ok": true,
+"tried": [
+[
+"heart_eyes_2025",
+0
+],
+[
+"heart_eyes",
+22
+]
+]
+},
+{
+"event": "KXRTCAPTAINAMERICA",
+"series": "KXRTCAPTAINAMERICA",
+"title": "Captain America: Brave New World Rotten Tomatoes score?",
+"name": "Captain America: Brave New World",
+"close": 1739804400.0,
+"final": 51,
+"lo": 50.0,
+"hi": 55.0,
+"n": 10,
+"slug": "captain_america_brave_new_world",
+"captures": 33,
+"check_ts": "20250217100910",
+"check_score": 51,
+"check_gap_h": 4.8,
+"score_ok": true,
+"tried": [
+[
+"captain_america_brave_new_world_2025",
+0
+],
+[
+"captain_america_brave_new_world",
+33
+]
+]
+},
+{
+"event": "KXRTTHEMONKEY",
+"series": "KXRTTHEMONKEY",
+"title": "The Monkey Rotten Tomatoes score?",
+"name": "The Monkey",
+"close": 1740409200.0,
+"final": 78,
+"lo": 75.0,
+"hi": 78.0,
+"n": 10,
+"slug": "the_monkey",
+"captures": 18,
+"check_ts": "20250224103951",
+"check_score": 78,
+"check_gap_h": 4.3,
+"score_ok": true,
+"tried": [
+[
+"the_monkey_2025",
+0
+],
+[
+"the_monkey",
+18
+]
+]
+},
+{
+"event": "KXRTUNBREAKABLEBOY",
+"series": "KXRTUNBREAKABLEBOY",
+"title": "Unbreakable Boy Rotten Tomatoes score?",
+"name": "Unbreakable Boy",
+"close": 1740409200.0,
+"final": 45,
+"lo": 40.0,
+"hi": 45.0,
+"n": 11,
+"slug": null,
+"tried": [
+[
+"unbreakable_boy_2025",
+0
+],
+[
+"unbreakable_boy",
+0
+],
+[
+"unbreakable_boy_2024",
+0
+],
+[
+"unbreakable_boy_2026",
+0
+]
+]
+},
+{
+"event": "KXRTLASTBREATH",
+"series": "KXRTLASTBREATH",
+"title": "Last Breath Rotten Tomatoes score?",
+"name": "Last Breath",
+"close": 1741014000.0,
+"final": 76,
+"lo": 75.0,
+"hi": 77.0,
+"n": 11,
+"slug": "last_breath_2025",
+"captures": 12,
+"check_ts": "20250303230916",
+"check_score": 78,
+"check_gap_h": 8.2,
+"score_ok": true,
+"tried": [
+[
+"last_breath_2025",
+12
+]
+]
+},
+{
+"event": "KXRTDAREDEVILBA",
+"series": "KXRTDAREDEVILBA",
+"title": "Daredevil: Born Again Rotten Tomatoes score?",
+"name": "Daredevil: Born Again",
+"close": 1741186800.0,
+"final": 83,
+"lo": 80.0,
+"hi": 85.0,
+"n": 7,
+"slug": null,
+"tried": [
+[
+"daredevil_born_again_2025",
+0
+],
+[
+"daredevil_born_again",
+0
+],
+[
+"daredevil_born_again_2024",
+0
+],
+[
+"daredevil_born_again_2026",
+0
+]
+]
+},
+{
+"event": "KXRTMICKEY17",
+"series": "KXRTMICKEY17",
+"title": "Mickey 17 Rotten Tomatoes score?",
+"name": "Mickey 17",
+"close": 1741615200.0,
+"final": 78,
+"lo": 75.0,
+"hi": 78.0,
+"n": 14,
+"slug": "mickey_17",
+"captures": 22,
+"check_ts": "20250310130205",
+"check_score": 78,
+"check_gap_h": 1.0,
+"score_ok": true,
+"tried": [
+[
+"mickey_17_2025",
+0
+],
+[
+"mickey_17",
+22
+]
+]
+},
+{
+"event": "KXRTNOVOCAINE",
+"series": "KXRTNOVOCAINE",
+"title": "Novocaine Rotten Tomatoes score?",
+"name": "Novocaine",
+"close": 1742220000.0,
+"final": 82,
+"lo": 80.0,
+"hi": 82.0,
+"n": 12,
+"slug": "novocaine_2025",
+"captures": 18,
+"check_ts": "20250316024143",
+"check_score": 82,
+"check_gap_h": 35.3,
+"score_ok": true,
+"tried": [
+[
+"novocaine_2025",
+18
+]
+]
+},
+{
+"event": "KXRTSNOWWHITE",
+"series": "KXRTSNOWWHITE",
+"title": "Disney's Snow White Rotten Tomatoes score?",
+"name": "Disney's Snow White",
+"close": 1742824800.0,
+"final": 44,
+"lo": 43.0,
+"hi": 45.0,
+"n": 16,
+"slug": "disneys_snow_white",
+"captures": 28,
+"check_ts": "20250324095046",
+"check_score": 44,
+"check_gap_h": 4.2,
+"score_ok": true,
+"tried": [
+[
+"disneys_snow_white_2025",
+0
+],
+[
+"disneys_snow_white",
+28
+]
+]
+},
+{
+"event": "KXRTTHEWOMANINTHEYARD",
+"series": "KXRTTHEWOMANINTHEYARD",
+"title": "The Woman in the Yard Rotten Tomatoes score?",
+"name": "The Woman in the Yard",
+"close": 1743429600.0,
+"final": 43,
+"lo": 42.0,
+"hi": 45.0,
+"n": 14,
+"slug": "the_woman_in_the_yard",
+"captures": 16,
+"check_ts": "20250331145613",
+"check_score": 43,
+"check_gap_h": 0.9,
+"score_ok": true,
+"tried": [
+[
+"the_woman_in_the_yard_2025",
+0
+],
+[
+"the_woman_in_the_yard",
+16
+]
+]
+},
+{
+"event": "KXRTMINECRAFT",
+"series": "KXRTMINECRAFT",
+"title": "A Minecraft Movie Rotten Tomatoes score?",
+"name": "A Minecraft Movie",
+"close": 1744034400.0,
+"final": 47,
+"lo": 45.0,
+"hi": 48.0,
+"n": 23,
+"slug": "a_minecraft_movie",
+"captures": 42,
+"check_ts": "20250407130812",
+"check_score": 47,
+"check_gap_h": 0.9,
+"score_ok": true,
+"tried": [
+[
+"a_minecraft_movie_2025",
+0
+],
+[
+"a_minecraft_movie",
+42
+]
+]
+},
+{
+"event": "KXRTTHEAMATEUR",
+"series": "KXRTTHEAMATEUR",
+"title": "The Amateur Rotten Tomatoes score?",
+"name": "The Amateur",
+"close": 1744639200.0,
+"final": 61,
+"lo": 60.0,
+"hi": 62.0,
+"n": 16,
+"slug": "the_amateur_2025",
+"captures": 15,
+"check_ts": "20250414115446",
+"check_score": 61,
+"check_gap_h": 2.1,
+"score_ok": true,
+"tried": [
+[
+"the_amateur_2025",
+15
+]
+]
+},
+{
+"event": "KXRTWARFARE",
+"series": "KXRTWARFARE",
+"title": "Warfare Rotten Tomatoes score?",
+"name": "Warfare",
+"close": 1744639200.0,
+"final": 94,
+"lo": 93.0,
+"hi": 94.0,
+"n": 15,
+"slug": "warfare",
+"captures": 19,
+"check_ts": "20250413181855",
+"check_score": 94,
+"check_gap_h": 19.7,
+"score_ok": true,
+"tried": [
+[
+"warfare_2025",
+0
+],
+[
+"warfare",
+19
+]
+]
+},
+{
+"event": "KXRTSINNERS",
+"series": "KXRTSINNERS",
+"title": "Sinners Rotten Tomatoes score?",
+"name": "Sinners",
+"close": 1745244000.0,
+"final": 98,
+"lo": 97.0,
+"hi": 98.0,
+"n": 14,
+"slug": "sinners_2025",
+"captures": 29,
+"check_ts": "20250421132657",
+"check_score": 98,
+"check_gap_h": 0.6,
+"score_ok": true,
+"tried": [
+[
+"sinners_2025",
+29
+]
+]
+},
+{
+"event": "KXRTACCOUNTANT2",
+"series": "KXRTACCOUNTANT2",
+"title": "The Accountant 2 Rotten Tomatoes score?",
+"name": "The Accountant 2",
+"close": 1745848800.0,
+"final": 78,
+"lo": 77.0,
+"hi": 80.0,
+"n": 10,
+"slug": "the_accountant_2",
+"captures": 24,
+"check_ts": "20250428050513",
+"check_score": 78,
+"check_gap_h": 8.9,
+"score_ok": true,
+"tried": [
+[
+"the_accountant_2_2025",
+0
+],
+[
+"the_accountant_2",
+24
+]
+]
+},
+{
+"event": "KXRTTHUNDERBOLTS",
+"series": "KXRTTHUNDERBOLTS",
+"title": "Thunderbolts* Rotten Tomatoes score?",
+"name": "Thunderbolts*",
+"close": 1746453600.0,
+"final": 88,
+"lo": 87.0,
+"hi": 88.0,
+"n": 17,
+"slug": "thunderbolts",
+"captures": 31,
+"check_ts": "20250505093747",
+"check_score": 88,
+"check_gap_h": 4.4,
+"score_ok": true,
+"tried": [
+[
+"thunderbolts_2025",
+0
+],
+[
+"thunderbolts",
+31
+]
+]
+},
+{
+"event": "KXRTFIGHTORFLIGHT",
+"series": "KXRTFIGHTORFLIGHT",
+"title": "Fight or Flight Rotten Tomatoes score?",
+"name": "Fight or Flight",
+"close": 1747058400.0,
+"final": 77,
+"lo": 75.0,
+"hi": 77.0,
+"n": 11,
+"slug": "fight_or_flight_2025",
+"captures": 7,
+"check_ts": "20250509233659",
+"check_score": 78,
+"check_gap_h": 62.4,
+"score_ok": true,
+"tried": [
+[
+"fight_or_flight_2025",
+7
+]
+]
+},
+{
+"event": "KXRTCLOWNINACORNFIELD",
+"series": "KXRTCLOWNINACORNFIELD",
+"title": "Clown in a Cornfield Rotten Tomatoes score?",
+"name": "Clown in a Cornfield",
+"close": 1747058400.0,
+"final": 74,
+"lo": 73.0,
+"hi": 75.0,
+"n": 14,
+"slug": "clown_in_a_cornfield",
+"captures": 7,
+"check_ts": "20250509113842",
+"check_score": 81,
+"check_gap_h": 74.4,
+"score_ok": false,
+"tried": [
+[
+"clown_in_a_cornfield_2025",
+0
+],
+[
+"clown_in_a_cornfield",
+7
+]
+]
+},
+{
+"event": "KXRTFDBLOODLINES",
+"series": "KXRTFDBLOODLINES",
+"title": "Final Destination: Bloodlines Rotten Tomatoes score?",
+"name": "Final Destination: Bloodlines",
+"close": 1747663200.0,
+"final": 93,
+"lo": 92.0,
+"hi": 95.0,
+"n": 12,
+"slug": "final_destination_bloodlines",
+"captures": 12,
+"check_ts": "20250518130013",
+"check_score": 93,
+"check_gap_h": 25.0,
+"score_ok": true,
+"tried": [
+[
+"final_destination_bloodlines_2025",
+0
+],
+[
+"final_destination_bloodlines",
+12
+]
+]
+},
+{
+"event": "KXRTLILOANDSTITCH",
+"series": "KXRTLILOANDSTITCH",
+"title": "Lilo & Stitch Rotten Tomatoes score?",
+"name": "Lilo & Stitch",
+"close": 1748268000.0,
+"final": 68,
+"lo": 67.0,
+"hi": 70.0,
+"n": 14,
+"slug": "lilo_and_stitch_2025",
+"captures": 25,
+"check_ts": "20250526170703",
+"check_score": 68,
+"check_gap_h": 3.1,
+"score_ok": true,
+"tried": [
+[
+"lilo_and_stitch_2025",
+25
+]
+]
+},
+{
+"event": "KXRTKARATEKIDLEGENDS",
+"series": "KXRTKARATEKIDLEGENDS",
+"title": "Karate Kid: Legends Rotten Tomatoes score?",
+"name": "Karate Kid: Legends",
+"close": 1748872800.0,
+"final": 59,
+"lo": 55.0,
+"hi": 60.0,
+"n": 12,
+"slug": "karate_kid_legends",
+"captures": 6,
+"check_ts": "20250601215332",
+"check_score": 59,
+"check_gap_h": 16.1,
+"score_ok": true,
+"tried": [
+[
+"karate_kid_legends_2025",
+0
+],
+[
+"karate_kid_legends",
+6
+]
+]
+},
+{
+"event": "KXRTJWBALLERINA",
+"series": "KXRTJWBALLERINA",
+"title": "From the World of John Wick: Ballerina Rotten Tomatoes score?",
+"name": "From the World of John Wick: Ballerina",
+"close": 1749477600.0,
+"final": 75,
+"lo": 72.0,
+"hi": 75.0,
+"n": 12,
+"slug": null,
+"tried": [
+[
+"from_the_world_of_john_wick_ballerina_2025",
+0
+],
+[
+"from_the_world_of_john_wick_ballerina",
+0
+],
+[
+"from_the_world_of_john_wick_ballerina_2024",
+0
+],
+[
+"from_the_world_of_john_wick_ballerina_2026",
+0
+],
+[
+"from_the_queen_to_the_chief_executive",
+0
+],
+[
+"from_the_diary_of_a_wedding_photographer",
+0
+],
+[
+"from_the_desk_of_margaret_tyding",
+0
+],
+[
+"from_the_journals_of_jean_seberg",
+0
+],
+[
+"from_the_life_of_the_marionettes",
+0
+],
+[
+"from_the_earth_to_the_moon_2013",
+0
+],
+[
+"from_the_orient_with_fury_1965",
+0
+],
+[
+"from_the_hood_to_the_holler",
+1,
+"From the Hood to the Holler",
+83
+]
+]
+},
+{
+"event": "KXRTHOWTOTRAINYOURDRAGON",
+"series": "KXRTHOWTOTRAINYOURDRAGON",
+"title": "How to Train Your Dragon Rotten Tomatoes score?",
+"name": "How to Train Your Dragon",
+"close": 1750082400.0,
+"final": 77,
+"lo": 75.0,
+"hi": 77.0,
+"n": 9,
+"slug": "how_to_train_your_dragon_2025",
+"captures": 20,
+"check_ts": "20250616130359",
+"check_score": 77,
+"check_gap_h": 0.9,
+"score_ok": true,
+"tried": [
+[
+"how_to_train_your_dragon_2025",
+20
+]
+]
+}
+]

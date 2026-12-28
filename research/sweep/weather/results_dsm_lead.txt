@@ -1,0 +1,55 @@
+Part 2d: the one lead from timing.py, checked for robustness. When an afternoon DSM or preliminary CLI reports a
+
+DSM/CLI publications 13:00-21:00 local: 1502; with new information: 122 on 51 days; halves split at 2026-11-29
+
+Buy at the ask, issue minute: n=  69 days= 42 won   96% cost 0.79 ROI  +20.8% [+12.9, +28.3]
+   first half  n=  41 days= 22 won   98% cost 0.77 ROI  +25.9% [+15.7, +35.7]
+   second half n=  28 days= 20 won   93% cost 0.82 ROI  +13.6% [+6.1, +26.5]
+   DSM         n=  69 days= 42 won   96% cost 0.79 ROI  +20.8% [+12.6, +28.0]
+   ask < 0.70  n=  16 days= 13 won   88% cost 0.31 ROI +183.1% [+134.1, +279.1]
+   0.70-0.90   n=  10 days= 10 won   90% cost 0.83 ROI   +7.9% [-15.7, +23.3]
+   0.90-0.98   n=  43 days= 33 won  100% cost 0.96 ROI   +4.0% [+3.3, +4.7]
+
+Buy at the ask, issue + 1 min: n=  65 days= 39 won   95% cost 0.81 ROI  +18.4% [+11.9, +25.8]
+   first half  n=  40 days= 22 won   98% cost 0.79 ROI  +22.7% [+13.3, +32.9]
+   second half n=  25 days= 17 won   92% cost 0.82 ROI  +11.7% [+4.0, +22.3]
+   DSM         n=  65 days= 39 won   95% cost 0.81 ROI  +18.4% [+11.9, +25.9]
+   ask < 0.70  n=  14 days= 12 won   86% cost 0.32 ROI +172.0% [+118.0, +277.7]
+   0.70-0.90   n=   9 days=  9 won   89% cost 0.85 ROI   +4.4% [-21.5, +19.4]
+   0.90-0.98   n=  42 days= 30 won  100% cost 0.96 ROI   +4.2% [+3.6, +4.9]
+
+Buy at the ask, issue + 2 min: n=  41 days= 33 won   93% cost 0.92 ROI   +1.1% [-5.8, +6.9]
+   first half  n=  24 days= 18 won   96% cost 0.94 ROI   +1.8% [-7.1, +7.4]
+   second half n=  17 days= 15 won   88% cost 0.88 ROI   +0.1% [-11.4, +11.2]
+   DSM         n=  41 days= 33 won   93% cost 0.92 ROI   +1.1% [-6.3, +7.0]
+   ask < 0.70  n=   3 days=  3 won   67% cost 0.41 ROI  +62.7% [+8.8, +134.2]
+   0.70-0.90   n=   4 days=  4 won   50% cost 0.86 ROI  -42.1% [-100.0, +14.5]
+   0.90-0.98   n=  34 days= 27 won  100% cost 0.97 ROI   +3.4% [+2.8, +4.0]
+
+Buy at the ask, issue + 3 min: n=  31 days= 25 won   90% cost 0.91 ROI   -1.1% [-9.7, +5.4]
+   first half  n=  18 days= 14 won   94% cost 0.97 ROI   -2.6% [-15.1, +3.5]
+   second half n=  13 days= 11 won   85% cost 0.83 ROI   +1.5% [-12.2, +13.1]
+   DSM         n=  31 days= 25 won   90% cost 0.91 ROI   -1.1% [-9.6, +5.1]
+   ask < 0.70  n=   3 days=  3 won   33% cost 0.37 ROI  -10.8% [-100.0, +123.6]
+   0.90-0.98   n=  28 days= 23 won   96% cost 0.97 ROI   -0.7% [-8.3, +3.4]
+
+By city, issue + 1 min:
+   KXHIGHNY    n=  18 days= 18 won   94% cost 0.86 ROI  +10.1% [-3.3, +28.8]
+   KXHIGHCHI   n=   1 days=  1 won  100% cost 0.97 ROI   +2.9% [+2.9, +2.9]
+   KXHIGHMIA   n=   4 days=  4 won   75% cost 0.71 ROI   +5.5% [+0.7, +10.2]
+   KXHIGHAUS   n=   5 days=  5 won  100% cost 0.94 ROI   +6.4% [+2.3, +13.0]
+   KXHIGHLAX   n=   5 days=  5 won  100% cost 0.96 ROI   +3.9% [+2.5, +5.3]
+   KXHIGHDEN   n=   4 days=  4 won  100% cost 0.77 ROI  +29.8% [+11.2, +58.8]
+   KXHIGHPHIL  n=   3 days=  3 won  100% cost 0.71 ROI  +41.6% [+7.0, +69.4]
+   KXHIGHTHOU  n=  14 days= 14 won   93% cost 0.76 ROI  +22.1% [+5.5, +49.4]
+   KXHIGHTDAL  n=  11 days= 11 won  100% cost 0.71 ROI  +41.8% [+14.0, +96.5]
+
+Price path of these brackets (median YES bid / ask at minutes from publication = issue + 2):
+   -15: bid 0.94 ask 0.97 (n=122; asks <= 0.98: 80)
+    -5: bid 0.95 ask 0.98 (n=122; asks <= 0.98: 77)
+    -2: bid 0.95 ask 0.98 (n=122; asks <= 0.98: 69)
+    -1: bid 0.96 ask 0.98 (n=122; asks <= 0.98: 65)
+    +0: bid 0.98 ask 0.99 (n=122; asks <= 0.98: 41)
+    +1: bid 0.98 ask 1.00 (n=122; asks <= 0.98: 31)
+    +2: bid 0.98 ask 1.00 (n=122; asks <= 0.98: 30)
+    +5: bid 0.98 ask 1.00 (n=122; asks <= 0.98: 33)

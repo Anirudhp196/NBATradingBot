@@ -1,0 +1,148 @@
+=== trump_live  S-1h
+  NO taker, all                      n  480 ev  127  px 0.531  won 0.579  return   +6.8% [+0.4, +13.5]  halves +10.3% / +3.6%
+  NO resting bid, all (upper bound)  n  480 ev  127  px 0.508  won 0.579  return  +14.1% [+7.3, +21.7]  halves +18.4% / +10.2%
+  NO resting bid, filled through     n  451 ev  125  px 0.502  won 0.554  return  +10.4% [+4.6, +17.7]  halves +13.8% / +7.3%
+  share of resting NO bids filled through: 0.940
+  NO taker, NO price 0.02-0.45       n  206 ev   88  px 0.242  won 0.291  return  +14.8% [-5.2, +36.9]  halves +26.9% / +0.5%
+  NO rest filled, NO price 0.02-0.45 n  209 ev   89  px 0.232  won 0.273  return  +17.4% [-4.7, +40.5]  halves +26.1% / +7.3%
+  NO taker, NO price 0.45-0.80       n  152 ev   85  px 0.633  won 0.664  return   +2.5% [-8.2, +12.1]  halves +1.3% / +3.8%
+  NO rest filled, NO price 0.45-0.80 n  140 ev   77  px 0.632  won 0.679  return   +7.4% [-4.1, +17.0]  halves +6.5% / +8.3%
+  NO taker, NO price 0.80-0.99       n  118 ev   53  px 0.888  won 0.958  return   +7.0% [+4.3, +9.8]  halves +10.2% / +4.0%
+  NO rest filled, NO price 0.80-0.99 n  102 ev   47  px 0.877  won 0.961  return   +9.6% [+6.0, +12.9]  halves +11.9% / +7.4%
+  NO taker, KXPRESMENTION            n    9
+  NO rest filled, KXPRESMENTION      n    7
+  NO taker, KXTRUMPMENTION           n  344 ev   85  px 0.509  won 0.561  return   +7.7% [+1.0, +16.0]  halves +6.0% / +9.3%
+  NO rest filled, KXTRUMPMENTION     n  328 ev   85  px 0.483  won 0.540  return  +11.8% [+4.5, +20.8]  halves +9.5% / +13.9%
+  NO taker, KXTRUMPMENTIONB          n  127 ev   38  px 0.583  won 0.614  return   +3.3% [-6.4, +14.7]  halves +9.3% / -2.2%
+  NO rest filled, KXTRUMPMENTIONB    n  116 ev   37  px 0.552  won 0.586  return   +6.1% [-5.0, +18.7]  halves +12.1% / +0.7%
+  NO taker, rally                    n  121 ev   22  px 0.557  won 0.620  return   +9.3% [+2.9, +26.0]  halves +22.7% / -0.7%
+  NO rest filled, rally              n  112 ev   21  px 0.536  won 0.598  return  +11.7% [+5.5, +30.0]  halves +24.9% / +2.4%
+  NO taker, interview/TV             n   72 ev   13  px 0.537  won 0.639  return  +16.2% [-6.4, +34.2]  halves +10.9% / +19.5%
+  NO rest filled, interview/TV       n   70 ev   13  px 0.515  won 0.629  return  +22.0% [-2.0, +40.3]  halves +14.1% / +27.0%
+  NO taker, press conf/gaggle        n    1
+  NO rest filled, press conf/gaggle  n    0
+  NO taker, speech/address           n  129 ev   26  px 0.490  won 0.488  return   -2.6% [-16.2, +6.2]  halves -11.9% / +4.6%
+  NO rest filled, speech/address     n  124 ev   26  px 0.463  won 0.468  return   +1.0% [-15.5, +9.9]  halves -14.3% / +11.4%
+  NO taker, other                    n  157 ev   65  px 0.539  won 0.592  return   +7.3% [-4.0, +17.8]  halves +7.7% / +7.0%
+  NO rest filled, other              n  145 ev   65  px 0.503  won 0.559  return  +11.1% [-1.8, +22.8]  halves +11.1% / +11.1%
+  NO taker, 2025-Q3                  n    4
+  NO rest filled, 2025-Q3            n    4
+  NO taker, 2025-Q4                  n   50 ev   24  px 0.486  won 0.560  return  +12.3% [-6.6, +31.7]  halves +5.7% / +17.8%
+  NO rest filled, 2025-Q4            n   46 ev   23  px 0.443  won 0.522  return  +17.7% [-3.8, +40.8]  halves +9.4% / +24.4%
+  NO taker, 2026-Q1                  n   70 ev   28  px 0.514  won 0.586  return  +11.1% [-5.8, +29.6]  halves +5.5% / +15.9%
+  NO rest filled, 2026-Q1            n   62 ev   27  px 0.474  won 0.532  return  +12.2% [-7.8, +34.5]  halves +0.5% / +21.4%
+  NO taker, 2026-Q2                  n   67 ev   27  px 0.516  won 0.582  return  +10.5% [-8.1, +30.0]  halves +9.4% / +11.6%
+  NO rest filled, 2026-Q2            n   61 ev   27  px 0.479  won 0.541  return  +12.9% [-8.1, +34.1]  halves +5.9% / +21.5%
+  NO taker, 2026-Q3                  n   72 ev   25  px 0.549  won 0.556  return   -1.0% [-15.1, +14.4]  halves +9.6% / -10.6%
+  NO rest filled, 2026-Q3            n   68 ev   25  px 0.520  won 0.529  return   +1.9% [-13.2, +18.4]  halves +13.4% / -8.5%
+  NO taker, 2026-Q4                  n  217 ev   20  px 0.547  won 0.590  return   +5.8% [-1.3, +14.7]  halves +1.0% / +10.6%
+  NO rest filled, 2026-Q4            n  210 ev   20  px 0.526  won 0.581  return  +10.4% [+2.6, +20.0]  halves +3.1% / +17.5%
+  contracts traded at YES >= that ask after placement (per market): median 2716, p25 895, mean 6644; traded in the hour before: median 518
+
+=== trump_live  S-5min
+  NO taker, all                      n  506 ev  131  px 0.540  won 0.581  return   +5.3% [+0.3, +11.1]  halves +6.5% / +4.1%
+  NO resting bid, all (upper bound)  n  506 ev  131  px 0.517  won 0.581  return  +12.5% [+6.8, +19.0]  halves +14.3% / +10.7%
+  NO resting bid, filled through     n  475 ev  128  px 0.508  won 0.554  return   +9.0% [+3.7, +14.8]  halves +9.7% / +8.4%
+  share of resting NO bids filled through: 0.939
+  NO taker, NO price 0.02-0.45       n  214 ev   89  px 0.243  won 0.271  return   +6.1% [-10.8, +24.6]  halves +14.4% / -3.1%
+  NO rest filled, NO price 0.02-0.45 n  220 ev   89  px 0.228  won 0.264  return  +15.7% [-1.4, +34.2]  halves +22.7% / +8.1%
+  NO taker, NO price 0.45-0.80       n  155 ev   90  px 0.637  won 0.684  return   +4.9% [-5.2, +14.3]  halves +4.6% / +5.1%
+  NO rest filled, NO price 0.45-0.80 n  141 ev   80  px 0.643  won 0.695  return   +8.1% [-1.7, +17.6]  halves +5.6% / +10.5%
+  NO taker, NO price 0.80-0.99       n  131 ev   62  px 0.891  won 0.947  return   +5.5% [+2.0, +8.8]  halves +4.9% / +6.0%
+  NO rest filled, NO price 0.80-0.99 n  114 ev   54  px 0.882  won 0.939  return   +6.5% [+1.8, +10.2]  halves +5.7% / +7.2%
+  NO taker, KXPRESMENTION            n   12 ev    4  px 0.587  won 0.750  return  +24.9% [-23.1, +77.6]  halves +38.3% / +11.4%
+  NO rest filled, KXPRESMENTION      n   11 ev    4  px 0.563  won 0.727  return  +29.2% [-18.0, +91.0]  halves +41.3% / +19.0%
+  NO taker, KXTRUMPMENTION           n  348 ev   85  px 0.519  won 0.572  return   +7.9% [+1.6, +14.5]  halves +7.6% / +8.1%
+  NO rest filled, KXTRUMPMENTION     n  328 ev   82  px 0.487  won 0.546  return  +12.1% [+5.4, +19.8]  halves +11.7% / +12.4%
+  NO taker, KXTRUMPMENTIONB          n  146 ev   42  px 0.588  won 0.589  return   -1.8% [-11.2, +7.1]  halves -1.9% / -1.7%
+  NO rest filled, KXTRUMPMENTIONB    n  136 ev   42  px 0.555  won 0.559  return   +0.8% [-10.3, +9.8]  halves -1.7% / +2.9%
+  NO taker, rally                    n  129 ev   22  px 0.579  won 0.612  return   +4.0% [-1.5, +15.9]  halves +12.4% / -2.4%
+  NO rest filled, rally              n  123 ev   22  px 0.553  won 0.593  return   +7.2% [+1.5, +18.1]  halves +13.8% / +2.4%
+  NO taker, interview/TV             n   65 ev   13  px 0.562  won 0.631  return   +9.8% [-8.1, +22.3]  halves -0.4% / +18.4%
+  NO rest filled, interview/TV       n   60 ev   13  px 0.519  won 0.600  return  +15.6% [-5.9, +32.2]  halves +1.9% / +29.5%
+  NO taker, press conf/gaggle        n    5
+  NO rest filled, press conf/gaggle  n    5
+  NO taker, speech/address           n  137 ev   25  px 0.487  won 0.526  return   +5.3% [-10.9, +14.5]  halves -7.4% / +15.3%
+  NO rest filled, speech/address     n  131 ev   25  px 0.459  won 0.504  return   +9.8% [-7.1, +19.0]  halves -1.7% / +18.2%
+  NO taker, other                    n  170 ev   69  px 0.546  won 0.582  return   +4.2% [-6.3, +15.4]  halves -2.7% / +10.9%
+  NO rest filled, other              n  156 ev   66  px 0.510  won 0.545  return   +6.8% [-3.9, +17.6]  halves -2.6% / +15.4%
+  NO taker, 2025-Q3                  n    3
+  NO rest filled, 2025-Q3            n    2
+  NO taker, 2025-Q4                  n   54 ev   22  px 0.469  won 0.463  return   -3.8% [-23.0, +15.1]  halves +6.3% / -10.5%
+  NO rest filled, 2025-Q4            n   50 ev   21  px 0.414  won 0.420  return   +1.4% [-20.9, +24.5]  halves +17.9% / -10.0%
+  NO taker, 2026-Q1                  n   78 ev   30  px 0.541  won 0.577  return   +4.2% [-11.7, +20.0]  halves -3.5% / +11.3%
+  NO rest filled, 2026-Q1            n   71 ev   30  px 0.506  won 0.535  return   +5.7% [-12.1, +24.9]  halves -5.2% / +15.3%
+  NO taker, 2026-Q2                  n   77 ev   29  px 0.542  won 0.623  return  +12.6% [-1.6, +29.3]  halves +8.4% / +17.5%
+  NO rest filled, 2026-Q2            n   72 ev   28  px 0.511  won 0.597  return  +17.0% [+2.6, +33.4]  halves +11.4% / +24.9%
+  NO taker, 2026-Q3                  n   79 ev   28  px 0.565  won 0.570  return   -1.3% [-14.8, +12.1]  halves +6.1% / -7.5%
+  NO rest filled, 2026-Q3            n   74 ev   28  px 0.540  won 0.541  return   +0.1% [-14.0, +14.3]  halves +9.7% / -8.7%
+  NO taker, 2026-Q4                  n  215 ev   19  px 0.552  won 0.605  return   +7.4% [+1.0, +14.3]  halves -1.0% / +12.2%
+  NO rest filled, 2026-Q4            n  206 ev   19  px 0.522  won 0.587  return  +12.4% [+5.9, +20.0]  halves +3.9% / +17.5%
+  contracts traded at YES >= that ask after placement (per market): median 2063, p25 659, mean 5687; traded in the hour before: median 1079
+
+=== briefings  S-1h
+  NO taker, all                      n  130 ev   38  px 0.535  won 0.592  return   +8.5% [+0.3, +17.7]  halves +6.9% / +10.0%
+  NO resting bid, all (upper bound)  n  130 ev   38  px 0.516  won 0.592  return  +14.9% [+6.2, +24.9]  halves +14.0% / +15.8%
+  NO resting bid, filled through     n  117 ev   38  px 0.534  won 0.573  return   +7.3% [-0.2, +16.2]  halves +0.4% / +13.7%
+  share of resting NO bids filled through: 0.900
+  NO taker, NO price 0.02-0.45       n   56 ev   28  px 0.229  won 0.286  return  +19.1% [-20.5, +54.1]  halves -1.7% / +36.4%
+  NO rest filled, NO price 0.02-0.45 n   52 ev   25  px 0.233  won 0.250  return   +7.3% [-31.5, +39.9]  halves -31.2% / +42.6%
+  NO taker, NO price 0.45-0.80       n   41 ev   28  px 0.655  won 0.707  return   +5.5% [-10.4, +22.9]  halves +18.1% / -5.3%
+  NO rest filled, NO price 0.45-0.80 n   36 ev   24  px 0.670  won 0.694  return   +3.6% [-13.0, +24.3]  halves +6.7% / +0.4%
+  NO taker, NO price 0.80-0.99       n   33 ev   20  px 0.905  won 0.970  return   +6.5% [+0.7, +10.6]  halves +3.8% / +9.0%
+  NO rest filled, NO price 0.80-0.99 n   29 ev   17  px 0.903  won 1.000  return  +10.8% [+9.4, +12.1]  halves +11.9% / +9.7%
+  NO taker, KXFEDMENTION             n   53 ev   10  px 0.580  won 0.604  return   +2.4% [-8.4, +10.5]  halves -0.1% / +5.3%
+  NO rest filled, KXFEDMENTION       n   49 ev   10  px 0.589  won 0.612  return   +4.0% [-6.8, +12.7]  halves +3.6% / +4.4%
+  NO taker, KXLEAVITTSMFMENTION      n    7
+  NO rest filled, KXLEAVITTSMFMENTION n    7
+  NO taker, KXSECPRESSMENTION        n   70 ev   26  px 0.510  won 0.600  return  +15.0% [+1.8, +28.9]  halves +17.5% / +12.5%
+  NO rest filled, KXSECPRESSMENTION  n   61 ev   26  px 0.502  won 0.557  return  +10.9% [-1.4, +24.5]  halves +12.0% / +10.0%
+  NO taker, 2025-Q2                  n    1
+  NO rest filled, 2025-Q2            n    1
+  NO taker, 2025-Q3                  n    4
+  NO rest filled, 2025-Q3            n    4
+  NO taker, 2025-Q4                  n   27 ev   10  px 0.497  won 0.556  return   +8.9% [-21.4, +35.9]  halves -25.8% / +31.3%
+  NO rest filled, 2025-Q4            n   22 ev   10  px 0.496  won 0.500  return   +0.8% [-26.5, +27.8]  halves -32.1% / +23.3%
+  NO taker, 2026-Q1                  n   38 ev   13  px 0.512  won 0.553  return   +5.8% [-7.2, +20.9]  halves +11.1% / +0.6%
+  NO rest filled, 2026-Q1            n   32 ev   13  px 0.532  won 0.531  return   -0.2% [-11.2, +10.8]  halves +6.4% / -6.7%
+  NO taker, 2026-Q2                  n   19 ev    6  px 0.607  won 0.632  return   +1.9% [-7.5, +11.5]  halves -0.6% / +4.5%
+  NO rest filled, 2026-Q2            n   19 ev    6  px 0.591  won 0.632  return   +7.0% [-1.5, +15.7]  halves +4.2% / +9.9%
+  NO taker, 2026-Q3                  n   12 ev    4  px 0.618  won 0.833  return  +32.5% [+7.1, +63.8]  halves +63.8% / +11.3%
+  NO rest filled, 2026-Q3            n   11 ev    4  px 0.590  won 0.818  return  +38.7% [+9.6, +76.1]  halves +13.0% / +48.3%
+  NO taker, 2026-Q4                  n   29 ev    2  px 0.481  won 0.517  return   +5.3% [+3.7, +17.3]  halves +17.3% / +3.7%
+  NO rest filled, 2026-Q4            n   28 ev    2  px 0.469  won 0.500  return   +6.7% [+4.4, +22.7]  halves +22.7% / +4.4%
+  contracts traded at YES >= that ask after placement (per market): median 3042, p25 817, mean 7422; traded in the hour before: median 501
+
+=== briefings  S-5min
+  NO taker, all                      n  136 ev   40  px 0.547  won 0.610  return   +9.3% [+1.8, +18.5]  halves +11.7% / +6.9%
+  NO resting bid, all (upper bound)  n  136 ev   40  px 0.525  won 0.610  return  +16.1% [+8.1, +26.0]  halves +18.8% / +13.4%
+  NO resting bid, filled through     n  127 ev   40  px 0.535  won 0.598  return  +11.9% [+2.3, +23.6]  halves +17.2% / +7.1%
+  share of resting NO bids filled through: 0.934
+  NO taker, NO price 0.02-0.45       n   57 ev   30  px 0.230  won 0.263  return   +8.9% [-23.0, +43.8]  halves +3.0% / +14.6%
+  NO rest filled, NO price 0.02-0.45 n   54 ev   29  px 0.217  won 0.241  return  +10.8% [-26.5, +58.7]  halves +23.9% / -1.3%
+  NO taker, NO price 0.45-0.80       n   39 ev   28  px 0.656  won 0.744  return  +10.7% [-6.7, +32.4]  halves +23.9% / -2.1%
+  NO rest filled, NO price 0.45-0.80 n   41 ev   28  px 0.672  won 0.780  return  +16.1% [+1.5, +33.7]  halves +25.9% / +6.7%
+  NO taker, NO price 0.80-0.99       n   40 ev   23  px 0.892  won 0.975  return   +8.5% [+3.4, +12.2]  halves +5.9% / +10.8%
+  NO rest filled, NO price 0.80-0.99 n   32 ev   18  px 0.894  won 0.969  return   +8.4% [+2.0, +12.1]  halves +5.4% / +10.9%
+  NO taker, KXFEDMENTION             n   52 ev   10  px 0.593  won 0.596  return   -1.1% [-10.3, +9.8]  halves -0.1% / -2.3%
+  NO rest filled, KXFEDMENTION       n   48 ev   10  px 0.594  won 0.583  return   -1.9% [-11.7, +12.5]  halves +1.9% / -6.5%
+  NO taker, KXLEAVITTSMFMENTION      n   10 ev    3  px 0.395  won 0.500  return  +22.0% [-3.3, +47.8]  halves +70.0% / +2.7%
+  NO rest filled, KXLEAVITTSMFMENTION n   10 ev    3  px 0.368  won 0.500  return  +35.9% [+10.5, +60.4]  halves +88.7% / +14.5%
+  NO taker, KXSECPRESSMENTION        n   74 ev   27  px 0.535  won 0.635  return  +16.2% [+5.3, +28.9]  halves +20.7% / +12.1%
+  NO rest filled, KXSECPRESSMENTION  n   69 ev   27  px 0.517  won 0.623  return  +20.5% [+7.2, +36.2]  halves +29.7% / +12.8%
+  NO taker, 2025-Q2                  n    1
+  NO rest filled, 2025-Q2            n    1
+  NO taker, 2025-Q3                  n    5
+  NO rest filled, 2025-Q3            n    5
+  NO taker, 2025-Q4                  n   27 ev   10  px 0.503  won 0.593  return  +15.0% [-16.3, +42.5]  halves -2.2% / +24.9%
+  NO rest filled, 2025-Q4            n   25 ev   10  px 0.457  won 0.560  return  +22.5% [-13.6, +58.7]  halves -2.7% / +36.6%
+  NO taker, 2026-Q1                  n   44 ev   15  px 0.538  won 0.591  return   +7.9% [-2.3, +18.1]  halves +5.6% / +10.2%
+  NO rest filled, 2026-Q1            n   41 ev   15  px 0.547  won 0.610  return  +11.4% [+0.1, +22.4]  halves +6.9% / +16.0%
+  NO taker, 2026-Q2                  n   19 ev    6  px 0.597  won 0.632  return   +3.6% [-5.8, +13.8]  halves +0.7% / +6.7%
+  NO rest filled, 2026-Q2            n   18 ev    6  px 0.586  won 0.611  return   +4.4% [-12.0, +18.3]  halves -6.0% / +14.9%
+  NO taker, 2026-Q3                  n   12 ev    4  px 0.614  won 0.833  return  +33.3% [+7.4, +66.2]  halves +66.2% / +11.3%
+  NO rest filled, 2026-Q3            n   11 ev    4  px 0.584  won 0.818  return  +40.2% [+10.5, +78.6]  halves +17.6% / +48.3%
+  NO taker, 2026-Q4                  n   28 ev    2  px 0.501  won 0.500  return   -2.3% [-5.0, +18.0]  halves +18.0% / -5.0%
+  NO rest filled, 2026-Q4            n   26 ev    2  px 0.493  won 0.462  return   -6.5% [-11.1, +26.6]  halves +26.6% / -11.1%
+  contracts traded at YES >= that ask after placement (per market): median 2466, p25 560, mean 6243; traded in the hour before: median 1201
+

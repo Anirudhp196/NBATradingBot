@@ -1,0 +1,19 @@
+Minutes from the scheduled start to the first sampled word said (events with one)
+  group          events  before S   median   p25    p75
+  briefings         28       0%     27.3   20.0   38.5
+  earnings          88       5%      9.0    5.0   16.8
+  entertainment     24       4%     30.5    3.0   78.9
+  politicians       61       7%     22.0   12.0   38.5
+  sports            75       3%     55.0   24.0  103.0
+  trump_live       101       5%     38.0   14.5   65.5
+  tv_news           50       6%     10.0    1.8   29.2
+
+Contracts traded per market (median / mean) in windows around the scheduled start S
+  group          markets         S-24h..S-1h             S-1h..S             S..S+1h          S+1h..S+3h
+  briefings         148      1647 /    3373      1477 /    2467      4413 /    9147       479 /    5540
+  earnings          857       490 /    1162       132 /     429       270 /     982        63 /     932
+  entertainment     125       822 /    1889       360 /     878      1404 /    5526      1871 /    7566
+  politicians       471       334 /     859       173 /     556       669 /    3650       254 /    2737
+  sports            314       800 /    2299       265 /    1245       696 /    2467      1730 /    5623
+  trump_live        680      1682 /    3628      1052 /    2594      3090 /    7158      2131 /    7575
+  tv_news           465       925 /    1442       461 /     875      1341 /    2922         0 /    2063

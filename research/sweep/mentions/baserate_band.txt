@@ -1,0 +1,33 @@
+=== S-1h
+  NO 0.02-0.45, base < bid-0.10      n  298 ev  163  px 0.215  won 0.285  return  +26.4% [+7.2, +46.4]  halves +24.7% / +28.2%
+  NO 0.02-0.45, the rest             n  310 ev  177  px 0.245  won 0.261  return   +1.9% [-13.4, +16.2]  halves +2.6% / +1.1%
+  NO 0.45-0.80, base < bid-0.10      n   81 ev   71  px 0.593  won 0.630  return   +3.4% [-9.9, +17.5]  halves +5.7% / +0.9%
+  NO 0.45-0.80, the rest             n  320 ev  217  px 0.650  won 0.656  return   -1.4% [-8.3, +5.1]  halves -1.9% / -0.9%
+  NO 0.80-0.99, base < bid-0.10      n   25 ev   25  px 0.847  won 0.880  return   +2.8% [-11.3, +13.3]  halves -2.8% / +7.9%
+  NO 0.80-0.99, the rest             n  294 ev  160  px 0.894  won 0.935  return   +3.8% [+0.8, +6.4]  halves +8.9% / -1.0%
+  NO 0.02-0.99, base < bid-0.10      n  404 ev  206  px 0.330  won 0.391  return  +14.5% [+2.8, +26.5]  halves +12.2% / +16.9%
+  NO 0.02-0.99, the rest             n  924 ev  337  px 0.592  won 0.613  return   +1.6% [-2.1, +5.3]  halves +3.6% / -0.5%
+=== S-5min
+  NO 0.02-0.45, base < bid-0.10      n  274 ev  160  px 0.218  won 0.277  return  +21.1% [+4.0, +40.8]  halves +26.7% / +15.6%
+  NO 0.02-0.45, the rest             n  295 ev  180  px 0.243  won 0.244  return   -4.2% [-21.5, +13.2]  halves -4.8% / -3.4%
+  NO 0.45-0.80, base < bid-0.10      n   69 ev   60  px 0.599  won 0.681  return  +10.7% [-2.7, +24.8]  halves +16.2% / +5.5%
+  NO 0.45-0.80, the rest             n  295 ev  207  px 0.645  won 0.637  return   -3.5% [-10.6, +3.8]  halves -3.9% / -3.0%
+  NO 0.80-0.99, base < bid-0.10      n   18 ev   17  px 0.858  won 0.778  return  -10.3% [-31.1, +8.4]  halves -10.2% / -10.3%
+  NO 0.80-0.99, the rest             n  306 ev  171  px 0.891  won 0.925  return   +3.0% [-0.2, +5.8]  halves +6.6% / -0.3%
+  NO 0.02-0.99, base < bid-0.10      n  361 ev  200  px 0.323  won 0.380  return  +13.4% [+2.1, +24.7]  halves +20.4% / +6.3%
+  NO 0.02-0.99, the rest             n  896 ev  358  px 0.597  won 0.606  return   -0.3% [-4.4, +4.0]  halves +0.9% / -1.5%
+
+=== S-1h, NO 0.02-0.45 with base < bid-0.10, by group; and by how far below
+  briefings                          n   17 ev   11  px 0.161  won 0.176  return   +4.2% [-67.5, +119.6]  halves +76.7% / -42.8%
+  earnings                           n   17 ev   14  px 0.189  won 0.412  return +106.8% [-1.8, +220.8]  halves +264.5% / -42.5%
+  entertainment                      n    8
+  politicians                        n   44 ev   21  px 0.230  won 0.341  return  +41.1% [-28.9, +113.9]  halves -0.7% / +78.7%
+  sports                             n   27 ev   22  px 0.188  won 0.296  return  +50.1% [-27.1, +129.3]  halves +97.1% / +7.5%
+  trump_live                         n  131 ev   61  px 0.219  won 0.290  return  +26.2% [+2.1, +51.7]  halves +52.1% / -4.9%
+  tv_news                            n   54 ev   28  px 0.231  won 0.259  return   +7.0% [-39.9, +49.9]  halves +40.8% / -33.1%
+  bid - base 0.10-0.25               n  125 ev   89  px 0.242  won 0.312  return  +23.0% [-7.8, +53.6]  halves +27.0% / +19.1%
+  bid - base 0.25-0.40               n  102 ev   77  px 0.211  won 0.294  return  +32.6% [+0.8, +63.3]  halves +37.2% / +27.6%
+  bid - base 0.40-1.00               n   71 ev   56  px 0.172  won 0.225  return  +24.2% [-19.0, +68.8]  halves -0.2% / +45.4%
+  3-6 earlier listings               n   48 ev   43  px 0.217  won 0.417  return  +82.6% [+34.7, +131.2]  halves +77.3% / +89.5%
+  6-15 earlier listings              n   52 ev   40  px 0.206  won 0.192  return  -11.1% [-46.7, +27.4]  halves +10.4% / -31.2%
+  15-1000 earlier listings           n  198 ev  111  px 0.216  won 0.278  return  +22.2% [-4.8, +47.2]  halves +17.4% / +26.8%

@@ -1,0 +1,68 @@
+40594 markets, 67225 market-periods, 212 programs
+types: [('liquidityProgram', 67225)]
+status: [('active', 67215), ('closed', 10)]
+active programs: 212, pools summed once per program $36,469 by period {'day_of': 1116, 'live': 25732, 'daily_event': 9090.100000000002, 'daily': 406, 'early': 125}
+(summing the pool on every market instead, an overcount: $25,909,661)
+  FOOTBALL       live          17162 markets  $22,808,250  $1329.00/market  20 programs
+  BASKETBALL     live           3335 markets  $  964,500  $ 289.21/market  10 programs
+  FOOTBALL       day_of        16950 markets  $  943,026  $  55.64/market  16 programs
+  SOCCER         live           1709 markets  $  295,350  $ 172.82/market  7 programs
+  HOCKEY         live           1638 markets  $  119,736  $  73.10/market  5 programs
+  USPRES         daily_event     397 markets  $   97,390  $ 245.31/market  9 programs
+  SOCCER         day_of         1681 markets  $   91,002  $  54.14/market  6 programs
+  AWD            daily_event    2113 markets  $   67,080  $  31.75/market  9 programs
+  BASKETBALL     daily_event    1741 markets  $   61,877  $  35.54/market  4 programs
+  TENNIS         daily_event     336 markets  $   47,040  $ 140.00/market  1 programs
+  ICEHOCKEY      daily_event     790 markets  $   44,240  $  56.00/market  1 programs
+  BTC            daily_event     304 markets  $   39,341  $ 129.41/market  7 programs
+  FOOTBALL       daily_event    3932 markets  $   33,412  $   8.50/market  5 programs
+  USFEDGOV       daily_event     101 markets  $   27,490  $ 272.18/market  11 programs
+  HOCKEY         day_of         1638 markets  $   25,704  $  15.69/market  5 programs
+  BASKETBALL     day_of         3044 markets  $   24,942  $   8.19/market  8 programs
+  AI             daily_event     570 markets  $   19,525  $  34.25/market  9 programs
+                 live             97 markets  $   19,067  $ 196.57/market  11 programs
+  EARNINGS       daily_event     168 markets  $   16,800  $ 100.00/market  1 programs
+  WEATHER        live             90 markets  $   16,650  $ 185.00/market  1 programs
+  COIN           daily            41 markets  $   16,400  $ 400.00/market  1 programs
+  TABLETENIS     live           1899 markets  $   11,698  $   6.16/market  3 programs
+  COMMODITY      daily_event     315 markets  $    9,170  $  29.11/market  5 programs
+  MOVIES         daily_event     156 markets  $    7,595  $  48.69/market  4 programs
+  TENNIS         live            246 markets  $    7,500  $  30.49/market  2 programs
+  ETH            daily_event     188 markets  $    6,931  $  36.87/market  7 programs
+  SOCCER         daily          1126 markets  $    6,756  $   6.00/market  1 programs
+  FRAPOL         daily_event      11 markets  $    6,600  $ 600.00/market  1 programs
+  MONETARY       daily_event     177 markets  $    6,500  $  36.72/market  4 programs
+  SOL            daily_event      88 markets  $    6,281  $  71.38/market  7 programs
+  TABLETENIS     day_of         1929 markets  $    5,788  $   3.00/market  2 programs
+  MUSIC          daily_event     296 markets  $    5,410  $  18.28/market  5 programs
+  ISRPOL         daily_event      27 markets  $    5,400  $ 200.00/market  1 programs
+  EXECUTIVE      daily_event      50 markets  $    4,380  $  87.60/market  7 programs
+  SOCCER         daily_event      90 markets  $    4,045  $  44.94/market  2 programs
+  BASEBALL       daily_event      43 markets  $    3,340  $  77.67/market  3 programs
+  COMBAT         daily_event     157 markets  $    3,140  $  20.00/market  1 programs
+  EFOOTBALL      live            600 markets  $    3,000  $   5.00/market  1 programs
+  XRP            daily_event      54 markets  $    2,759  $  51.09/market  7 programs
+  HOUSING        daily_event      45 markets  $    2,700  $  60.00/market  1 programs
+  USCONGRESS     daily_event      59 markets  $    2,210  $  37.46/market  5 programs
+  GOODS          daily_event     175 markets  $    2,142  $  12.24/market  17 programs
+  INFLATION      daily_event      55 markets  $    2,005  $  36.45/market  5 programs
+  TENNIS         day_of          246 markets  $    1,524  $   6.20/market  2 programs
+  WEATHER        daily_event      23 markets  $    1,380  $  60.00/market  1 programs
+
+NBA programs:
+  nba_regular_player_props_live_20261125         1277 mkts  $ 638,500  $500.00/mkt  [(400, 0.35, None)] ['active']
+  nba_regular_period_totals_live_20261205         264 mkts  $  67,320  $255.00/mkt  [(2700, 0.3, None)] ['active']
+  nba_regular_period_spreads_live_20261205        252 mkts  $  64,260  $255.00/mkt  [(2025, 0.3, None)] ['active']
+  nba_regular_game_props_live_20261205            436 mkts  $  54,500  $125.00/mkt  [(450, 0.35, None)] ['active']
+  nba_regular_team_totals_live_20261205           210 mkts  $  53,550  $255.00/mkt  [(1350, 0.3, None)] ['active']
+  nba_regular_totals_live_20261205                 88 mkts  $  44,880  $510.00/mkt  [(6750, 0.3, None)] ['active']
+  nba_regular_spreads_live_20261205               100 mkts  $  38,500  $385.00/mkt  [(10100, 0.3, None)] ['active']
+  nba_winner_futures_20261205                     459 mkts  $  27,540  $ 60.00/mkt  [(10000, 0.9, None)] ['active']
+  nba_regular_player_props_day_of_20261205       1277 mkts  $  15,324  $ 12.00/mkt  [(75, 0.3, None)] ['active']
+  nba_other_futures_20261110                      872 mkts  $   3,488  $  4.00/mkt  [(3800, 0.9, None)] ['active']
+  nba_regular_game_props_day_of_20261125          436 mkts  $   2,616  $  6.00/mkt  [(225, 0.3, None)] ['active']
+  nba_regular_moneyline_live_20261205              81 mkts  $   2,430  $ 30.00/mkt  [(90000, 0.3, None)] ['active']
+  nba_regular_period_totals_day_of_20261205       264 mkts  $   1,848  $  7.00/mkt  [(700, 0.25, None)] ['active']
+  nba_regular_period_spreads_day_of_20261205      252 mkts  $   1,512  $  6.00/mkt  [(475, 0.25, None)] ['active']
+  nba_regular_totals_day_of_20261125               88 mkts  $   1,320  $ 15.00/mkt  [(9350, 0.25, None)] ['active']
+  nba_regular_spreads_day_of_20261205             100 mkts  $     300  $  3.00/mkt  [(3500, 0.25, None)] ['active']

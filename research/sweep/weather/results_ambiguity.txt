@@ -1,0 +1,18 @@
+Part 2c (exploratory): can the free feeds alone settle the whole-degC ambiguity that the hindsight archive settles?
+
+  k=any  buy L: n= 620 days=111 won   50% cost 0.51 ROI   -1.9% [-10.4, +5.9] | Sep-Oct n= 384 days= 60 won   48% cost 0.49 ROI   -1.2% [-11.2, +9.7] | Nov-Dec n= 236 days= 51 won   54% cost 0.55 ROI   -3.0% [-14.7, +10.5]
+  k=any  buy U: n= 687 days=111 won   44% cost 0.48 ROI   -9.2% [-16.8, -1.1] | Sep-Oct n= 419 days= 60 won   45% cost 0.49 ROI   -8.6% [-17.3, -0.4] | Nov-Dec n= 268 days= 51 won   42% cost 0.47 ROI  -10.2% [-24.7, +2.5]
+  k=1    buy L: n=  98 days= 60 won   56% cost 0.57 ROI   -1.3% [-11.0, +10.6] | Sep-Oct n=  70 days= 41 won   53% cost 0.52 ROI   +0.8% [-13.6, +15.8] | Nov-Dec n=  28 days= 19 won   64% cost 0.68 ROI   -5.2% [-19.4, +8.7]
+  k=1    buy U: n= 122 days= 69 won   30% cost 0.35 ROI  -14.9% [-28.0, -0.7] | Sep-Oct n=  82 days= 44 won   33% cost 0.40 ROI  -17.1% [-31.3, -1.2] | Nov-Dec n=  40 days= 25 won   22% cost 0.24 ROI   -7.5% [-42.3, +16.1]
+  k=2    buy L: n=  62 days= 40 won   66% cost 0.64 ROI   +3.0% [-8.1, +15.2] | Sep-Oct n=  47 days= 28 won   62% cost 0.59 ROI   +3.9% [-12.1, +22.1] | Nov-Dec n=  15 days= 12 won   80% cost 0.79 ROI   +1.1% [-13.4, +9.8]
+  k=2    buy U: n=  66 days= 42 won   26% cost 0.35 ROI  -25.9% [-47.0, -5.1] | Sep-Oct n=  48 days= 28 won   29% cost 0.39 ROI  -25.4% [-50.4, -0.2] | Nov-Dec n=  18 days= 14 won   17% cost 0.23 ROI  -28.2% [-74.5, +18.7]
+  k=3-4  buy L: n= 117 days= 67 won   61% cost 0.58 ROI   +5.1% [-6.0, +17.2] | Sep-Oct n=  72 days= 37 won   58% cost 0.56 ROI   +4.3% [-10.0, +17.6] | Nov-Dec n=  45 days= 30 won   64% cost 0.61 ROI   +6.4% [-9.0, +25.6]
+  k=3-4  buy U: n= 127 days= 69 won   34% cost 0.41 ROI  -17.5% [-33.6, -1.9] | Sep-Oct n=  79 days= 40 won   35% cost 0.42 ROI  -16.0% [-35.0, +3.9] | Nov-Dec n=  48 days= 29 won   31% cost 0.39 ROI  -20.0% [-48.5, +5.9]
+  k=5+   buy L: n= 343 days= 96 won   43% cost 0.46 ROI   -6.4% [-18.5, +5.4] | Sep-Oct n= 195 days= 51 won   40% cost 0.43 ROI   -6.3% [-24.3, +9.4] | Nov-Dec n= 148 days= 45 won   46% cost 0.49 ROI   -6.6% [-22.8, +12.8]
+  k=5+   buy U: n= 372 days= 99 won   55% cost 0.57 ROI   -4.3% [-14.1, +4.2] | Sep-Oct n= 210 days= 53 won   56% cost 0.57 ROI   -1.7% [-12.5, +10.6] | Nov-Dec n= 162 days= 46 won   52% cost 0.57 ROI   -7.7% [-22.9, +5.1]
+
+Where the hindsight archive put the running max, by k:
+  k=1    n=  97 archive in L bracket 84%, archive in U bracket 16%, other 0%
+  k=2    n=  56 archive in L bracket 89%, archive in U bracket 11%, other 0%
+  k=3-4  n=  97 archive in L bracket 66%, archive in U bracket 34%, other 0%
+  k=5+   n= 280 archive in L bracket 39%, archive in U bracket 61%, other 0%

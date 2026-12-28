@@ -1,0 +1,19 @@
+KXRT: 1015 settled markets with programs; sampling 150
+  25 markets, 484 posted bids
+  50 markets, 922 posted bids
+  75 markets, 1332 posted bids
+  100 markets, 1888 posted bids
+  125 markets, 2526 posted bids
+  150 markets, 3140 posted bids
+== KXRT: 3140 posted one-contract bids, 142 markets, 65 events
+  fill = trade at or through the bid: filled 48%; filled bids returned +2.7% at settlement; fills made +0.61c per posted contract [90%: -0.48, +1.40]
+      reward x D per posted contract G = 21.90 $-contracts; break-even weighted size D* = inf contracts [90%: 4,086, 25,231,665,625] (reward beats fills only if the side's D is below this)
+  fill = trade through the bid: filled 22%; filled bids returned -11.9% at settlement; fills made -1.20c per posted contract [90%: -1.65, -0.82]
+      reward x D per posted contract G = 29.70 $-contracts; break-even weighted size D* = 2,472 contracts [90%: 1,504, 3,794] (reward beats fills only if the side's D is below this)
+  if every bid had filled: +1.8% (the usual upper bound); avg price 0.491
+    price 0.00-0.10: n  649, filled (through)  14%, fills +0.38c/posted, D* inf
+    price 0.10-0.35: n  635, filled (through)  28%, fills -0.25c/posted, D* 11,101
+    price 0.35-0.65: n  600, filled (through)  36%, fills -1.73c/posted, D* 1,437
+    price 0.65-0.90: n  629, filled (through)  22%, fills -3.74c/posted, D* 734
+    price 0.90-1.00: n  627, filled (through)  10%, fills -0.74c/posted, D* 4,526
+  today's books (40 markets sampled): both sides at target in 31; weighted size D median 18,922 (min 466, max 323,090)

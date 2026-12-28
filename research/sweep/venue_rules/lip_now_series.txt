@@ -1,0 +1,43 @@
+400 active programs in 3 series; sampling 98
+
+98 books read; both sides at target size (snapshot counts): 53 (54%)
+  one side only: 45; neither: 0
+  better side, reward per $ of collateral per day for a $10 order at the reference price:
+    median 6.68%  p25 1.95%  p75 19.04%  p90 27.31%
+    YES side: median 5.34%/day, ref price median 0.13
+    NO side: median 1.94%/day, ref price median 0.66
+  by the reference price of the side (both sides counted separately):
+    ref 0.00-0.05: n   25  median  12.13%/day  p90  53.08%
+    ref 0.05-0.15: n    7  median   6.22%/day  p90  34.24%
+    ref 0.15-0.35: n   11  median   6.21%/day  p90  22.40%
+    ref 0.35-0.65: n   28  median   3.16%/day  p90   8.41%
+    ref 0.65-0.85: n   12  median   1.48%/day  p90  10.00%
+    ref 0.85-0.96: n   14  median   2.89%/day  p90   7.80%
+    ref 0.96-1.00: n    9  median   0.30%/day  p90   1.95%
+  weighted qualifying size D on the thinner side: median 1,851 contracts (target sizes [(1000.0, 98)])
+  highest-rate markets (better side), with reward per day and the side's reference price:
+    KXHORMUZWEEKLY-26DEC27-T27               R $ 100.0/day  YES ref 0.030  D     1,816   77.54%/day  vol 10,246
+    KXHORMUZWEEKLY-26DEC27-T30               R $ 100.0/day  YES ref 0.010  D     5,500   76.93%/day  vol 23,531
+    KXHORMUZWEEKLY-26DEC27-T25               R $ 100.0/day  YES ref 0.040  D     2,105   53.08%/day  vol 9,231
+    KXHORMUZWEEKLY-26DEC27-T22               R $ 100.0/day  YES ref 0.130  D     1,046   34.24%/day  vol 10,309
+    KXHORMUZWEEKLY-26DEC27-T21               R $ 100.0/day  YES ref 0.180  D       897   29.16%/day  vol 25,397
+    KXHORMUZWEEKLY-26DEC27-T14               R $ 100.0/day  NO ref 0.140  D     1,236   27.31%/day  vol 9,495
+    KXRT-ART-91                              R $ 100.0/day  YES ref 0.010  D    18,922   25.10%/day  vol 16,623
+    KXRT-WER-77                              R $ 100.0/day  NO ref 0.030  D     6,497   24.40%/day  vol 142,542
+    KXRT-WER-80                              R $ 100.0/day  YES ref 0.440  D       466   23.26%/day  vol 277,746
+    KXRT-ANG-25                              R $ 100.0/day  YES ref 0.270  D       790   22.40%/day  vol 11,464
+    KXYTVIEWSW-TAY26DEC27-15.6M              R $  12.9/day  YES ref 0.010  D     2,100   20.89%/day  vol 0
+    KXYTVIEWSW-MOR26DEC27-6.75M              R $  12.9/day  YES ref 0.010  D     2,310   19.56%/day  vol 1,600
+    KXYTVIEWSW-TAY26DEC27-15.2M              R $  12.9/day  YES ref 0.010  D     2,368   19.22%/day  vol 4
+    KXYTVIEWSW-TAY26DEC27-15.3M              R $  12.9/day  YES ref 0.010  D     2,400   19.04%/day  vol 0
+    KXRT-PEN-65                              R $ 100.0/day  YES ref 0.020  D    12,734   18.89%/day  vol 34,309
+    KXYTVIEWSW-TAY26DEC27-14.4M              R $  12.9/day  YES ref 0.010  D     2,600   17.98%/day  vol 0
+    KXYTVIEWSW-TAT26DEC27-3.9M               R $  12.9/day  YES ref 0.010  D     2,735   17.33%/day  vol 0
+    KXHORMUZWEEKLY-26DEC27-T23               R $ 100.0/day  YES ref 0.110  D     2,903   15.18%/day  vol 6,124
+    KXRT-BEE-70                              R $ 100.0/day  YES ref 0.350  D       956   14.51%/day  vol 32,595
+    KXHORMUZWEEKLY-26DEC27-T15               R $ 100.0/day  NO ref 0.200  D     1,685   14.41%/day  vol 20,913
+    KXYTVIEWSW-YE26DEC27-5.5M                R $  12.9/day  YES ref 0.010  D     4,337   12.13%/day  vol 486
+    KXRT-ART-87                              R $ 100.0/day  YES ref 0.500  D     1,170    8.41%/day  vol 53,385
+    KXHORMUZWEEKLY-26DEC27-T18               R $ 100.0/day  YES ref 0.420  D     1,429    8.19%/day  vol 21,924
+    KXRT-SLAY-80                             R $ 100.0/day  NO ref 0.250  D     2,445    8.05%/day  vol 2,957
+    KXHORMUZWEEKLY-26DEC27-T13               R $ 100.0/day  YES ref 0.870  D       726    7.80%/day  vol 14,069

@@ -1,0 +1,56 @@
+2026-12-25 18:19 EST 50 open mention markets sampled from 10 series
+series  group  word  yes_bid yes_ask  size@YESask  size@NOask  YES-ask$3c  NO-ask$3c  vol  vol24h
+KXSECPRESSMENTION      briefings     Iran / Iranian         0.73 0.78         9      200  $      60 $     121       1972        0
+KXSECPRESSMENTION      briefings     China / Chinese        0.66 0.73         3       22  $     160 $      78       2298        0
+KXSECPRESSMENTION      briefings     Crypto / Bitcoin       0.03 0.07        24       17  $      82 $     506       1930        0
+KXSECPRESSMENTION      briefings     Oil / Gas / Gasoline   0.6 0.64         6      200  $      52 $      80       2820        0
+KXSECPRESSMENTION      briefings     Fraud                  0.27 0.37        19       30  $      83 $     170        578        0
+KXEARNINGSMENTIONNVDA  earnings      Export Control (2+ tim 0.69 0.77         9      445  $      85 $     138        519       13
+KXEARNINGSMENTIONNVDA  earnings      Humanoid               0.65 0.69        22      100  $      85 $      35         12        0
+KXEARNINGSMENTIONNVDA  earnings      Elon / Musk            0.17 0.19        66      100  $      14 $      83        625        0
+KXEARNINGSMENTIONNVDA  earnings      Gaming                 0.23 0.29         6      100  $      52 $      77        363        0
+KXEARNINGSMENTIONNVDA  earnings      Trump                  0.24 0.3         6      100  $      42 $      76        388        0
+KXEARNINGSMENTIONTSLA  earnings      China                  0.78 0.87       231      100  $     289 $      22         10        0
+KXEARNINGSMENTIONTSLA  earnings      Waymo                  0.12 0.21        17      100  $      26 $      88         76        0
+KXEARNINGSMENTIONTSLA  earnings      Gigafactory            0.28 0.34        19      100  $      94 $      72        704        0
+KXEARNINGSMENTIONTSLA  earnings      Roadster               0.71 0.8         2      100  $     105 $      29        304        0
+KXEARNINGSMENTIONTSLA  earnings      Samsung                0.38 0.47       100        7  $      48 $      67         28        0
+KXEARNINGSMENTIONAAPL  earnings      Manufacturing          0.9 0.98        22       35  $    4126 $       3         22        0
+KXEARNINGSMENTIONAAPL  earnings      Creator Studio         0.29 0.32        27       35  $       9 $      25          0        0
+KXEARNINGSMENTIONAAPL  earnings      Broadcom               0.04 0.12        35       35  $       4 $     260        151        0
+KXEARNINGSMENTIONAAPL  earnings      Apple Pay              0.7 0.79        35       35  $      28 $      11          0        0
+KXEARNINGSMENTIONAAPL  earnings      iPad mini              0.51 0.59        35       35  $      21 $      17          0        0
+KXEARNINGSMENTIONAMZN  earnings      Sponsored Product      0.7 0.78         3      200  $     344 $      60         16        0
+KXEARNINGSMENTIONAMZN  earnings      OpenAI                 0.89 0.97        99      200  $    4915 $      22          0        0
+KXEARNINGSMENTIONAMZN  earnings      Alexa+ / Alexa Plus    0.56 0.66         2      100  $      64 $      44        123        4
+KXEARNINGSMENTIONAMZN  earnings      China                  0.08 0.16       352      200  $      90 $     184          0        0
+KXEARNINGSMENTIONAMZN  earnings      Gen AI / Generative AI 0.79 0.88       200      200  $     212 $      42          0        0
+KXEARNINGSMENTIONNFLX  earnings      YouTube                0.27 0.36        19      513  $      44 $     374        249        5
+KXEARNINGSMENTIONNFLX  earnings      Layoff / Laid Off / Jo 0.17 0.24         9      100  $      34 $      83        225        0
+KXEARNINGSMENTIONNFLX  earnings      Gaming                 0.55 0.64        19      104  $      77 $      47       1376       23
+KXEARNINGSMENTIONNFLX  earnings      TikTok / Short Form    0.61 0.64         2      100  $      53 $      39        201        1
+KXEARNINGSMENTIONNFLX  earnings      TF1                    0.57 0.65         3      100  $      87 $      43        249        0
+KXEARNINGSMENTIONCOST  earnings      Digitally Enabled (2+  0.46 0.55        15       15  $       8 $       8          4        0
+KXEARNINGSMENTIONCOST  earnings      Uber / DoorDash        0.75 0.84        15       15  $      13 $       4          0        0
+KXEARNINGSMENTIONCOST  earnings      Iran / Middle East     0.33 0.42        15       15  $       6 $      10          0        0
+KXEARNINGSMENTIONCOST  earnings      Valuation              0.13 0.21        15       15  $       3 $      13          0        0
+KXEARNINGSMENTIONCOST  earnings      Kirkland               0.93 0.99       126       15  $     125 $       1          1        0
+KXEARNINGSMENTIONMCD   earnings      DoorDash               0.05 0.15       100      100  $      18 $     117          2        0
+KXEARNINGSMENTIONMCD   earnings      Loyalty                0.85 0.94       100       20  $     170 $      19        472        0
+KXEARNINGSMENTIONMCD   earnings      Happy Meal             0.75 0.84       100      100  $     326 $      25         15        0
+KXEARNINGSMENTIONMCD   earnings      Competition            0.4 0.5       100      100  $      50 $      60          0        0
+KXEARNINGSMENTIONMCD   earnings      Dragonberry            0.2 0.3       100      100  $      30 $      80         12        0
+KXEARNINGSMENTIONPLTR  earnings      Sovereign AI           0.88 0.97       100       83  $    1647 $      10          0        0
+KXEARNINGSMENTIONPLTR  earnings      International          0.92 0.99       126       79  $     125 $       6          1        0
+KXEARNINGSMENTIONPLTR  earnings      Thinking Machines      0.4 0.49       100      100  $      51 $      60         43        0
+KXEARNINGSMENTIONPLTR  earnings      USDA                   0.05 0.13        84       22  $      11 $    1350          0        0
+KXEARNINGSMENTIONPLTR  earnings      TITAN                  0.68 0.69       138      100  $      95 $      32          0        0
+KXEARNINGSMENTIONWMT   earnings      Agentic Commerce       0.77 0.86       100      100  $     123 $      23         22        0
+KXEARNINGSMENTIONWMT   earnings      Symbotic               0.01 0.09       100      572  $       9 $     566          0        0
+KXEARNINGSMENTIONWMT   earnings      Sparky                 0.93 0.98        85       99  $    1071 $       7         13        0
+KXEARNINGSMENTIONWMT   earnings      Drone                  0.14 0.23       100      100  $      23 $      86          0        0
+KXEARNINGSMENTIONWMT   earnings      Rollback / Roll Back   0.93 0.99       151       99  $     149 $       7          0        0
+
+two-sided books: 50 of 50
+  briefings     n   5  median spread 0.050  median contracts at NO ask 30  median $ within 3c of NO ask 121  median $ within 3c of YES ask 82  median lifetime volume 1972
+  earnings      n  45  median spread 0.080  median contracts at NO ask 100  median $ within 3c of NO ask 42  median $ within 3c of YES ask 53  median lifetime volume 12
