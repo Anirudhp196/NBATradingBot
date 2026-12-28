@@ -190,6 +190,25 @@ class LoopTest(unittest.TestCase):
         self.assertTrue(all(a["dur"] > 0 for a in arbs))
 
 
+    def test_a_late_kalshi_feed_is_not_current(self):
+        d = tempfile.mkdtemp()
+        files = {n: os.path.join(d, f) for n, f in (("STOP", "STOP"), ("PIDFILE", "PID"), ("GAPS", "gaps.jsonl"),
+                                                     ("ARBS", "arbs.jsonl"), ("WINDOWS", "windows.json"))}
+        gem = {"sym": "GEMI-BTC15M-W-UP", "strike": 1.5, "source": "lukka"}
+        k = KFeed()
+        k.delay = lambda tk: 1.5                       # 1.5 s behind Kalshi's ts_ms (2026-12-28)
+        with mock.patch.multiple(G, DIR=d, **files), mock.patch.object(G, "gem_event", return_value=gem), \
+                mock.patch.dict(F.CFG, {"coins": {"btc": F.CFG["coins"]["btc"]}}), \
+                mock.patch.dict(G.C.CROSS_GEM, {"delays_s": (0, 0.1, 0.25)}):
+            G.run(max_seconds=0.8, out=lambda s: None, kal=FakeKalshi(close=time.time() + 600), feed=PFeed(),
+                  kfeed=k, gfeed=PFeed(0.70, 0.71))
+        rd = lambda p: [json.loads(x) for x in open(p)] if os.path.exists(p) else []
+        snaps = sum((rd(os.path.join(d, n)) for n in os.listdir(d) if n.startswith("snapshots_")), [])
+        self.assertTrue(snaps and all(s["cur"] == "pg" and s["k_lag"] == 1.5 for s in snaps))
+        self.assertTrue(all("k" not in g["pair"] for g in rd(files["GAPS"])))
+        self.assertTrue(all("k" not in a["up_on"] + a["down_on"] for a in rd(files["ARBS"])))
+
+
 class ReportTest(unittest.TestCase):
     def test_gap_whose_venue_has_no_mid_is_skipped(self):
         # a Gemini book with one side empty has no mid; the report crashed on it (2026-12-25 20:30 ET)

@@ -114,7 +114,7 @@ all from the starting balance (owner's choice), the last bet sized down to what 
 cost nothing; 3,000 orders and 30 fills at most as backstops; never resent). If you bet from the same Polymarket
 account yourself, record it with `python3 run.py crypto fast outside AMOUNT "note"`, or the test counts it as its own loss
 and stops. `CROSS_PROBE["coins"]` picks the coins for real orders (all four; XRP was off 14:20–14:33 ET 12-25). Each order is timed against Polymarket's price, filled or not (`crypto fast status`, the fast tab,
-`data/crypto_fast/live_timing.jsonl`); `crypto fast kill` stops it. No signal (paper or real) unless both books are current: both feeds heard from in the last 2 s and since any pause (the Mac asleep), and Kalshi's book changed in the last 2 s.
+`data/crypto_fast/live_timing.jsonl`); `crypto fast kill` stops it. No signal (paper or real) unless both books are current: both feeds heard from in the last 2 s and since any pause (the Mac asleep), Kalshi's book changed in the last 2 s, and neither feed is running more than 0.5 s behind its venue's own timestamps (since 2026-12-28: at busy moments our Kalshi book fell 1–4 s behind and showed "gaps" that were not there; the three-venue and sports-lines recorders use the same check).
 Without `--live` the fast recorder simulates that test instead (`bot/fastsim.py`, `config.CROSS_SIM`, since 2026-12-25
 16:32 ET; sends nothing): the same $0.20 order at every gap under the same rules (one filled a window across coins, a
 new gap tries again, one try every 2 s per coin). An order counts as filled only if Polymarket's feed showed enough

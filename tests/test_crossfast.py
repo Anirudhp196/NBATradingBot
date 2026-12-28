@@ -433,3 +433,76 @@ class CurrentBooksTest(unittest.TestCase):
         self.assertFalse(F.books_current(snap, Fresh(now - 0.5), ok, now, resumed=now - 0.2))  # not heard since waking
         self.assertTrue(F.books_current(snap, ok, ok, now, resumed=now - 0.2))
         self.assertFalse(F.books_current({"k_age": None}, ok, ok, now))
+
+
+class FeedDelayTest(unittest.TestCase):
+    """2026-12-28: a feed can run seconds behind its venue while its books still change, so each feed measures how
+    late it runs against the venue's own timestamps, and no rule acts on a book from a late feed."""
+    def pm(self, f, slug, tt, now):
+        f.handle(json.dumps({"marketData": {"marketSlug": slug, "transactTime": tt,
+                 "bids": [{"px": {"value": "0.40"}, "qty": "10"}], "offers": [{"px": {"value": "0.42"}, "qty": "10"}]}}),
+                 now=now)
+
+    def test_polymarket_delay_from_transact_time_on_changes_only(self):
+        f = F.PolymarketFeed(out=lambda s: None, connect=lambda: None)
+        t0 = F.iso_s("2026-12-28T15:00:00Z")
+        self.pm(f, "a", "2026-12-28T14:50:00.000000000Z", t0)          # first book after subscribing: not a change
+        self.pm(f, "a", "2026-12-28T14:50:00.000000000Z", t0 + 1)      # the same book again
+        self.assertIsNone(f.delay("a"))
+        self.pm(f, "a", "2026-12-28T15:00:00.950000000Z", t0 + 1.0)    # a change, arriving 0.05 s after its time
+        self.assertAlmostEqual(f.delay("a"), 0.05, places=3)
+        self.pm(f, "b", "2026-12-28T15:00:00.000000000Z", t0 + 1.1)
+        self.pm(f, "b", "2026-12-28T15:00:01.100000000Z", t0 + 3.1)    # b's change, 2 s late
+        self.assertAlmostEqual(f.delay("b"), 2.0, places=3)
+        self.assertAlmostEqual(f.delay("a"), 2.0, places=3)            # a late link delays every book on it
+        self.pm(f, "a", "2026-12-28T15:00:03.150000000Z", t0 + 3.2)    # the link on time again
+        self.assertAlmostEqual(f.delay("a"), 0.05, places=3)
+        self.assertAlmostEqual(f.delay("b"), 2.0, places=3)            # b's own latest change was late
+
+    def test_kalshi_delay_from_ts_ms(self):
+        f = F.KalshiFeed(out=lambda s: None, connect=lambda: None)
+        f.watch(["T1", "T2"])
+        t = 1_800_000_000.0
+        h = lambda d, now: f.handle(json.dumps(d), now=now)
+        h({"type": "subscribed", "msg": {"sid": 7}}, t)
+        for i, tk in enumerate(("T1", "T2")):
+            h({"type": "orderbook_snapshot", "sid": 7, "seq": i + 1, "msg": {"market_ticker": tk,
+               "yes_dollars_fp": [["0.50", "10"]], "no_dollars_fp": [["0.48", "10"]]}}, t)
+        self.assertIsNone(f.delay("T1"))                               # no change seen yet
+        delta = lambda seq, tk, ts: {"type": "orderbook_delta", "sid": 7, "seq": seq, "msg": {
+            "market_ticker": tk, "price_dollars": "0.51", "delta_fp": "5", "side": "yes", "ts_ms": int(ts * 1000)}}
+        h(delta(3, "T1", t + 1), t + 1.004)
+        self.assertAlmostEqual(f.delay("T1"), 0.004, places=3)
+        h(delta(4, "T2", t + 2), t + 5)                                # 3 s late
+        self.assertAlmostEqual(f.delay("T1"), 3.0, places=3)
+        self.assertAlmostEqual(f.delay("T2"), 3.0, places=3)
+
+    def test_books_current_refuses_a_late_feed(self):
+        class Late(Fresh):
+            def __init__(self, last_msg, d):
+                super().__init__(last_msg)
+                self.d = d
+
+            def delay(self, key):
+                return self.d
+        now, snap, behind = 1000.0, {"k_age": 0.05, "tk": "T", "slug": "s"}, {}
+        self.assertTrue(F.books_current(snap, Late(now, 0.05), Late(now, 0.01), now, behind=behind))
+        self.assertFalse(F.books_current(snap, Late(now, 0.05), Late(now, 1.2), now, behind=behind))
+        self.assertFalse(F.books_current(snap, Late(now, 3.0), Late(now, 0.01), now, behind=behind))
+        self.assertEqual(behind, {"kalshi": 1, "polymarket": 1})
+        self.assertTrue(F.books_current(snap, Late(now, None), Fresh(now), now))     # nothing measured yet
+
+
+class LateKFeed(FakeKFeed):
+    """Kalshi 10 pts above Polymarket, but its feed 1.5 s behind (the 2026-12-27 11:40 ET BTC case)."""
+    def delay(self, tk):
+        return 1.5
+
+
+class LateFeedLoopTest(unittest.TestCase):
+    run_loop = LoopTest.run_loop
+
+    def test_no_signal_from_a_late_feed(self):
+        rows, snaps, eps = self.run_loop(1.0, LateKFeed())
+        self.assertEqual((rows, eps), ([], []))
+        self.assertTrue(snaps and all(s["k_lag"] == 1.5 and s["pm_lag"] is None for s in snaps))   # still recorded

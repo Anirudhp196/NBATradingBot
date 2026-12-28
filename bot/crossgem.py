@@ -305,15 +305,24 @@ def _loop(max_seconds, out, kal, feed, kfeed, gfeed):
     out(f"crypto gem: {', '.join(c.upper() for c in coins)} on Kalshi, Polymarket and Gemini every {L['tick_s']} s, "
         f"reads only; touch {STOP} to stop")
 
+    behind, behind_since = {}, time.time()      # books refused because their feed ran late, by venue
+
     def books_now(win, now, resumed):
         out_b, cur = {}, {}
         k, p = kfeed.levels(win["tk"], now=now), feed.book(win["slug"], now)
         g = gfeed.book(win["gsym"], now) if win.get("gsym") else None
+        g_lags = getattr(gfeed, "lags", None)
         for v, fd, bk in (("k", kfeed, k), ("p", feed, p), ("g", gfeed, g)):
             last = getattr(fd, "last_msg", 0.0)
             ok = bk is not None and fd.connected and last >= resumed and now - last <= L["fresh_s"]
             if v == "k" and ok:
                 ok = now - bk[0] <= L["max_k_age_s"]
+            if ok:          # a feed running late shows old prices that still look current (2026-12-28)
+                d = (F.feed_delay(kfeed, win["tk"]) if v == "k" else F.feed_delay(feed, win["slug"]) if v == "p"
+                     else (g_lags[-1] if g_lags else None))
+                if d is not None and d > L["max_delay_s"]:
+                    ok = False
+                    behind[v] = behind.get(v, 0) + 1
             out_b[v] = bk
             cur[v] = ok
         return out_b, cur
@@ -329,6 +338,13 @@ def _loop(max_seconds, out, kal, feed, kfeed, gfeed):
     last_tick, resumed = time.time(), 0.0
     while not os.path.exists(STOP) and (t_end is None or time.time() < t_end):
         tick = time.time()
+        if tick - behind_since >= 600:
+            if behind:
+                names = {"k": "Kalshi", "p": "Polymarket", "g": "Gemini"}
+                out(f"{time.strftime('%H:%M:%S')} last 10 min: books refused because their feed ran over "
+                    f"{L['max_delay_s']} s behind: " + ", ".join(f"{names[v]} {n}" for v, n in sorted(behind.items())))
+                behind.clear()
+            behind_since = tick
         if tick - last_tick > L["stall_s"]:
             resumed = tick
             out(f"{time.strftime('%H:%M:%S')} loop paused {tick - last_tick:.1f} s (Mac asleep?)")
@@ -381,6 +397,7 @@ def _loop(max_seconds, out, kal, feed, kfeed, gfeed):
                         "age": {v: round(now - bk[v][0], 2) if bk[v] else None for v in VENUES},
                         **{v: bk[v][1] if bk[v] else None for v in VENUES},
                         "p_lag": round(p_lag, 3) if p_lag is not None else None,
+                        "k_lag": F.feed_delay(kfeed, win["tk"]),
                         "g_lag": gfeed.lags[-1] if getattr(gfeed, "lags", None) else None})
 
                 # gaps between each pair of mids

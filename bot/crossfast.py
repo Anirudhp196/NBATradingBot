@@ -103,6 +103,18 @@ def window(kal, coin, now):
 
 
 # ---------- Polymarket: the market-data WebSocket ----------
+def iso_s(s):
+    """Seconds since 1970 from an RFC 3339 time with any number of decimals (Polymarket's transactTime has 9)."""
+    if not s:
+        return None
+    try:
+        head, _, frac = str(s).rstrip("Z").partition(".")
+        t = dt.datetime.strptime(head, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc).timestamp()
+        return t + (float("0." + frac) if frac else 0.0)
+    except ValueError:
+        return None
+
+
 def _pm_connect():
     from .trade import auth
     from .ws import WebSocket
@@ -124,6 +136,10 @@ class PolymarketFeed(threading.Thread):
         super().__init__(daemon=True, name="polymarket-feed")
         self.books, self.connected, self.last_msg, self.halt = {}, False, 0.0, False
         self.ts = {}                    # slug -> transactTime of its latest book
+        # how late the feed runs (2026-12-28: a book can arrive seconds after Polymarket's transactTime and still look
+        # current): slug -> arrival minus transactTime of its latest change, and the same for the latest change of any
+        # book on this connection
+        self.delays, self.last_delay = {}, None
         self.out, self._connect = out, connect or _pm_connect
         self._want, self._lock = set(), threading.Lock()
         self._subs = {}                 # slug -> (request id, time subscribed)
@@ -139,6 +155,13 @@ class PolymarketFeed(threading.Thread):
             return None
         return self.books.get(slug)
 
+    def delay(self, slug):
+        """How far behind Polymarket this book may be, in s: the larger of the delay of its latest change and of the
+        latest change of any book on the connection (a late link delays them all); None before any change was seen.
+        The first book after subscribing is not a change (its transactTime can be minutes old on a quiet market)."""
+        ds = [d for d in (self.delays.get(slug), self.last_delay) if d is not None]
+        return max(ds) if ds else None
+
     def handle(self, text, now=None):
         now = time.time() if now is None else now
         self.last_msg = now
@@ -148,8 +171,13 @@ class PolymarketFeed(threading.Thread):
             return
         md = d.get("marketData")
         if md and md.get("marketSlug"):
-            self.books[md["marketSlug"]] = (now, X.pm_top(md, n=3))
-            self.ts[md["marketSlug"]] = md.get("transactTime")      # Polymarket's clock, for timing real orders
+            slug, tt = md["marketSlug"], md.get("transactTime")
+            changed = slug in self.books and tt and tt != self.ts.get(slug)
+            self.books[slug] = (now, X.pm_top(md, n=3))
+            self.ts[slug] = tt                                       # Polymarket's clock, for timing real orders
+            t = iso_s(tt) if changed else None
+            if t is not None:
+                self.delays[slug] = self.last_delay = round(now - t, 4)
         elif d.get("error"):
             self.out(f"{time.strftime('%H:%M:%S')} polymarket feed error: {str(d)[:200]}")
 
@@ -161,6 +189,7 @@ class PolymarketFeed(threading.Thread):
             if slug not in want:                              # window over
                 ws.send(json.dumps({"unsubscribe": {"requestId": self._subs.pop(slug)[0]}}))
                 self.books.pop(slug, None)
+                self.delays.pop(slug, None)
         for slug in want:
             sub = self._subs.get(slug)
             # Polymarket lists each window late and a subscription to an unlisted slug stays silent: ask again
@@ -204,6 +233,8 @@ class PolymarketFeed(threading.Thread):
             finally:
                 self.connected = False
                 self.books.clear()                            # a book from before a drop is not current
+                self.delays.clear()
+                self.last_delay = None
                 if ws:
                     ws.close()
             if not self.halt:
@@ -238,7 +269,9 @@ class KalshiFeed(threading.Thread):
         self.connected, self.last_msg, self.halt = False, 0.0, False
         self.out, self._connect = out, connect or _k_connect
         self._want, self._lock = set(), threading.Lock()
-        self._books = {}                # ticker -> {"yes": {price: size}, "no": {price: size}, "t": last change}
+        self._books = {}                # ticker -> {"yes": {price: size}, "no": {price: size}, "t": last change,
+                                        #            "d": arrival minus Kalshi's ts_ms of that change}
+        self.last_delay = None          # the same for the latest change of any market on this connection
         self._asked = {}                # ticker -> time its book was asked for
         self._sid, self._seq, self._n = None, None, 0
 
@@ -265,6 +298,16 @@ class KalshiFeed(threading.Thread):
                 return b["t"], None
             by, bn = max(b["yes"]), max(b["no"])
             return b["t"], {"bid": by, "bid_sz": round(b["yes"][by], 2), "ask": round(1 - bn, 4), "ask_sz": round(b["no"][bn], 2)}
+
+    def delay(self, ticker):
+        """How far behind Kalshi this book may be, in s: the larger of the delay of its latest change and of the latest
+        change of any market on the connection, each the arrival time minus the change's ts_ms; None before any change
+        was seen. At busy moments the feed can run seconds late (2026-12-28: our book sat 5-20 pts from the price
+        Kalshi was trading at for 1-4 s), and a late book still changes often enough to look current."""
+        with self._lock:
+            b = self._books.get(ticker)
+            ds = [d for d in ((b or {}).get("d"), self.last_delay) if d is not None]
+        return max(ds) if ds else None
 
     def levels(self, ticker, n=3, now=None):
         """(time of the last change, {bids, offers}) in YES space like Polymarket's book: the n best YES bids (highest
@@ -304,6 +347,8 @@ class KalshiFeed(threading.Thread):
                 else:
                     b[side].pop(p, None)
                 b["t"] = now
+                if m.get("ts_ms"):
+                    b["d"] = self.last_delay = round(now - float(m["ts_ms"]) / 1000, 4)
         elif kind == "orderbook_snapshot":
             lv = lambda key: {round(float(p), 4): float(q) for p, q in m.get(key) or [] if float(q) > 1e-6}
             yes, no, tk = lv("yes_dollars_fp"), lv("no_dollars_fp"), m.get("market_ticker")
@@ -359,7 +404,7 @@ class KalshiFeed(threading.Thread):
                 ws.settimeout(1)
                 with self._lock:
                     self._books.clear()
-                self._asked, self._sid, self._seq = {}, None, None
+                self._asked, self._sid, self._seq, self.last_delay = {}, None, None, None
                 self.connected, backoff = True, 1
                 self.last_msg = last_ping = last_sync = time.time()
                 self.out(f"{time.strftime('%H:%M:%S')} kalshi feed connected")
@@ -444,15 +489,29 @@ def _episode_end(ep, snap, why, now=None):
                 pm1=round(m[1], 4) if m else None, gap1=round(m[0] - m[1], 4) if m else None)
 
 
-def books_current(snap, feed, kfeed, now, resumed=0.0, cfg=None):
+def feed_delay(fd, key):
+    """fd.delay(key) for a feed that measures it (both feed classes here), else None."""
+    f = getattr(fd, "delay", None)
+    return f(key) if callable(f) else None
+
+
+def books_current(snap, feed, kfeed, now, resumed=0.0, cfg=None, behind=None):
     """Both books are fit to act on: each feed has spoken since the loop last resumed from a pause and within
-    fresh_s, and Kalshi's book of this market changed within max_k_age_s. A book alone can look current while its
-    link is dead (after the Mac sleeps, a socket can stay 'connected' with nothing arriving)."""
+    fresh_s, neither feed runs more than max_delay_s behind its venue's own timestamps (Kalshi's ts_ms, Polymarket's
+    transactTime), and Kalshi's book of this market changed within max_k_age_s. A book alone can look current while
+    its link is dead (after the Mac sleeps, a socket can stay 'connected' with nothing arriving) or while its feed
+    is delivering seconds late. `behind`, a dict, counts the refusals for a late feed by venue."""
     c = cfg or CFG
     fresh = c.get("fresh_s", 2.0)
     for f in (feed, kfeed):
         last = getattr(f, "last_msg", now)
         if last < resumed or now - last > fresh:
+            return False
+    for venue, f, key in (("kalshi", kfeed, snap.get("tk")), ("polymarket", feed, snap.get("slug"))):
+        d = feed_delay(f, key)
+        if d is not None and d > c.get("max_delay_s", 0.5):
+            if behind is not None:
+                behind[venue] = behind.get(venue, 0) + 1
             return False
     return snap.get("k_age") is not None and snap["k_age"] <= c.get("max_k_age_s", 2.0)
 
@@ -480,11 +539,18 @@ def _loop(max_seconds, out, kal, feed, kfeed, live=None):
             X._compress_old(day, DIR)
             last_day = day
         _append(os.path.join(DIR, f"snapshots_{day}.jsonl"),
-                {k: snap[k] for k in ("t", "coin", "tk", "close", "k_age", "pm_age", "k", "pm")})
+                {k: snap[k] for k in ("t", "coin", "tk", "close", "k_age", "pm_age", "k_lag", "pm_lag", "k", "pm")})
 
     last_tick, resumed = time.time(), 0.0
+    behind, behind_since = {}, time.time()                  # checks refused because a feed ran late, by venue
     while not os.path.exists(STOP) and (t_end is None or time.time() < t_end):
         tick = time.time()
+        if tick - behind_since >= 600:
+            if behind:
+                out(f"{time.strftime('%H:%M:%S')} last 10 min: {sum(behind.values())} checks skipped because a feed ran "
+                    f"over {CFG.get('max_delay_s', 0.5)} s behind its venue (" +
+                    ", ".join(f"{v} {n}" for v, n in sorted(behind.items())) + ")")
+            behind, behind_since = {}, tick
         if tick - last_tick > CFG.get("stall_s", 1.0):        # asleep or stalled: books from before may be dead
             resumed = tick
             out(f"{time.strftime('%H:%M:%S')} loop paused {tick - last_tick:.1f} s (Mac asleep?): no signals until "
@@ -516,8 +582,9 @@ def _loop(max_seconds, out, kal, feed, kfeed, live=None):
                     continue
                 (k_t, k), (p_t, pm) = kb, b
                 snap = dict(win, t=round(now, 2), k_age=round(now - k_t, 2), pm_age=round(now - p_t, 2), k=k, pm=pm,
+                            k_lag=feed_delay(kfeed, win["tk"]), pm_lag=feed_delay(feed, win["slug"]),
                             pm_ts=getattr(feed, "ts", {}).get(win["slug"]))      # not written to the snapshot files
-                side = X.signal(snap, CFG) if books_current(snap, feed, kfeed, now, resumed) else None
+                side = X.signal(snap, CFG) if books_current(snap, feed, kfeed, now, resumed, behind=behind) else None
                 m = X.mids(snap)
                 write = now - last_snap[coin] >= CFG["every_s"]
                 ep = eps.get(coin)

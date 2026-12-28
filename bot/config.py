@@ -119,8 +119,14 @@ CROSS_FAST = dict(CROSS, every_s=1.0,           # a routine snapshot per coin; m
                   # dead and its book 14.2 s old, so a 12-pt "gap" against a price Kalshi had left bought SOL Down):
                   stall_s=1.0,                  # a loop gap this long (the Mac slept or the process stalled) ...
                   fresh_s=2.0,                  # ... and then both feeds must have spoken since, and within this
-                  max_k_age_s=2.0)              # Kalshi's book of that market changed within this (several times a
+                  max_k_age_s=2.0,              # Kalshi's book of that market changed within this (several times a
                                                 # second normally); Polymarket's may sit still while its feed is live
+                  # and neither feed may run more than this behind its venue's own timestamps (Kalshi's ts_ms,
+                  # Polymarket's transactTime; crossfast.books_current). Added 2026-12-28: at busy moments our Kalshi
+                  # book sat 5-20 pts from the price Kalshi was trading at for 1-4 s while it still changed several
+                  # times a second, and Polymarket's feed now and then ran 1-24 s late. Normal: a few ms (Kalshi),
+                  # ~0.05 s (Polymarket)
+                  max_delay_s=0.5)
 
 # Late-window variant, tracked on the side and not in the UI (bot/crosslate.py; owner's request 2026-12-24, "maybe
 # within the last 3-5 mins", read as 300 to 180 s left, with the whole last 5 minutes down to the 60 s floor next
@@ -209,6 +215,7 @@ CROSS_GEM = {
     "tick_s": 0.05,             # as the fast recorder
     "every_s": 1.0,             # one snapshot a second per coin
     "fresh_s": 2.0, "max_k_age_s": 2.0, "stall_s": 1.0,   # current books only, as crossfast.books_current
+    "max_delay_s": 0.5,         # and no feed more than this behind its venue's timestamps (Gemini's E too)
     "min_gap": 0.05, "max_spread": 0.03, "min_left_s": 60, "max_left_s": 840,   # the fast recorder's gap rule
     "delays_s": (0, 0.1, 0.25, 0.5, 1, 2, 5),   # prices kept after each gap opens
     "fees": {"k": 0.07, "p": 0.0695, "g": 0.07},  # taker rates x p x (1 - p): Kalshi, Polymarket US API, Gemini
@@ -250,6 +257,7 @@ LINES = {
     "tick_s": 0.1,
     "ping_s": 5, "alive_s": 12,     # quiet markets send nothing for minutes: our pings' answers keep a feed "alive"
     "stall_s": 1.0,                 # a loop gap this long (Mac asleep): no signal until both feeds speak again
+    "max_delay_s": 0.5,             # no price from a feed running more than this behind its venue (crossfast.books_current)
     # the paper buy: Polymarket's offer, after its API taker fee, at least min_edge under Kalshi's mid
     "k_max_spread": 0.03,           # Kalshi's mid counts as a fair price only with a spread this tight
     "min_edge": 0.02, "min_px": 0.05, "max_px": 0.95, "min_shares": 5,

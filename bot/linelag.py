@@ -343,6 +343,7 @@ class PMFeed(F.PolymarketFeed):
                 del self._subs[rid]
                 for sl in slugs:
                     self.books.pop(sl, None)
+                    self.delays.pop(sl, None)
                     self._sub_t.pop(sl, None)
         have = {sl for slugs, _ in self._subs.values() for sl in slugs}
         new = sorted(want - have)
@@ -358,6 +359,7 @@ class PMFeed(F.PolymarketFeed):
                 ws.send(json.dumps({"unsubscribe": {"requestId": rid}}))
             self._subs, self._rebuilt = {}, now
             self.books.clear()
+            self.delays.clear()
             new = sorted(want - self.dead)
         for i in range(0, len(new), self.batch):
             self._n += 1
@@ -483,6 +485,8 @@ def _loop(max_seconds, out, feed, kfeed, lister):
         last = getattr(fd, "last_msg", 0.0)
         return fd.connected and last >= resumed and now - last <= L["alive_s"]
 
+    behind, behind_since = {}, time.time()     # line checks without a price because a feed ran late, by venue
+
     def end_ep(key, q, why, now):
         e = eps.pop(key)
         pid, side = key
@@ -497,6 +501,13 @@ def _loop(max_seconds, out, feed, kfeed, lister):
     last_tick, resumed = time.time(), 0.0
     while not os.path.exists(STOP) and (t_end is None or time.time() < t_end):
         tick = time.time()
+        if tick - behind_since >= 600:
+            if behind:
+                out(f"{time.strftime('%H:%M:%S')} lines: last 10 min, {sum(behind.values())} line checks without a price "
+                    f"because a feed ran over {L['max_delay_s']} s behind (" +
+                    ", ".join(f"{v} {n}" for v, n in sorted(behind.items())) + ")")
+                behind.clear()
+            behind_since = tick
         if tick - last_tick > L["stall_s"]:
             resumed = tick
             out(f"{time.strftime('%H:%M:%S')} loop paused {tick - last_tick:.1f} s (Mac asleep?)")
@@ -549,7 +560,12 @@ def _loop(max_seconds, out, feed, kfeed, lister):
             moves = os.path.join(DIR, f"moves_{day}.jsonl")
             snap = {} if now >= next_latest else None
             for pid, p in watched.items():
-                q = quote(p, kfeed.top(p["k"], now), feed.book(p["pm"], now)) if ok_p and ok_k else None
+                # a feed running late shows old prices that still look current (2026-12-28, crypto recorders)
+                late = [v for v, fd, key in (("kalshi", kfeed, p["k"]), ("polymarket", feed, p["pm"]))
+                        if (F.feed_delay(fd, key) or 0) > L["max_delay_s"]]
+                for v in late:
+                    behind[v] = behind.get(v, 0) + 1
+                q = quote(p, kfeed.top(p["k"], now), feed.book(p["pm"], now)) if ok_p and ok_k and not late else None
                 if snap is not None:
                     snap[pid] = {k: q[k] for k in ("kb", "ka", "kmid", "ksp", "pb", "pa", "pmid", "pas", "pbs")} if q else None
                 if q:

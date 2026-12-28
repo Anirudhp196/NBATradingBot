@@ -219,6 +219,26 @@ class LoopTest(unittest.TestCase):
         self.assertIn("paper buys", LL.text(s, {"g:ml": pair}))
 
 
+    def test_no_paper_buy_from_a_late_feed(self):
+        d = tempfile.mkdtemp()
+        files = {n: os.path.join(d, f) for n, f in (("STOP", "STOP"), ("PIDFILE", "PID"), ("PAIRS", "pairs.json"),
+                                                     ("TRADES", "trades.json"), ("EPISODES", "episodes.jsonl"),
+                                                     ("LATEST", "latest.json"), ("LOG", "loop.log"))}
+        pair = {"id": "g:ml", "game": "g", "league": "nba", "start": time.time() + 10 * 3600, "title": "A vs. B",
+                "kind": "ml", "k": "KXNBAGAME-G-A", "pm": "aec-g", "flip": False, "label": "A to win", "line": None, "kmid": 0.5}
+        lister = lambda now, out, L: ({"g:ml": pair}, {"nba": {"pm_games": 1, "k_games": 1, "matched": 1, "pairs": 1}})
+        L = dict(LL.cfg(), delays_s=(0, 0.25, 0.5), worth_s=(0.6,), tick_s=0.05)
+        k = FakeFeed("k", move_at=0.2)
+        k.delay = lambda tk: 1.5                       # Kalshi's feed 1.5 s behind its ts_ms
+        with mock.patch.multiple(LL, DIR=d, **files), mock.patch.dict(LL.C.LINES, L):
+            LL.run(max_seconds=0.8, out=lambda s: None, feed=FakeFeed("p"), kfeed=k, lister=lister)
+        with open(files["LATEST"]) as fh:
+            late = json.load(fh)
+        self.assertEqual((late["watched"], late["pairs"]), (1, {"g:ml": None}))   # watched, no price while late
+        self.assertEqual(LL.load(files["TRADES"]) if os.path.exists(files["TRADES"]) else [], [])
+        self.assertFalse(os.path.exists(files["EPISODES"]))
+
+
 class BatchTest(unittest.TestCase):
     def test_many_markets_per_subscription(self):
         f = LL.PMFeed(out=lambda s: None, connect=lambda: None)
