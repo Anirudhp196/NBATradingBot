@@ -35,6 +35,11 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.old = L.DIR
         L.DIR = tempfile.mkdtemp()
+        # the sizes these tests were written for, so changing the live sizes in config does not break them
+        p = mock.patch.dict(C.CROSS_LIVE, {"stake": 5.00, "max_day_cost": 50.00, "max_day_loss": 25.00,
+                                           "max_open_cost": 20.00, "max_orders_per_day": 40})
+        p.start()
+        self.addCleanup(p.stop)
 
     def tearDown(self):
         L.DIR = self.old
@@ -69,7 +74,10 @@ class Plan(Base):
 
 class Switches(Base):
     def test_off_by_default_and_every_switch_counts(self):
-        self.assertGreaterEqual(len(L.problems(True)), 3)               # as shipped: three config switches off
+        with mock.patch.multiple(C, LIVE_ENABLED=False, POLYMARKET_US_APPROVED=False), \
+                mock.patch.dict(C.CROSS_LIVE, {"enabled": False}):
+            self.assertGreaterEqual(len(L.problems(True)), 3)           # every config switch counts
+        self.assertIn('config.CROSS_LIVE["enabled"] is False', L.problems(True))   # as shipped: this step stays off
         with mock.patch.object(C, "LIVE_ENABLED", True), mock.patch.object(C, "POLYMARKET_US_APPROVED", True), \
                 mock.patch.dict(C.CROSS_LIVE, {"enabled": True}):
             self.assertEqual(L.problems(True), [])

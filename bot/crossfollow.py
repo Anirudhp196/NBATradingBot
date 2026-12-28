@@ -125,9 +125,9 @@ def add_fills(trade, snap, cfg=None):
     changed = False
     for d in X["delays_s"]:
         key = str(d)
-        if key in trade["fills"] or snap["t"] < trade["t_signal"] + d - 0.5:
+        if key in trade["fills"] or snap["t"] < trade["t_signal"] + d - X.get("early_s", 0.5) - 1e-6:
             continue
-        slack = min(X["fill_slack_s"], max(3.0, d / 2))     # so a "5 s" fill is not really a 10 s one
+        slack = min(X["fill_slack_s"], max(X.get("min_slack_s", 3.0), d / 2))   # so a "5 s" fill is not really a 10 s one
         if snap["tk"] != trade["tk"] or snap["t"] >= trade["close"] or snap["t"] > trade["t_signal"] + d + slack:
             trade["fills"][key] = None                       # window over, or no snapshot near this delay
         else:
@@ -199,14 +199,14 @@ def coin_of(r):
     return next((c for c, (s, _) in C.CROSS["coins"].items() if s == series), "btc")
 
 
-def summary(rows):
-    out = _by_delay(rows)
-    out["by_coin"] = {c: _by_delay([r for r in rows if coin_of(r) == c]) for c in C.CROSS["coins"]}
+def summary(rows, cfg=None):
+    out = _by_delay(rows, cfg)
+    out["by_coin"] = {c: _by_delay([r for r in rows if coin_of(r) == c], cfg) for c in C.CROSS["coins"]}
     return out
 
 
-def _by_delay(rows):
-    X = C.CROSS
+def _by_delay(rows, cfg=None):
+    X = cfg or C.CROSS
     done = [r for r in rows if r["status"] in ("won", "lost")]
     out = {"signals": len(rows), "settled": len(done), "open": sum(r["status"] == "open" for r in rows), "by_delay": {}}
     for d in X["delays_s"]:
@@ -387,11 +387,12 @@ def _loop(max_seconds, out, live=False):
     out("crypto follow: stopped")
 
 
-def _compress_old(today):
+def _compress_old(today, folder=None):
     """Gzip earlier days' snapshot files (about 4 MB a day raw, a fifth of that compressed)."""
-    for f in os.listdir(DIR):
+    folder = folder or DIR
+    for f in os.listdir(folder):
         if f.startswith("snapshots_") and f.endswith(".jsonl") and f < f"snapshots_{today}.jsonl":
-            src = os.path.join(DIR, f)
+            src = os.path.join(folder, f)
             with open(src, "rb") as a, gzip.open(src + ".gz", "wb") as b:
                 shutil.copyfileobj(a, b)
             os.remove(src)
@@ -412,12 +413,13 @@ def latest_snapshot():
         return None
 
 
-def latest_by_coin():
+def latest_by_coin(folder=None):
     """The newest snapshot of each coin, from the tail of today's file (for the UI's status line)."""
-    files = sorted(f for f in os.listdir(DIR) if f.startswith("snapshots_") and f.endswith(".jsonl")) if os.path.isdir(DIR) else []
+    folder = folder or DIR
+    files = sorted(f for f in os.listdir(folder) if f.startswith("snapshots_") and f.endswith(".jsonl")) if os.path.isdir(folder) else []
     if not files:
         return {}
-    with open(os.path.join(DIR, files[-1]), "rb") as f:
+    with open(os.path.join(folder, files[-1]), "rb") as f:
         f.seek(0, 2)
         f.seek(max(0, f.tell() - 32768))
         lines = f.read().decode(errors="replace").strip().splitlines()[1:]   # the first may be cut

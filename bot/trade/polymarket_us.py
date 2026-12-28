@@ -44,6 +44,12 @@ def _num(x):
     return float(x) if x not in (None, "") else 0.0
 
 
+def _qty(x):
+    """Contracts: a whole number stays an int; a fractional one (crypto markets trade in 0.01 steps) keeps 2 decimals."""
+    x = round(float(x), 4)
+    return int(x) if x == int(x) else round(x, 2)
+
+
 class PolymarketError(Exception):
     def __init__(self, status, body):
         super().__init__(f"HTTP {status}: {body[:300]}")
@@ -96,7 +102,7 @@ class PolymarketUSBroker(Broker):
     def _order_body(o):
         yes_price = o.price if o.side == "yes" else 1 - o.price
         body = {"marketSlug": o.market, "type": "ORDER_TYPE_LIMIT",
-                "price": {"value": f"{yes_price:.2f}", "currency": "USD"}, "quantity": int(o.count),
+                "price": {"value": f"{yes_price:.2f}", "currency": "USD"}, "quantity": _qty(o.count),
                 "intent": "ORDER_INTENT_BUY_LONG" if o.side == "yes" else "ORDER_INTENT_BUY_SHORT",
                 "manualOrderIndicator": "MANUAL_ORDER_INDICATOR_AUTOMATIC"}
         if o.intent == "take":
@@ -111,7 +117,7 @@ class PolymarketUSBroker(Broker):
     @staticmethod
     def _result(d, side=None):
         o = d.get("order", d)
-        filled = int(_num(o.get("cumQuantity")))
+        filled = _qty(_num(o.get("cumQuantity")))
         status = STATES.get(o.get("state", ""), "unknown")
         if status == "canceled" and filled:
             status = "partial"
@@ -147,7 +153,7 @@ class PolymarketUSBroker(Broker):
         for p in (held.values() if isinstance(held, dict) else held):
             qty = abs(_num(p.get("netPositionDecimal") or p.get("netPosition")))
             if qty:
-                return Result("filled", filled=int(qty), message="found as a position")
+                return Result("filled", filled=_qty(qty), message="found as a position")
         return None
 
     def cancel(self, vid, market=""):
