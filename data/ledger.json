@@ -910,5 +910,901 @@
   "stake": 5.0,
   "status": "won",
   "pnl": 0.73
+ },
+ {
+  "id": "nba-2026-12-26-edge-singles-KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-4:yes",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-4",
+    "side": "yes",
+    "label": "Yanic Konan Niederh\u00e4user 4+ rebounds",
+    "game": "MEM @ LAC",
+    "price": 0.68,
+    "fair": 0.7475
+   }
+  ],
+  "fair": 0.7475,
+  "price": 0.68,
+  "cost": 0.6952,
+  "exp_roi": 0.0752,
+  "stake": 15.0,
+  "status": "won",
+  "pnl": 6.58
+ },
+ {
+  "id": "nba-2026-12-26-edge-singles-KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-2:yes",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-2",
+    "side": "yes",
+    "label": "Matas Buzelis 2+ threes",
+    "game": "DET @ CHI",
+    "price": 0.59,
+    "fair": 0.6456
+   }
+  ],
+  "fair": 0.6456,
+  "price": 0.59,
+  "cost": 0.6069,
+  "exp_roi": 0.0637,
+  "stake": 12.31,
+  "status": "lost",
+  "pnl": -12.31
+ },
+ {
+  "id": "nba-2026-12-26-edge-singles-KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-4:yes",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-4",
+    "side": "yes",
+    "label": "Keaton Wagler 4+ rebounds",
+    "game": "MEM @ LAC",
+    "price": 0.57,
+    "fair": 0.6233
+   }
+  ],
+  "fair": 0.6233,
+  "price": 0.57,
+  "cost": 0.5872,
+  "exp_roi": 0.0616,
+  "stake": 10.93,
+  "status": "won",
+  "pnl": 7.68
+ },
+ {
+  "id": "nba-2026-12-26-edge-singles-KXNBAPRA-26DEC26MEMLAC-LACAGORDON32-20:yes",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC26MEMLAC-LACAGORDON32-20",
+    "side": "yes",
+    "label": "Aaron Gordon 20+ pts+reb+ast",
+    "game": "MEM @ LAC",
+    "price": 0.58,
+    "fair": 0.6271
+   }
+  ],
+  "fair": 0.6271,
+  "price": 0.58,
+  "cost": 0.5971,
+  "exp_roi": 0.0503,
+  "stake": 9.31,
+  "status": "lost",
+  "pnl": -9.31
+ },
+ {
+  "id": "nba-2026-12-26-edge-singles-KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-6:no",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-6",
+    "side": "no",
+    "label": "Dejounte Murray under 6 assists",
+    "game": "PHX @ DAL",
+    "price": 0.74,
+    "fair": 0.7892
+   }
+  ],
+  "fair": 0.7892,
+  "price": 0.74,
+  "cost": 0.7535,
+  "exp_roi": 0.0474,
+  "stake": 15.0,
+  "status": "won",
+  "pnl": 4.91
+ },
+ {
+  "id": "nba-2026-12-26-edge-singles-KXNBAAST-26DEC26PHXDAL-PHXCGILLESPIE12-4:no",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAAST-26DEC26PHXDAL-PHXCGILLESPIE12-4",
+    "side": "no",
+    "label": "Collin Gillespie under 4 assists",
+    "game": "PHX @ DAL",
+    "price": 0.6,
+    "fair": 0.6433
+   }
+  ],
+  "fair": 0.6433,
+  "price": 0.6,
+  "cost": 0.6168,
+  "exp_roi": 0.043,
+  "stake": 8.64,
+  "status": "lost",
+  "pnl": -8.64
+ },
+ {
+  "id": "nba-2026-12-26-edge-singles-KXNBAAST-26DEC26DETCHI-DETDJENKINS24-6:no",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAAST-26DEC26DETCHI-DETDJENKINS24-6",
+    "side": "no",
+    "label": "Daniss Jenkins under 6 assists",
+    "game": "DET @ CHI",
+    "price": 0.57,
+    "fair": 0.6122
+   }
+  ],
+  "fair": 0.6122,
+  "price": 0.57,
+  "cost": 0.5872,
+  "exp_roi": 0.0427,
+  "stake": 7.57,
+  "status": "lost",
+  "pnl": -7.57
+ },
+ {
+  "id": "nba-2026-12-26-edge-singles-KXNBAAST-26DEC26DETCHI-CHINPOWELL24-4:no",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAAST-26DEC26DETCHI-CHINPOWELL24-4",
+    "side": "no",
+    "label": "Norman Powell under 4 assists",
+    "game": "DET @ CHI",
+    "price": 0.82,
+    "fair": 0.8522
+   }
+  ],
+  "fair": 0.8522,
+  "price": 0.82,
+  "cost": 0.8303,
+  "exp_roi": 0.0263,
+  "stake": 15.0,
+  "status": "won",
+  "pnl": 3.07
+ },
+ {
+  "id": "nba-2026-12-26-edge-singles-KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-6:no",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-6",
+    "side": "no",
+    "label": "Caleb Martin under 6 assists",
+    "game": "PHX @ DAL",
+    "price": 0.9,
+    "fair": 0.9277
+   }
+  ],
+  "fair": 0.9277,
+  "price": 0.9,
+  "cost": 0.9063,
+  "exp_roi": 0.0236,
+  "stake": 15.0,
+  "status": "won",
+  "pnl": 1.55
+ },
+ {
+  "id": "nba-2026-12-26-edge-parlay-KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-4:yes+KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-2:yes+KXNBAAST-26DEC26PHXDAL-PHXCGILLESPIE12-4:no",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-parlay",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-4",
+    "side": "yes",
+    "label": "Yanic Konan Niederh\u00e4user 4+ rebounds",
+    "game": "MEM @ LAC",
+    "price": 0.68,
+    "fair": 0.7475
+   },
+   {
+    "ticker": "KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-2",
+    "side": "yes",
+    "label": "Matas Buzelis 2+ threes",
+    "game": "DET @ CHI",
+    "price": 0.59,
+    "fair": 0.6456
+   },
+   {
+    "ticker": "KXNBAAST-26DEC26PHXDAL-PHXCGILLESPIE12-4",
+    "side": "no",
+    "label": "Collin Gillespie under 4 assists",
+    "game": "PHX @ DAL",
+    "price": 0.6,
+    "fair": 0.6433
+   }
+  ],
+  "fair": 0.3104,
+  "price": 0.2407,
+  "cost": 0.2535,
+  "exp_roi": 0.2245,
+  "stake": 5.0,
+  "status": "lost",
+  "pnl": -5.0
+ },
+ {
+  "id": "nba-2026-12-26-edge-parlay-KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-4:yes+KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-6:no+KXNBAAST-26DEC26DETCHI-DETDJENKINS24-6:no",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-parlay",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-4",
+    "side": "yes",
+    "label": "Keaton Wagler 4+ rebounds",
+    "game": "MEM @ LAC",
+    "price": 0.57,
+    "fair": 0.6233
+   },
+   {
+    "ticker": "KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-6",
+    "side": "no",
+    "label": "Dejounte Murray under 6 assists",
+    "game": "PHX @ DAL",
+    "price": 0.74,
+    "fair": 0.7892
+   },
+   {
+    "ticker": "KXNBAAST-26DEC26DETCHI-DETDJENKINS24-6",
+    "side": "no",
+    "label": "Daniss Jenkins under 6 assists",
+    "game": "DET @ CHI",
+    "price": 0.57,
+    "fair": 0.6122
+   }
+  ],
+  "fair": 0.3011,
+  "price": 0.2404,
+  "cost": 0.2532,
+  "exp_roi": 0.1893,
+  "stake": 5.0,
+  "status": "lost",
+  "pnl": -5.0
+ },
+ {
+  "id": "nba-2026-12-26-edge-parlay-KXNBAPRA-26DEC26MEMLAC-LACBMILLER18-10:yes+KXNBAAST-26DEC26DETCHI-CHINPOWELL24-4:no+KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-6:no",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "edge-parlay",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC26MEMLAC-LACBMILLER18-10",
+    "side": "yes",
+    "label": "Baba Miller 10+ pts+reb+ast",
+    "game": "MEM @ LAC",
+    "price": 0.8,
+    "fair": 0.8437
+   },
+   {
+    "ticker": "KXNBAAST-26DEC26DETCHI-CHINPOWELL24-4",
+    "side": "no",
+    "label": "Norman Powell under 4 assists",
+    "game": "DET @ CHI",
+    "price": 0.82,
+    "fair": 0.8522
+   },
+   {
+    "ticker": "KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-6",
+    "side": "no",
+    "label": "Caleb Martin under 6 assists",
+    "game": "PHX @ DAL",
+    "price": 0.9,
+    "fair": 0.9277
+   }
+  ],
+  "fair": 0.667,
+  "price": 0.5904,
+  "cost": 0.6073,
+  "exp_roi": 0.0983,
+  "stake": 5.0,
+  "status": "won",
+  "pnl": 3.23
+ },
+ {
+  "id": "nba-2026-12-26-hit-rate-parlay-KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-8:no+KXNBAAST-26DEC26DETCHI-CHITJONES30-8:no",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-8",
+    "side": "no",
+    "label": "Dejounte Murray under 8 assists",
+    "game": "PHX @ DAL",
+    "price": 0.93,
+    "fair": 0.9524
+   },
+   {
+    "ticker": "KXNBAAST-26DEC26DETCHI-CHITJONES30-8",
+    "side": "no",
+    "label": "Tre Jones under 8 assists",
+    "game": "DET @ CHI",
+    "price": 0.92,
+    "fair": 0.9341
+   }
+  ],
+  "fair": 0.8896,
+  "price": 0.8556,
+  "cost": 0.8642,
+  "exp_roi": 0.0293,
+  "stake": 5.0,
+  "status": "won",
+  "pnl": 0.79
+ },
+ {
+  "id": "nba-2026-12-26-hit-rate-parlay-KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-4:no+KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-4:no",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-4",
+    "side": "no",
+    "label": "Caleb Martin under 4 threes",
+    "game": "PHX @ DAL",
+    "price": 0.93,
+    "fair": 0.933
+   },
+   {
+    "ticker": "KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-4",
+    "side": "no",
+    "label": "Jaylen Wells under 4 threes",
+    "game": "MEM @ LAC",
+    "price": 0.93,
+    "fair": 0.9313
+   }
+  ],
+  "fair": 0.8689,
+  "price": 0.8649,
+  "cost": 0.8731,
+  "exp_roi": -0.0048,
+  "stake": 5.0,
+  "status": "won",
+  "pnl": 0.73
+ },
+ {
+  "id": "nba-2026-12-26-hit-rate-parlay-KXNBAPRA-26DEC26DETCHI-CHIIOKORO35-20:no+KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-4:no",
+  "day": "2026-12-26",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-27T00:58:53+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC26DETCHI-CHIIOKORO35-20",
+    "side": "no",
+    "label": "Isaac Okoro under 20 pts+reb+ast",
+    "game": "DET @ CHI",
+    "price": 0.93,
+    "fair": 0.9302
+   },
+   {
+    "ticker": "KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-4",
+    "side": "no",
+    "label": "Brook Lopez under 4 threes",
+    "game": "MEM @ LAC",
+    "price": 0.91,
+    "fair": 0.9274
+   }
+  ],
+  "fair": 0.8627,
+  "price": 0.8463,
+  "cost": 0.8554,
+  "exp_roi": 0.0085,
+  "stake": 5.0,
+  "status": "won",
+  "pnl": 0.85
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBAPRA-26DEC27PORDET-PORDAVDIJA8-35:yes",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC27PORDET-PORDAVDIJA8-35",
+    "side": "yes",
+    "label": "Deni Avdija 35+ pts+reb+ast",
+    "game": "POR @ DET",
+    "price": 0.56,
+    "fair": 0.6185
+   }
+  ],
+  "fair": 0.6185,
+  "price": 0.56,
+  "cost": 0.5772,
+  "exp_roi": 0.0715,
+  "stake": 12.21,
+  "status": "lost",
+  "pnl": -12.21
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBAPRA-26DEC27INDDEN-DENCJOHNSON23-20:yes",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC27INDDEN-DENCJOHNSON23-20",
+    "side": "yes",
+    "label": "Cameron Johnson 20+ pts+reb+ast",
+    "game": "IND @ DEN",
+    "price": 0.51,
+    "fair": 0.5637
+   }
+  ],
+  "fair": 0.5637,
+  "price": 0.51,
+  "cost": 0.5275,
+  "exp_roi": 0.0686,
+  "stake": 9.58,
+  "status": "lost",
+  "pnl": -9.58
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBAPTS-26DEC27BKNNYK-BKNTMURPHY25-15:yes",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPTS-26DEC27BKNNYK-BKNTMURPHY25-15",
+    "side": "yes",
+    "label": "Trey Murphy III 15+ points",
+    "game": "BKN @ NY",
+    "price": 0.6,
+    "fair": 0.6544
+   }
+  ],
+  "fair": 0.6544,
+  "price": 0.6,
+  "cost": 0.6168,
+  "exp_roi": 0.061,
+  "stake": 12.27,
+  "status": "lost",
+  "pnl": -12.27
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBAPTS-26DEC27UTASAC-UTAABAILEY19-15:yes",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPTS-26DEC27UTASAC-UTAABAILEY19-15",
+    "side": "yes",
+    "label": "Ace Bailey 15+ points",
+    "game": "UTAH @ SAC",
+    "price": 0.5,
+    "fair": 0.5474
+   }
+  ],
+  "fair": 0.5474,
+  "price": 0.5,
+  "cost": 0.5175,
+  "exp_roi": 0.0578,
+  "stake": 7.75,
+  "status": "won",
+  "pnl": 7.23
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBAPRA-26DEC27BKNNYK-BKNDSHARPE20-20:yes",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC27BKNNYK-BKNDSHARPE20-20",
+    "side": "yes",
+    "label": "Day'Ron Sharpe 20+ pts+reb+ast",
+    "game": "BKN @ NY",
+    "price": 0.49,
+    "fair": 0.5361
+   }
+  ],
+  "fair": 0.5361,
+  "price": 0.49,
+  "cost": 0.5075,
+  "exp_roi": 0.0564,
+  "stake": 7.26,
+  "status": "won",
+  "pnl": 7.05
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBAPTS-26DEC27CHAMIA-MIARCONWELL4-10:no",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPTS-26DEC27CHAMIA-MIARCONWELL4-10",
+    "side": "no",
+    "label": "Ryan Conwell under 10 points",
+    "game": "CHA @ MIA",
+    "price": 0.74,
+    "fair": 0.7933
+   }
+  ],
+  "fair": 0.7933,
+  "price": 0.74,
+  "cost": 0.7535,
+  "exp_roi": 0.0529,
+  "stake": 15.0,
+  "status": "won",
+  "pnl": 4.91
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBAPRA-26DEC27MILORL-MILBBURRIES0-25:no",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC27MILORL-MILBBURRIES0-25",
+    "side": "no",
+    "label": "Brayden Burries under 25 pts+reb+ast",
+    "game": "MIL @ ORL",
+    "price": 0.68,
+    "fair": 0.7286
+   }
+  ],
+  "fair": 0.7286,
+  "price": 0.68,
+  "cost": 0.6952,
+  "exp_roi": 0.048,
+  "stake": 13.7,
+  "status": "won",
+  "pnl": 6.01
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBA3PT-26DEC27BKNNYK-NYKOANUNOBY8-2:yes",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC27BKNNYK-NYKOANUNOBY8-2",
+    "side": "yes",
+    "label": "OG Anunoby 2+ threes",
+    "game": "BKN @ NY",
+    "price": 0.65,
+    "fair": 0.6973
+   }
+  ],
+  "fair": 0.6973,
+  "price": 0.65,
+  "cost": 0.6659,
+  "exp_roi": 0.0471,
+  "stake": 11.75,
+  "status": "won",
+  "pnl": 5.9
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBAPTS-26DEC27OKCHOU-HOUMSMART36-15:no",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUMSMART36-15",
+    "side": "no",
+    "label": "Marcus Smart under 15 points",
+    "game": "OKC @ HOU",
+    "price": 0.88,
+    "fair": 0.9269
+   }
+  ],
+  "fair": 0.9269,
+  "price": 0.88,
+  "cost": 0.8874,
+  "exp_roi": 0.0445,
+  "stake": 15.0,
+  "status": "won",
+  "pnl": 1.9
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBA3PT-26DEC27OKCHOU-HOUFVANVLEET5-3:yes",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC27OKCHOU-HOUFVANVLEET5-3",
+    "side": "yes",
+    "label": "Fred VanVleet 3+ threes",
+    "game": "OKC @ HOU",
+    "price": 0.47,
+    "fair": 0.5092
+   }
+  ],
+  "fair": 0.5092,
+  "price": 0.47,
+  "cost": 0.4874,
+  "exp_roi": 0.0446,
+  "stake": 5.32,
+  "status": "lost",
+  "pnl": -5.32
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBA3PT-26DEC27PHILAC-LACAGORDON32-1:yes",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC27PHILAC-LACAGORDON32-1",
+    "side": "yes",
+    "label": "Aaron Gordon 1+ threes",
+    "game": "PHI @ LAC",
+    "price": 0.67,
+    "fair": 0.7156
+   }
+  ],
+  "fair": 0.7156,
+  "price": 0.67,
+  "cost": 0.6855,
+  "exp_roi": 0.0439,
+  "stake": 11.96,
+  "status": "won",
+  "pnl": 5.49
+ },
+ {
+  "id": "nba-2026-12-27-edge-singles-KXNBAREB-26DEC27CHAMIA-CHARKALKBRENNER11-8:no",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAREB-26DEC27CHAMIA-CHARKALKBRENNER11-8",
+    "side": "no",
+    "label": "Ryan Kalkbrenner under 8 rebounds",
+    "game": "CHA @ MIA",
+    "price": 0.48,
+    "fair": 0.5183
+   }
+  ],
+  "fair": 0.5183,
+  "price": 0.48,
+  "cost": 0.4975,
+  "exp_roi": 0.0419,
+  "stake": 5.17,
+  "status": "won",
+  "pnl": 5.22
+ },
+ {
+  "id": "nba-2026-12-27-edge-parlay-KXNBAPRA-26DEC27PORDET-PORDAVDIJA8-35:yes+KXNBAPTS-26DEC27BKNNYK-BKNTMURPHY25-15:yes+KXNBAPTS-26DEC27CHAMIA-MIARCONWELL4-10:no",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-parlay",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC27PORDET-PORDAVDIJA8-35",
+    "side": "yes",
+    "label": "Deni Avdija 35+ pts+reb+ast",
+    "game": "POR @ DET",
+    "price": 0.56,
+    "fair": 0.6185
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC27BKNNYK-BKNTMURPHY25-15",
+    "side": "yes",
+    "label": "Trey Murphy III 15+ points",
+    "game": "BKN @ NY",
+    "price": 0.6,
+    "fair": 0.6544
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC27CHAMIA-MIARCONWELL4-10",
+    "side": "no",
+    "label": "Ryan Conwell under 10 points",
+    "game": "CHA @ MIA",
+    "price": 0.74,
+    "fair": 0.7933
+   }
+  ],
+  "fair": 0.3211,
+  "price": 0.2486,
+  "cost": 0.2617,
+  "exp_roi": 0.2271,
+  "stake": 5.0,
+  "status": "lost",
+  "pnl": -5.0
+ },
+ {
+  "id": "nba-2026-12-27-edge-parlay-KXNBAPTS-26DEC27OKCHOU-HOUMSMART36-15:no+KXNBA3PT-26DEC27UTASAC-UTAKGEORGE3-4:no+KXNBAPTS-26DEC27MILORL-ORLWCARTER34-10:yes",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "edge-parlay",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPTS-26DEC27OKCHOU-HOUMSMART36-15",
+    "side": "no",
+    "label": "Marcus Smart under 15 points",
+    "game": "OKC @ HOU",
+    "price": 0.88,
+    "fair": 0.9269
+   },
+   {
+    "ticker": "KXNBA3PT-26DEC27UTASAC-UTAKGEORGE3-4",
+    "side": "no",
+    "label": "Keyonte George under 4 threes",
+    "game": "UTAH @ SAC",
+    "price": 0.8,
+    "fair": 0.8421
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC27MILORL-ORLWCARTER34-10",
+    "side": "yes",
+    "label": "Wendell Carter Jr. 10+ points",
+    "game": "MIL @ ORL",
+    "price": 0.72,
+    "fair": 0.7591
+   }
+  ],
+  "fair": 0.5925,
+  "price": 0.5069,
+  "cost": 0.5244,
+  "exp_roi": 0.1299,
+  "stake": 5.0,
+  "status": "won",
+  "pnl": 4.53
+ },
+ {
+  "id": "nba-2026-12-27-hit-rate-parlay-KXNBAPTS-26DEC27CHAMIA-MIARCONWELL4-15:no+KXNBA3PT-26DEC27UTASAC-UTAKGEORGE3-5:no",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPTS-26DEC27CHAMIA-MIARCONWELL4-15",
+    "side": "no",
+    "label": "Ryan Conwell under 15 points",
+    "game": "CHA @ MIA",
+    "price": 0.93,
+    "fair": 0.9502
+   },
+   {
+    "ticker": "KXNBA3PT-26DEC27UTASAC-UTAKGEORGE3-5",
+    "side": "no",
+    "label": "Keyonte George under 5 threes",
+    "game": "UTAH @ SAC",
+    "price": 0.92,
+    "fair": 0.9427
+   }
+  ],
+  "fair": 0.8958,
+  "price": 0.8556,
+  "cost": 0.8642,
+  "exp_roi": 0.0365,
+  "stake": 5.0,
+  "status": "won",
+  "pnl": 0.79
+ },
+ {
+  "id": "nba-2026-12-27-hit-rate-parlay-KXNBAREB-26DEC27WASCLE-CLEPWATSON8-8:no+KXNBA3PT-26DEC27MINGSW-GSWYLENDEBORG1-4:no",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAREB-26DEC27WASCLE-CLEPWATSON8-8",
+    "side": "no",
+    "label": "Peyton Watson under 8 rebounds",
+    "game": "WSH @ CLE",
+    "price": 0.93,
+    "fair": 0.9409
+   },
+   {
+    "ticker": "KXNBA3PT-26DEC27MINGSW-GSWYLENDEBORG1-4",
+    "side": "no",
+    "label": "Yaxel Lendeborg under 4 threes",
+    "game": "MIN @ GS",
+    "price": 0.92,
+    "fair": 0.9376
+   }
+  ],
+  "fair": 0.8822,
+  "price": 0.8556,
+  "cost": 0.8642,
+  "exp_roi": 0.0208,
+  "stake": 5.0,
+  "status": "lost",
+  "pnl": -5.0
+ },
+ {
+  "id": "nba-2026-12-27-hit-rate-parlay-KXNBA3PT-26DEC27PHILAC-PHIJBROWN7-4:no+KXNBAAST-26DEC27WASCLE-CLEJHARDEN1-12:no",
+  "day": "2026-12-27",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-27T18:23:22+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC27PHILAC-PHIJBROWN7-4",
+    "side": "no",
+    "label": "Jaylen Brown under 4 threes",
+    "game": "PHI @ LAC",
+    "price": 0.93,
+    "fair": 0.9359
+   },
+   {
+    "ticker": "KXNBAAST-26DEC27WASCLE-CLEJHARDEN1-12",
+    "side": "no",
+    "label": "James Harden under 12 assists",
+    "game": "WSH @ CLE",
+    "price": 0.93,
+    "fair": 0.9346
+   }
+  ],
+  "fair": 0.8747,
+  "price": 0.8649,
+  "cost": 0.8731,
+  "exp_roi": 0.0019,
+  "stake": 5.0,
+  "status": "won",
+  "pnl": 0.73
  }
 ]

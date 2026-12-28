@@ -1,0 +1,1979 @@
+{
+"events":{
+"KXRT-WER":{
+"lead":"rt",
+"event":"KXRT-WER",
+"seen":1798252097.878981,
+"status":"missed",
+"title":"Werwulf Rotten Tomatoes score?",
+"why":"its entry time passed before this test started",
+"start":1798470000.0,
+"entry_at":1797865200.0,
+"markets":17
+},
+"KXRT-REMA":{
+"lead":"rt",
+"event":"KXRT-REMA",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Remain Rotten Tomatoes score?",
+"start":1802098800.0,
+"entry_at":1801494000.0,
+"markets":13
+},
+"KXRT-SLAY":{
+"lead":"rt",
+"event":"KXRT-SLAY",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Slayground Rotten Tomatoes score?",
+"start":1801494000.0,
+"entry_at":1800889200.0,
+"markets":13
+},
+"KXRT-AIRB":{
+"lead":"rt",
+"event":"KXRT-AIRB",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Air Bud Returns Rotten Tomatoes score?",
+"start":1800889200.0,
+"entry_at":1800284400.0,
+"markets":13
+},
+"KXRT-MRI":{
+"lead":"rt",
+"event":"KXRT-MRI",
+"seen":1798252097.878981,
+"status":"missed",
+"title":"Mr. Irrelevant Rotten Tomatoes score?",
+"why":"its entry time passed before this test started",
+"start":1798470000.0,
+"entry_at":1797865200.0,
+"markets":13
+},
+"KXRT-ICEA":{
+"lead":"rt",
+"event":"KXRT-ICEA",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Ice Age: Boiling Point Rotten Tomatoes score?",
+"start":1802098800.0,
+"entry_at":1801494000.0,
+"markets":19
+},
+"KXRT-JUM":{
+"lead":"rt",
+"event":"KXRT-JUM",
+"seen":1798252097.878981,
+"status":"missed",
+"title":"Jumanji: Open World Rotten Tomatoes score?",
+"why":"its entry time passed before this test started",
+"start":1798470000.0,
+"entry_at":1797865200.0,
+"markets":16
+},
+"KXRT-ANG":{
+"lead":"rt",
+"event":"KXRT-ANG",
+"seen":1798252097.878981,
+"status":"missed",
+"title":"The Angry Birds Movie 3 Rotten Tomatoes score?",
+"why":"its entry time passed before this test started",
+"start":1798470000.0,
+"entry_at":1797865200.0,
+"markets":20
+},
+"KXRT-LOR":{
+"lead":"rt",
+"event":"KXRT-LOR",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Lords of War Rotten Tomatoes score?",
+"start":1800889200.0,
+"entry_at":1800284400.0,
+"markets":13
+},
+"KXRT-NAR":{
+"lead":"rt",
+"event":"KXRT-NAR",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Narnia: The Magician's Nephew Rotten Tomatoes score?",
+"start":1802703600.0,
+"entry_at":1802098800.0,
+"markets":11
+},
+"KXRT-KAR":{
+"lead":"rt",
+"event":"KXRT-KAR",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Karoshi Rotten Tomatoes score?",
+"start":1802098800.0,
+"entry_at":1801494000.0,
+"markets":11
+},
+"KXRT-COM":{
+"lead":"rt",
+"event":"KXRT-COM",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"The Comeback King Rotten Tomatoes score?",
+"start":1802098800.0,
+"entry_at":1801494000.0,
+"markets":11
+},
+"KXRT-ANIF":{
+"lead":"rt",
+"event":"KXRT-ANIF",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Animal Friends Rotten Tomatoes score?",
+"start":1800889200.0,
+"entry_at":1800284400.0,
+"markets":11
+},
+"KXRT-ART":{
+"lead":"rt",
+"event":"KXRT-ART",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Artificial Rotten Tomatoes score?",
+"start":1799679600.0,
+"entry_at":1799074800.0,
+"markets":17
+},
+"KXRT-PEN":{
+"lead":"rt",
+"event":"KXRT-PEN",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Pendulum Rotten Tomatoes score?",
+"start":1799074800.0,
+"entry_at":1798470000.0,
+"markets":18
+},
+"KXRT-CHI":{
+"lead":"rt",
+"event":"KXRT-CHI",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Children of Blood and Bone Rotten Tomatoes score?",
+"start":1800284400.0,
+"entry_at":1799679600.0,
+"markets":10
+},
+"KXRT-BEE":{
+"lead":"rt",
+"event":"KXRT-BEE",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"The Beekeeper 2 Rotten Tomatoes score?",
+"start":1800284400.0,
+"entry_at":1799679600.0,
+"markets":10
+},
+"KXNCAAMBGAME-26DEC29FRESUCI":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29FRESUCI",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"UC Irvine wins",
+"start":1798596000.0,
+"entry_at":1798592400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29VALPBRAD":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29VALPBRAD",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Valparaiso wins",
+"start":1798596000.0,
+"entry_at":1798592400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29LAMBSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29LAMBSU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Lamar wins",
+"start":1798596000.0,
+"entry_at":1798592400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29PACUSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29PACUSU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Utah St. wins",
+"start":1798596000.0,
+"entry_at":1798592400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29SIUASU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29SIUASU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Southern Illinois wins",
+"start":1798596000.0,
+"entry_at":1798592400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29MORGAUB":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29MORGAUB",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Morgan St. wins",
+"start":1798594200.0,
+"entry_at":1798590600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29SDAKIOWA":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29SDAKIOWA",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"South Dakota wins",
+"start":1798594200.0,
+"entry_at":1798590600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29PENNMSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29PENNMSU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Penn wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29UICMURR":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29UICMURR",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"UIC wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29ILSTEVAN":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29ILSTEVAN",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Illinois St. wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29NCSTMIA":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29NCSTMIA",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"NC St. wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29ALCNVAN":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29ALCNVAN",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Vanderbilt wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29UTRGVARK":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29UTRGVARK",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"UT Rio Grande Valley wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29ETAMTEX":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29ETAMTEX",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Texas wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29ORUTCU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29ORUTCU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"TCU wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29DENCOLO":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29DENCOLO",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Denver wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29CHSNW":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29CHSNW",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Northwestern wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29UTSAMINN":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29UTSAMINN",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"UTSA wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29PVTXAM":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29PVTXAM",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Texas A&M wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29NEOMKSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29NEOMKSU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Omaha wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29UNHISU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29UNHISU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"New Hampshire wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29UNOKU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29UNOKU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"New Orleans wins",
+"start":1798592400.0,
+"entry_at":1798588800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29NWSTSFA":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29NWSTSFA",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Stephen F. Austin wins",
+"start":1798590600.0,
+"entry_at":1798587000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29UNIBEL":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29UNIBEL",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Northern Iowa wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29DRKEINST":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29DRKEINST",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Indiana St. wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29QUINRID":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29QUINRID",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Rider wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29MRSTMSM":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29MRSTMSM",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Mount St. Mary's wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29IONAMRMK":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29IONAMRMK",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Merrimack wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29SIEFAIR":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29SIEFAIR",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Siena wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29FDUVILL":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29FDUVILL",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Villanova wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29AKRMASS":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29AKRMASS",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"UMass wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29UNFUGA":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29UNFUGA",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"North Florida wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29MVSUBAY":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29MVSUBAY",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Mississippi Valley St. wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29SEAILL":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29SEAILL",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Seattle wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29NORFTENN":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29NORFTENN",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Tennessee wins",
+"start":1798588800.0,
+"entry_at":1798585200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29CLMBALBY":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29CLMBALBY",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Columbia wins",
+"start":1798587000.0,
+"entry_at":1798583400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29RADMD":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29RADMD",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Radford wins",
+"start":1798587000.0,
+"entry_at":1798583400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29SCSTSCAR":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29SCSTSCAR",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"South Carolina St. wins",
+"start":1798585200.0,
+"entry_at":1798581600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29SYRFSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29SYRFSU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Syracuse wins",
+"start":1798585200.0,
+"entry_at":1798581600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29COPPUMBC":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29COPPUMBC",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"UMBC wins",
+"start":1798585200.0,
+"entry_at":1798581600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29AQCBGSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29AQCBGSU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Bowling Green wins",
+"start":1798585200.0,
+"entry_at":1798581600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29MEBRWN":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29MEBRWN",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Maine wins",
+"start":1798585200.0,
+"entry_at":1798581600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29DSURUTG":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29DSURUTG",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Rutgers wins",
+"start":1798585200.0,
+"entry_at":1798581600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29LIUFLA":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29LIUFLA",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"LIU wins",
+"start":1798585200.0,
+"entry_at":1798581600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29TASATXSO":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29TASATXSO",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Texas Southern wins",
+"start":1798581600.0,
+"entry_at":1798578000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29COOKCIN":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29COOKCIN",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Bethune-Cookman wins",
+"start":1798581600.0,
+"entry_at":1798578000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29BRSTOHIO":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29BRSTOHIO",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Ohio wins",
+"start":1798574400.0,
+"entry_at":1798570800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29MI-DCMU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29MI-DCMU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Michigan-Dearborn wins",
+"start":1798574400.0,
+"entry_at":1798570800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29GCUDEL":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29GCUDEL",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Georgian Court wins",
+"start":1798570800.0,
+"entry_at":1798567200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29HARVBRY":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29HARVBRY",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Harvard wins",
+"start":1798570800.0,
+"entry_at":1798567200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29EMCRMASSL":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29EMCRMASSL",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"UMass Lowell wins",
+"start":1798570800.0,
+"entry_at":1798567200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29SPMEUNCA":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29SPMEUNCA",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"UNC Asheville wins",
+"start":1798570800.0,
+"entry_at":1798567200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29STNHDART":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29STNHDART",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Stonehill wins",
+"start":1798570800.0,
+"entry_at":1798567200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29CSENJIT":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29CSENJIT",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"NJIT wins",
+"start":1798570800.0,
+"entry_at":1798567200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29HCUOKST":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29HCUOKST",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Oklahoma St. wins",
+"start":1798570800.0,
+"entry_at":1798567200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29AMCCHOU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29AMCCHOU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Houston wins",
+"start":1798570800.0,
+"entry_at":1798567200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29UVACLEM":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29UVACLEM",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Virginia wins",
+"start":1798563600.0,
+"entry_at":1798560000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28CORWASH":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28CORWASH",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Washington wins",
+"start":1798513200.0,
+"entry_at":1798509600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28IWARIZ":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28IWARIZ",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Incarnate Word wins",
+"start":1798509600.0,
+"entry_at":1798506000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28UWFLTARL":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28UWFLTARL",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"West Florida wins",
+"start":1798506000.0,
+"entry_at":1798502400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28WSULSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28WSULSU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Washington St. wins",
+"start":1798506000.0,
+"entry_at":1798502400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28ULMOKLA":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28ULMOKLA",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Louisiana-Monroe wins",
+"start":1798506000.0,
+"entry_at":1798502400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28STETCARK":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28STETCARK",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Stetson wins",
+"start":1798504200.0,
+"entry_at":1798500600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28CAMPMSST":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28CAMPMSST",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Mississippi St. wins",
+"start":1798504200.0,
+"entry_at":1798500600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28MVSUTTU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28MVSUTTU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Texas Tech wins",
+"start":1798504200.0,
+"entry_at":1798500600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28JKSTMISS":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28JKSTMISS",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Ole Miss wins",
+"start":1798502400.0,
+"entry_at":1798498800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28WEBBUK":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28WEBBUK",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Gardner-Webb wins",
+"start":1798502400.0,
+"entry_at":1798498800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28JHUTOWS":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28JHUTOWS",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Towson wins",
+"start":1798498800.0,
+"entry_at":1798495200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28ULYNLONG":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28ULYNLONG",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Lynchburg wins",
+"start":1798495200.0,
+"entry_at":1798491600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28ESCPORT":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28ESCPORT",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Portland wins",
+"start":1798495200.0,
+"entry_at":1798491600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28COLMUNCW":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28COLMUNCW",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"UNC Wilmington wins",
+"start":1798495200.0,
+"entry_at":1798491600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28CHSOODU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28CHSOODU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Old Dominion wins",
+"start":1798495200.0,
+"entry_at":1798491600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28COBSGRAM":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28COBSGRAM",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Grambling St. wins",
+"start":1798488000.0,
+"entry_at":1798484400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28MCWIN":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28MCWIN",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Winthrop wins",
+"start":1798488000.0,
+"entry_at":1798484400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28SUNOSOU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28SUNOSOU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Southern University at New Orleans wins",
+"start":1798488000.0,
+"entry_at":1798484400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28FITFGCU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28FITFGCU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Florida Tech wins",
+"start":1798484400.0,
+"entry_at":1798480800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28VULSCUS":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28VULSCUS",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Virginia-Lynchburg wins",
+"start":1798484400.0,
+"entry_at":1798480800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28TRUENCCU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28TRUENCCU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Truett-McConnell wins",
+"start":1798484400.0,
+"entry_at":1798480800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28UFTLJAC":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28UFTLJAC",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Fort Lauderdale wins",
+"start":1798484400.0,
+"entry_at":1798480800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28RWCSBON":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28RWCSBON",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"St. Bonaventure wins",
+"start":1798484400.0,
+"entry_at":1798480800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28STUBFAU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28STUBFAU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"St. Thomas (FL) wins",
+"start":1798480800.0,
+"entry_at":1798477200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28CAIRDREX":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28CAIRDREX",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Drexel wins",
+"start":1798477200.0,
+"entry_at":1798473600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC28MANVFDU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC28MANVFDU",
+"seen":1798252097.878981,
+"status":"pending",
+"title":"Manhattanville wins",
+"start":1798477200.0,
+"entry_at":1798473600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29SDSUUCLA":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29SDSUUCLA",
+"seen":1798254823.4129322,
+"status":"pending",
+"title":"UCLA wins",
+"start":1798599600.0,
+"entry_at":1798596000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29PRINSMC":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29PRINSMC",
+"seen":1798254823.4129322,
+"status":"pending",
+"title":"Saint Mary's wins",
+"start":1798599600.0,
+"entry_at":1798596000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29PEPPLMU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29PEPPLMU",
+"seen":1798254823.4129322,
+"status":"pending",
+"title":"Pepperdine wins",
+"start":1798599600.0,
+"entry_at":1798596000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29SDSTNEV":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29SDSTNEV",
+"seen":1798254823.4129322,
+"status":"pending",
+"title":"South Dakota St. wins",
+"start":1798599600.0,
+"entry_at":1798596000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29YALESF":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29YALESF",
+"seen":1798254823.4129322,
+"status":"pending",
+"title":"Yale wins",
+"start":1798599600.0,
+"entry_at":1798596000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29AFAUTAH":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29AFAUTAH",
+"seen":1798254823.4129322,
+"status":"pending",
+"title":"Utah wins",
+"start":1798599600.0,
+"entry_at":1798596000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC29SAMALA":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC29SAMALA",
+"seen":1798254823.4129322,
+"status":"pending",
+"title":"Samford wins",
+"start":1798599600.0,
+"entry_at":1798596000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30TOLMICH":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30TOLMICH",
+"seen":1798305728.834872,
+"status":"pending",
+"title":"Toledo wins",
+"start":1798650000.0,
+"entry_at":1798646400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30CHATWCU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30CHATWCU",
+"seen":1798308927.068596,
+"status":"pending",
+"title":"Western Carolina wins",
+"start":1798653600.0,
+"entry_at":1798650000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30TEMRICE":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30TEMRICE",
+"seen":1798312791.322798,
+"status":"pending",
+"title":"Temple wins",
+"start":1798657200.0,
+"entry_at":1798653600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30BULMD":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30BULMD",
+"seen":1798312791.322798,
+"status":"pending",
+"title":"Loyola Maryland wins",
+"start":1798657200.0,
+"entry_at":1798653600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30ARMYHC":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30ARMYHC",
+"seen":1798312791.322798,
+"status":"pending",
+"title":"Holy Cross wins",
+"start":1798657200.0,
+"entry_at":1798653600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30STANND":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30STANND",
+"seen":1798312791.322798,
+"status":"pending",
+"title":"Stanford wins",
+"start":1798657200.0,
+"entry_at":1798653600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30CVSTWIU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30CVSTWIU",
+"seen":1798312791.322798,
+"status":"pending",
+"title":"Western Illinois wins",
+"start":1798657200.0,
+"entry_at":1798653600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30NHCNEB":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30NHCNEB",
+"seen":1798312791.322798,
+"status":"pending",
+"title":"New Haven wins",
+"start":1798657200.0,
+"entry_at":1798653600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30OREOSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30OREOSU",
+"seen":1798319576.522075,
+"status":"pending",
+"title":"Ohio St. wins",
+"start":1798664400.0,
+"entry_at":1798660800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30HALLDEP":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30HALLDEP",
+"seen":1798319576.522075,
+"status":"pending",
+"title":"Seton Hall wins",
+"start":1798664400.0,
+"entry_at":1798660800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30CALUNC":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30CALUNC",
+"seen":1798319576.522075,
+"status":"pending",
+"title":"North Carolina wins",
+"start":1798664400.0,
+"entry_at":1798660800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30LAFNAVY":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30LAFNAVY",
+"seen":1798319576.522075,
+"status":"pending",
+"title":"Navy wins",
+"start":1798664400.0,
+"entry_at":1798660800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30AMERLEH":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30AMERLEH",
+"seen":1798323546.296407,
+"status":"pending",
+"title":"Lehigh wins",
+"start":1798666200.0,
+"entry_at":1798662600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30USCPUR":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30USCPUR",
+"seen":1798326726.109685,
+"status":"pending",
+"title":"USC wins",
+"start":1798671600.0,
+"entry_at":1798668000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30SJUPROV":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30SJUPROV",
+"seen":1798326726.109685,
+"status":"pending",
+"title":"St. John's wins",
+"start":1798671600.0,
+"entry_at":1798668000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30NIUYSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30NIUYSU",
+"seen":1798326726.109685,
+"status":"pending",
+"title":"Youngstown St. wins",
+"start":1798671600.0,
+"entry_at":1798668000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30TNTCWOF":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30TNTCWOF",
+"seen":1798326726.109685,
+"status":"pending",
+"title":"Wofford wins",
+"start":1798671600.0,
+"entry_at":1798668000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30FURVMI":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30FURVMI",
+"seen":1798326726.109685,
+"status":"pending",
+"title":"VMI wins",
+"start":1798671600.0,
+"entry_at":1798668000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30ETSUMER":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30ETSUMER",
+"seen":1798326726.109685,
+"status":"pending",
+"title":"Mercer wins",
+"start":1798671600.0,
+"entry_at":1798668000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30SLUFOR":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30SLUFOR",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"Saint Louis wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30RICHGMU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30RICHGMU",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"Richmond wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30URIJOES":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30URIJOES",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"Rhode Island wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30LASDAY":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30LASDAY",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"La Salle wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30DAVDUQ":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30DAVDUQ",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"Duquesne wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30RMUPFW":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30RMUPFW",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"Robert Morris wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30WRSTCLEV":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30WRSTCLEV",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"Wright St. wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30IUINNKU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30IUINNKU",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"Northern Kentucky wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30MILWDET":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30MILWDET",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"Milwaukee wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30GBOAK":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30GBOAK",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"Oakland wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30COLGBUCK":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30COLGBUCK",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"Colgate wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30CITUNCG":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30CITUNCG",
+"seen":1798331172.054519,
+"status":"pending",
+"title":"UNC Greensboro wins",
+"start":1798675200.0,
+"entry_at":1798671600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30VCUSBON":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30VCUSBON",
+"seen":1798334161.755299,
+"status":"pending",
+"title":"VCU wins",
+"start":1798678800.0,
+"entry_at":1798675200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30GWLCHI":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30GWLCHI",
+"seen":1798334161.755299,
+"status":"pending",
+"title":"Loyola Chicago wins",
+"start":1798678800.0,
+"entry_at":1798675200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30USFTLSA":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30USFTLSA",
+"seen":1798334161.755299,
+"status":"pending",
+"title":"South Florida wins",
+"start":1798678800.0,
+"entry_at":1798675200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30XAVGTWN":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30XAVGTWN",
+"seen":1798334161.755299,
+"status":"pending",
+"title":"Xavier wins",
+"start":1798678800.0,
+"entry_at":1798675200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30LOUVT":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30LOUVT",
+"seen":1798334161.755299,
+"status":"pending",
+"title":"Virginia Tech wins",
+"start":1798678800.0,
+"entry_at":1798675200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30STETUALR":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30STETUALR",
+"seen":1798334161.755299,
+"status":"pending",
+"title":"Little Rock wins",
+"start":1798678800.0,
+"entry_at":1798675200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30CSUWIS":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30CSUWIS",
+"seen":1798334161.755299,
+"status":"pending",
+"title":"Wisconsin wins",
+"start":1798678800.0,
+"entry_at":1798675200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30TULNUAB":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30TULNUAB",
+"seen":1798334161.755299,
+"status":"pending",
+"title":"UAB wins",
+"start":1798677000.0,
+"entry_at":1798673400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30DUKEGT":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30DUKEGT",
+"seen":1798334161.755299,
+"status":"pending",
+"title":"Georgia Tech wins",
+"start":1798677000.0,
+"entry_at":1798673400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30MOREUTM":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30MOREUTM",
+"seen":1798337786.188789,
+"status":"pending",
+"title":"Tennessee-Martin wins",
+"start":1798682400.0,
+"entry_at":1798678800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30LINWSIUE":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30LINWSIUE",
+"seen":1798337786.188789,
+"status":"pending",
+"title":"SIU Edwardsville wins",
+"start":1798682400.0,
+"entry_at":1798678800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC30ECUMEM":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC30ECUMEM",
+"seen":1798341411.643635,
+"status":"pending",
+"title":"Memphis wins",
+"start":1798684200.0,
+"entry_at":1798680600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31BWSTHOW":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31BWSTHOW",
+"seen":1798395088.767315,
+"status":"pending",
+"title":"Howard wins",
+"start":1798740000.0,
+"entry_at":1798736400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31REGUHAMP":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31REGUHAMP",
+"seen":1798395088.767315,
+"status":"pending",
+"title":"Regent wins",
+"start":1798740000.0,
+"entry_at":1798736400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31SLCCLMB":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31SLCCLMB",
+"seen":1798395088.767315,
+"status":"pending",
+"title":"Sarah Lawrence wins",
+"start":1798740000.0,
+"entry_at":1798736400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31USMGAST":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31USMGAST",
+"seen":1798395088.767315,
+"status":"pending",
+"title":"Southern Miss wins",
+"start":1798740000.0,
+"entry_at":1798736400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31TROYAPP":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31TROYAPP",
+"seen":1798395088.767315,
+"status":"pending",
+"title":"Troy wins",
+"start":1798740000.0,
+"entry_at":1798736400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31MONMSTON":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31MONMSTON",
+"seen":1798395088.767315,
+"status":"pending",
+"title":"Stony Brook wins",
+"start":1798740000.0,
+"entry_at":1798736400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31UNABELL":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31UNABELL",
+"seen":1798398730.539189,
+"status":"pending",
+"title":"North Alabama wins",
+"start":1798743600.0,
+"entry_at":1798740000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31PUGNEOM":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31PUGNEOM",
+"seen":1798398730.539189,
+"status":"pending",
+"title":"Park University-Gilbert wins",
+"start":1798743600.0,
+"entry_at":1798740000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31CUNENDSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31CUNENDSU",
+"seen":1798398730.539189,
+"status":"pending",
+"title":"North Dakota St. wins",
+"start":1798743600.0,
+"entry_at":1798740000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31FGCUCARK":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31FGCUCARK",
+"seen":1798398730.539189,
+"status":"pending",
+"title":"Florida Gulf Coast wins",
+"start":1798743600.0,
+"entry_at":1798740000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31ULMODU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31ULMODU",
+"seen":1798398730.539189,
+"status":"pending",
+"title":"Louisiana-Monroe wins",
+"start":1798743600.0,
+"entry_at":1798740000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31ARSTJMU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31ARSTJMU",
+"seen":1798398730.539189,
+"status":"pending",
+"title":"James Madison wins",
+"start":1798743600.0,
+"entry_at":1798740000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31CAMPUNCW":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31CAMPUNCW",
+"seen":1798398730.539189,
+"status":"pending",
+"title":"UNC Wilmington wins",
+"start":1798743600.0,
+"entry_at":1798740000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31NCATELON":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31NCATELON",
+"seen":1798398730.539189,
+"status":"pending",
+"title":"North Carolina A&T wins",
+"start":1798743600.0,
+"entry_at":1798740000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31DREXWM":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31DREXWM",
+"seen":1798398730.539189,
+"status":"pending",
+"title":"William & Mary wins",
+"start":1798743600.0,
+"entry_at":1798740000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31PEAYQUC":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31PEAYQUC",
+"seen":1798398730.539189,
+"status":"pending",
+"title":"Queens University wins",
+"start":1798743600.0,
+"entry_at":1798740000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31JACUTA":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31JACUTA",
+"seen":1798402525.645292,
+"status":"pending",
+"title":"UT Arlington wins",
+"start":1798747200.0,
+"entry_at":1798743600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31UWGALIP":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31UWGALIP",
+"seen":1798402525.645292,
+"status":"pending",
+"title":"West Georgia wins",
+"start":1798747200.0,
+"entry_at":1798743600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31ULLGASO":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31ULLGASO",
+"seen":1798402525.645292,
+"status":"pending",
+"title":"Louisiana wins",
+"start":1798747200.0,
+"entry_at":1798743600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31LTCCAR":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31LTCCAR",
+"seen":1798402525.645292,
+"status":"pending",
+"title":"Louisiana Tech wins",
+"start":1798747200.0,
+"entry_at":1798743600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31CSBUVU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31CSBUVU",
+"seen":1798406410.290792,
+"status":"pending",
+"title":"Utah Valley wins",
+"start":1798750800.0,
+"entry_at":1798747200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31CSNSAC":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31CSNSAC",
+"seen":1798406410.290792,
+"status":"pending",
+"title":"Sacramento St. wins",
+"start":1798750800.0,
+"entry_at":1798747200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31NAUWEB":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31NAUWEB",
+"seen":1798406410.290792,
+"status":"pending",
+"title":"Weber St. wins",
+"start":1798750800.0,
+"entry_at":1798747200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31PRSTMTST":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31PRSTMTST",
+"seen":1798406410.290792,
+"status":"pending",
+"title":"Portland St. wins",
+"start":1798750800.0,
+"entry_at":1798747200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31UNFAC":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31UNFAC",
+"seen":1798406410.290792,
+"status":"pending",
+"title":"North Florida wins",
+"start":1798750800.0,
+"entry_at":1798747200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31USAMRSH":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31USAMRSH",
+"seen":1798406410.290792,
+"status":"pending",
+"title":"South Alabama wins",
+"start":1798750800.0,
+"entry_at":1798747200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31NECOFC":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31NECOFC",
+"seen":1798406410.290792,
+"status":"pending",
+"title":"Northeastern wins",
+"start":1798750800.0,
+"entry_at":1798747200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31FIUNMSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31FIUNMSU",
+"seen":1798406410.290792,
+"status":"pending",
+"title":"New Mexico St. wins",
+"start":1798750800.0,
+"entry_at":1798747200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31MOSUSHSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31MOSUSHSU",
+"seen":1798406410.290792,
+"status":"pending",
+"title":"Sam Houston wins",
+"start":1798749000.0,
+"entry_at":1798745400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31LPCSDSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31LPCSDSU",
+"seen":1798410531.447665,
+"status":"pending",
+"title":"San Diego St. wins",
+"start":1798754400.0,
+"entry_at":1798750800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31MARQCREI":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31MARQCREI",
+"seen":1798410531.447665,
+"status":"pending",
+"title":"Marquette wins",
+"start":1798754400.0,
+"entry_at":1798750800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31CPUCRV":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31CPUCRV",
+"seen":1798410531.447665,
+"status":"pending",
+"title":"UC Riverside wins",
+"start":1798754400.0,
+"entry_at":1798750800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31UCSDCSF":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31UCSDCSF",
+"seen":1798410531.447665,
+"status":"pending",
+"title":"UC San Diego wins",
+"start":1798754400.0,
+"entry_at":1798750800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31SUUEWU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31SUUEWU",
+"seen":1798410531.447665,
+"status":"pending",
+"title":"Southern Utah wins",
+"start":1798754400.0,
+"entry_at":1798750800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31MTUJVST":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31MTUJVST",
+"seen":1798410531.447665,
+"status":"pending",
+"title":"Middle Tennessee wins",
+"start":1798754400.0,
+"entry_at":1798750800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31EKYUWFL":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31EKYUWFL",
+"seen":1798410531.447665,
+"status":"pending",
+"title":"West Florida wins",
+"start":1798754400.0,
+"entry_at":1798750800.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31SEMOEIU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31SEMOEIU",
+"seen":1798410531.447665,
+"status":"pending",
+"title":"Southeast Missouri St. wins",
+"start":1798752600.0,
+"entry_at":1798749000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31CHARFAU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31CHARFAU",
+"seen":1798412914.3361979,
+"status":"pending",
+"title":"Florida Atlantic wins",
+"start":1798758000.0,
+"entry_at":1798754400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31UCILBSU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31UCILBSU",
+"seen":1798412914.3361979,
+"status":"pending",
+"title":"UC Irvine wins",
+"start":1798758000.0,
+"entry_at":1798754400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31UNCOMONT":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31UNCOMONT",
+"seen":1798412914.3361979,
+"status":"pending",
+"title":"Northern Colorado wins",
+"start":1798758000.0,
+"entry_at":1798754400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31WKUKENN":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31WKUKENN",
+"seen":1798412914.3361979,
+"status":"pending",
+"title":"Western Kentucky wins",
+"start":1798758000.0,
+"entry_at":1798754400.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31CONNBUT":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31CONNBUT",
+"seen":1798416762.5752661,
+"status":"pending",
+"title":"UConn wins",
+"start":1798761600.0,
+"entry_at":1798758000.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31UNTWICH":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31UNTWICH",
+"seen":1798420593.5209,
+"status":"pending",
+"title":"Wichita St. wins",
+"start":1798765200.0,
+"entry_at":1798761600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31CORGONZ":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31CORGONZ",
+"seen":1798420593.5209,
+"status":"pending",
+"title":"Gonzaga wins",
+"start":1798765200.0,
+"entry_at":1798761600.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31UTUIDHO":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31UTUIDHO",
+"seen":1798424455.116074,
+"status":"pending",
+"title":"Utah Tech wins",
+"start":1798768800.0,
+"entry_at":1798765200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31UCSBCBU":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31UCSBCBU",
+"seen":1798424455.116074,
+"status":"pending",
+"title":"UC Santa Barbara wins",
+"start":1798768800.0,
+"entry_at":1798765200.0,
+"markets":2
+},
+"KXNCAAMBGAME-26DEC31TNSTUSI":{
+"lead":"ncaamb",
+"event":"KXNCAAMBGAME-26DEC31TNSTUSI",
+"seen":1798424455.116074,
+"status":"pending",
+"title":"Southern Indiana wins",
+"start":1798767000.0,
+"entry_at":1798763400.0,
+"markets":2
+}
+},
+"trades":[]
+}

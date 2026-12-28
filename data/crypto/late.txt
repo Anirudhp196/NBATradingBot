@@ -1,0 +1,28 @@
+Crypto late-window track, as of 2026-12-24 18:54 (paper, $10 a trade, app fee 0.11; return range is 90%, windows resampled)
+Same rule as the live test, but the first qualifying reading inside the stretch. Rebuilt from the 5 s snapshots.
+'forward only' = windows closing after 2026-12-24 16:30; earlier ones were backfilled from readings already seen when the stretch was chosen.
+
+last 5-3 min (300-180 s left)
+  all coins     49 trades  won  29-20  (Kalshi's prices expected  28.6, Polymarket's  24.1)  avg price 49.8c  profit $  +92.69  return +18.9% [-12%, +53%]  Kalshi-expected +27.1%  | +5s +8% (46)  +10s +4% (44)  +30s -14% (46)  +60s -20% (43)
+  forward only  12 trades  won   7-5   (Kalshi's prices expected   7.8, Polymarket's   7.0)  avg price 59.2c  profit $  -41.35  return -34.5% [-53%, -17%]  Kalshi-expected +17.2%  | +5s -36% (12)  +10s -36% (12)  +30s -38% (12)  +60s -40% (12)
+  BTC           23 trades  won  12-11  (Kalshi's prices expected  13.8, Polymarket's  11.6)  avg price 50.8c  profit $   +9.20  return  +4.0% [-40%, +57%]  Kalshi-expected +33.8%  | +5s -22% (20)  +10s -28% (18)  +30s -25% (20)  +60s -38% (17)
+  ETH           12 trades  won   7-5   (Kalshi's prices expected   7.1, Polymarket's   5.9)  avg price 49.5c  profit $  +17.89  return +14.9% [-46%, +93%]  Kalshi-expected +23.4%  | +5s +14% (12)  +10s +4% (12)  +30s -17% (12)  +60s -13% (12)
+  SOL            8 trades  won   6-2   (Kalshi's prices expected   3.7, Polymarket's   3.2)  avg price 40.9c  profit $  +60.84  return +76.0% [-6%, +166%]  Kalshi-expected +22.2%  | +5s +76% (8)  +10s +76% (8)  +30s +27% (8)  +60s +10% (8)
+  XRP            6 trades  won   4-2   (Kalshi's prices expected   4.0, Polymarket's   3.5)  avg price 58.5c  profit $   +4.76  return  +7.9% [-60%, +79%]  Kalshi-expected +14.8%  | +5s +5% (6)  +10s +5% (6)  +30s -24% (6)  +60s -24% (6)
+  same 49 windows, live test (early) vs this stretch: +29.8% vs +18.9%; bought the same side in 25
+
+last 5-1 min (300-60 s left)
+  all coins     56 trades  won  31-25  (Kalshi's prices expected  31.8, Polymarket's  26.4)  avg price 47.8c  profit $  +63.13  return +11.3% [-19%, +44%]  Kalshi-expected +34.1%  | +5s +3% (53)  +10s +4% (49)  +30s -16% (50)  +60s -24% (47)
+  forward only  13 trades  won   7-6   (Kalshi's prices expected   7.9, Polymarket's   7.0)  avg price 54.9c  profit $  -51.35  return -39.5% [-59%, -22%]  Kalshi-expected +34.3%  | +5s -41% (13)  +10s -41% (13)  +30s -43% (13)  +60s -45% (13)
+  BTC           26 trades  won  13-13  (Kalshi's prices expected  15.2, Polymarket's  12.5)  avg price 48.7c  profit $   +9.18  return  +3.5% [-41%, +50%]  Kalshi-expected +37.7%  | +5s -19% (23)  +10s -16% (19)  +30s -20% (21)  +60s -35% (18)
+  ETH           12 trades  won   7-5   (Kalshi's prices expected   7.1, Polymarket's   5.9)  avg price 49.5c  profit $  +17.89  return +14.9% [-46%, +93%]  Kalshi-expected +23.4%  | +5s +14% (12)  +10s +4% (12)  +30s -17% (12)  +60s -13% (12)
+  SOL            9 trades  won   6-3   (Kalshi's prices expected   3.8, Polymarket's   3.2)  avg price 36.7c  profit $  +50.83  return +56.5% [-25%, +140%]  Kalshi-expected +46.3%  | +5s +56% (9)  +10s +56% (9)  +30s +13% (9)  +60s -2% (9)
+  XRP            9 trades  won   5-4   (Kalshi's prices expected   5.7, Polymarket's   4.8)  avg price 54.1c  profit $  -14.77  return -16.4% [-63%, +40%]  Kalshi-expected +25.7%  | +5s -10% (9)  +10s -10% (9)  +30s -36% (8)  +60s -42% (8)
+  same 56 windows, live test (early) vs this stretch: +22.6% vs +11.3%; bought the same side in 29
+
+Live test (first signal of the window, usually a minute or two in), for comparison
+  all coins    112 trades  won  64-48  (Kalshi's prices expected  65.2, Polymarket's  56.7)  avg price 51.3c  profit $ +118.73  return +10.6% [-9%, +33%]  Kalshi-expected +10.8%  | +5s -1% (79)  +10s +1% (102)  +30s -4% (95)  +60s -5% (91)
+  BTC           54 trades  won  33-21  (Kalshi's prices expected  32.9, Polymarket's  28.6)  avg price 53.5c  profit $  +51.69  return  +9.6% [-14%, +34%]  Kalshi-expected +13.3%  | +5s -20% (21)  +10s -2% (44)  +30s -2% (37)  +60s -4% (33)
+  ETH           21 trades  won  10-11  (Kalshi's prices expected  11.8, Polymarket's  10.1)  avg price 48.9c  profit $  -18.54  return  -8.8% [-43%, +27%]  Kalshi-expected +10.2%  | +5s -10% (21)  +10s -19% (21)  +30s -25% (21)  +60s -20% (21)
+  SOL           20 trades  won  11-9   (Kalshi's prices expected  11.1, Polymarket's   9.8)  avg price 49.8c  profit $  +74.44  return +37.2% [-29%, +120%]  Kalshi-expected  +8.1%  | +5s +24% (20)  +10s +22% (20)  +30s +15% (20)  +60s +9% (20)
+  XRP           17 trades  won  10-7   (Kalshi's prices expected   9.4, Polymarket's   8.2)  avg price 49.4c  profit $  +11.13  return  +6.5% [-32%, +45%]  Kalshi-expected  +6.8%  | +5s +6% (17)  +10s +6% (17)  +30s -4% (17)  +60s -3% (17)
