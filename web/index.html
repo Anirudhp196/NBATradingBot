@@ -87,9 +87,10 @@ const money=x=>(x<0?'−':'')+'$'+Math.abs(x).toFixed(2), smoney=x=>(x<0?'−':'
 const time=iso=>new Date(iso).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
 // One tab per strategy the owner bets (2026-12-23). The baseline parlays, practice orders and
-// research stay on the server (ledger, journal, research/) and are not shown here.
-const TABS=[['disciplined','Disciplined parlays'],['matchup','Matchup parlays'],['dk','DraftKings parlays'],['singles','Single legs'],['crypto','Crypto (paper test)']];
-const S={tab:'disciplined',slate:null,legs:{},err:null,ledger:null,ledgerPrev:null,safe:null,safePrev:null,mu:null,muPrev:null,cx:null,open:{}};
+// research stay on the server (ledger, journal, research/) and are not shown here. Sports lines: a paper test the
+// owner asked to see in the UI (2026-12-28).
+const TABS=[['disciplined','Disciplined parlays'],['matchup','Matchup parlays'],['dk','DraftKings parlays'],['singles','Single legs'],['crypto','Crypto (paper test)'],['cryptofast','Crypto (fast recorder)'],['lines','Sports lines (paper test)']];
+const S={tab:'disciplined',ln:null,slate:null,legs:{},err:null,ledger:null,ledgerPrev:null,safe:null,safePrev:null,mu:null,muPrev:null,cx:null,cf:null,cg:null,open:{}};
 const VENUE={polymarket_us:'Polymarket US',kalshi:'Kalshi'};
 
 async function api(path,opt){const r=await fetch(path,opt);const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||r.statusText);return j}
@@ -114,7 +115,22 @@ async function loadCrypto(){
   try{S.cx=await api('/api/crypto')}catch(e){S.cx={rows:[],summary:{by_delay:{}},config:{},warning:'Could not load the crypto test: '+e.message}}
   if(S.tab==='crypto')render();
 }
-setInterval(()=>{if(S.tab==='crypto')loadCrypto()},20000);
+async function loadCryptoFast(){
+  try{S.cf=await api('/api/crypto_fast')}catch(e){S.cf={rows:[],summary:{by_delay:{},by_coin:{}},config:{},
+    warning:'Could not load the fast recorder: '+e.message+(/not found/i.test(e.message)?'. The UI server is running code from before this tab: restart it (Ctrl+C in its terminal, then python3 run.py). The recorders keep running.':'')}}
+  if(S.tab==='cryptofast')render();
+}
+async function loadCryptoGem(){
+  try{S.cg=await api('/api/crypto_gem')}catch(e){S.cg={error:/not found/i.test(e.message)?'The UI server is running code from before the three-venue view: restart it (Ctrl+C in its terminal, then python3 run.py). The recorders keep running.':e.message}}
+  if(S.tab==='cryptofast')render();
+}
+setInterval(()=>{if(S.tab==='crypto')loadCrypto();if(S.tab==='cryptofast')loadCryptoFast()},20000);
+setInterval(()=>{if(S.tab==='cryptofast')loadCryptoGem()},60000);
+async function loadLines(){
+  try{S.ln=await api('/api/lines')}catch(e){S.ln={error:/not found/i.test(e.message)?'The UI server is running code from before this tab: restart it (Ctrl+C in its terminal, then python3 run.py). The recorders keep running.':'Could not load the sports-lines test: '+e.message}}
+  if(S.tab==='lines')render();
+}
+setInterval(()=>{if(S.tab==='lines')loadLines()},20000);
 async function loadLedger(){
   try{S.ledger=await api('/api/ledger')}catch(e){S.ledger={rows:[],summary:{},warning:'Could not load the paper ledger: '+e.message}}
   render();
@@ -244,26 +260,43 @@ function viewMatchup(){
 
 /* ---------- Crypto paper test (bot/crossfollow.py) ---------- */
 const clock=t=>new Date(t*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'});
-function viewCrypto(){
-  const D=S.cx;if(!D)return loading('the crypto test');
+function realOrders(LS){
+  const sec=x=>x==null?'<span class="mute">–</span>':x.toFixed(2);
+  const rows=(LS.detail||[]).map(d=>`<tr><td class="small">${d.t_signal?clock(d.t_signal):'–'}</td><td>${esc((d.coin||'?').toUpperCase())} <b>${d.side==='down'?'Down':'Up'}</b></td>
+    <td class="r num">${cents(d.limit)} × ${d.count}</td><td>${d.filled?`<span class="chip won">filled ${d.filled}</span>`:chip(d.status)}</td>
+    <td class="r num">${sec(d.send_s)}</td><td class="r num">${sec(d.arrive_s)}</td><td class="r num">${sec(d.reply_s)}</td>
+    <td class="r num">${sec(d.pm_moved_s)}</td><td class="r num">${sec(d.past_limit_s)}</td>
+    <td class="r num">${sec(d.gap_closed_s)}${d.gap_closed_by?` <span class="mute small">${esc(d.gap_closed_by)}</span>`:''}</td>
+    <td class="r">${d.arrived_first==null?'<span class="mute">–</span>':d.arrived_first?'yes':'no'}${d.pm_feed_behind_s!=null?` <span class="mute small">filled nothing; feed showed the shares ${d.pm_feed_behind_s.toFixed(3)} s longer</span>`:d.pm_clock_order_to_past_limit_s!=null?` <span class="mute small">${Math.abs(d.pm_clock_order_to_past_limit_s).toFixed(3)} s ${d.pm_clock_order_to_past_limit_s>0?'early':'late'}</span>`:''}</td>
+    <td class="r num">${d.settle?`<span class="${cls(d.settle.pnl)}">${smoney(d.settle.pnl)}</span>`:'<span class="mute">–</span>'}</td></tr>`).join('');
+  return `<p class="small">Real-order test: ${LS.filled} filled, ${LS.max_loss!=null?`$${(LS.lost??0).toFixed(2)} of $${LS.max_loss.toFixed(2)} lost (unsettled bets counted as lost), $${(LS.room??0).toFixed(2)} left`:`$${(LS.spent??0).toFixed(2)} of $${(LS.max_total_cost??1).toFixed(2)} bet (each counted at the most it could cost)`}; ${LS.orders} order${LS.orders===1?'':'s'} sent, ${LS.rejected} rejected${LS.unknown?`, ${LS.unknown} unclear (counted in full)`:''}; the reply came a median ${LS.median_reply_s??'–'} s after the signal. ${LS.settled} settled, ${LS.won} won · <span class="${cls(LS.pnl)}">${money(LS.pnl)}</span> (fee estimated).</p>
+  <details${LS.on===false||!LS.orders||LS.orders>40?'':' open'}><summary class="small">Every order, with its timing (${LS.orders})</summary>
+  <div class="card scroll" style="padding:4px 18px"><table><thead><tr><th>Signal</th><th>Bought</th><th class="r">Limit × shares</th><th>Result</th>
+  <th class="r">Order out</th><th class="r">At Polymarket (about)</th><th class="r">Reply</th><th class="r">Polymarket price moved</th><th class="r">No shares left at our limit</th><th class="r">Gap closed (by)</th><th class="r">Order first?</th><th class="r">Settled</th></tr></thead><tbody>${rows}</tbody></table>
+  <p class="small mute">Seconds after the gap opened. "At Polymarket" = sent + half the round trip. After "no shares left at our limit" the order could not fill; "order first?" = it got there before that, judged on Polymarket's own clock (its order time against its book times) when its order record has a time.</p></div></details>`;
+}
+function viewCrypto(fast){
+  const D=fast?S.cf:S.cx;if(!D)return loading(fast?'the fast recorder':'the crypto test');
+  const coinKey=fast?'cfCoin':'cxCoin';
   const c=D.config||{},L=D.latest,sm=D.summary||{by_delay:{}},LC=D.latest_by_coin||{};
   const coinOf=r=>r.coin||(((r.tk||'').match(/^KX([A-Z]+)15M/)||[])[1]||'btc').toLowerCase(),up=s=>s.toUpperCase();
   const coins=[...new Set([...Object.keys(c.coins||{}),...(D.rows||[]).map(coinOf)])];
   const first={};for(const r of D.rows||[]){const k=coinOf(r);if(first[k]==null||r.t_signal<first[k])first[k]=r.t_signal}
-  const since=t=>t==null?'–':new Date(t*1000).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});
+  const since=t=>t==null||!isFinite(t)?'–':new Date(t*1000).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});
   const gapTxt=s=>{const km=s&&s.k?(s.k.bid+s.k.ask)/2:null,pm=s&&s.pm.bids.length&&s.pm.offers.length?(s.pm.bids[0][0]+s.pm.offers[0][0])/2:null;
     return km!=null&&pm!=null?`Kalshi ${c1(km)} vs Polymarket ${c1(pm)} (${((km-pm)*100>=0?'+':'−')+Math.abs((km-pm)*100).toFixed(1)})`:'no two-sided Polymarket book'};
   const status=D.running?`<span class="chip bet">recording</span> last read ${clock(L.t)} · ${Math.round(L.close-L.t)} s left in this window<br>${coins.filter(k=>LC[k]).map(k=>`<b>${up(k)}</b> ${gapTxt(LC[k])}`).join(' · ')}`
-    :`<span class="chip lost">not running</span> ${L?'last read '+clock(L.t)+'. ':''}Start it in a terminal with <code>python3 run.py crypto start</code>.`;
+    :`<span class="chip lost">not running</span> ${L?'last read '+clock(L.t)+'. ':''}Start it in a terminal with <code>python3 run.py crypto ${fast?'fast ':''}start</code>.`;
   const delays=(c.delays_s||[0,10,30,60]).map(String);
   const LV=D.live||{},LS=LV.summary||{};
-  const liveLine=LV.on?`<span class="chip lost">real orders ON</span> $${LV.config?.stake??5} each; caps: ${LV.config?.max_per_window} a window, $${LV.config?.max_day_cost} a day, stop after −$${LV.config?.max_day_loss}. Stop with <code>python3 run.py crypto kill</code>.`
+  const liveLine=fast?(LV.on?`<span class="chip lost">real orders ON</span> $${(LV.config?.stake??0.2).toFixed(2)} bets, ${LS.max_per_window??1} filled a window (each new gap tries until one fills): ${LS.filled??0} filled, ${LS.max_loss!=null?`$${(LS.lost??0).toFixed(2)} of $${LS.max_loss.toFixed(2)} lost, $${(LS.room??0).toFixed(2)} left`:`$${(LS.spent??0).toFixed(2)} of $${(LS.max_total_cost??1).toFixed(2)} bet`} (${LS.orders??0} orders sent; one that does not fill costs nothing). The test stops at its limit. Stop sooner with <code>python3 run.py crypto fast kill</code>.`
+      :`<span class="chip">real orders off</span> <span class="mute">${LV.off_because?esc(LV.off_because.join('; '))+'. ':''}Paper only and reads only; the real-order test (${esc(LS.caps||'$0.20 bets, 1 filled a window')}) sends nothing until you switch it on.</span>`):LV.on?`<span class="chip lost">real orders ON</span> $${LV.config?.stake??5} each; caps: ${LV.config?.max_per_window} a window, $${LV.config?.max_day_cost} a day, stop after −$${LV.config?.max_day_loss}. Stop with <code>python3 run.py crypto kill</code>.`
     :`<span class="chip">real orders off</span> <span class="mute">${(LV.off_because||[]).length?esc(LV.off_because.join('; ')):'switches on; start with --live to send'}. Each signal shows the order it would send.</span>`;
-  const liveRec=LS.orders?`<p class="small">Real orders: ${LS.orders} sent, ${LS.filled} filled, ${LS.settled} settled, ${LS.won} won · <span class="${cls(LS.pnl)}">${money(LS.pnl)}</span> on ${money(LS.cost)} (fee estimated).</p>`:'';
+  const liveRec=fast?(LS.orders?realOrders(LS):''):LS.orders?`<p class="small">Real orders: ${LS.orders} sent, ${LS.filled} filled, ${LS.settled} settled, ${LS.won} won · <span class="${cls(LS.pnl)}">${money(LS.pnl)}</span> on ${money(LS.cost)} (fee estimated).</p>`:'';
   const orderCell=r=>{const l=r.live,p=r.plan;if(l)return `${chip(l.status)} ${l.filled}/${l.count} @ ${cents(l.avg_price||l.limit)}${l.pnl!=null?` <span class="${cls(l.pnl)}">${smoney(l.pnl)}</span>`:''}`;
     if(!p)return '<span class="mute">–</span>';if(p.skip)return `<span class="mute" title="${esc(p.skip)}">skip</span>`;
     return `<span class="mute"${p.blocked?` title="${esc(p.blocked)}"`:''}>${p.blocked?'held: ':'would buy '}${p.count} @ ≤${cents(p.limit)}</span>`};
-  const stale=!sm.by_coin,bc=sm.by_coin||{},sel=!stale&&bc[S.cxCoin]?S.cxCoin:'all',ss=sel==='all'?sm:bc[sel];
+  const stale=!sm.by_coin,bc=sm.by_coin||{},sel=!stale&&bc[S[coinKey]]?S[coinKey]:'all',ss=sel==='all'?sm:bc[sel];
   const later=delays.filter(d=>d!=='0');
   const ret=x=>x&&x.n?`<span class="${cls(x.app?.roi)}">${sp(x.app?.roi)}</span> <span class="mute small">(${x.n})</span>`:'<span class="mute">–</span>';
   const coinRow=(name,s,top,t0)=>{const b=(s&&s.by_delay)||{},x=b['0']||{};return `<tr class="nowrap"${top?' style="border-top:2px solid var(--line)"':''}><td><b>${name}</b><br><span class="small mute">since ${since(t0)}</span></td>
@@ -276,27 +309,118 @@ function viewCrypto(){
     <td class="r num">${pct(x.hit_rate)}</td><td class="r num">${cents(x.avg_price)}</td><td class="r num ${cls(x.app?.pnl)}">${x.n?money(x.app.pnl):'–'}</td>
     <td class="r num ${cls(x.app?.roi)}">${sp(x.app?.roi)}</td><td class="r num ${cls(x.api?.roi)}">${sp(x.api?.roi)}</td><td class="r num">${d==='0'?'–':pct(x.gap_held)}</td></tr>`}).join('');
   const rows=[...(D.rows||[])].filter(r=>sel==='all'||coinOf(r)===sel).reverse().slice(0,60);
+  const anyOrder=(D.rows||[]).some(r=>r.plan||r.live);
   const fillCell=(r,d)=>{const f=r.fills[d];if(f===undefined)return `<span class="mute">${r.status==='open'?'…':'–'}</span>`;if(f===null)return '<span class="mute">–</span>';
     const p=r.pnl&&r.pnl[d];return `${cents(f.price)}${p?` <span class="${cls(p.app)}">${smoney(p.app)}</span>`:''}`};
   const trades=rows.length?`<div class="card scroll" style="padding:4px 18px"><table><thead><tr><th>Signal</th><th>Coin</th><th>Bought</th><th class="r">Kalshi</th><th class="r">Polymarket</th>
-    ${delays.map(d=>`<th class="r">${d==='0'?'Fill now':'+'+d+' s'}</th>`).join('')}<th class="r">Result</th><th class="r">Real order</th></tr></thead><tbody>${rows.map(r=>`<tr>
+    ${delays.map(d=>`<th class="r">${d==='0'?'Fill now':'+'+d+' s'}</th>`).join('')}<th class="r">Result</th>${fast&&!anyOrder?'':'<th class="r">Real order</th>'}</tr></thead><tbody>${rows.map(r=>`<tr>
     <td class="small">${clock(r.t_signal)} <span class="mute">· ${r.left_s} s left</span></td><td>${up(coinOf(r))}</td><td><b>${r.side==='up'?'Up':'Down'}</b></td>
     <td class="r num">${c1(r.k_mid)}</td><td class="r num">${c1(r.pm_mid)}</td>${delays.map(d=>`<td class="r num small">${fillCell(r,d)}</td>`).join('')}
-    <td class="r">${r.status==='open'?`<span class="chip">${r.close*1000<Date.now()?'awaiting result':'window open'}</span>`:chip(r.status)}</td><td class="r small">${orderCell(r)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute small">No signals yet. BTC alone gave about four an hour on its first day.</p>';
+    <td class="r">${r.status==='open'?`<span class="chip">${r.close*1000<Date.now()?'awaiting result':'window open'}</span>`:chip(r.status)}</td>${fast&&!anyOrder?'':`<td class="r small">${orderCell(r)}</td>`}</tr>`).join('')}</tbody></table></div>`:`<p class="mute small">${fast?'No signals yet. On live prices a 5-point gap is rare and brief: see how long they last above.':'No signals yet. BTC alone gave about four an hour on its first day.'}</p>`;
   return `${D.warning?`<div class="card warn small">${esc(D.warning)}</div>`:''}
-  <div class="card banner"><p style="margin:0">Paper test, no money. Kalshi and Polymarket US both list "up or down in the next 15 minutes" for ${coins.map(up).join(', ')}, each with the same settlement rule on both. Every ${c.every_s??5} s this reads both order books for each coin; when Kalshi's price for Up differs from Polymarket's by ${Math.round((c.min_gap??0.05)*100)}+ points with more than a minute left, it buys $${c.stake??10} on Polymarket of the side Kalshi prices higher. It prices that buy at the signal and again ${(c.delays_s||[]).filter(d=>d).join(', ')} s later, to show how fast you'd have to act. One trade per coin per window; results from Kalshi's settlement.</p></div>
+  <div class="card banner"><p style="margin:0">${fast?`Paper test, no money: the same rule as the Crypto (paper test) tab, on live prices. For ${coins.map(up).join(', ')} it keeps both venues' order books current from their live feeds (Kalshi's and Polymarket US's market-data streams, signed with your keys, reads only), which push every change within milliseconds, and checks the rule every ${c.tick_s??0.05} s. When Kalshi's price for Up differs from Polymarket's by ${Math.round((c.min_gap??0.05)*100)}+ points with more than a minute left, it buys $${c.stake??10} on Polymarket of the side Kalshi prices higher. It prices that buy at the signal and again ${(c.delays_s||[]).filter(d=>d).join(', ')} s later. One trade per coin per window; results from Kalshi's settlement. It also times every gap, traded or not, below.`:`Paper test, no money. Kalshi and Polymarket US both list "up or down in the next 15 minutes" for ${coins.map(up).join(', ')}, each with the same settlement rule on both. Every ${c.every_s??5} s this reads both order books for each coin; when Kalshi's price for Up differs from Polymarket's by ${Math.round((c.min_gap??0.05)*100)}+ points with more than a minute left, it buys $${c.stake??10} on Polymarket of the side Kalshi prices higher. It prices that buy at the signal and again ${(c.delays_s||[]).filter(d=>d).join(', ')} s later, to show how fast you'd have to act. One trade per coin per window; results from Kalshi's settlement.`}</p></div>
+  ${fast?'':`<div class="card warn small">This test's Polymarket prices come from a cached copy that can be up to 30 s old (found 12/24 at 9 PM), while Kalshi's are live. On live prices most of its gaps were not there, so its profit is not money anyone could have made. The <b>Crypto (fast recorder)</b> tab runs the same rule on live prices.</div>`}
   <p class="small">${status}</p>
   <p class="small">${liveLine}</p>${liveRec}
+  ${fast?simCard(D.sim):''}
+  ${fast?gapCard(D.episodes):''}
   <h2>Profit by coin, all time</h2>
   ${stale?`<div class="card warn small">The UI server is running code from before the per-coin split, so it cannot show the coins separately and the coin buttons are hidden. Restart it: press Ctrl+C in the terminal where it runs, then <code>python3 run.py</code>. The recorder keeps running.</div>`:''}
   <div class="card scroll"><table><thead><tr><th>Coin</th><th class="r">Trades</th><th class="r" style="white-space:normal">Won–lost</th><th class="r">Profit</th><th class="r">Return</th><th class="r" style="white-space:normal">Kalshi's expected</th>
     ${later.map(d=>`<th class="r">+${d} s</th>`).join('')}</tr></thead><tbody>${byCoin}</tbody></table>
-  <p class="small mute" style="margin:8px 0 0">$10 a trade, app fee. Profit, return and Kalshi's expected are for buying at the signal; +5 s to +60 s are the return if bought that much after the signal, with (n) = trades priced at that delay (the 5 s price started 13:27 ET). <b>Kalshi's expected</b> is what Kalshi's price at the signal said those buys were worth; luck moves it far less than won–lost, so it is the fairer way to compare coins while trades are few. Every trade since each coin started is counted; BTC's record includes the first night, when the Mac slept most hours (and one +$43.90 trade from a single unconfirmed reading).</p></div>
+  <p class="small mute" style="margin:8px 0 0">${fast?`$10 a trade, app fee. Profit, return and Kalshi's expected are for buying at the signal; +0.1 s to +60 s are the return if bought that much after the signal, with (n) = trades priced at that delay. <b>Kalshi's expected</b> is what Kalshi's price at the signal said those buys were worth; luck moves it far less than won–lost. Counted from 10:29 PM ET on 12/24, when Kalshi's live feed was added; the 9 trades from 9:11 to 10:28 PM, with Kalshi read once a second, are kept in data/crypto_fast/follow_polled.json.`:`$10 a trade, app fee. Profit, return and Kalshi's expected are for buying at the signal; +5 s to +60 s are the return if bought that much after the signal, with (n) = trades priced at that delay (the 5 s price started 13:27 ET). <b>Kalshi's expected</b> is what Kalshi's price at the signal said those buys were worth; luck moves it far less than won–lost, so it is the fairer way to compare coins while trades are few. Every trade since each coin started is counted; BTC's record includes the first night, when the Mac slept most hours (and one +$43.90 trade from a single unconfirmed reading).`}</p></div>
   <h2>Record by reaction time</h2>
   ${coinSeg?`<p>${coinSeg} <span class="small mute">also filters the signals below</span></p>`:''}
   <div class="card scroll"><table><thead><tr><th>Bought</th><th class="r">Trades</th><th class="r">Won–lost</th><th class="r">Win rate</th><th class="r">Avg price</th><th class="r">Profit (app fee)</th><th class="r">Return (app)</th><th class="r">Return (API fee)</th><th class="r">Gap still open</th></tr></thead><tbody>${rec}</tbody></table>
-  <p class="small mute" style="margin:8px 0 0">${sel==='all'?'All coins together.':up(sel)+' only.'} If the return holds only at the signal and 5 s later and fades by 10–30 s, it needs automation through Polymarket's API, not manual trading. The research's +24% came from minute price histories that can be out of step by up to a minute; this live test is what checks it. About 100 trades are needed before the return means much.</p></div>
-  <h2>Signals</h2>${trades}`;
+  <p class="small mute" style="margin:8px 0 0">${sel==='all'?'All coins together.':up(sel)+' only.'} ${fast?`Here both prices are live, so a return that is there at the signal and gone a fraction of a second later is a race that only a fast automated order could win. About 100 trades are needed before the return means much.`:`If the return holds only at the signal and 5 s later and fades by 10–30 s, it needs automation through Polymarket's API, not manual trading. The research's +24% came from minute price histories that can be out of step by up to a minute; this live test is what checks it. About 100 trades are needed before the return means much.`}</p></div>
+  ${fast?compareCard(D.compare):''}
+  <h2>Signals</h2>${trades}
+  ${fast?gemCard(S.cg):''}`;
+}
+
+function gapCard(E){
+  if(!E)return '';const a=E.all||{},coins=Object.keys(E.by_coin||{});
+  const pc=x=>x==null?'–':Math.round(x*100)+'%',pts=x=>x==null?'–':((x>=0?'+':'−')+Math.abs(x*100).toFixed(1));
+  const row=(name,s,top)=>`<tr${top?' style="border-top:2px solid var(--line)"':''}><td><b>${name}</b></td><td class="r num">${s.n||0}</td>
+    <td class="r num">${s.n?s.median_s.toFixed(2)+' s':'–'}</td><td class="r num">${s.n?pc(s.over['0.25']):'–'}</td><td class="r num">${s.n?pc(s.over['0.5']):'–'}</td>
+    <td class="r num">${s.n?pc(s.over['1']):'–'}</td><td class="r num">${s.closed?pc(s.by_pm):'–'}</td><td class="r num">${s.closed?pts(s.pm_move)+' / '+pts(s.k_move):'–'}</td></tr>`;
+  const since=E.since?new Date(E.since*1000).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):null;
+  return `<h2>How long the gaps last</h2>
+  <div class="card scroll"><table><thead><tr><th>Coin</th><th class="r">Gaps</th><th class="r" style="white-space:normal">Median length</th><th class="r" style="white-space:normal">Lasted 0.25 s+</th><th class="r">0.5 s+</th><th class="r">1 s+</th>
+    <th class="r" style="white-space:normal">Closed by Polymarket moving</th><th class="r" style="white-space:normal">Median move, Polymarket / Kalshi (pts)</th></tr></thead>
+    <tbody>${coins.map(k=>row(k.toUpperCase(),E.by_coin[k],false)).join('')}${row('All coins',a,true)}</tbody></table>
+  <p class="small mute" style="margin:8px 0 0">Every stretch in which the rule fired (5+ point gap, more than a minute left, tight spreads, enough shares), not only the first in each window that becomes a trade${since?`; since ${since}`:''}. Length runs from the first check that saw the gap to the first that did not; checks are 0.05 s apart, so a 0.05 s gap may have lasted anything up to about 0.1 s. "Closed by Polymarket moving": the share of gaps that ended with Polymarket's price having moved further toward Kalshi's than Kalshi's moved toward Polymarket's. An order from this Mac would take roughly 0.1–0.25 s to reach Polymarket, so gaps shorter than that are probably out of reach from here.</p></div>`;
+}
+function compareCard(m){
+  if(!m)return '';const f=m.fast||{},o=m.slow||{},x=m.only_slow_settled||{};
+  const line=(name,v)=>`<tr><td>${name}</td><td class="r num">${v.n??0}</td><td class="r num">${v.n?v.won+'–'+(v.n-v.won):'–'}</td><td class="r num ${cls(v.pnl)}">${v.n?money(v.pnl):'–'}</td><td class="r num ${cls(v.roi)}">${v.n?sp(v.roi):'–'}</td></tr>`;
+  return `<h2>Same windows, both recorders</h2>
+  <div class="card scroll"><table><thead><tr><th>Recorder</th><th class="r">Trades</th><th class="r">Won–lost</th><th class="r">Profit</th><th class="r">Return</th></tr></thead><tbody>
+    ${line('5 s recorder (cached Polymarket prices)',o)}${line('Fast recorder (live prices)',f)}</tbody></table>
+  <p class="small mute" style="margin:8px 0 0">Windows where both recorders traded the same coin and both have settled, bought at the signal, $10, app fee. Since the fast recorder's first trade, the 5 s recorder also traded ${m.only_slow} window${m.only_slow===1?'':'s'} where the fast recorder's live prices gave no signal${x.n?` (${x.n} settled, ${smoney(x.pnl)})`:''}; the fast recorder traded ${m.only_fast} the 5 s one did not.</p></div>`;
+}
+
+/* ---------- simulated orders (bot/fastsim.py) ---------- */
+function simCard(M){
+  if(!M)return `<h2>Simulated orders</h2><p class="mute small">None yet. With real orders off, the recorder makes the real test's order on paper at every gap; the first appears with the next gap that passes the price cap.</p>`;
+  const st=x=>x==null?'–':sp(x),row=(name,b,top)=>`<tr${top?' style="border-top:2px solid var(--line)"':''}><td><b>${name}</b></td><td class="r num">${b.tries}</td>
+    <td class="r num">${b.filled} <span class="mute small">(${pct(b.fill_rate)})</span></td><td class="r num">${b.settled?b.won+' of '+b.settled:'–'}</td>
+    <td class="r num">${b.settled?b.exp_won.toFixed(1)+' / '+b.pm_exp_won.toFixed(1):'–'}</td><td class="r num ${cls(b.pnl)}">${b.settled?smoney(b.pnl):'–'}</td>
+    <td class="r num ${cls(b.roi)}">${st(b.roi)}</td><td class="r num ${cls(b.worth_roi)}">${st(b.worth_roi)}</td><td class="r num ${cls(b.big_roi)}">${b.big_n?smoney(b.big_pnl)+' <span class="mute small">'+st(b.big_roi)+'</span>':'–'}</td></tr>`;
+  const coins=Object.entries(M.by_coin||{}).filter(([k,b])=>b.tries),bands=Object.entries(M.by_chance||{}).filter(([k,b])=>b.tries);
+  const since=M.since?new Date(M.since*1000).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'–';
+  const recent=[...(M.recent||[])].reverse().slice(0,12).map(r=>`<tr><td class="small">${clock(r.t_signal)} <span class="mute">· ${r.left_s} s left</span></td><td>${esc(r.coin.toUpperCase())}</td><td><b>${r.side==='up'?'Up':'Down'}</b></td>
+    <td class="r num">${pct(r.kalshi_p)}</td><td class="r num">≤${cents(r.limit)}</td><td class="r small">${r.state==='filled'?`<span class="chip bet">filled</span> ${r.filled} @ ${cents(r.price)}`:`<span class="chip">${esc(r.state)}</span>`}</td>
+    <td class="r num">${r.won==null?'<span class="mute">–</span>':`<span class="${cls(r.pnl)}">${smoney(r.pnl)}</span>`}</td></tr>`).join('');
+  return `<h2>Simulated orders</h2>
+  <div class="card scroll"><table><thead><tr><th></th><th class="r">Tries</th><th class="r">Filled</th><th class="r">Won</th><th class="r" style="white-space:normal">Expected wins, Kalshi / Polymarket</th>
+    <th class="r">Profit</th><th class="r">Return</th><th class="r" style="white-space:normal">Worth at Kalshi's price</th><th class="r" style="white-space:normal">$10 at the same limit</th></tr></thead>
+    <tbody>${row('All',M.all,false)}${coins.map(([k,b])=>row(k.toUpperCase(),b,false)).join('')}${bands.map(([k,b],i)=>row('Kalshi '+esc(k),b,i===0)).join('')}</tbody></table>
+  <p class="small mute" style="margin:8px 0 0">Since ${since}. No money: at every gap the recorder makes the real test's order on paper ($${(M.config?.stake??0.2).toFixed(2)}, the side Kalshi favours, best offer + 1¢, at most one fill a window, a new gap tries again). It counts as filled only if Polymarket's feed still showed enough shares at our limit on every reading for ${M.decide_s} s after the gap: on the 215 real orders that rule filled 16, including 10 of the 11 real fills, so it errs toward filling. <b>Worth at Kalshi's price</b> values each fill at Kalshi's chance at the gap instead of its result, which is far steadier over a small sample. The $10 column assumes the feed's shares were all there, more than Polymarket's engine had.</p></div>
+  ${recent?`<details><summary class="small">Latest tries</summary><div class="card scroll" style="padding:4px 18px"><table><thead><tr><th>Gap</th><th>Coin</th><th>Side</th><th class="r">Kalshi</th><th class="r">Limit</th><th class="r">Order</th><th class="r">Result</th></tr></thead><tbody>${recent}</tbody></table></div></details>`:''}`;
+}
+
+/* ---------- three venues: Kalshi, Polymarket US, Gemini (bot/crossgem.py, bot/gemreport.py) ---------- */
+function gemCard(G){
+  const head='<h2>Gemini next to Kalshi and Polymarket</h2>';
+  if(!G)return head+loading('the three-venue readings');
+  if(G.error)return head+`<div class="card warn small">${esc(G.error)}</div>`;
+  const N={k:'Kalshi',p:'Polymarket',g:'Gemini'},b=G.report||{},h=G.history,pc=x=>x==null?'–':Math.round(x*100)+'%',pc1=x=>x==null?'–':(x*100).toFixed(1)+'%';
+  const pts=x=>x==null?'–':(x*100).toFixed(1),ce=x=>x==null?'–':(x>=0?'+':'−')+Math.abs(x*100).toFixed(1)+'¢',sh=x=>x==null?'–':Math.round(x).toLocaleString();
+  const hrs=Object.values(b.hours||{}).reduce((a,x)=>a+x,0)/Math.max(1,Object.keys(b.hours||{}).length);
+  const status=`${G.running?'<span class="chip bet">recording</span>':'<span class="chip lost">not running</span> start it with <code>python3 run.py crypto gem start</code>.'} ${b.since?`Since ${new Date(b.since*1000).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}, about ${hrs.toFixed(1)} h per coin with all three books current.`:'No readings yet.'} Reads only: Gemini's market data is public (no account, no key).`;
+  const arbRows=Object.entries(b.arbs||{}).map(([k,x])=>{const t=(b.arb_time||{})[k]||{};return `<tr><td>Up on <b>${N[k[0]]}</b>, Down on <b>${N[k[1]]}</b></td>
+    <td class="r num">${ce(t.median_edge)}</td><td class="r num">${pc1(t.positive)}</td><td class="r num">${x.n}</td><td class="r num">${x.n?x.median_s.toFixed(2)+' s':'–'}</td>
+    <td class="r num">${x.n?pc(x['1s+']):'–'}</td><td class="r num">${x.n?ce(x.median_edge)+' / '+ce(x.max_edge):'–'}</td><td class="r num">${x.n?sh(x.median_top_shares):'–'}</td>
+    <td class="r num">${x.n?'$'+x.dollars_all.toFixed(2)+' / $'+x['dollars_1s+'].toFixed(2):'–'}</td></tr>`}).join('');
+  const depth=Object.entries(b.depth||{}).map(([c,d])=>`<tr><td><b>${c.toUpperCase()}</b></td>${['k','p','g'].map(v=>`<td class="r num">${d[v]?sh(d[v].up_sz)+' / '+sh(d[v].down_sz)+' <span class="mute small">'+cents(d[v].spread)+'</span>':'–'}</td>`).join('')}</tr>`).join('');
+  const apart=Object.entries(b.apart||{}).map(([k,x])=>{const g=(b.gaps||{})[k]||{},cb=g.closed_by||{};return `<tr><td>${N[k[0]]}–${N[k[1]]}</td><td class="r num">${x.n?pts(x.median):'–'}</td><td class="r num">${pc1(x['2+'])}</td><td class="r num">${pc1(x['5+'])}</td>
+    <td class="r num">${g.n??0} <span class="mute small">${g.per_hour!=null?g.per_hour+'/h':''}</span></td><td class="r num">${g.n?g.median_s.toFixed(2)+' s':'–'}</td><td class="r num">${g.n?pc(g['1s+']):'–'}</td>
+    <td class="r small">${Object.entries(cb).filter(([v,s])=>s!=null).map(([v,s])=>N[v]+' '+pc(s)).join(', ')||'–'}</td></tr>`}).join('');
+  const dl=['0','0.25','1'],fol=Object.entries(b.follow||{}).filter(([k,r])=>Object.keys(r).length).map(([k,r])=>{const [f,l]=k.split(' after ');return `<tr><td>Buy on <b>${N[f]}</b> what ${N[l]} favours</td>
+    ${dl.map(d=>{const x=r[d];return `<td class="r num">${x?`<span class="${cls(x.worth_5s_later)}">${sp(x.worth_5s_later)}</span> <span class="mute small">(${x.n}, ${sh(x.median_shares)} sh)</span>`:'–'}</td>`}).join('')}</tr>`}).join('');
+  const hist=h?`<div class="card scroll"><table><thead><tr><th>Coin</th><th class="r">Windows</th><th class="r" style="white-space:normal">Settled differently</th><th class="r" style="white-space:normal">Strikes apart, median</th>
+    <th class="r" style="white-space:normal">Volume a window, median: Kalshi (contracts)</th><th class="r" style="white-space:normal">Gemini (its figure)</th><th class="r" style="white-space:normal">Windows with any Gemini trade</th></tr></thead><tbody>
+    ${[...Object.entries(h.by_coin),['all',h.all]].map(([c,x])=>`<tr${c==='all'?' style="border-top:2px solid var(--line)"':''}><td><b>${c==='all'?'All coins':c.toUpperCase()}</b></td><td class="r num">${x.windows}</td>
+      <td class="r num">${x.differ} <span class="mute small">(${pc1(x.rate)})</span></td><td class="r num">${c==='all'?'–':'$'+(x.strike_usd<10?x.strike_usd.toFixed(4).replace(/0+$/,'').replace(/\.$/,''):x.strike_usd.toFixed(2))} <span class="mute small">${x.strike_bp.toFixed(1)} bp</span></td>
+      <td class="r num">${sh(x.k_volume)}</td><td class="r num">${sh(x.g_volume)}</td><td class="r num">${pc(x.g_traded)}</td></tr>`).join('')}</tbody></table>
+    <p class="small mute" style="margin:8px 0 0">Every 15-minute window from ${new Date(h.since*1000).toLocaleDateString([],{month:'numeric',day:'numeric'})} to ${new Date(h.until*1000).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})} that settled on both, from their public records (<code>research/crypto/gem_settle.py</code>). Kalshi settles on CF Benchmarks, Gemini on Lukka, each with its own strike, so a window that ends near its start can pay Up on one and Down on the other: an Up-on-one, Down-on-the-other "arbitrage" then loses both legs, or wins both. Gemini does not say whether its volume figure is contracts or dollars.</p></div>`
+    :'<p class="mute small">The settlement comparison has not run yet (<code>python3 research/crypto/gem_settle.py</code>).</p>';
+  return `${head}<p class="small">${status}</p>
+  <p class="sub">Three questions: is there a risk-free pair (Up on one venue and Down on another for under $1 after both taker fees)? Does following the leader work between Gemini and the others, as the real test did between Kalshi and Polymarket? And is there enough to buy?</p>
+  <h3>Up on one venue, Down on another, under $1 a pair after fees</h3>
+  <div class="card scroll"><table><thead><tr><th>Pair</th><th class="r" style="white-space:normal">Cheapest pair, median edge</th><th class="r" style="white-space:normal">Readings with an edge</th><th class="r">Times</th><th class="r" style="white-space:normal">Median length</th><th class="r">1 s+</th>
+    <th class="r" style="white-space:normal">Edge a pair, median / best</th><th class="r" style="white-space:normal">Shares at the top, median</th><th class="r" style="white-space:normal">Locked in at the start: all / lasting 1 s+</th></tr></thead><tbody>${arbRows}</tbody></table>
+  <p class="small mute" style="margin:8px 0 0">The edge is $1 minus both legs' price and taker fee (Kalshi and Gemini 0.07 × p × (1−p), Polymarket API 0.0695). "Readings with an edge": the once-a-second readings in which the cheapest such pair cost under $1. "Locked in" walks the top three levels of both books while each further pair still costs under $1. Ignores the settlement risk below.</p></div>
+  <h3>Shares at the best price (Up offer / Down offer) and spread, median</h3>
+  <div class="card scroll"><table><thead><tr><th>Coin</th><th class="r">Kalshi</th><th class="r">Polymarket</th><th class="r">Gemini</th></tr></thead><tbody>${depth}</tbody></table>
+  <p class="small mute" style="margin:8px 0 0">Feed delay (arrival here minus the venue's own time stamp), median: Polymarket ${b.lags?.p??'–'} s, Gemini ${b.lags?.g??'–'} s; Kalshi's arrives a few ms after its stamp.</p></div>
+  <h3>How far apart, and the 5-point gaps</h3>
+  <div class="card scroll"><table><thead><tr><th>Pair</th><th class="r" style="white-space:normal">Mids apart, median (pts)</th><th class="r">2+ pts</th><th class="r">5+ pts</th><th class="r" style="white-space:normal">5-pt gaps</th><th class="r" style="white-space:normal">Median length</th><th class="r">1 s+</th><th class="r" style="white-space:normal">Moved to close it</th></tr></thead><tbody>${apart}</tbody></table>
+  <p class="small mute" style="margin:8px 0 0">Readings and gaps with 1 to 14 minutes left and both spreads at most 3¢ (the fast recorder's rule). Gemini's strike differs from Kalshi's and Polymarket's by a few dollars, so part of a Gemini gap can be a real difference between the contracts rather than a price that has not caught up.</p></div>
+  ${fol?`<h3>Following the leader</h3><div class="card scroll"><table><thead><tr><th>At a 5-pt gap</th><th class="r">Bought at once</th><th class="r">0.25 s later</th><th class="r">1 s later</th></tr></thead><tbody>${fol}</tbody></table>
+  <p class="small mute" style="margin:8px 0 0">Return per dollar, taker fee, valued at the three venues' average price 5 s after the gap (not the result, which would need many more windows). (n, median shares at the price paid).</p></div>`:''}
+  <h3>Do they settle the same way?</h3>${hist}`;
 }
 
 /* ---------- DraftKings parlays and single legs (bot/ledger.py) ---------- */
@@ -338,6 +462,60 @@ function viewLedger(strategy,intro,empty){
   <h2>Record</h2>${record}
   ${history(rows.filter(r=>r.day!==today()),group)}`;
 }
+/* ---------- Sports lines, Kalshi against Polymarket US (bot/linelag.py) ---------- */
+const cx=x=>x==null?'–':(Math.round(x*1000)%10?(x*100).toFixed(1):Math.round(x*100))+'¢';
+function viewLines(){
+  const D=S.ln;if(!D)return loading('the sports-lines test');
+  if(D.error)return `<div class="card err small">${esc(D.error)}</div>`;
+  const s=D.summary||{},c=D.config||{},bd=s.by_delay||{},L=D.latest||{},e=s.episodes,b=bd['0.5']||{};
+  const ago=L.t?Math.round(Date.now()/1000-L.t):null,nLines=D.games.reduce((a,g)=>a+g.lines.length,0);
+  const up=ok=>ok?'up':'<span class="neg">down</span>';
+  const status=D.running?(ago!=null&&ago<60?`<span class="chip bet">recording</span> last check ${clock(L.t)} · ${L.watched} lines in ${D.games.length} games · Kalshi feed ${up(L.k_ok)}, Polymarket feed ${up(L.pm_ok)}${L.open_stretches?` · <b>${L.open_stretches}</b> cheap Polymarket price${L.open_stretches>1?'s':''} right now`:''}`
+      :`<span class="chip w">running, no recent check</span> ${L.t?`last check ${clock(L.t)} (${ago} s ago). `:''}The Mac may have been asleep; it carries on by itself when it wakes.`)
+    :`<span class="chip lost">not running</span> Start it in a terminal with <code>python3 run.py lines start</code>.`;
+  const roi=(x,r)=>x==null?'<span class="mute">–</span>':`<span class="${cls(x)}">${sp(x)}</span>${r?` <span class="mute small">[${sp(r[0],0)}, ${sp(r[1],0)}]</span>`:''}`;
+  const byDelay=Object.entries(bd).sort((a,b)=>parseFloat(a[0])-parseFloat(b[0])).map(([d,x])=>`<tr><td class="nowrap">${d} s</td><td class="r num">${x.filled} of ${x.n}</td><td class="r num">${money(x.cost)}</td>
+    <td class="r num nowrap">${roi(x['60'].roi,x['60'].range)}</td><td class="r num nowrap">${roi(x.settled.roi,x.settled.range)} <span class="mute small">(${x.settled.n})</span></td>
+    <td class="r num">${x.won!=null?`${x.won} <span class="mute small">vs ${x.exp}</span>`:'–'}</td></tr>`).join('');
+  const groups=Object.entries(s.groups||{}).map(([k,x])=>`<tr><td>${esc(k)}</td><td class="r num">${x.filled} of ${x.n}</td>
+    <td class="r num">${roi(x['60'].roi)}</td><td class="r num">${roi(x.settled.roi)} <span class="mute small">(${x.settled.n})</span></td></tr>`).join('');
+  const there=x=>x==null?'<span class="mute">?</span>':x>=0.99?'<span class="pos">all</span>':x>0?`<span class="warn">${pct(x)}</span>`:'<span class="mute">none</span>';
+  const dl=['0.25','0.5','1','2','5'];
+  const recent=(D.recent||[]).map(r=>`<tr><td class="nowrap small">${new Date(r.t0*1000).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'})}<br><span class="mute">${r.phase==='live'?'in play':'before the start'}</span></td>
+    <td><b>${esc(r.bought)}</b>${r.steam?' <span class="chip w" title="Kalshi had moved 2+ points toward this side in the 30 s before; Polymarket under 1">Kalshi moved first</span>':''}<br><span class="small mute">${esc(r.title)} · ${esc(r.league.toUpperCase())} ${esc(r.kind==='ml'?'winner':r.kind)}</span></td>
+    <td class="r num">${cx(r.px0)}</td><td class="r num">${cx(r.fair0)}</td><td class="r num">${(r.edge0*100).toFixed(1)}</td>
+    ${dl.map(d=>`<td class="r num small">${there(r.fills[d])}</td>`).join('')}
+    <td class="r num">${roi(r.worth60_roi)}</td>
+    <td class="r num">${r.won==null?'<span class="mute">waiting</span>':`${r.won?'<span class="pos">won</span>':'<span class="neg">lost</span>'}${r.pnl!=null?`<br><span class="small ${cls(r.pnl)}">${smoney(r.pnl)}</span>`:''}`}</td></tr>`).join('');
+  const gap=n=>n&&n.kmid!=null&&n.pmid!=null?((n.kmid-n.pmid)*100):null;
+  const games=D.games.map(g=>g.lines.map((l,i)=>{const n=l.now,d=gap(n);return `<tr${i===0?' style="border-top:2px solid var(--line)"':''}>
+    <td class="nowrap small">${i===0?new Date(g.start*1000).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'}):''}</td>
+    <td class="small">${i===0?`<b>${esc(g.title)}</b> <span class="mute">${esc(g.league.toUpperCase())}</span>`:''}</td><td class="small">${esc(l.label)}</td>
+    <td class="r num small">${n?`${cx(n.kb)} / ${cx(n.ka)}`:'<span class="mute" title="One side of a book is empty, usual for a heavy favourite">one-sided</span>'}</td><td class="r num small">${n&&(n.pb!=null||n.pa!=null)?`${cx(n.pb)} / ${cx(n.pa)}`:'<span class="mute">one-sided</span>'}</td>
+    <td class="r num small ${d!=null&&Math.abs(d)>=2?'warn':''}">${d==null?'–':(d>=0?'+':'−')+Math.abs(d).toFixed(1)}</td></tr>`}).join('')).join('');
+  return `${D.warning?`<div class="card warn small">${esc(D.warning)}</div>`:''}
+  <div class="card banner"><p style="margin:0">When Polymarket US sells one side of a college basketball or NBA line for at least ${Math.round((c.min_edge??0.02)*100)} points less than Kalshi's price, after Polymarket's fee, this records a $${c.stake??10} paper buy on Polymarket. It then checks whether that cheap price was still there 0.25 to 5 seconds later, the time a real order would take to arrive, and how the bet did. It watches each game's winner, ${c.lines_per_type??2} spreads and ${c.lines_per_type??2} totals, from 30 hours before the start to the end. Paper only: nothing is ever sent.</p></div>
+  <div class="card small">${status}${D.listed?`<br><span class="mute">Last game list: ${esc(D.listed.replace(/^\S+ \S+ lines: /,''))}</span>`:''}</div>
+  ${D.problems?.length?`<div class="note">Recent feed notes (it reconnects by itself): ${D.problems.slice(-3).map(esc).join(' · ')}</div>`:''}
+  <h2>Record</h2>
+  <p class="sub">An order arriving 0.5 s after the signal, at the signal's price + 1¢, $${c.stake??10} each. "Worth 1 min later" values the shares at Kalshi's price a minute on, which is known long before the game ends.</p>
+  ${s.trades?`<div class="card">${tiles([[s.trades,`paper buys in ${s.games} games`],[`${b.filled??0} of ${b.n??0}`,'cheap price still there 0.5 s later'],
+    [b.won!=null?`${b.won}–${(b.settled?.n??0)-b.won}`:'–',b.won!=null?`won–lost · Kalshi's prices expected ${b.exp} wins`:'none settled yet'],
+    [b['60']?.roi!=null?sp(b['60'].roi):'–','return, worth 1 min later',cls(b['60']?.roi)],
+    [b.settled?.roi!=null?sp(b.settled.roi):'–',`return at the result (${b.settled?.n??0} settled)`,cls(b.settled?.roi)]])}</div>`
+    :`<div class="card mute small">No paper buy yet. Prices on the two venues usually agree within a cent or two; a buy needs a ${Math.round((c.min_edge??0.02)*100)}-point gap after the fee.</div>`}
+  ${e?`<p class="small">${e.n} times Polymarket was ${Math.round((c.min_edge??0.02)*100)}+ points cheaper${e.median_s!=null?`; typically for ${e.median_s} s; lasting 1 s or more ${pct(e['1s+'])}, 5 s+ ${pct(e['5s+'])}, 30 s+ ${pct(e['30s+'])}. Ended by Polymarket's price moving ${e.closed_by_pm} times, by Kalshi's ${e.closed_by_k}.`:'.'}</p>`:''}
+  ${s.trades?`<h2>Does the cheap price last?</h2><p class="sub">The same paper buys, with the order arriving later. 90% ranges resample whole games.</p>
+  <div class="card scroll"><table><thead><tr><th>Arrives after</th><th class="r">Still there</th><th class="r">Money in</th><th class="r">Worth 1 min later</th><th class="r">At the result</th><th class="r">Won vs Kalshi-expected</th></tr></thead><tbody>${byDelay}</tbody></table></div>
+  <h2>By kind of signal</h2><p class="sub">Order arriving after 0.5 s. "Steam" = Kalshi moved 2+ points toward the side in the 30 s before while Polymarket moved less than 1: the case from the video. Groups overlap.</p>
+  <div class="card scroll"><table><thead><tr><th>Signals</th><th class="r">Still there</th><th class="r">Worth 1 min later</th><th class="r">At the result</th></tr></thead><tbody>${groups}</tbody></table></div>
+  <h2>Latest paper buys</h2>
+  <div class="card scroll"><table><thead><tr><th>When</th><th>Bought on Polymarket</th><th class="r">Price</th><th class="r">Kalshi</th><th class="r">Edge (pts)</th>${dl.map(d=>`<th class="r">${d} s</th>`).join('')}<th class="r" title="The shares bought at the signal's price, valued at Kalshi's price a minute later">Worth 1 min later</th><th class="r">Result</th></tr></thead><tbody>${recent}</tbody></table>
+  <p class="small mute" style="margin-bottom:0">Columns 0.25–5 s: how much of a $${c.stake??10} order at the signal's price + 1¢ the book still had then. Worth 1 min later: the shares bought at the signal's price, valued at Kalshi's price a minute on. Result: the bet, and the profit of the order arriving after 0.5 s when it filled.</p></div>`:''}
+  <h2>Prices now</h2>
+  <details${s.trades?'':' open'}><summary>${D.games.length} games, ${nLines} lines${L.t?` · as of ${clock(L.t)}`:''} · Kalshi bid / ask, Polymarket bid / ask, and the gap between their mids in points</summary>
+  <div class="card scroll"><table><thead><tr><th>Start</th><th>Game</th><th>Line (Polymarket's wording)</th><th class="r">Kalshi</th><th class="r">Polymarket</th><th class="r">Gap</th></tr></thead><tbody>${games||'<tr><td colspan="6" class="mute">No prices yet.</td></tr>'}</tbody></table></div></details>`;
+}
 const viewDK=()=>viewLedger('edge-parlay',
   'Cross-game parlays of 2–3 legs that Kalshi sells for less than DraftKings\' fair value (the sportsbook price with its margin removed). Each leg has a fair value of 60% or more and the player has a two-sided DraftKings line; no player twice. Up to 3 a night, $5 paper each.',
   'No parlay is worth more than it costs tonight.');
@@ -350,21 +528,21 @@ function chrome(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" ari
 function render(){
   chrome();
   const m=$('#main');
-  const html={disciplined:viewDisciplined,matchup:viewMatchup,dk:viewDK,singles:viewSingles,crypto:viewCrypto}[S.tab]();
+  const html={disciplined:viewDisciplined,matchup:viewMatchup,dk:viewDK,singles:viewSingles,crypto:()=>viewCrypto(false),cryptofast:()=>viewCrypto(true),lines:viewLines}[S.tab]();
   m.innerHTML=(S.err&&S.tab!=='disciplined'?`<div class="card err small">Could not load tonight's Kalshi prices: ${esc(S.err)}</div>`:'')+html;
 }
 function toggle(k){S.open[k]=!S.open[k];render();document.querySelector(`[data-open="${CSS.escape(k)}"]`)?.focus()}
 document.addEventListener('click',e=>{
   if(e.target.closest('.detail'))return;
   const t=e.target.closest('button,[data-open]');if(!t)return;const d=t.dataset;
-  if(d.tab){S.tab=d.tab;location.hash=d.tab;render();scrollTo(0,0);if(d.tab==='crypto')loadCrypto()}
+  if(d.tab){S.tab=d.tab;location.hash=d.tab;render();scrollTo(0,0);if(d.tab==='crypto')loadCrypto();if(d.tab==='cryptofast'){loadCryptoFast();loadCryptoGem()}if(d.tab==='lines')loadLines()}
   else if(t.id==='refresh'){S.safePrev=null;S.ledgerPrev=null;S.muPrev=null;loadSlate(true).then(()=>{loadSafe();loadLedger();loadMatchup()})}
   else if(d.open){toggle(d.open)}
-  else if(d.coin){S.cxCoin=d.coin;render()}
+  else if(d.coin){S[S.tab==='cryptofast'?'cfCoin':'cxCoin']=d.coin;render()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.open){e.preventDefault();toggle(e.target.dataset.open)}});
 if(TABS.some(t=>t[0]===location.hash.slice(1)))S.tab=location.hash.slice(1);
-chrome();loadSlate();loadSafe();loadLedger();loadMatchup();loadCrypto();
+chrome();loadSlate();loadSafe();loadLedger();loadMatchup();loadCrypto();loadCryptoFast();loadCryptoGem();loadLines();
 </script>
 </body>
 </html>

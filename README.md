@@ -13,6 +13,9 @@ off: it runs in paper mode until you connect an account (see "Placing real order
 
     python3 run.py trade loop paper --every 10   # leave running on game days: records prices,
                                   # practises orders, logs picks 45 min before the first tip
+    nohup ./nightly.sh >> data/loop.log 2>&1 &   # the same loop every day (restarts it each morning;
+                                  # stop: touch data/NIGHTLY_STOP and kill the loop)
+    python3 research/rebuild_parlays.py 20261225   # rebuild a missed night's parlays from price history
     python3 run.py trade plan     # orders a cycle would send right now (sends nothing)
     python3 run.py safe           # tonight's disciplined 2-leg parlays (safe log records them)
     python3 run.py matchup        # tonight's check of the matchup rule (matchup log records it)
@@ -72,6 +75,7 @@ legs that each pass, and prove it on paper before using money.**
 | `bot/trade/` | Order execution: plan, risk limits, journal, paper / Kalshi / Polymarket US brokers |
 | `run.py`, `web/index.html` | Local server and single-page UI |
 | `research/` | Scripts and results for the calibration backtest; `score_slate.py` scores one night's snapshots |
+| `research/sweep/` | 2026-12-25 sweep of every Kalshi category and of copying Polymarket's top traders; one folder per topic with `RESULTS.md` |
 
 Rules (all in `config.py`): bet candidate = ask at least 2¢ under fair after the
 0.07·p·(1−p) taker fee, ask 45¢ or more (cheaper legs lost 5–18% at the ask over the
@@ -98,11 +102,68 @@ points it paper-buys the side Kalshi favours on Polymarket, priced at the signal
 Research on minute history suggested +24% (102 cases), possibly a timing artefact; the live test
 decides. Tennis, weather and the rest of crypto showed no edge (CLAUDE.md §3). A real-money step
 (`bot/crosslive.py`) is built but off: with every switch on and keys in `~/.prop-edge/`,
-`python3 run.py crypto start --live` sends $5 immediate-or-cancel buys on Polymarket US at each signal,
+`python3 run.py crypto start --live` sends $2 immediate-or-cancel buys on Polymarket US at each signal,
 with per-window and daily caps; `crypto check` tests the keys, `crypto kill` stops real orders.
+Do not use it: that recorder's Polymarket prices are stale (below). For a real test there is a small order test on
+the fast recorder instead (`bot/fastlive.py`; ran 2026-12-24 23:37 to 12-25 04:26 ET and 12-25 14:00 to 16:04 ET at the owner's go;
+the $1 is used up: 215 orders, 11 filled, 3 won, −$0.96 by the balance; switches off since):
+`python3 run.py crypto fast start --live` sends a $0.20 immediate-or-cancel buy (fractional shares, sized at the
+worst case) at each 5-point gap, any coin, until one order in that 15-minute window fills (at most one attempt
+every 2 s per coin), and stopped after 5 filled orders (2026-12-25 04:26 ET). From 14:00 to 16:04 ET 12-25 it ran again until $1 was lost in
+all from the starting balance (owner's choice), the last bet sized down to what is left (orders that do not fill
+cost nothing; 3,000 orders and 30 fills at most as backstops; never resent). If you bet from the same Polymarket
+account yourself, record it with `python3 run.py crypto fast outside AMOUNT "note"`, or the test counts it as its own loss
+and stops. `CROSS_PROBE["coins"]` picks the coins for real orders (all four; XRP was off 14:20–14:33 ET 12-25). Each order is timed against Polymarket's price, filled or not (`crypto fast status`, the fast tab,
+`data/crypto_fast/live_timing.jsonl`); `crypto fast kill` stops it. No signal (paper or real) unless both books are current: both feeds heard from in the last 2 s and since any pause (the Mac asleep), and Kalshi's book changed in the last 2 s.
+Without `--live` the fast recorder simulates that test instead (`bot/fastsim.py`, `config.CROSS_SIM`, since 2026-12-25
+16:32 ET; sends nothing): the same $0.20 order at every gap under the same rules (one filled a window across coins, a
+new gap tries again, one try every 2 s per coin). An order counts as filled only if Polymarket's feed showed enough
+shares at or under its limit from the gap until 0.2 s after it; on the 215 real orders that rule fills 16, 10 of the
+11 that really filled, so it errs toward filling. Each fill is also priced as a $10 order at the same limit, and
+settled from Kalshi's result. `python3 run.py crypto fast sim` (also in `crypto fast status`); files
+`data/crypto_fast/sim.json` and `sim_trace.jsonl`.
+Three venues (`bot/crossgem.py`, since 2026-12-25 16:47 ET; reads only, no Gemini account or key): Kalshi, Polymarket
+US and Gemini's public prediction-market feed side by side on the same 15-minute windows, checked every 0.05 s. It
+records how far apart each pair prices, every 5-point gap and who closed it, and every moment when Up on one venue plus
+Down on another cost under $1 after both taker fees (with the shares there). `python3 run.py crypto gem start|stop|status`;
+the results, the simulated orders and how often Gemini and Kalshi settled the same window differently
+(`research/crypto/gem_settle.py`) are in the Crypto (fast recorder) tab after the UI server is restarted. Gemini settles on a
+different index (Lukka) with its own strike, so a Kalshi–Gemini "arbitrage" can lose both legs.
+First result (2026-12-25): no usable arbitrage or follow-the-leader with Gemini. Its books hold a few shares at 3–5¢
+spreads, 30 of 2,660 past windows settled differently from Kalshi, and nearly every cheap Up-plus-Down pair between
+them sat on the side that loses both legs when that happens.
+Sweep of every Kalshi category (2026-12-25, ten research helpers, reads only, `research/sweep/*/RESULTS.md`): no edge a
+taker can trade now. Cheap contracts are overpriced everywhere, favourites are priced about fair, and the spread plus the
+fee takes the rest. Copying Polymarket's top traders 30 s late lost 0.6–5.4% (their past profit did not repeat). Leads
+for forward paper tests, none proven: Rotten Tomatoes NO a week before close, NO in Trump live-event mention markets,
+NCAAMB 95–99¢ favourites, S&P/Nasdaq hourly favourites priced too high, election favourites. Pinnacle's free feed is a
+copy up to 15 minutes old, so it cannot show Kalshi lagging.
+Paper tests of the top three leads (`bot/leads.py`, since 2026-12-25 21:28 ET; Kalshi public data only, no orders):
+`python3 run.py leads start|stop|status`. Rotten Tomatoes: 7 days before close, NO on every score line whose YES price
+is 45–80¢. Trump mentions: 1 h before the scheduled start, NO on every word (plus a resting NO bid beside it). College
+basketball: 1 h before tip, YES on a 95–99¢ favourite. $10 paper buys at the ask from the live book, with Kalshi's fee;
+an entry the loop reaches more than 20 minutes late is recorded as missed. A first read takes months: about 2 films a
+week, 20 Trump events a month, and the basketball season to April.
+Sports lines, Kalshi against Polymarket US (`bot/linelag.py`, since 2026-12-28 00:14 ET; reads only, paper buys only):
+`python3 run.py lines start|stop|status|list`. College basketball and NBA games listed on both, from 30 h before the start
+to 4 h after: the winner and the 2 spreads and 2 totals both list at the same number nearest 50¢. Checked every 0.1 s
+from both live feeds; a paper buy on Polymarket when its offer plus the API fee is 2+ points under Kalshi's mid, with
+Polymarket's book kept 0.25 to 30 s later (is the slow price still there when an order would arrive?) and the result.
+Its results and the prices it is watching are in the UI's Sports lines (paper test) tab.
+A late-window side track (`bot/crosslate.py`, not in the UI) applies the same rule to the first signal in
+each window's last 5 to 3 minutes (and the whole last 5) by replaying the recorder's readings:
+`python3 run.py crypto late` prints it and saves `data/crypto/late.txt`.
+**Caution (found 2026-12-24):** Polymarket US's REST order books are cached copies up to 30 s old, so the
+recorder above compares live Kalshi prices with stale Polymarket ones; most of its gaps are that delay.
+A fast recorder (`bot/crossfast.py`) keeps live order books from both venues' market-data WebSockets (signed with
+your keys; reads only, no fees), checks the rule every 0.05 s and times how long each gap lasts:
+`python3 run.py crypto fast start|stop|status`.
+Its results are in the UI's Crypto (fast recorder) tab, with both recorders compared on the same windows, the simulated
+orders and the three-venue readings; the finished real-order test's list of orders is folded away there.
 
 The UI has one tab per strategy you bet: Disciplined parlays, Matchup parlays, DraftKings
-parlays (best-value), Single legs and Crypto (paper test). The most-likely baseline parlays, practice orders and the
+parlays (best-value), Single legs, Crypto (paper test) and Crypto (fast recorder), plus Sports lines (paper test),
+which you asked for to watch that recorder. The most-likely baseline parlays, practice orders and the
 research are still logged and scored, just not shown; `run.py settle` prints them.
 
 Each strategy takes a player at most once (two rungs on one player win or lose together),

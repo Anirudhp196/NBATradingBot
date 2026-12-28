@@ -11,6 +11,16 @@
   python3 run.py crypto start|stop|status   crypto paper test (Polymarket US following Kalshi), runs detached
   python3 run.py crypto start --live        the same plus real Polymarket US orders, if every switch is on
   python3 run.py crypto check|kill|unkill   check keys and balance (no orders) / stop or allow real orders
+  python3 run.py crypto late                late-window side track (last 5-3 min), rebuilt from the snapshots
+  python3 run.py crypto fast start|stop|status   fast recorder: live feeds on both venues, checked every 0.05 s (reads only)
+  python3 run.py crypto fast start --live   the same plus the real-order test ($0.20 bets, 5, $1 total), if every switch is on
+  python3 run.py crypto fast kill|unkill    stop or allow the fast recorder's real orders
+  python3 run.py crypto fast sim            the simulated orders (the real test's rule on paper, while the recorder runs without --live)
+  python3 run.py crypto gem start|stop|status|run   Kalshi, Polymarket and Gemini side by side: gaps, arbitrage, depth (reads only)
+  python3 run.py leads start|stop|status|run   paper tests of the sweep's leads: Rotten Tomatoes NO, Trump mentions NO,
+                                               college basketball favourites (Kalshi reads only, no orders)
+  python3 run.py lines start|stop|status|run|list   sports lines on Kalshi and Polymarket US: who moves first, and paper buys
+                                               of Polymarket prices left behind (reads only, no orders)
 """
 import json
 import os
@@ -37,6 +47,28 @@ def get_slate(sport, refresh=False):
         ledger.snapshot(slate)
         _cache[sport] = (time.time(), slate)
         return slate
+
+
+def sim_view():
+    """The simulated orders (bot/fastsim.py) for the fast tab; None before the first try."""
+    from bot import fastsim
+    rows = fastsim.load()
+    return dict(fastsim.summary(rows), recent=rows[-30:], config=config.CROSS_SIM) if rows else None
+
+
+def gem_view():
+    """Three venues (bot/crossgem.py + bot/gemreport.py) for the fast tab. The report reads every snapshot and asks the
+    venues for new results, so it is rebuilt at most once a minute."""
+    from bot import crossgem as G, gemreport
+    with _lock:
+        hit = _cache.get("gem")
+        if hit and time.time() - hit[0] < 60:
+            return hit[1]
+    body = {"running": bool(G.loop_pid()), "report": gemreport.build(), "history": gemreport.history(),
+            "config": config.CROSS_GEM}
+    with _lock:
+        _cache["gem"] = (time.time(), body)
+    return body
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -109,6 +141,22 @@ class Handler(BaseHTTPRequestHandler):
                         "summary": crosslive.summary(), "config": config.CROSS_LIVE}
                 return self._send({"rows": rows[-200:], "summary": X.summary(rows), "config": config.CROSS,
                                    "latest": snap, "latest_by_coin": X.latest_by_coin(), "running": running, "live": live})
+            if u.path == "/api/crypto_fast" and method == "GET":
+                from bot import crossfast as F, crossfollow as X
+                running = bool(F.loop_pid())
+                rows = F.load(F.PATH) if running else X.settle(F.PATH)   # the loop settles while it runs
+                from bot import fastlive
+                live = {"on": running and os.path.exists(os.path.join(F.DIR, "LIVE")), "off_because": fastlive.problems(True),
+                        "summary": fastlive.summary(), "config": config.CROSS_PROBE}
+                return self._send({"rows": rows[-200:], "summary": X.summary(rows, F.CFG), "config": F.CFG,
+                                   "latest": F.latest_snapshot(), "latest_by_coin": F.latest_by_coin(),
+                                   "running": running, "compare": F.compare(rows, X.load(X.PATH)),
+                                   "episodes": F.episode_summary(F.episodes()), "live": live, "sim": sim_view()})
+            if u.path == "/api/crypto_gem" and method == "GET":
+                return self._send(gem_view())
+            if u.path == "/api/lines" and method == "GET":
+                from bot import linelag
+                return self._send(linelag.view())
             if u.path == "/api/safe/log" and method == "POST":
                 from bot import safe
                 return self._send({"added": safe.log()})
@@ -175,9 +223,231 @@ def show_matchup(b):
         print(f"\nNo parlay: {len(b['legs'])} leg(s) qualified, 2 needed.")
 
 
+def crypto_fast(sub, live=False):
+    """The fast recorder (bot/crossfast.py): live feeds on both venues, paper only and reads only, unless started
+    with --live and every switch is on, when bot/fastlive.py sends the real-order test (config.CROSS_PROBE; fastlive.caps_text)."""
+    import subprocess
+    from bot import crossfast as F, crossfollow as X
+    os.makedirs(F.DIR, exist_ok=True)
+    pid = F.loop_pid()
+    live_file = os.path.join(F.DIR, "LIVE")
+    if sub in ("run", "start") and pid:
+        print(f"already running (process {pid}); stop it first with: python3 run.py crypto fast stop")
+        return
+    if sub == "run":
+        if os.path.exists(F.STOP):
+            os.remove(F.STOP)
+        if os.path.exists(live_file):
+            os.remove(live_file)
+        say = lambda s: print(s, flush=True)
+        lv = None
+        if live:
+            from bot import fastlive
+            brk = fastlive.connect(True, out=say)
+            if brk is not None:
+                lv = fastlive.Live(brk, out=say)
+                open(live_file, "w").close()
+        elif config.CROSS_SIM["enabled"]:                  # paper: the real test's orders simulated, nothing sent
+            from bot import fastsim
+            lv = fastsim.Sim(out=say)
+        try:
+            F.run(out=say, live=lv)
+        finally:
+            if os.path.exists(live_file):
+                os.remove(live_file)
+    elif sub == "start":
+        if live:
+            from bot import fastlive
+            if fastlive.connect(True) is None:          # say why here, before detaching, and start nothing
+                print("Not started. Fix the above, or start the paper recorder alone with: python3 run.py crypto fast start")
+                return
+        if os.path.exists(F.STOP):
+            os.remove(F.STOP)
+        log = open(os.path.join(F.DIR, "loop.log"), "a")
+        p = subprocess.Popen([sys.executable, "-u", os.path.abspath(__file__), "crypto", "fast", "run"] + (["--live"] if live else []),
+                             cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+        from bot import fastlive
+        paper = "paper only, reads only" + (", simulated orders on" if config.CROSS_SIM["enabled"] else "")
+        print(f"started (process {p.pid}, {'REAL ORDERS ON: ' + fastlive.caps_text() if live else paper}); log "
+              "data/crypto_fast/loop.log; stop with: python3 run.py crypto fast stop")
+    elif sub == "stop":
+        open(F.STOP, "w").close()
+        print("stop requested; the fast recorder exits within a few seconds")
+    elif sub == "outside":                             # money the owner took out outside the test (own bets): not the test's loss
+        from bot import fastlive
+        if len(sys.argv) > 4:
+            total = fastlive.add_outside(float(sys.argv[4]), " ".join(sys.argv[5:]))
+            print(f"recorded ${float(sys.argv[4]):.6f}; outside the test in all: ${total:.6f}")
+        else:
+            print(f"outside the test in all: ${fastlive.outside():.6f} (add: python3 run.py crypto fast outside AMOUNT [note])")
+    elif sub == "sim":
+        from bot import fastsim
+        print(fastsim.report())
+    elif sub in ("kill", "unkill"):
+        from bot import fastlive
+        if sub == "kill":
+            open(fastlive.kill_path(), "w").close()
+            print("kill file written: the fast recorder sends no more real orders (paper recording continues)")
+        elif os.path.exists(fastlive.kill_path()):
+            os.remove(fastlive.kill_path())
+            print("kill file removed")
+    else:
+        snap = F.latest_snapshot()
+        print(f"running (process {pid})" if pid else "not running",
+              "- last read", time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(snap["t"])) if snap else "never")
+        rows = F.load(F.PATH)
+        s = X.summary(rows, F.CFG)
+        print(f"signals {s['signals']}, settled {s['settled']}, open {s['open']} (paper, $10, app fee)")
+        for d, v in s["by_delay"].items():
+            if v["n"]:
+                extra = f", Kalshi-expected {v['app']['exp_roi']:+.1%}" if d == "0" else ""
+                print(f"  bought {d:>2} s after the signal: {v['n']} trades, {v['won']} won, "
+                      f"${v['app']['pnl']:+.2f}, {v['app']['roi']:+.1%}{extra}")
+        es = F.episode_summary(F.episodes())
+        for name, v in [("all coins", es["all"])] + [(c.upper(), v) for c, v in es["by_coin"].items()]:
+            if v["n"]:
+                print(f"  gaps ({name}): {v['n']}, median {v['median_s']:.2f} s, lasted 0.25 s+ {v['over']['0.25']:.0%}, "
+                      f"1 s+ {v['over']['1']:.0%}" + (f"; Polymarket moved more to close {v['by_pm']:.0%} of {v['closed']}"
+                                                      if v["closed"] else ""))
+        from bot import fastlive
+        why = fastlive.problems(os.path.exists(live_file))
+        ls = fastlive.summary()
+        print(f"real orders (test: {ls['caps']}; unfilled orders cost nothing):", "ON" if pid and os.path.exists(live_file) else "off (" + "; ".join(why) + ")")
+        if ls["orders"]:
+            used = (f"${ls['lost']:.2f} of ${ls['max_loss']:.2f} lost by the journal's count (unsettled bets as lost), "
+                    f"${ls['room']:.2f} left" if ls.get("max_loss") is not None else
+                    f"${ls['spent']:.2f} of ${ls['max_total_cost']:.2f} bet (counted at the most each could cost)")
+            print(f"  {ls['filled']} filled, {used}; {ls['orders']} orders sent, {ls['rejected']} rejected, "
+                  f"{ls['unknown']} unclear; reply a median {ls['median_reply_s']} s after the signal (order call "
+                  f"{ls['median_post_s']} s); {ls['settled']} settled, {ls['won']} won, ${ls['pnl']:+.2f}")
+            s_ = lambda x: "  -  " if x is None else f"{x:5.2f}"
+            print("  time      coin side  limit  result       out  ~at PM  reply | PM moved  none left  gap closed  first?")
+            for d in ls["detail"]:
+                t = time.strftime("%H:%M:%S", time.localtime(d["t_signal"])) if d["t_signal"] else "?"
+                res = f"filled {d['filled']}" if d["filled"] else d["status"]
+                first = {True: "yes", False: "no"}.get(d["arrived_first"], "-")
+                pc = d.get("pm_clock_order_to_past_limit_s")
+                if d.get("pm_feed_behind_s") is not None:   # logged before the feed's price moved, yet found no shares
+                    first += f" (filled nothing; Polymarket's feed showed the shares {d['pm_feed_behind_s']:.3f} s longer)"
+                elif pc is not None:                   # Polymarket's own clock: its order time vs its book times
+                    first += f" ({abs(pc):.3f} s {'early' if pc > 0 else 'late'}, Polymarket clock)"
+                print(f"  {t}  {(d['coin'] or '?').upper():4} {(d['side'] or '?'):5} {d['limit']:.2f}  {res:11} "
+                      f"{s_(d['send_s'])} {s_(d['arrive_s'])} {s_(d['reply_s'])} | {s_(d['pm_moved_s'])}     "
+                      f"{s_(d['past_limit_s'])}      {s_(d['gap_closed_s'])}  {first}"
+                      + (f"  settled ${d['settle']['pnl']:+.2f}" if d.get("settle") else ""))
+            print("  (seconds after the gap opened; '~at PM' = sent + half the round trip; 'none left' = no shares at or "
+                  "under our limit any more; first? = order there before that: a fill says yes, an order that filled nothing says no, "
+                  "otherwise judged on Polymarket's clock when its order record has a time)")
+        from bot import fastsim
+        if fastsim.load():
+            print(fastsim.report())
+        cmp = F.compare(rows, X.load(X.PATH))
+        if cmp["windows"]:
+            sl, fa = cmp["slow"], cmp["fast"]
+            print(f"  same {cmp['windows']} windows, 5 s recorder (cached Polymarket prices): ${sl['pnl']:+.2f} "
+                  f"({sl['roi']:+.1%}) vs fast: ${fa['pnl']:+.2f} ({fa['roi']:+.1%})")
+        if cmp["since"]:
+            o = cmp["only_slow_settled"]
+            print(f"  windows where only the 5 s recorder saw a gap: {cmp['only_slow']}"
+                  + (f" ({o['n']} settled, ${o['pnl']:+.2f})" if o["n"] else "") + f"; only the fast one: {cmp['only_fast']}")
+
+
+def crypto_gem(sub):
+    """Three venues side by side (bot/crossgem.py): reads only, no orders, no Gemini account."""
+    import subprocess
+    from bot import crossgem as G
+    os.makedirs(G.DIR, exist_ok=True)
+    pid = G.loop_pid()
+    if sub in ("run", "start") and pid:
+        print(f"already running (process {pid}); stop it first with: python3 run.py crypto gem stop")
+    elif sub == "run":
+        if os.path.exists(G.STOP):
+            os.remove(G.STOP)
+        G.run(out=lambda s: print(s, flush=True))
+    elif sub == "start":
+        if os.path.exists(G.STOP):
+            os.remove(G.STOP)
+        log = open(os.path.join(G.DIR, "loop.log"), "a")
+        p = subprocess.Popen([sys.executable, "-u", os.path.abspath(__file__), "crypto", "gem", "run"], cwd=ROOT,
+                             stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+        print(f"started (process {p.pid}, reads only); log data/crypto_gem/loop.log; stop with: python3 run.py crypto gem stop")
+    elif sub == "stop":
+        open(G.STOP, "w").close()
+        print("stop requested; the three-venue recorder exits within a few seconds")
+    else:
+        from bot import gemreport
+        print(f"running (process {pid})" if pid else "not running")
+        print(gemreport.text(gemreport.build()))
+
+
+def leads_cmd(sub):
+    """Paper forward tests of the 2026-12-25 sweep's leads (bot/leads.py): Kalshi public data only, no orders."""
+    import subprocess
+    from bot import leads as LD
+    os.makedirs(LD.DIR, exist_ok=True)
+    pid = LD.loop_pid()
+    if sub in ("run", "start") and pid:
+        print(f"already running (process {pid}); stop it first with: python3 run.py leads stop")
+    elif sub == "run":
+        if os.path.exists(LD.STOP):
+            os.remove(LD.STOP)
+        LD.run(out=lambda s: print(time.strftime("%m-%d %H:%M:%S"), s, flush=True))
+    elif sub == "start":
+        if os.path.exists(LD.STOP):
+            os.remove(LD.STOP)
+        log = open(os.path.join(LD.DIR, "loop.log"), "a")
+        p = subprocess.Popen([sys.executable, "-u", os.path.abspath(__file__), "leads", "run"], cwd=ROOT,
+                             stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+        print(f"started (process {p.pid}, reads only); log data/leads/loop.log; stop with: python3 run.py leads stop")
+    elif sub == "stop":
+        open(LD.STOP, "w").close()
+        print("stop requested; the leads recorder exits within a few seconds")
+    else:
+        print(f"running (process {pid})" if pid else "not running")
+        print(LD.text(LD.load()))
+
+
+def lines_cmd(sub):
+    """Sports lines, Kalshi against Polymarket US (bot/linelag.py): reads only, paper buys only."""
+    import subprocess
+    from bot import linelag as LL
+    os.makedirs(LL.DIR, exist_ok=True)
+    pid = LL.loop_pid()
+    if sub in ("run", "start") and pid:
+        print(f"already running (process {pid}); stop it first with: python3 run.py lines stop")
+    elif sub == "run":
+        if os.path.exists(LL.STOP):
+            os.remove(LL.STOP)
+        LL.run(out=lambda s: print(time.strftime("%m-%d"), s, flush=True))
+    elif sub == "start":
+        if os.path.exists(LL.STOP):
+            os.remove(LL.STOP)
+        log = open(os.path.join(LL.DIR, "loop.log"), "a")
+        p = subprocess.Popen([sys.executable, "-u", os.path.abspath(__file__), "lines", "run"], cwd=ROOT,
+                             stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+        print(f"started (process {p.pid}, reads only); log data/lines/loop.log; stop with: python3 run.py lines stop")
+    elif sub == "stop":
+        open(LL.STOP, "w").close()
+        print("stop requested; the lines recorder exits within a few seconds")
+    elif sub == "list":
+        pairs, notes = LL.listing()
+        for lg, v in notes.items():
+            print(f"{lg}: {v['matched']} of {v['pm_games']} Polymarket games matched (Kalshi lists {v['k_games']}), {v['pairs']} lines")
+        for p in sorted(pairs.values(), key=lambda p: (p["start"], p["game"], p["kind"])):
+            print(f"  {time.strftime('%m-%d %H:%M', time.localtime(p['start']))} {p['title'][:44]:<44} {p['kind']:<6} "
+                  f"{p['label'][:34]:<34} {p['k']:<38} {'flip' if p['flip'] else ''}")
+    else:
+        print(f"running (process {pid})" if pid else "not running")
+        print(LL.text())
+
+
 def crypto(sub, live=False):
     import subprocess
     from bot import crossfollow as X, crosslive
+    if sub == "gem":
+        return crypto_gem(sys.argv[3] if len(sys.argv) > 3 else "status")
+    if sub == "fast":
+        return crypto_fast(sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != "--live" else "status", live=live)
     os.makedirs(X.DIR, exist_ok=True)
     pid = X.loop_pid()
     if sub in ("run", "start", "settle") and pid:        # one writer of follow.json at a time
@@ -207,6 +477,12 @@ def crypto(sub, live=False):
         print("stop requested; the loop exits within a few seconds")
     elif sub == "settle":
         print(json.dumps(X.summary(X.settle()), indent=1))
+    elif sub == "late":                                # side track, rebuilt from the snapshots; writes only late.json/.txt
+        from bot import crosslate
+        text = crosslate.report(crosslate.run(), X.load(X.PATH))
+        with open(crosslate.REPORT, "w") as f:
+            f.write(text + "\n")
+        print(text + f"\n\n(saved to {os.path.relpath(crosslate.REPORT, ROOT)})")
     elif sub == "check":                               # reads only: switches, keys, balance, positions; sends nothing
         why = crosslive.problems(True)
         print("switches:", "all on" if not why else "; ".join(why))
@@ -288,6 +564,10 @@ def main():
         show_matchup(b)
     elif cmd == "crypto":
         crypto(sys.argv[2] if len(sys.argv) > 2 else "status", live="--live" in sys.argv)
+    elif cmd == "leads":
+        leads_cmd(sys.argv[2] if len(sys.argv) > 2 else "status")
+    elif cmd == "lines":
+        lines_cmd(sys.argv[2] if len(sys.argv) > 2 else "status")
     elif cmd == "trade":
         from bot.trade import cli
         cli.main(sys.argv[2:])
