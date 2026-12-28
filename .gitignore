@@ -1,0 +1,46 @@
+# Compiled Python
+__pycache__/
+*.pyc
+
+# HTTP caches: safe to delete, refetched on demand
+data/cache/
+research/sweep/cache/
+research/sweep/mentions/dcpd_cache/
+research/sweep/entertainment/wb_cache/
+
+# Run-time files of the detached loops
+*.log
+PID
+NIGHTLY_PID
+STOP
+NIGHTLY_STOP
+KILL
+LIVE
+data/lines/latest.json
+
+# Raw readings: large and growing every day, kept on disk only
+data/snapshots/
+data/crypto*/snapshots_*
+data/crypto_gem/gaps.jsonl
+data/crypto_gem/arbs.jsonl
+data/lines/moves_*
+
+# Raw downloads of the 2026-12-25 sweep, kept on disk only (the findings are in each RESULTS.md)
+research/sweep/*/data/
+research/sweep/series.json
+research/sweep/copy_traders/copies.json
+research/sweep/copy_traders/episodes.json
+research/sweep/copy_traders/ranks.json
+research/sweep/copy_traders/forward/copies.jsonl
+research/sweep/copy_traders/forward/state.json
+research/sweep/entertainment/candles.json.gz
+research/sweep/entertainment/markets.json
+research/sweep/mentions/candles.jsonl
+research/sweep/mentions/dcpd.jsonl.gz
+research/sweep/pinnacle_lag/data_*.jsonl
+research/sweep/sports_lines/quotes.csv.gz
+research/sweep/venue_rules/programs.json.gz
+research/sweep/weather/band_rows.json
+research/sweep/weather/k1min.json
+research/sweep/weather/obs_1min.json
+research/sweep/weather/obs_metar.json
