@@ -291,6 +291,15 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
   0.5 s behind in 12% of readings (up to 1.6 s, all four coins at once, near a window's close, when Kalshi sent
   3,000–6,500 messages a second); Polymarket's never (at most 0.32 s). A second minute was on time throughout. The lag
   comes in bursts; whether from our pure-Python handling of Kalshi's busiest seconds or from Kalshi's side is not known.
+  Past signals re-checked (`research/crypto/stale_kalshi_check.py`, output `stale_kalshi_check.json`; Kalshi's public
+  prints within 1 s of each signal; "stale" = printed over 3 pts from our Kalshi mid and nearer Polymarket's, "real" =
+  within 2 pts, the rest unclear; rough, since prints over 2 s spread a median 2.5 pts from any one mid): real orders
+  82 of 215 stale, 62 real, 71 unclear (fills: 3 stale, 5 real, 3 unclear); simulated tries 201 of 596 stale, 241 real.
+  Stale signals filled more often in the simulation (35% vs 23%: no real gap, so Polymarket's offer stayed put). Settled
+  simulated fills: on real books 55, won 32 where Kalshi's prices expected 31.2, +2.7% ($0.25 on $9.59); on stale books
+  ~70, won 22 where Kalshi expected 35.7, −24% (−$2.90 on $11.97); unclear 19, +47%. So the losses against Kalshi's
+  prices came from stale Kalshi books; on current books the fills won about as Kalshi priced them, which is no edge
+  after fees either (too few to say more).
 - **Sweep of every Kalshi category, and copying Polymarket's top traders** (owner's request 2026-12-25 evening: "run the
   sweep across all Kalshi categories and do in depth research with specific sub agents tackling each individual thing",
   and "a subagent that simply just copies the top traders on Polymarket and follows their trades"; done as a paper test,
