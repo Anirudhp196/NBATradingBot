@@ -448,16 +448,18 @@ class FeedDelayTest(unittest.TestCase):
         t0 = F.iso_s("2026-12-28T15:00:00Z")
         self.pm(f, "a", "2026-12-28T14:50:00.000000000Z", t0)          # first book after subscribing: not a change
         self.pm(f, "a", "2026-12-28T14:50:00.000000000Z", t0 + 1)      # the same book again
-        self.assertIsNone(f.delay("a"))
+        self.assertIsNone(f.delay("a", now=t0 + 1))
         self.pm(f, "a", "2026-12-28T15:00:00.950000000Z", t0 + 1.0)    # a change, arriving 0.05 s after its time
-        self.assertAlmostEqual(f.delay("a"), 0.05, places=3)
+        self.assertAlmostEqual(f.delay("a", now=t0 + 1.0), 0.05, places=3)
         self.pm(f, "b", "2026-12-28T15:00:00.000000000Z", t0 + 1.1)
         self.pm(f, "b", "2026-12-28T15:00:01.100000000Z", t0 + 3.1)    # b's change, 2 s late
-        self.assertAlmostEqual(f.delay("b"), 2.0, places=3)
-        self.assertAlmostEqual(f.delay("a"), 2.0, places=3)            # a late link delays every book on it
+        self.assertAlmostEqual(f.delay("b", now=t0 + 3.1), 2.0, places=3)
+        self.assertAlmostEqual(f.delay("a", now=t0 + 3.1), 2.0, places=3)   # a late link delays every book on it
         self.pm(f, "a", "2026-12-28T15:00:03.150000000Z", t0 + 3.2)    # the link on time again
-        self.assertAlmostEqual(f.delay("a"), 0.05, places=3)
-        self.assertAlmostEqual(f.delay("b"), 2.0, places=3)            # b's own latest change was late
+        self.assertAlmostEqual(f.delay("a", now=t0 + 3.2), 0.05, places=3)
+        self.assertAlmostEqual(f.delay("b", now=t0 + 3.2), 2.0, places=3)   # b's own latest change was late ...
+        self.assertAlmostEqual(f.delay("b", now=t0 + 8.15), 0.05, places=3)  # ... but that reading lapses after
+        self.assertIsNone(f.delay("b", now=t0 + 9.0))                        # delay_hold_s, and then a's too
 
     def test_kalshi_delay_from_ts_ms(self):
         f = F.KalshiFeed(out=lambda s: None, connect=lambda: None)
@@ -468,14 +470,18 @@ class FeedDelayTest(unittest.TestCase):
         for i, tk in enumerate(("T1", "T2")):
             h({"type": "orderbook_snapshot", "sid": 7, "seq": i + 1, "msg": {"market_ticker": tk,
                "yes_dollars_fp": [["0.50", "10"]], "no_dollars_fp": [["0.48", "10"]]}}, t)
-        self.assertIsNone(f.delay("T1"))                               # no change seen yet
+        self.assertIsNone(f.delay("T1", now=t))                        # no change seen yet
         delta = lambda seq, tk, ts: {"type": "orderbook_delta", "sid": 7, "seq": seq, "msg": {
             "market_ticker": tk, "price_dollars": "0.51", "delta_fp": "5", "side": "yes", "ts_ms": int(ts * 1000)}}
         h(delta(3, "T1", t + 1), t + 1.004)
-        self.assertAlmostEqual(f.delay("T1"), 0.004, places=3)
+        self.assertAlmostEqual(f.delay("T1", now=t + 1.004), 0.004, places=3)
         h(delta(4, "T2", t + 2), t + 5)                                # 3 s late
-        self.assertAlmostEqual(f.delay("T1"), 3.0, places=3)
-        self.assertAlmostEqual(f.delay("T2"), 3.0, places=3)
+        self.assertAlmostEqual(f.delay("T1", now=t + 5), 3.0, places=3)
+        self.assertAlmostEqual(f.delay("T2", now=t + 5), 3.0, places=3)
+        h(delta(5, "T1", t + 6), t + 6.01)                             # on time again; T2 quiet since its late change
+        self.assertAlmostEqual(f.delay("T2", now=t + 6.01), 3.0, places=3)
+        self.assertAlmostEqual(f.delay("T2", now=t + 10.1), 0.01, places=3)  # its reading lapsed after 5 s
+        self.assertIsNone(f.delay("T2", now=t + 11.1))
 
     def test_books_current_refuses_a_late_feed(self):
         class Late(Fresh):
@@ -483,7 +489,7 @@ class FeedDelayTest(unittest.TestCase):
                 super().__init__(last_msg)
                 self.d = d
 
-            def delay(self, key):
+            def delay(self, key, now=None):
                 return self.d
         now, snap, behind = 1000.0, {"k_age": 0.05, "tk": "T", "slug": "s"}, {}
         self.assertTrue(F.books_current(snap, Late(now, 0.05), Late(now, 0.01), now, behind=behind))
@@ -495,7 +501,7 @@ class FeedDelayTest(unittest.TestCase):
 
 class LateKFeed(FakeKFeed):
     """Kalshi 10 pts above Polymarket, but its feed 1.5 s behind (the 2026-12-27 11:40 ET BTC case)."""
-    def delay(self, tk):
+    def delay(self, tk, now=None):
         return 1.5
 
 

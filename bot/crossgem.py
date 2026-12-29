@@ -108,6 +108,7 @@ class GeminiFeed(threading.Thread):
         self._want, self._subs, self._lock, self._n = set(), set(), threading.Lock(), 0
         self.top, self.depth = {}, {}           # sym -> (t changed, bid, bid size, ask, ask size, E s); (t, bids, asks)
         self.lags = collections.deque(maxlen=500)   # arrival minus Gemini's event time, for changes of the best prices
+        self.lag_at = 0.0                           # arrival of the latest of them
 
     def watch(self, syms):
         with self._lock:
@@ -141,6 +142,7 @@ class GeminiFeed(threading.Thread):
             if old is None or old[1:5] != new:
                 if old is not None and e:
                     self.lags.append(round(now - e, 4))
+                    self.lag_at = now
                 self.top[sym] = (now,) + new + (e,)
         elif "symbol" in d and "bids" in d:                          # depth10@100ms
             lv = lambda xs: [[float(p), float(q)] for p, q in xs]
@@ -318,8 +320,9 @@ def _loop(max_seconds, out, kal, feed, kfeed, gfeed):
             if v == "k" and ok:
                 ok = now - bk[0] <= L["max_k_age_s"]
             if ok:          # a feed running late shows old prices that still look current (2026-12-28)
-                d = (F.feed_delay(kfeed, win["tk"]) if v == "k" else F.feed_delay(feed, win["slug"]) if v == "p"
-                     else (g_lags[-1] if g_lags else None))
+                d = (F.feed_delay(kfeed, win["tk"], now) if v == "k" else F.feed_delay(feed, win["slug"], now)
+                     if v == "p" else (g_lags[-1] if g_lags and now - getattr(gfeed, "lag_at", now)
+                                       <= L.get("delay_hold_s", 5.0) else None))
                 if d is not None and d > L["max_delay_s"]:
                     ok = False
                     behind[v] = behind.get(v, 0) + 1
@@ -397,7 +400,7 @@ def _loop(max_seconds, out, kal, feed, kfeed, gfeed):
                         "age": {v: round(now - bk[v][0], 2) if bk[v] else None for v in VENUES},
                         **{v: bk[v][1] if bk[v] else None for v in VENUES},
                         "p_lag": round(p_lag, 3) if p_lag is not None else None,
-                        "k_lag": F.feed_delay(kfeed, win["tk"]),
+                        "k_lag": F.feed_delay(kfeed, win["tk"], now),
                         "g_lag": gfeed.lags[-1] if getattr(gfeed, "lags", None) else None})
 
                 # gaps between each pair of mids

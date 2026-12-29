@@ -252,7 +252,7 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
   best against professional quoters (script: scratch `findings.py`, not saved).
 - **Simulated orders** (owner's request ~16:20 ET 2026-12-25: "simulate buying exactly at the gap like we did with real
   money ... over the course of the next few days without real money"; `bot/fastsim.py`, rule in §4): on in the paper
-  recorder since 16:32 ET (process 88836, `caffeinate -i -w 88836`; restarted 14:15 ET 12-28, process 18463, for the
+  recorder since 16:32 ET (process 88836, `caffeinate -i -w 88836`; restarted 14:15 ET 12-28, process 18463, and 17:39 ET, process 27356, for the
   feed-delay check). Fill rule calibrated on the 215 real orders'
   traces (fills 16 of them: 10 of the 11 real fills and 6 that did not fill; 0.15 s would fill 29, 0.25 s 15). A 3-minute
   trial in a scratch folder before that saw one gap, which the plan skipped (best offer above the cap), as the real test
@@ -264,7 +264,7 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
 - **Three venues: Gemini next to Kalshi and Polymarket** (owner's request ~16:40 ET 2026-12-25: arbitrage, following the
   leader with Gemini, and "is there enough liquidity"; ~16:50: "Do in depth research ... don't stop running"; told: no
   Gemini account is needed to research, its market data is public; trading there would need one and the owner's go).
-  `bot/crossgem.py` (rule in §4) running since 16:47 ET (process 89820, `caffeinate -i -w 89820`, detached; restarted 14:15 ET 12-28, process 18465, for
+  `bot/crossgem.py` (rule in §4) running since 16:47 ET (process 89820, `caffeinate -i -w 89820`, detached; restarted 14:15 ET 12-28, process 18465, and 17:39 ET, process 27358, for
   the feed-delay check), next to the
   fast recorder. A 40 s scratch trial first: all three feeds connected, 152 of 157 readings with all books current. First
   16 minutes and a week of settlements (§3): no usable arbitrage or follow-the-leader with Gemini. Its books are thin
@@ -299,7 +299,14 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
   simulated fills: on real books 55, won 32 where Kalshi's prices expected 31.2, +2.7% ($0.25 on $9.59); on stale books
   ~70, won 22 where Kalshi expected 35.7, −24% (−$2.90 on $11.97); unclear 19, +47%. So the losses against Kalshi's
   prices came from stale Kalshi books; on current books the fills won about as Kalshi priced them, which is no edge
-  after fees either (too few to say more).
+  after fees either (too few to say more). Told the owner (~17:30 ET 12-28, after "so it seems to be profitable"): not
+  shown; +2.7% is $0.25 on 55 fills with a 90% range of −17% to +22%, the simulation fills about 3× as often as real
+  orders did on current books (23% vs 5 of 62, 8%), and those 5 real fills won 2 (Kalshi expected ~3.2), −$0.41. The
+  owner chose to keep collecting data; every simulated try since 14:15 ET 12-28 is on current books only.
+  Correction 17:39 ET 12-28: as first built, a book's delay reading stayed until that book changed again, so a quiet
+  book whose last change came late stayed refused while its feed was on time (it could block the sports-lines test's
+  steam signal, Kalshi moving while Polymarket sits still); a reading now counts for `delay_hold_s` 5 s, and the three
+  recorders were restarted on it. The Mac's clock was then within 0.004 s (`sntp`), so delays read true from then on.
 - **Sweep of every Kalshi category, and copying Polymarket's top traders** (owner's request 2026-12-25 evening: "run the
   sweep across all Kalshi categories and do in depth research with specific sub agents tackling each individual thing",
   and "a subagent that simply just copies the top traders on Polymarket and follows their trades"; done as a paper test,
@@ -329,7 +336,7 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
 - **Sports lines, Kalshi against Polymarket US** (owner's request 2026-12-28 ~00:00 ET, after a video on "steam
   chasing" (Corbie, "Automated Ai Sports Betting", 2026-12-18; he sells the odds feed it recommends, says plain
   Pinnacle-following is crowded, shows no numbers for his own bot); `bot/linelag.py`, rule in §4): `run.py lines
-  start|stop|status|run|list`, detached since 00:14 ET 12-28 (restarted 00:29 ET, process 94916, for the tab below, and 14:15 ET, process 18467, for the feed-delay check; not
+  start|stop|status|run|list`, detached since 00:14 ET 12-28 (restarted 00:29 ET, process 94916, for the tab below, 14:15 ET, process 18467, and 17:39 ET, process 27360, for the feed-delay check; not
   caffeinated). Reads only, paper buys
   only; the feeds use the owner's keys for market data as the crypto recorders do. First listing: college basketball 11
   of 11 Polymarket US games in the next 30 h matched to Kalshi (Kalshi listed 26; the other 15 are against
@@ -505,7 +512,7 @@ hourly or 1-minute candles, taker at the ask with the fee, spread ≤ 6¢; 90% r
 | Weather (`weather`) | No free real-time source is precise enough (5-min feeds whole °C; METAR exact °F but hourly, ~3 min late); the afternoon bracket rule with free data −0.9% [−3.9, +2.3] (n 703) vs +9.3% with the archive; Kalshi priced a bracket dead 52 min before free feeds showed it, in 99% of cases | the DSM race (+18–21% within 1 min, about once per 35 city-days) needs NWWS-OI (free registration, the owner's decision); KXRAIN NO 30–45¢ +29.8% (n 90), 1 of ~240 cells, thin | 1,115 city-days, 2026-08-31 to 12-25, plus 80 min of live polling |
 | Venue payments (`venue_rules`) | Kalshi liquidity incentive: ~$163k a day across 8,021 markets, retail qualifies, daily payouts from 2026-12-31 to 2027-06-01; posting at the top earns ~1% a day of collateral before fills and about break-even to −2% a day after; Kalshi pays 3.65%/yr on cash and positions; Polymarket US rebates and LP programs out of reach at our size, API taker rebate ends 12-31; Kalshi's 0.0175 maker coefficient and tiers unverified | 1–5¢ bids in thinly contested markets (+70% to −27% a day by queue position, which public data do not show): paper only, with a queue model; live would mean trading on Kalshi | programs since 2025-09 |
 | Kalshi vs Pinnacle (`pinnacle_lag`, live) | Pinnacle's keyless guest API is a Cloudflare copy up to 15 min old (`max-age=905`); before tip the venues agree to ~1¢; in play Kalshi matched each fresh Pinnacle copy within 0–15 s; buying on Kalshi after a 2+ pt Pinnacle move lost 3–9% at the mid 5 min later | none: over the full night, when Pinnacle moved 2+ pts in play Kalshi had already made a median 98% of the move; the same buy lost 3.3% / 4.9% at the mid 1 / 5 min later (moneyline, 51 moves); the apparent 30 s lag on spreads and totals is Kalshi's series list running ~30 s behind its own book | 5 Christmas games (3 NBA, 2 NFL), 160 Pinnacle copies, to 01:08 ET 12-26 (`analysis_full.txt`) |
-| Copying Polymarket's top traders (`copy_traders`) | Leaders chosen from the 30 days before 2026-11-13, new positions copied for 5 weeks, $10 each, 30 s after their fill with the taker fee: top 20 by profit −5.4% [−12.8, +3.9], by volume −0.6%, by win rate −1.3% (89% of their buys 99¢ just before settlement), 40 random −11.7%; the top 20 by profit made $20.6M before and lost $1.4M after; rank correlation before/after +0.08 over 6,353 wallets; in every group the best 1% of copies (1–13¢ long shots that won) earned more than the group did; copies of markets also on Polymarket US −5.8% | forward paper follower (20 wallets): 209 copies, 111 closed, +$30.62 on $1,134 in its first ~2 h (Christmas NBA in-game), too few | 93 wallets, one 5-week window; Data API v2 |
+| Copying Polymarket's top traders (`copy_traders`) | Leaders chosen from the 30 days before 2026-11-13, new positions copied for 5 weeks, $10 each, 30 s after their fill with the taker fee: top 20 by profit −5.4% [−12.8, +3.9], by volume −0.6%, by win rate −1.3% (89% of their buys 99¢ just before settlement), 40 random −11.7%; the top 20 by profit made $20.6M before and lost $1.4M after; rank correlation before/after +0.08 over 6,353 wallets; in every group the best 1% of copies (1–13¢ long shots that won) earned more than the group did; copies of markets also on Polymarket US −5.8%. Four-month backtest (owner's request 2026-12-28, "top 10-20 monthly ... or like of people all time", no daily or weekly; sub-agent, `copy_traders/picks/RESULTS.md`; groups, filters and copy rule fixed before any result; leaders from pre-T0 data only, T0 = 09-01, 10-01, 11-01, 12-01): copying everything 5 min late lost 5.3% / 6.3% (monthly top 10 / 20) and 2.9% / 4.5% (all-time top 10 / 20), positive in 0–2 of 4 months; at the leaders' own prices with no fee −0.4% to +1.1%, 1 min late −1.6% to −5.3%; 34 of 36 group × filter rows (conviction, consensus, specialist category, 20–85¢, directional wallets, US-listed with the 0.0695 fee, a fixed combination) lost money, the two gains on 32 and 14 copies; copies won as often as priced (all-time top 20: 45,644 of 90,779 vs 45,655); the monthly top 10 made $15–22M before each T0 and −$4.6M / +$5.4M / −$5.9M / −$2.2M after; 16–23 of each month's ~30 leaders were market-maker-like. Main session recomputed the four headline returns, months positive and 10,238 settled copies' values from the raw copy files (all matched) | forward paper follower (20 wallets): 209 copies, 111 closed, +$30.62 on $1,134 in its first ~2 h (Christmas NBA in-game), too few | 93 wallets, one 5-week window; Data API v2 |
 
 Across the sweep the pattern repeats: cheap contracts are overpriced everywhere, favourites are priced about fair, and
 the spread plus the taker fee takes what is left. The leads worth a forward paper test, by how well they held up so
@@ -647,7 +654,7 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
   subscription commands). REST (`ReadOnlyKalshi`: GET only, paths under `/markets` only) only finds each window's
   ticker. Polymarket: market-data WebSocket (`PolymarketFeed`, a thread; subscribe per slug, re-asked every 10 s until
   a new window's book arrives, unsubscribed when the window ends). Both feeds reconnect with backoff, and after 30 s
-  with no message; a book is used only while its feed is connected and spoke in the last 15 s, and the rule (paper trade or real order) only while both books are current (`books_current`, since 2026-12-25 04:25 ET): both feeds spoke within `fresh_s` 2 s and since the loop last resumed from a pause of `stall_s` 1 s+ (the Mac asleep), and Kalshi's book of that market changed within `max_k_age_s` 2 s, and (since 2026-12-28 14:15 ET) neither feed runs more than `max_delay_s` 0.5 s behind its venue: each feed's `delay(key)` is the larger of that book's latest change and the connection's latest change, each its arrival time minus Kalshi's `ts_ms` / Polymarket's `transactTime` (`iso_s`; the first book after subscribing is not a change, its time can be minutes old on a quiet market); `feed_delay` returns None for a feed that does not measure it. Snapshots carry `k_lag` / `pm_lag`; refusals are counted by venue and logged every 10 min. The Mac's clock read 0.085 s slow on 12-28 (`sntp time.apple.com`), so the measured delays sit that much low (Kalshi median −0.06 s, Polymarket −0.01 s); a clock more than ~0.4 s fast would make every check refuse, one far slow would let late books through. Delays 0/0.1/0.25/0.5/
+  with no message; a book is used only while its feed is connected and spoke in the last 15 s, and the rule (paper trade or real order) only while both books are current (`books_current`, since 2026-12-25 04:25 ET): both feeds spoke within `fresh_s` 2 s and since the loop last resumed from a pause of `stall_s` 1 s+ (the Mac asleep), and Kalshi's book of that market changed within `max_k_age_s` 2 s, and (since 2026-12-28 14:15 ET) neither feed runs more than `max_delay_s` 0.5 s behind its venue: each feed's `delay(key, now)` is the larger of that book's latest change and the connection's latest change, each its arrival time minus Kalshi's `ts_ms` / Polymarket's `transactTime`, and each counted only for `delay_hold_s` 5 s after it arrived (since 17:39 ET 12-28; a backlog keeps delivering late messages, so it stays measured, while a quiet book whose last change came late is no longer held back once its feed is on time) (`iso_s`; the first book after subscribing is not a change, its time can be minutes old on a quiet market); `feed_delay` returns None for a feed that does not measure it. Snapshots carry `k_lag` / `pm_lag`; refusals are counted by venue and logged every 10 min. The Mac's clock read 0.085 s slow on 12-28 at 14:00 ET (`sntp time.apple.com`), so the delays measured then sat that much low (Kalshi median −0.06 s, Polymarket −0.01 s); by 17:40 ET it was within 0.004 s (Kalshi ~0.015 s, Polymarket 0.02–0.11 s); a clock more than ~0.4 s fast would make every check refuse, one far slow would let late books through. Delays 0/0.1/0.25/0.5/
   1/2/5/10/30/60 s; each delayed fill is priced from a snapshot written when it falls due (`early_s` 0, slack
   max(0.1 s, half the delay)). Snapshots: one per coin a second plus one when the rule starts or stops firing and one
   per due fill, with `k_age` / `pm_age` (time since that venue last changed that book). `episodes.jsonl`: every stretch
@@ -728,7 +735,7 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
   connections of its own, and Gemini's from its public WebSocket (`GeminiFeed`: `@bookTicker` real time over
   `@depth10@100ms`); checked every 0.05 s for each coin. A book counts only while current: its feed spoke within `fresh_s`
   2 s and since the loop last resumed from a pause of `stall_s` 1 s+, Kalshi's book changed within 2 s, Gemini's depth
-  within 2 s, and (since 2026-12-28 14:15 ET) its feed runs at most `max_delay_s` 0.5 s behind (Kalshi and Polymarket as
+  within 2 s, and (since 2026-12-28 14:15 ET) its feed runs at most `max_delay_s` 0.5 s behind (Gemini's reading held `delay_hold_s` 5 s; Kalshi and Polymarket as
   `crossfast.books_current`; Gemini its latest best-price change against `E`); snapshots add `k_lag`, refusals are logged
   every 10 min. Files in `data/crypto_gem/`: one snapshot a second per coin (each venue's top 3 levels, which books were
   current, ages, Polymarket's and Gemini's feed delay); `gaps.jsonl`, each stretch in which a pair's mids sat 5+ pts apart
@@ -859,7 +866,7 @@ tunables in `config.py`; comments explain why, not what.
 
 Git: GitHub `origin` = `Anirudhp196/NBATradingBot`, branch `main` (the work of 12-24 to 12-28 was committed on
 `recorders-and-research` in 7 parts on 2026-12-28 and fast-forwarded into `main`). `.gitignore` (2026-12-28) keeps out
-caches (`data/cache/`, `research/sweep/cache/` 1.1 GB, the sweep's page caches), `__pycache__`, logs and run-time files,
+caches (`data/cache/`, `research/sweep/cache/` 2.2 GB since the 12-28 copy backtest, the sweep's page caches), `__pycache__`, logs and run-time files,
 raw recorder readings and the sweep's raw downloads (one was 126 MB, over GitHub's 100 MB limit); those were untracked,
 not deleted. Small result records (ledgers, parlays, order journals, `follow.json`, `sim.json`, leads' state) are
 committed; running recorders keep changing them, so they show as modified between commits. Before committing, check

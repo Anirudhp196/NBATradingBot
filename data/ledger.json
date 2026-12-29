@@ -1806,5 +1806,389 @@
   "stake": 5.0,
   "status": "won",
   "pnl": 0.73
+ },
+ {
+  "id": "nba-2026-12-28-edge-singles-KXNBAPRA-26DEC28MINDEN-DENKDUNN8-10:yes",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC28MINDEN-DENKDUNN8-10",
+    "side": "yes",
+    "label": "Kris Dunn 10+ pts+reb+ast",
+    "game": "MIN @ DEN",
+    "price": 0.66,
+    "fair": 0.7244
+   }
+  ],
+  "fair": 0.7244,
+  "price": 0.66,
+  "cost": 0.6757,
+  "exp_roi": 0.0721,
+  "stake": 15.0,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-edge-singles-KXNBAPTS-26DEC28CLEBOS-CLECPORTER9-5:no",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPTS-26DEC28CLEBOS-CLECPORTER9-5",
+    "side": "no",
+    "label": "Craig Porter Jr. under 5 points",
+    "game": "CLE @ BOS",
+    "price": 0.59,
+    "fair": 0.6407
+   }
+  ],
+  "fair": 0.6407,
+  "price": 0.59,
+  "cost": 0.6069,
+  "exp_roi": 0.0556,
+  "stake": 10.75,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-edge-singles-KXNBA3PT-26DEC28MINDEN-DENNJOKIC15-2:yes",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC28MINDEN-DENNJOKIC15-2",
+    "side": "yes",
+    "label": "Nikola Joki\u0107 2+ threes",
+    "game": "MIN @ DEN",
+    "price": 0.45,
+    "fair": 0.4888
+   }
+  ],
+  "fair": 0.4888,
+  "price": 0.45,
+  "cost": 0.4673,
+  "exp_roi": 0.046,
+  "stake": 5.05,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-edge-singles-KXNBA3PT-26DEC28NOPTOR-NOPJFEARS0-1:yes",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC28NOPTOR-NOPJFEARS0-1",
+    "side": "yes",
+    "label": "Jeremiah Fears 1+ threes",
+    "game": "NO @ TOR",
+    "price": 0.65,
+    "fair": 0.6918
+   }
+  ],
+  "fair": 0.6918,
+  "price": 0.65,
+  "cost": 0.6659,
+  "exp_roi": 0.0389,
+  "stake": 9.69,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-edge-singles-KXNBA3PT-26DEC28MINDEN-DENCBRAUN0-1:yes",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC28MINDEN-DENCBRAUN0-1",
+    "side": "yes",
+    "label": "Christian Braun 1+ threes",
+    "game": "MIN @ DEN",
+    "price": 0.72,
+    "fair": 0.761
+   }
+  ],
+  "fair": 0.761,
+  "price": 0.72,
+  "cost": 0.7341,
+  "exp_roi": 0.0366,
+  "stake": 12.65,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-edge-singles-KXNBA3PT-26DEC28NOPTOR-TORAGRAVES22-2:no",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC28NOPTOR-TORAGRAVES22-2",
+    "side": "no",
+    "label": "Allen Graves under 2 threes",
+    "game": "NO @ TOR",
+    "price": 0.7,
+    "fair": 0.7406
+   }
+  ],
+  "fair": 0.7406,
+  "price": 0.7,
+  "cost": 0.7147,
+  "exp_roi": 0.0362,
+  "stake": 11.35,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-edge-singles-KXNBAAST-26DEC28GSWPHX-PHXDMURRAY5-6:no",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "edge-singles",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAAST-26DEC28GSWPHX-PHXDMURRAY5-6",
+    "side": "no",
+    "label": "Dejounte Murray under 6 assists",
+    "game": "GS @ PHX",
+    "price": 0.77,
+    "fair": 0.803
+   }
+  ],
+  "fair": 0.803,
+  "price": 0.77,
+  "cost": 0.7824,
+  "exp_roi": 0.0263,
+  "stake": 11.83,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-edge-parlay-KXNBAPRA-26DEC28MINDEN-DENKDUNN8-10:yes+KXNBAPTS-26DEC28CLEBOS-CLECPORTER9-5:no+KXNBA3PT-26DEC28NOPTOR-NOPJFEARS0-1:yes",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "edge-parlay",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPRA-26DEC28MINDEN-DENKDUNN8-10",
+    "side": "yes",
+    "label": "Kris Dunn 10+ pts+reb+ast",
+    "game": "MIN @ DEN",
+    "price": 0.66,
+    "fair": 0.7244
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC28CLEBOS-CLECPORTER9-5",
+    "side": "no",
+    "label": "Craig Porter Jr. under 5 points",
+    "game": "CLE @ BOS",
+    "price": 0.59,
+    "fair": 0.6407
+   },
+   {
+    "ticker": "KXNBA3PT-26DEC28NOPTOR-NOPJFEARS0-1",
+    "side": "yes",
+    "label": "Jeremiah Fears 1+ threes",
+    "game": "NO @ TOR",
+    "price": 0.65,
+    "fair": 0.6918
+   }
+  ],
+  "fair": 0.3211,
+  "price": 0.2531,
+  "cost": 0.2663,
+  "exp_roi": 0.2056,
+  "stake": 5.0,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-edge-parlay-KXNBA3PT-26DEC28MINDEN-DENCBRAUN0-1:yes+KXNBAAST-26DEC28GSWPHX-PHXDMURRAY5-6:no+KXNBAREB-26DEC28CLEBOS-BOSJTATUM0-6:yes",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "edge-parlay",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC28MINDEN-DENCBRAUN0-1",
+    "side": "yes",
+    "label": "Christian Braun 1+ threes",
+    "game": "MIN @ DEN",
+    "price": 0.72,
+    "fair": 0.761
+   },
+   {
+    "ticker": "KXNBAAST-26DEC28GSWPHX-PHXDMURRAY5-6",
+    "side": "no",
+    "label": "Dejounte Murray under 6 assists",
+    "game": "GS @ PHX",
+    "price": 0.77,
+    "fair": 0.803
+   },
+   {
+    "ticker": "KXNBAREB-26DEC28CLEBOS-BOSJTATUM0-6",
+    "side": "yes",
+    "label": "Jayson Tatum 6+ rebounds",
+    "game": "CLE @ BOS",
+    "price": 0.75,
+    "fair": 0.7801
+   }
+  ],
+  "fair": 0.4767,
+  "price": 0.4158,
+  "cost": 0.4328,
+  "exp_roi": 0.1014,
+  "stake": 5.0,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-edge-parlay-KXNBA3PT-26DEC28MINDEN-DENNJOKIC15-1:yes+KXNBAPRA-26DEC28NOPTOR-TORJSHEAD1-10:yes+KXNBAAST-26DEC28CLEBOS-BOSDWHITE9-4:yes",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "edge-parlay",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBA3PT-26DEC28MINDEN-DENNJOKIC15-1",
+    "side": "yes",
+    "label": "Nikola Joki\u0107 1+ threes",
+    "game": "MIN @ DEN",
+    "price": 0.76,
+    "fair": 0.7971
+   },
+   {
+    "ticker": "KXNBAPRA-26DEC28NOPTOR-TORJSHEAD1-10",
+    "side": "yes",
+    "label": "Jamal Shead 10+ pts+reb+ast",
+    "game": "NO @ TOR",
+    "price": 0.78,
+    "fair": 0.809
+   },
+   {
+    "ticker": "KXNBAAST-26DEC28CLEBOS-BOSDWHITE9-4",
+    "side": "yes",
+    "label": "Derrick White 4+ assists",
+    "game": "CLE @ BOS",
+    "price": 0.73,
+    "fair": 0.7586
+   }
+  ],
+  "fair": 0.4892,
+  "price": 0.4327,
+  "cost": 0.4499,
+  "exp_roi": 0.0874,
+  "stake": 5.0,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-hit-rate-parlay-KXNBAPTS-26DEC28MINDEN-DENDJONES5-20:no+KXNBAREB-26DEC28CLEBOS-BOSPPRITCHARD11-6:no",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPTS-26DEC28MINDEN-DENDJONES5-20",
+    "side": "no",
+    "label": "Derrick Jones Jr. under 20 points",
+    "game": "MIN @ DEN",
+    "price": 0.93,
+    "fair": 0.9407
+   },
+   {
+    "ticker": "KXNBAREB-26DEC28CLEBOS-BOSPPRITCHARD11-6",
+    "side": "no",
+    "label": "Payton Pritchard under 6 rebounds",
+    "game": "CLE @ BOS",
+    "price": 0.93,
+    "fair": 0.9386
+   }
+  ],
+  "fair": 0.8829,
+  "price": 0.8649,
+  "cost": 0.8731,
+  "exp_roi": 0.0112,
+  "stake": 5.0,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-hit-rate-parlay-KXNBAPTS-26DEC28CLEBOS-BOSPGEORGE13-30:no+KXNBA3PT-26DEC28NOPTOR-TORAGRAVES22-3:no",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAPTS-26DEC28CLEBOS-BOSPGEORGE13-30",
+    "side": "no",
+    "label": "Paul George under 30 points",
+    "game": "CLE @ BOS",
+    "price": 0.93,
+    "fair": 0.9364
+   },
+   {
+    "ticker": "KXNBA3PT-26DEC28NOPTOR-TORAGRAVES22-3",
+    "side": "no",
+    "label": "Allen Graves under 3 threes",
+    "game": "NO @ TOR",
+    "price": 0.91,
+    "fair": 0.9302
+   }
+  ],
+  "fair": 0.871,
+  "price": 0.8463,
+  "cost": 0.8554,
+  "exp_roi": 0.0182,
+  "stake": 5.0,
+  "status": "open",
+  "pnl": 0.0
+ },
+ {
+  "id": "nba-2026-12-28-hit-rate-parlay-KXNBAREB-26DEC28CLEBOS-CLEEMOBLEY4-4:yes+KXNBAPTS-26DEC28NOPTOR-TORCMURRAYBOYLES30-25:no",
+  "day": "2026-12-28",
+  "sport": "nba",
+  "strategy": "hit-rate-parlay",
+  "logged_at": "2026-12-28T23:52:24+00:00",
+  "legs": [
+   {
+    "ticker": "KXNBAREB-26DEC28CLEBOS-CLEEMOBLEY4-4",
+    "side": "yes",
+    "label": "Evan Mobley 4+ rebounds",
+    "game": "CLE @ BOS",
+    "price": 0.93,
+    "fair": 0.9306
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC28NOPTOR-TORCMURRAYBOYLES30-25",
+    "side": "no",
+    "label": "Collin Murray-Boyles under 25 points",
+    "game": "NO @ TOR",
+    "price": 0.93,
+    "fair": 0.9288
+   }
+  ],
+  "fair": 0.8643,
+  "price": 0.8649,
+  "cost": 0.8731,
+  "exp_roi": -0.0101,
+  "stake": 5.0,
+  "status": "open",
+  "pnl": 0.0
  }
 ]

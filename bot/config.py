@@ -126,7 +126,11 @@ CROSS_FAST = dict(CROSS, every_s=1.0,           # a routine snapshot per coin; m
                   # book sat 5-20 pts from the price Kalshi was trading at for 1-4 s while it still changed several
                   # times a second, and Polymarket's feed now and then ran 1-24 s late. Normal: a few ms (Kalshi),
                   # ~0.05 s (Polymarket)
-                  max_delay_s=0.5)
+                  max_delay_s=0.5,
+                  # a delay reading counts this long after it arrived, unless a newer one replaces it: a backlog
+                  # delivers late messages many times a second, so it stays measured, while a quiet book whose last
+                  # change came late is not held back once its link is on time again
+                  delay_hold_s=5.0)
 
 # Late-window variant, tracked on the side and not in the UI (bot/crosslate.py; owner's request 2026-12-24, "maybe
 # within the last 3-5 mins", read as 300 to 180 s left, with the whole last 5 minutes down to the 60 s floor next
@@ -216,6 +220,7 @@ CROSS_GEM = {
     "every_s": 1.0,             # one snapshot a second per coin
     "fresh_s": 2.0, "max_k_age_s": 2.0, "stall_s": 1.0,   # current books only, as crossfast.books_current
     "max_delay_s": 0.5,         # and no feed more than this behind its venue's timestamps (Gemini's E too)
+    "delay_hold_s": 5.0,        # a reading of Gemini's delay counts this long (as CROSS_FAST)
     "min_gap": 0.05, "max_spread": 0.03, "min_left_s": 60, "max_left_s": 840,   # the fast recorder's gap rule
     "delays_s": (0, 0.1, 0.25, 0.5, 1, 2, 5),   # prices kept after each gap opens
     "fees": {"k": 0.07, "p": 0.0695, "g": 0.07},  # taker rates x p x (1 - p): Kalshi, Polymarket US API, Gemini

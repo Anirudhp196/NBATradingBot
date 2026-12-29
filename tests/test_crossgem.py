@@ -196,7 +196,7 @@ class LoopTest(unittest.TestCase):
                                                      ("ARBS", "arbs.jsonl"), ("WINDOWS", "windows.json"))}
         gem = {"sym": "GEMI-BTC15M-W-UP", "strike": 1.5, "source": "lukka"}
         k = KFeed()
-        k.delay = lambda tk: 1.5                       # 1.5 s behind Kalshi's ts_ms (2026-12-28)
+        k.delay = lambda tk, now=None: 1.5                       # 1.5 s behind Kalshi's ts_ms (2026-12-28)
         with mock.patch.multiple(G, DIR=d, **files), mock.patch.object(G, "gem_event", return_value=gem), \
                 mock.patch.dict(F.CFG, {"coins": {"btc": F.CFG["coins"]["btc"]}}), \
                 mock.patch.dict(G.C.CROSS_GEM, {"delays_s": (0, 0.1, 0.25)}):

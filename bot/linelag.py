@@ -562,7 +562,7 @@ def _loop(max_seconds, out, feed, kfeed, lister):
             for pid, p in watched.items():
                 # a feed running late shows old prices that still look current (2026-12-28, crypto recorders)
                 late = [v for v, fd, key in (("kalshi", kfeed, p["k"]), ("polymarket", feed, p["pm"]))
-                        if (F.feed_delay(fd, key) or 0) > L["max_delay_s"]]
+                        if (F.feed_delay(fd, key, now) or 0) > L["max_delay_s"]]
                 for v in late:
                     behind[v] = behind.get(v, 0) + 1
                 q = quote(p, kfeed.top(p["k"], now), feed.book(p["pm"], now)) if ok_p and ok_k and not late else None

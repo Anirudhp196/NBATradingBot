@@ -229,7 +229,7 @@ class LoopTest(unittest.TestCase):
         lister = lambda now, out, L: ({"g:ml": pair}, {"nba": {"pm_games": 1, "k_games": 1, "matched": 1, "pairs": 1}})
         L = dict(LL.cfg(), delays_s=(0, 0.25, 0.5), worth_s=(0.6,), tick_s=0.05)
         k = FakeFeed("k", move_at=0.2)
-        k.delay = lambda tk: 1.5                       # Kalshi's feed 1.5 s behind its ts_ms
+        k.delay = lambda tk, now=None: 1.5                       # Kalshi's feed 1.5 s behind its ts_ms
         with mock.patch.multiple(LL, DIR=d, **files), mock.patch.dict(LL.C.LINES, L):
             LL.run(max_seconds=0.8, out=lambda s: None, feed=FakeFeed("p"), kfeed=k, lister=lister)
         with open(files["LATEST"]) as fh:
