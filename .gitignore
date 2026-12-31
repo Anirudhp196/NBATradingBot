@@ -44,3 +44,14 @@ research/sweep/weather/band_rows.json
 research/sweep/weather/k1min.json
 research/sweep/weather/obs_1min.json
 research/sweep/weather/obs_metar.json
+# College basketball ratings backtest (2026-12-30): raw downloads kept on disk only
+research/ncaamb_ratings/data/
+
+# Injury-news test (2026-12-30): the PDF tool binary, parsed reports (~7,000 files), watcher run-time files
+research/injuries/bin/
+research/injuries/data/reports/
+research/injuries/data/*.log
+research/injuries/forward/*.log
+research/injuries/forward/espn_state.json
+research/injuries/forward/PID
+research/injuries/forward/STOP
