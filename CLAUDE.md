@@ -355,6 +355,19 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
   needs. The Mac was asleep about 8.3 of the 13.4 h since 00:29 (127 pauses in `loop.log`), so overnight is thin.
   Expectation told to the owner: probably not profitable (prices usually agree within 1–3¢, Polymarket's books are thin,
   the crypto lags were out of reach), but quiet hours could leave a lag of seconds, which an order could reach.
+- **Injury news and college basketball power ratings** (owner's request 2026-12-30 ~18:50 ET, "can you start both of
+  these to see if they are profitable", after a video on AI sports betting; reads only, public data, nothing costs
+  money). Injury news (`research/injuries/`, plan fixed in `PLAN.md` before any price was seen, §3): the NBA's official
+  report is a PDF every 15 min, kept online with its S3 upload time, so the season was tested at once (6,955 reports
+  parsed with the Mac's PDFKit through a small Swift tool, `bin/pdftext`); no edge, Kalshi moves before the report or
+  within seconds of it. The ESPN feed has no history, so `research/injuries/watch.py` (detached since 19:57 ET 12-30,
+  process 11197, not caffeinated; `watch.py status|stop`) records every ESPN injury change and each official report
+  as posted; `forward_report.py` measures from ESPN's time once there are events. College basketball power ratings
+  (`research/ncaamb_ratings/`): a sub-agent, plan in `PLAN.md` (ratings tuned on log-loss on training games, bet
+  threshold the only choice made on returns, holdout run once, ~21:55 ET 12-30); no edge (§3): Kalshi's price beat
+  the ratings in both seasons and in every group, and the low-attention games were where the model did worst. Main
+  session recomputed Kalshi's Brier from the raw quote files with Kalshi's own results (4,857 / 0.1787 training,
+  1,798 / 0.1638 holdout, as reported) and matched three holdout quotes to fresh Kalshi candles. No forward test.
 - **Other markets researched 2026-12-24** (three sub-agents; scripts and results in `research/tennis/`,
   `research/weather/`, `research/crypto/`; their write-ups were not saved as files): see §3.
 - **2026-12-22 results** (settled 2026-12-23; `settle` verified on real results): the 14
@@ -518,6 +531,35 @@ Across the sweep the pattern repeats: cheap contracts are overpriced everywhere,
 the spread plus the taker fee takes what is left. The leads worth a forward paper test, by how well they held up so
 far: Rotten Tomatoes NO before reviews (held out on 2024–25), NO in Trump live-event mentions (both halves), NCAAMB
 95–99¢ favourites (both halves), S&P/Nasdaq hourly favourites overpriced (both sides), election favourites (one draw).
+
+**Injury news against Kalshi's NBA game prices** (`research/injuries/`, plan in `PLAN.md` fixed before any price was
+seen, results `RESULTS.md`; every official injury report 2026-10-19 to 12-30, 402 status changes of 24+ minute players
+posted 0–8 h before tip, Kalshi `KXNBAGAME` 1-minute candles and trade prints; T = the report's S3 upload time, a
+median 4 s after its slot):
+
+| Finding | Number |
+|---|---|
+| Move toward the news, hour before / 30 min after the report | ruled out +1.1 / +1.3 pts, cleared +1.0 / +0.9, newly questionable +0.3 / +2.1; every median 0 (most reports are not news); the move after is all inside the first few minutes |
+| Buy the news side 1 min after, valued at Kalshi's mid 30 min later | ruled out −4.3% [−4.9, −3.7] (167), cleared −4.0% [−4.3, −3.6] (181); at the result −6.0% / −2.8%, won 87 vs priced 87.6 and 98 vs 97.0 |
+| Seconds after posting, from trade prints (found after looking) | all 337 events with a trade: buying at the first trade on the news side +0 s −0.9 pts after the fee vs the mid 5 min later, +5 s −1.2, +30 s −1.5; only the 92 that moved 2+ pts (not knowable in advance): halfway before posting in 34, median 3.3 s after (ruled out 0.8 s), +5 s +0.5 pts, +30 s −0.8 |
+| Polymarket US beside Kalshi (sports-lines books since 12-28) | 18 events: mean move from T − 60 s, Kalshi / Polymarket, +10 s +0.14 / +0.14 pts, +5 min +0.72 / +0.46; no sign of minutes of lag, too few |
+
+No edge from the official report: Kalshi has the news before it is posted or within seconds of it. ESPN's feed is
+being recorded forward to see whether it is any earlier.
+
+**College basketball power ratings against Kalshi** (`research/ncaamb_ratings/`, sub-agent 2026-12-30; plan and dated
+choices in `PLAN.md`, results `RESULTS.md`; ESPN scores, Kalshi `KXNCAAMBGAME` / `KXNCAAMBSPREAD` 1-minute candles;
+Division I vs Division I only; train 2025-26, holdout 2026-27 to 12-29, run once; quote 1 h before tip, spread ≤ 6¢,
+$10 at the ask with the fee):
+
+| Finding | Number |
+|---|---|
+| Model (ridge ratings on capped margins, chosen on training log-loss: home 3 pts, cap ±25, no decay, prior 0.85 × last season, σ 9.6) | Brier model / Kalshi mid: training 0.1838 / 0.1787 (4,857 games), holdout 0.1745 / 0.1638 (1,798); difference +0.0107 [+0.0078, +0.0137]; model's weight next to Kalshi's −0.28 [−0.48, −0.07] (it makes Kalshi's price worse) |
+| Bet rule (model − ask − fee ≥ T, ask 15–90¢; T 0.12 chosen on training profit) | winners 173 bets, won 71 vs 74.4 at Kalshi's prices and 106.7 by the model, −7.9% [−22.4, +6.6]; spreads 642, −5.5% [−10.8, +0.3]; calibrated spreads 433, −10.5% [−18.7, −3.2]; every other T −5% to −12%; the same 5 min before tip |
+| Low-attention games (the video's claim) | the reverse: neither team high-major winners −13.4% (128), spreads −9.2% [−16.0, −2.1] (326); both high-major +19.8% (26) / +4.0% (63), a few dozen bets; Kalshi ahead of the model in every group in both seasons |
+
+No edge: the bets won as often as Kalshi priced them, so they lose the fee and spread. A stronger public model might
+narrow the gap; Kalshi's price already carries such ratings.
 
 The 2026-12-22 rows come from `research/score_slate.py 20261222` (rerun 2026-12-23,
 same numbers); run it on each new night's snapshots. They are one night and do not
@@ -849,6 +891,8 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
 | `tests/` | `python3 -m unittest discover -s tests` (180 tests; `FeedDelayTest` / `LateFeedLoopTest` in `test_crossfast.py` cover the feed-delay check). `test_linelag.py` covers the sports-lines recorder. `test_leads.py` covers the sweep's paper tests. `test_crossgem.py` covers the three-venue recorder and its report (a gap whose venue has no mid) (Gemini feed, quotes, the arbitrage walk, a loop with fake feeds, no order code). `test_fastsim.py` covers the simulated orders. `test_fastlive.py` covers the real-order test. `test_crossfollow.py` covers the crypto paper test, `test_crossfast.py` the fast recorder and `bot/ws.py`, `test_crosslive.py` its real-order step (fake broker), `test_crosslate.py` the late-window track. `test_safe.py` covers the disciplined parlays, `test_matchup.py` the matchup parlays. `test_trade.py` and `test_paper.py` (pick limits, order settlement) are stdlib only; `test_venues.py` needs `cryptography`. |
 | `web/index.html` | Single-file UI, vanilla JS, no build step. Seven tabs (both crypto tabs use `viewCrypto(fast)`; the fast tab adds `simCard` and `gemCard`, and folds the real-order list; `viewLines` is the sports-lines test); reads `/api/safe`, `/api/matchup`, `/api/crypto`, `/api/crypto_fast`, `/api/crypto_gem`, `/api/lines`, `/api/ledger` (and their `?preview=1`), `/api/slate` for leg detail and the first tip. |
 | `research/sweep/` | The 2026-12-25 category sweep (§3): `common.py` (cached Kalshi reads paced across processes by a lock file, settled markets from both `/markets` and `/historical/markets`, quote and return tables), `series.json` (all 18,356 series with lifetime volume and fees), one folder per sub-agent (`sports_lines`, `sports_other`, `finance`, `long_dated`, `entertainment`, `mentions`, `weather`, `venue_rules`, `pinnacle_lag`, `copy_traders`), each with `RESULTS.md`. Kalshi's `/markets?status=settled` keeps only ~55 days; older markets are at `/historical/markets?series_ticker=` with candles at `/historical/markets/{ticker}/candlesticks` (field `close`, one market a call). |
+| `research/injuries/` | Injury news against Kalshi (2026-12-30, reads only): `report.py` (fetch an official report, its `Last-Modified`, parse rows; `pdftext.swift` compiled to `bin/pdftext`), `pull_reports.py` (the season, resume-safe, parsed rows in `data/reports/`), `events.py` (status changes, the test's filter), `analyze.py` (PLAN.md measures, `data/results.json`), `timing.py [--all]` (trade prints by the second), `pm_check.py` (Polymarket US from `data/lines/moves_*`), `watch.py run|start|stop|status` (forward ESPN watcher, `forward/`), `forward_report.py`. |
+| `research/ncaamb_ratings/` | College basketball power ratings against Kalshi (2026-12-30, reads only): `pull_espn.py` (scores → `data/games.json`), `pull_kalshi.py` (`markets`, `match`, `winner`, `spread`: settled markets, matching, quotes), `ratings.py` (the model), `tune.py` (grid on training log-loss → `data/chosen.json`), `evaluate.py train|holdout` (`holdout` refuses to run again once `data/holdout.txt` exists). `data/` is git-ignored (47 MB); responses cached in `research/sweep/cache/`. |
 | `research/` | `kget.py`, `download_settled.py`, `pull_pregame.py`, `calib2.py`, `findings.json`. Run from inside the folder: download → pull → calib2, each with a series ticker. `score_slate.py YYYYMMDD` (run from anywhere) scores one night's snapshots against results. `pull_box.py` saves every ESPN box score this season to `nba_box.json` (re-run adds new nights; `--odds` backfills the DraftKings spread/total ESPN keeps on each game page); `streaks.py` tests hit streaks the same way; `high_prob.py` tests near-certain legs and parlays across all five stats (needs `{series}_settled.json`/`_pregame.json` for KXNBAPTS/REB/AST/3PT/PRA); `backtest_matchup.py` (needs `nba_box.json`, `KXNBAPRA_settled.json`/`_pregame.json`, `bref_advanced_2027.json`; caches last-season ESPN logs in `prev_logs/`) tests the usage × defence-vs-position × hit-rate rule. `compare_polymarket.py` (run from the project folder while the slate is fresh) compares tonight's Polymarket US ladders, prices and depth with Kalshi's. Downloaded data files there are large (settled file ~40 MB); `.gitignore` keeps the sweep's caches and raw downloads out of git. |
 | `data/` (not code) | `ledger.json` (practice picks), `ledger.backup-2026-12-23.json`, `snapshots/{sport}_{YYYYMMDD}.jsonl` (every leg at every build; the input for closing-line value and vig refits), `slates/`, `cache/` (HTTP cache, safe to delete), `trade/{mode}.jsonl` (order journal; never edit by hand, it is how resends are prevented), `trade/KILL` (kill switch, if present), `safe_parlays.json` (disciplined parlays and results), `matchup_parlays.json` (matchup parlays, legs and nightly checks), `positions.json` (Basketball-Reference positions), `loop.log` and `server.log` (detached loop and UI server output), `nba_box.json` (season box scores the parlays use; started as a copy of `research/nba_box.json`). Not in git (`.gitignore`, kept on disk): `cache/`, `snapshots/`, every `snapshots_*` and `moves_*`, `crypto_gem/gaps.jsonl` and `arbs.jsonl`, logs, `PID` / `STOP` / `KILL` / `LIVE` files, `lines/latest.json`. |
 
