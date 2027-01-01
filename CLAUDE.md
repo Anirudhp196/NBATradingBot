@@ -35,25 +35,33 @@ the fuller source of truth.
 
 ## 2. Current state
 
+**Stopped 2027-01-01 ~02:26 ET** (owner: "leave the sports lines recorder running, but stop everything else, none of
+them are profitable in the real world"): the 5 s crypto recorder (`crypto stop`), the fast recorder with its simulated
+orders (`crypto fast stop`), the three-venue recorder (`crypto gem stop`) and the copy follower (its `STOP` file, left
+in place, so remove it before any restart). Final figures are in the bullets below. **Still running:** sports lines (`lines`, process 27360), the sweep's leads (`leads`,
+18002), the ESPN injury watcher (`research/injuries/watch.py`, 11197), the nightly NBA loop (`nightly.sh`, 64350) and
+the owner's UI server (74653).
+
 Working, verified on the 2026-12-22 NBA slate (3 games):
 
 - `python3 run.py` serves a UI at http://127.0.0.1:8787 with **one tab per strategy the
   owner bets** (owner's request, 2026-12-23: the earlier six tabs were too cluttered):
   Disciplined parlays (`#disciplined`, default), Matchup parlays (`#matchup`, the owner's
-  rule, below), DraftKings parlays (`#dk`, the `edge-parlay` strategy), Single legs
-  (`#singles`, `edge-singles`), Crypto (paper test) (`#crypto`, below; refreshes every 20 s) and Crypto (fast
-  recorder) (`#cryptofast`, the same views from the fast recorder plus the two recorders on the same windows; owner's
-  request 2026-12-24, ~22:00 ET; the old tab now carries a note that its Polymarket prices are cached), and Sports lines
-  (paper test) (`#lines`, the sports-lines recorder below; owner's request 2026-12-28 ~00:35 ET, "put something in the UI
-  that checks for it", though it is a test, not a strategy they bet; refreshes every 20 s). The Matchup tab also lists how every team's top-usage player
+  rule, below) and Sports lines (paper test) (`#lines`, the sports-lines recorder below; owner's request 2026-12-28
+  ~00:35 ET, "put something in the UI that checks for it", though it is a test, not a strategy they bet; refreshes
+  every 20 s). Removed 2027-01-01 (owner: "edit the UI so it removes everything that didn't work"): DraftKings
+  parlays (`edge-parlay`), Single legs (`edge-singles`, with the leg detail), Crypto (paper test) and Crypto (fast
+  recorder, with the simulated orders, the three-venue readings and the real-order list); that page is in git history
+  (commit 4727b0c5), and the server's `/api/crypto`, `/api/crypto_fast`, `/api/crypto_gem` and `/api/ledger` still
+  answer. The Matchup tab also lists how every team's top-usage player
   was checked that night and why he did or did not qualify. Each tab shows a
   one-paragraph rule, tonight's picks (the logged ones, or a preview at current prices
   until the loop logs them 45 minutes before the first tip), the record and past nights.
-  Single legs is a table; clicking a leg opens its detail (fair value, book line, last ten
-  games). Not shown, on purpose, but still logged and settled in the backend: the
+  Not shown, on purpose, but still logged and settled in the backend: `edge-singles`, `edge-parlay`, the
   `hit-rate-parlay` baseline, practice orders, the full market list, games/injuries and
-  research (use the CLI, `data/` and `research/`). The UI has no log button; logging is the
-  loop's job. The old UI is in git history (commit 73a21e0) if a view is wanted back.
+  research (use the CLI, `data/` and `research/`). The ledger is settled when `/api/ledger` is read, and the nightly
+  loop does not read it, so the page reads it once on load, unseen (`settleLedger`). The UI has no log button;
+  logging is the loop's job. The six-tab UI is in git history (commit 73a21e0).
 - **Disciplined 2-leg parlays** (owner's request, 2026-12-23; `bot/safe.py`, rule in §4): logged
   each night for Kalshi lines and Polymarket US lines side by side, scored from ESPN box
   scores, shown in the Disciplined parlays tab (tonight per venue, record, past nights). `trade loop paper` logs them with the other picks; `run.py safe` previews,
@@ -261,6 +269,9 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
   probably fills too easily), 143 settled, won 67 where Kalshi's prices expected 77.6 and Polymarket's 68.8: −$1.53,
   −6.2% at $0.20 a bet (+7.4% valued at Kalshi's chance, −5.0% for $10 at the same limit). The results followed
   Polymarket's price, not Kalshi's; some of those signals came from a Kalshi book running behind (below, three venues).
+  Final, on current books only (12-28 14:15 ET to the stop, 01-01 02:25 ET): 709 tries, 129 filled (18.2%), 128
+  settled, won 64 where Kalshi's prices expected 71.5 and Polymarket's 64.0: −$0.72, −3.4% at $0.20 a bet (+5.8% valued
+  at Kalshi's chance, −7.2% for $10 at the same limit). The wins followed Polymarket's price again. Stopped.
 - **Three venues: Gemini next to Kalshi and Polymarket** (owner's request ~16:40 ET 2026-12-25: arbitrage, following the
   leader with Gemini, and "is there enough liquidity"; ~16:50: "Do in depth research ... don't stop running"; told: no
   Gemini account is needed to research, its market data is public; trading there would need one and the owner's go).
@@ -314,7 +325,9 @@ Working, verified on the 2026-12-22 NBA slate (3 games):
   in `research/sweep/` with a `RESULTS.md` and rerunnable scripts; headline numbers spot-checked by the main session
   against their output files, outside sources not re-read. No edge a taker can trade now; the leads are in §3. Two
   recorders came from it: `research/sweep/pinnacle_lag/record.py` (Christmas NBA/NFL games; finished 01:08 ET 12-26 and
-  analysed, `analysis_full.txt`) and, still running detached, the copy follower
+  analysed, `analysis_full.txt`) and the copy follower (stopped 2027-01-01 02:26 ET; final
+  `forward/summary.json`, 02:24 ET: 20,313 copies, 19,708 closed, −$19,422 on $201,400, −9.6%; the 6,468 closed copies
+  of markets also on Polymarket US −$3,793)
   `research/sweep/copy_traders/forward.py` (process 253, paper, 20 wallets polled every 90 s; `forward.py report`, slow:
   it fetches prices for every open copy; `forward/summary.json` is rewritten as it runs; stop with `touch
   research/sweep/copy_traders/forward/STOP`). To 13:57 ET 12-28: 9,360 copies, 8,691 closed, −$9,279 on $88,873
@@ -889,7 +902,7 @@ resting orders. A flagged leg is a disagreement between two markets, not a prove
 | `bot/polymarket_us.py` | Public Polymarket US data: `events`, `find_event` (by start time + team), `ladder`, `quote` (name match with surname+initial fallback). |
 | `bot/trade/` | Execution. `model` (Order, Result, Broker interface, `taker_fee` rounded up per order), `plan` (slate → orders, venue routing), `risk` (limits, kill switch `data/trade/KILL`), `journal` (append-only `data/trade/{mode}.jsonl`), `paper`, `kalshi`, `polymarket_us`, `auth` (keys from `~/.prop-edge/`, signing), `runner` (`reconcile`, `cycle`), `settle` (score filled orders), `cli` (incl. `loop`). |
 | `tests/` | `python3 -m unittest discover -s tests` (180 tests; `FeedDelayTest` / `LateFeedLoopTest` in `test_crossfast.py` cover the feed-delay check). `test_linelag.py` covers the sports-lines recorder. `test_leads.py` covers the sweep's paper tests. `test_crossgem.py` covers the three-venue recorder and its report (a gap whose venue has no mid) (Gemini feed, quotes, the arbitrage walk, a loop with fake feeds, no order code). `test_fastsim.py` covers the simulated orders. `test_fastlive.py` covers the real-order test. `test_crossfollow.py` covers the crypto paper test, `test_crossfast.py` the fast recorder and `bot/ws.py`, `test_crosslive.py` its real-order step (fake broker), `test_crosslate.py` the late-window track. `test_safe.py` covers the disciplined parlays, `test_matchup.py` the matchup parlays. `test_trade.py` and `test_paper.py` (pick limits, order settlement) are stdlib only; `test_venues.py` needs `cryptography`. |
-| `web/index.html` | Single-file UI, vanilla JS, no build step. Seven tabs (both crypto tabs use `viewCrypto(fast)`; the fast tab adds `simCard` and `gemCard`, and folds the real-order list; `viewLines` is the sports-lines test); reads `/api/safe`, `/api/matchup`, `/api/crypto`, `/api/crypto_fast`, `/api/crypto_gem`, `/api/lines`, `/api/ledger` (and their `?preview=1`), `/api/slate` for leg detail and the first tip. |
+| `web/index.html` | Single-file UI, vanilla JS, no build step. Three tabs since 2027-01-01 (`viewDisciplined`, `viewMatchup`, `viewLines`); reads `/api/safe`, `/api/matchup` (and their `?preview=1`), `/api/lines`, `/api/slate` for the first tip, and `/api/ledger` once, unseen, so the practice picks keep settling. The crypto, DraftKings and single-leg views are in commit 4727b0c5. |
 | `research/sweep/` | The 2026-12-25 category sweep (§3): `common.py` (cached Kalshi reads paced across processes by a lock file, settled markets from both `/markets` and `/historical/markets`, quote and return tables), `series.json` (all 18,356 series with lifetime volume and fees), one folder per sub-agent (`sports_lines`, `sports_other`, `finance`, `long_dated`, `entertainment`, `mentions`, `weather`, `venue_rules`, `pinnacle_lag`, `copy_traders`), each with `RESULTS.md`. Kalshi's `/markets?status=settled` keeps only ~55 days; older markets are at `/historical/markets?series_ticker=` with candles at `/historical/markets/{ticker}/candlesticks` (field `close`, one market a call). |
 | `research/injuries/` | Injury news against Kalshi (2026-12-30, reads only): `report.py` (fetch an official report, its `Last-Modified`, parse rows; `pdftext.swift` compiled to `bin/pdftext`), `pull_reports.py` (the season, resume-safe, parsed rows in `data/reports/`), `events.py` (status changes, the test's filter), `analyze.py` (PLAN.md measures, `data/results.json`), `timing.py [--all]` (trade prints by the second), `pm_check.py` (Polymarket US from `data/lines/moves_*`), `watch.py run|start|stop|status` (forward ESPN watcher, `forward/`), `forward_report.py`. |
 | `research/ncaamb_ratings/` | College basketball power ratings against Kalshi (2026-12-30, reads only): `pull_espn.py` (scores → `data/games.json`), `pull_kalshi.py` (`markets`, `match`, `winner`, `spread`: settled markets, matching, quotes), `ratings.py` (the model), `tune.py` (grid on training log-loss → `data/chosen.json`), `evaluate.py train|holdout` (`holdout` refuses to run again once `data/holdout.txt` exists). `data/` is git-ignored (47 MB); responses cached in `research/sweep/cache/`. |

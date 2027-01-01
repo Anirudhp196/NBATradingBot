@@ -113,7 +113,7 @@ every 2 s per coin), and stopped after 5 filled orders (2026-12-25 04:26 ET). Fr
 all from the starting balance (owner's choice), the last bet sized down to what is left (orders that do not fill
 cost nothing; 3,000 orders and 30 fills at most as backstops; never resent). If you bet from the same Polymarket
 account yourself, record it with `python3 run.py crypto fast outside AMOUNT "note"`, or the test counts it as its own loss
-and stops. `CROSS_PROBE["coins"]` picks the coins for real orders (all four; XRP was off 14:20–14:33 ET 12-25). Each order is timed against Polymarket's price, filled or not (`crypto fast status`, the fast tab,
+and stops. `CROSS_PROBE["coins"]` picks the coins for real orders (all four; XRP was off 14:20–14:33 ET 12-25). Each order is timed against Polymarket's price, filled or not (`crypto fast status`,
 `data/crypto_fast/live_timing.jsonl`); `crypto fast kill` stops it. No signal (paper or real) unless both books are current: both feeds heard from in the last 2 s and since any pause (the Mac asleep), Kalshi's book changed in the last 2 s, and neither feed is running more than 0.5 s behind its venue's own timestamps, by readings from the last 5 s (since 2026-12-28: at busy moments our Kalshi book fell 1–4 s behind and showed "gaps" that were not there; the three-venue and sports-lines recorders use the same check).
 Without `--live` the fast recorder simulates that test instead (`bot/fastsim.py`, `config.CROSS_SIM`, since 2026-12-25
 16:32 ET; sends nothing): the same $0.20 order at every gap under the same rules (one filled a window across coins, a
@@ -127,7 +127,7 @@ US and Gemini's public prediction-market feed side by side on the same 15-minute
 records how far apart each pair prices, every 5-point gap and who closed it, and every moment when Up on one venue plus
 Down on another cost under $1 after both taker fees (with the shares there). `python3 run.py crypto gem start|stop|status`;
 the results, the simulated orders and how often Gemini and Kalshi settled the same window differently
-(`research/crypto/gem_settle.py`) are in the Crypto (fast recorder) tab after the UI server is restarted. Gemini settles on a
+(`research/crypto/gem_settle.py`) are printed by `crypto gem status` (stopped 2027-01-01, tab removed). Gemini settles on a
 different index (Lukka) with its own strike, so a Kalshi–Gemini "arbitrage" can lose both legs.
 First result (2026-12-25): no usable arbitrage or follow-the-leader with Gemini. Its books hold a few shares at 3–5¢
 spreads, 30 of 2,660 past windows settled differently from Kalshi, and nearly every cheap Up-plus-Down pair between
@@ -158,13 +158,15 @@ recorder above compares live Kalshi prices with stale Polymarket ones; most of i
 A fast recorder (`bot/crossfast.py`) keeps live order books from both venues' market-data WebSockets (signed with
 your keys; reads only, no fees), checks the rule every 0.05 s and times how long each gap lasts:
 `python3 run.py crypto fast start|stop|status`.
-Its results are in the UI's Crypto (fast recorder) tab, with both recorders compared on the same windows, the simulated
-orders and the three-venue readings; the finished real-order test's list of orders is folded away there.
+It was stopped on 2027-01-01 and its tab removed from the UI; `crypto fast status` still prints its results, the
+simulated orders and the finished real-order test.
 
-The UI has one tab per strategy you bet: Disciplined parlays, Matchup parlays, DraftKings
-parlays (best-value), Single legs, Crypto (paper test) and Crypto (fast recorder), plus Sports lines (paper test),
-which you asked for to watch that recorder. The most-likely baseline parlays, practice orders and the
-research are still logged and scored, just not shown; `run.py settle` prints them.
+The UI has three tabs: Disciplined parlays, Matchup parlays and Sports lines (paper test), which you asked for
+to watch that recorder. The DraftKings parlays, single legs and both crypto tabs were taken out on 2027-01-01
+because none of them worked (the old page is in git history, commit 4727b0c5). The DraftKings picks, the
+most-likely baseline parlays, practice orders and the research are still logged and scored, just not shown;
+`run.py settle` prints them. The crypto recorders were stopped the same day; `crypto fast status` and
+`crypto gem status` still print their final results.
 
 Each strategy takes a player at most once (two rungs on one player win or lose together),
 and singles are capped at 3 per game and 12 per day. Picks are logged once a day, 45
