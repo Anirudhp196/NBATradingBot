@@ -1628,7 +1628,8 @@
     "label": "Davion Mitchell 2+ rebounds",
     "mpg": 34.8,
     "start_share": 1.0,
-    "game_spread": 2.5
+    "game_spread": 2.5,
+    "actual": 3
    },
    {
     "player": "Ayo Dosunmu",
@@ -1645,14 +1646,18 @@
     "label": "Ayo Dosunmu 2+ assists",
     "mpg": 33.2,
     "start_share": 0.88,
-    "game_spread": 2.5
+    "game_spread": 2.5,
+    "actual": 3
    }
   ],
   "price": 0.81,
   "fee_per_contract": 0.0108,
   "stake": 10.0,
   "contracts": 12.1836,
-  "status": "open"
+  "status": "won",
+  "payout": 12.18,
+  "pnl": 2.18,
+  "settled_at": "2027-01-01T05:38:55+00:00"
  },
  {
   "id": "2026-12-31:kalshi:KXNBA3PT-26DEC31BKNSAC-SACZLAVINE8-1+KXNBAREB-26DEC31DENMIN-DENJMURRAY27-2",
@@ -1675,7 +1680,8 @@
     "label": "Zach LaVine 1+ threes",
     "mpg": 32.0,
     "start_share": 1.0,
-    "game_spread": 4.5
+    "game_spread": 4.5,
+    "actual": 3
    },
    {
     "player": "Jamal Murray",
@@ -1692,14 +1698,18 @@
     "label": "Jamal Murray 2+ rebounds",
     "mpg": 36.0,
     "start_share": 1.0,
-    "game_spread": 2.5
+    "game_spread": 2.5,
+    "actual": 4
    }
   ],
   "price": 0.819,
   "fee_per_contract": 0.0104,
   "stake": 10.0,
   "contracts": 12.0572,
-  "status": "open"
+  "status": "won",
+  "payout": 12.06,
+  "pnl": 2.06,
+  "settled_at": "2027-01-01T05:38:55+00:00"
  },
  {
   "id": "2026-12-31:kalshi:KXNBAREB-26DEC31DENMIN-DENNJOKIC15-6+KXNBAPTS-26DEC31MIAOKC-MIABADEBAYO13-10",
@@ -1722,7 +1732,8 @@
     "label": "Nikola Jokic 6+ rebounds",
     "mpg": 35.9,
     "start_share": 1.0,
-    "game_spread": 2.5
+    "game_spread": 2.5,
+    "actual": 10
    },
    {
     "player": "Bam Adebayo",
@@ -1739,14 +1750,18 @@
     "label": "Bam Adebayo 10+ points",
     "mpg": 33.1,
     "start_share": 1.0,
-    "game_spread": 2.5
+    "game_spread": 2.5,
+    "actual": 18
    }
   ],
   "price": 0.8281,
   "fee_per_contract": 0.01,
   "stake": 10.0,
   "contracts": 11.9323,
-  "status": "open"
+  "status": "won",
+  "payout": 11.93,
+  "pnl": 1.93,
+  "settled_at": "2027-01-01T05:38:55+00:00"
  },
  {
   "id": "2026-12-31:polymarket_us:astatc-nba-den-min-2026-12-31-reb-jammur-gte2+astatc-nba-bkn-sac-2026-12-31-3pm-zaclav-gte1",
@@ -1770,7 +1785,8 @@
     "label": "Jamal Murray 2+ rebounds",
     "mpg": 36.0,
     "start_share": 1.0,
-    "game_spread": 2.5
+    "game_spread": 2.5,
+    "actual": 4
    },
    {
     "player": "Zach LaVine",
@@ -1788,14 +1804,18 @@
     "label": "Zach LaVine 1+ threes",
     "mpg": 32.0,
     "start_share": 1.0,
-    "game_spread": 4.5
+    "game_spread": 4.5,
+    "actual": 3
    }
   ],
   "price": 0.819,
   "fee_per_contract": 0.0344,
   "stake": 10.0,
   "contracts": 11.7183,
-  "status": "open"
+  "status": "won",
+  "payout": 11.72,
+  "pnl": 1.72,
+  "settled_at": "2027-01-01T05:38:55+00:00"
  },
  {
   "id": "2026-12-31:polymarket_us:astatc-nba-den-min-2026-12-31-reb-nikjok-gte6+astatc-nba-sa-cha-2026-12-31-pra-bramil-gte20",
@@ -1819,7 +1839,8 @@
     "label": "Nikola Jokic 6+ rebounds",
     "mpg": 35.9,
     "start_share": 1.0,
-    "game_spread": 2.5
+    "game_spread": 2.5,
+    "actual": 10
    },
    {
     "player": "Brandon Miller",
@@ -1837,14 +1858,18 @@
     "label": "Brandon Miller 20+ pts+reb+ast",
     "mpg": 31.8,
     "start_share": 1.0,
-    "game_spread": 8.5
+    "game_spread": 8.5,
+    "actual": 23
    }
   ],
   "price": 0.819,
   "fee_per_contract": 0.0344,
   "stake": 10.0,
   "contracts": 11.7183,
-  "status": "open"
+  "status": "won",
+  "payout": 11.72,
+  "pnl": 1.72,
+  "settled_at": "2027-01-01T05:38:55+00:00"
  },
  {
   "id": "2026-12-31:polymarket_us:astatc-nba-den-min-2026-12-31-ast-ayodos-gte2+astatc-nba-sa-cha-2026-12-31-pts-devvas-gte5",
@@ -1868,7 +1893,8 @@
     "label": "Ayo Dosunmu 2+ assists",
     "mpg": 33.2,
     "start_share": 0.88,
-    "game_spread": 2.5
+    "game_spread": 2.5,
+    "actual": 3
    },
    {
     "player": "Devin Vassell",
@@ -1886,13 +1912,17 @@
     "label": "Devin Vassell 5+ points",
     "mpg": 31.5,
     "start_share": 1.0,
-    "game_spread": 8.5
+    "game_spread": 8.5,
+    "actual": 16
    }
   ],
   "price": 0.81,
   "fee_per_contract": 0.0341,
   "stake": 10.0,
   "contracts": 11.8469,
-  "status": "open"
+  "status": "won",
+  "payout": 11.85,
+  "pnl": 1.85,
+  "settled_at": "2027-01-01T05:38:55+00:00"
  }
 ]

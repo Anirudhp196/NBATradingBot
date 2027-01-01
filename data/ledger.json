@@ -3196,8 +3196,8 @@
   "cost": 0.5375,
   "exp_roi": 0.0775,
   "stake": 11.24,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -11.24
  },
  {
   "id": "nba-2026-12-31-edge-singles-KXNBAPRA-26DEC31DENMIN-DENNJOKIC15-45:yes",
@@ -3220,8 +3220,8 @@
   "cost": 0.5375,
   "exp_roi": 0.0769,
   "stake": 11.16,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -11.16
  },
  {
   "id": "nba-2026-12-31-edge-singles-KXNBAPRA-26DEC31LACCLE-CLECPORTER9-10:yes",
@@ -3244,8 +3244,8 @@
   "cost": 0.5574,
   "exp_roi": 0.0748,
   "stake": 11.78,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 9.35
  },
  {
   "id": "nba-2026-12-31-edge-singles-KXNBA3PT-26DEC31SASCHA-SASDHARPER2-1:yes",
@@ -3268,8 +3268,8 @@
   "cost": 0.7244,
   "exp_roi": 0.0698,
   "stake": 15.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -15.0
  },
  {
   "id": "nba-2026-12-31-edge-singles-KXNBAPRA-26DEC31MIAOKC-MIAGANTETOKOUNMPO7-45:yes",
@@ -3292,8 +3292,8 @@
   "cost": 0.4673,
   "exp_roi": 0.0633,
   "stake": 6.95,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 7.92
  },
  {
   "id": "nba-2026-12-31-edge-singles-KXNBAPRA-26DEC31SASCHA-SASJCHAMPAGNIE30-15:yes",
@@ -3316,8 +3316,8 @@
   "cost": 0.5872,
   "exp_roi": 0.0605,
   "stake": 10.75,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 7.56
  },
  {
   "id": "nba-2026-12-31-edge-singles-KXNBAPTS-26DEC31DENMIN-MINTLYLES41-10:yes",
@@ -3340,8 +3340,8 @@
   "cost": 0.4774,
   "exp_roi": 0.0562,
   "stake": 6.41,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -6.41
  },
  {
   "id": "nba-2026-12-31-edge-singles-KXNBAAST-26DEC31ORLIND-ORLKPORTER7-6:no",
@@ -3364,8 +3364,8 @@
   "cost": 0.8589,
   "exp_roi": 0.0498,
   "stake": 15.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -15.0
  },
  {
   "id": "nba-2026-12-31-edge-singles-KXNBAREB-26DEC31MIAOKC-OKCSGILGEOUSALEXANDER2-4:yes",
@@ -3388,8 +3388,8 @@
   "cost": 0.5772,
   "exp_roi": 0.0484,
   "stake": 8.28,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -8.28
  },
  {
   "id": "nba-2026-12-31-edge-singles-KXNBAREB-26DEC31DENMIN-MINADOSUNMU13-4:yes",
@@ -3412,8 +3412,8 @@
   "cost": 0.6267,
   "exp_roi": 0.046,
   "stake": 9.64,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 5.74
  },
  {
   "id": "nba-2026-12-31-edge-singles-KXNBA3PT-26DEC31ORLIND-ORLJSUGGS4-2:yes",
@@ -3436,8 +3436,8 @@
   "cost": 0.6365,
   "exp_roi": 0.0437,
   "stake": 9.56,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -9.56
  },
  {
   "id": "nba-2026-12-31-edge-singles-KXNBA3PT-26DEC31MILATL-MILODIENG21-1:yes",
@@ -3460,8 +3460,8 @@
   "cost": 0.6659,
   "exp_roi": 0.0435,
   "stake": 10.85,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 5.44
  },
  {
   "id": "nba-2026-12-31-edge-parlay-KXNBA3PT-26DEC31SASCHA-SASDHARPER2-1:yes+KXNBAAST-26DEC31DENMIN-DENNJOKIC15-8:yes+KXNBAREB-26DEC31MIAOKC-OKCSGILGEOUSALEXANDER2-4:yes",
@@ -3500,8 +3500,8 @@
   "cost": 0.2678,
   "exp_roi": 0.2092,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -5.0
  },
  {
   "id": "nba-2026-12-31-edge-parlay-KXNBAPRA-26DEC31SASCHA-SASJCHAMPAGNIE30-15:yes+KXNBAREB-26DEC31DENMIN-MINADOSUNMU13-4:yes+KXNBA3PT-26DEC31ORLIND-ORLJSUGGS4-2:yes",
@@ -3540,8 +3540,8 @@
   "cost": 0.2274,
   "exp_roi": 0.1924,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "lost",
+  "pnl": -5.0
  },
  {
   "id": "nba-2026-12-31-hit-rate-parlay-KXNBAPTS-26DEC31SASCHA-SASCBRYANT11-15:no+KXNBAREB-26DEC31ORLIND-ORLTDASILVA23-8:no",
@@ -3572,8 +3572,8 @@
   "cost": 0.8642,
   "exp_roi": 0.044,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 0.79
  },
  {
   "id": "nba-2026-12-31-hit-rate-parlay-KXNBAAST-26DEC31MILATL-MILBBURRIES0-8:no+KXNBAREB-26DEC31LALNOP-NOPJFEARS0-8:no",
@@ -3604,8 +3604,8 @@
   "cost": 0.8731,
   "exp_roi": 0.0109,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 0.73
  },
  {
   "id": "nba-2026-12-31-hit-rate-parlay-KXNBAAST-26DEC31SASCHA-CHAGALLEN8-6:no+KXNBA3PT-26DEC31ORLIND-ORLABLACK0-4:no",
@@ -3636,7 +3636,7 @@
   "cost": 0.8642,
   "exp_roi": 0.0144,
   "stake": 5.0,
-  "status": "open",
-  "pnl": 0.0
+  "status": "won",
+  "pnl": 0.79
  }
 ]

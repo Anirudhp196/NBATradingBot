@@ -2047,7 +2047,8 @@
     "season_hit": 0.938,
     "h2h_hit": 1.0,
     "h2h_n": 2,
-    "season_n": 32
+    "season_n": 32,
+    "actual": 54
    }
   ],
   "price": 0.8897,
@@ -2055,6 +2056,9 @@
   "stake": 10.0,
   "contracts": 11.105,
   "in_parlay": false,
-  "status": "open"
+  "status": "won",
+  "payout": 11.11,
+  "pnl": 1.11,
+  "settled_at": "2026-12-31T22:28:43+00:00"
  }
 ]
